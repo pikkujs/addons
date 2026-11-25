@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "types": ["node"],
+    "paths": {
+      "#pikku": ["./.pikku/pikku-types.gen.ts"],
+      "#pikku/*": ["./.pikku/*/index.ts", "./.pikku/*"]
+    }
+  },
+  "include": ["src/**/*", "types/**/*"]
+}

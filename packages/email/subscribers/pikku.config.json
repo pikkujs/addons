@@ -1,0 +1,20 @@
+{
+  "$schema": "https://raw.githubusercontent.com/pikkujs/pikku/refs/heads/main/packages/cli/cli.schema.json",
+  "tsconfig": "./tsconfig.json",
+  "srcDirectories": [
+    "src",
+    "types"
+  ],
+  "addon": {
+    "displayName": "Subscribers",
+    "description": "A subscriber list in your own database with double opt-in, and sending of the app's broadcast email templates to lists and tags.",
+    "categories": [
+      "Email",
+      "Signup",
+      "Audience",
+      "Broadcasts",
+      "Internal"
+    ],
+    "icon": "./subscribers.svg"
+  }
+}
