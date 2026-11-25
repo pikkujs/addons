@@ -1,0 +1,32 @@
+{
+  "name": "@pikku/test-blog",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "pretest": "cd .. && bun run build",
+    "test": "node --import tsx --test src/*.test.ts",
+    "typecheck": "tsc --noEmit -p .",
+    "coverage": "node --import tsx --test --experimental-test-coverage src/*.test.ts"
+  },
+  "dependencies": {
+    "@pikku/addon-blog": "workspace:*",
+    "@pikku/core": "^0.12.162",
+    "@pikku/kysely": "^0.13.47"
+  },
+  "devDependencies": {
+    "@pikku/schema-cfworker": "^0.12.9",
+    "@testcontainers/postgresql": "^10",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^24",
+    "@types/pg": "^8.15.0",
+    "@types/react": "^19",
+    "@typescript/native": "npm:typescript@^7.0.2",
+    "better-sqlite3": "^13.0.3",
+    "fast-xml-parser": "^5",
+    "kysely": "^0.29.5",
+    "pg": "^8.16.0",
+    "react": "^19",
+    "tsx": "^4",
+    "zod": "^4"
+  }
+}

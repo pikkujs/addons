@@ -1,0 +1,94 @@
+{
+  "name": "@pikku/addon-blog",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Blog backend with a Pikku Studio authoring screen: posts with per-language slugs, tags, drafts and scheduling, old-path lookup, an RSS feed and moderated comments. Ships its own tables; the public site is the application's.",
+  "license": "MIT",
+  "type": "module",
+  "keywords": [
+    "pikku",
+    "pikku-addon",
+    "blog",
+    "posts",
+    "comments",
+    "rss"
+  ],
+  "homepage": "https://github.com/pikkujs/addons/tree/main/packages/documents/blog",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pikkujs/addons.git",
+    "directory": "packages/documents/blog"
+  },
+  "imports": {
+    "#pikku/*.js": "./dist/.pikku/*.js",
+    "#pikku/*": [
+      "./dist/.pikku/*/index.js",
+      "./dist/.pikku/*"
+    ]
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/src/index.js"
+    },
+    "./types": {
+      "types": "./dist/types/application-types.d.ts"
+    },
+    "./.pikku/*": "./dist/.pikku/addon/*",
+    "./.pikku/pikku-metadata.gen.json": "./dist/.pikku/addon/pikku-metadata.gen.json",
+    "./.pikku/db/pikku-db-meta.gen.json": "./dist/.pikku/addon/db/pikku-db-meta.gen.json",
+    "./.pikku/rpc/pikku-rpc-wirings-map.internal.gen.js": {
+      "types": "./dist/.pikku/addon/rpc/pikku-rpc-wirings-map.internal.gen.d.ts"
+    },
+    "./screens/*": "./src/screens/*.tsx"
+  },
+  "files": [
+    "dist",
+    "src/screens",
+    "src/lib/*.schemas.ts",
+    "src/lib/schemas.ts",
+    "messages",
+    "README.md"
+  ],
+  "scripts": {
+    "clean": "rm -rf dist",
+    "prebuild": "bun run clean && pikku all",
+    "build": "tsc && cp -r .pikku types dist/ && cp .pikku/addon/db/pikku-db-meta.gen.json dist/.pikku/addon/db/",
+    "pikku": "pikku all",
+    "ncu": "npx npm-check-updates",
+    "prepublishOnly": "bun run build && node -e \"if (!Object.keys(require('./dist/.pikku/addon/db/pikku-db-meta.gen.json')).length) throw new Error('the published table declaration is empty: build with a @pikku/cli that publishes db/tables.ts')\"",
+    "test": "cd test && bun run test",
+    "tsc:screens": "tsc --noEmit -p tsconfig.screens.json"
+  },
+  "peerDependencies": {
+    "@pikku/core": "^0.12.161",
+    "@pikku/react": "^0.12.23",
+    "kysely": "^0.29.0",
+    "react": "^19",
+    "zod": "^4"
+  },
+  "peerDependenciesMeta": {
+    "@pikku/react": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@pikku/cli": "^0.12.213",
+    "@pikku/core": "^0.12.162",
+    "@pikku/kysely": "^0.13.47",
+    "@pikku/react": "^0.12.23",
+    "@types/react": "^19",
+    "@typescript/native": "npm:typescript@^7.0.2",
+    "kysely": "^0.29.5",
+    "react": "^19",
+    "zod": "^4"
+  },
+  "studio": {
+    "addon": "blog",
+    "ui": "./src",
+    "messages": "./messages/{locale}.json"
+  }
+}
