@@ -1,9 +1,8 @@
 import { z } from 'zod'
-import { isValidDate, isValidTime, isValidTimeZone } from './time.js'
 
-export const TimeZone = z.string().refine(isValidTimeZone, 'Not an IANA time zone, e.g. Europe/Berlin')
-export const LocalDate = z.string().refine(isValidDate, 'A calendar date as YYYY-MM-DD')
-export const LocalTime = z.string().refine(isValidTime, 'A 24-hour time as HH:MM')
+export const TimeZone = z.string().min(1).max(64)
+export const LocalDate = z.string().regex(/^[12]\d{3}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/, 'A calendar date as YYYY-MM-DD')
+export const LocalTime = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'A 24-hour time as HH:MM')
 export const Instant = z.iso.datetime().describe('A UTC instant, e.g. 2026-03-30T09:00:00.000Z')
 export const ManageToken = z.string().min(20).max(200).describe('The secret returned when the booking was made')
 
@@ -15,6 +14,8 @@ export const AppointmentTypeOutput = z.object({
   priceMinor: z.number().describe("Price in the currency's minor unit"),
   currency: z.string(),
 })
+
+export const ListAppointmentTypesOutput = z.object({ types: z.array(AppointmentTypeOutput) })
 
 export const OwnerAppointmentTypeOutput = AppointmentTypeOutput.extend({
   minNoticeMinutes: z.number(),

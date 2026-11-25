@@ -46,23 +46,30 @@
     "README.md"
   ],
   "scripts": {
-    "prebuild": "pikku all && pikku db export",
-    "build": "tsc && cp -r .pikku types db dist/",
-    "pikku": "pikku all && pikku db export",
+    "clean": "rm -rf dist",
+    "prebuild": "yarn clean && pikku all",
+    "build": "tsc && cp -r .pikku types dist/ && cp .pikku/addon/db/pikku-db-meta.gen.json dist/.pikku/addon/db/",
+    "pikku": "pikku all",
     "ncu": "npx npm-check-updates",
-    "prepublishOnly": "yarn build",
+    "prepublishOnly": "yarn build && node -e \"if (!Object.keys(require('./dist/.pikku/addon/db/pikku-db-meta.gen.json')).length) throw new Error('the published table declaration is empty: build with a @pikku/cli that publishes db/tables.ts')\"",
     "test": "cd test && yarn test"
   },
   "peerDependencies": {
-    "@pikku/core": "^0.12.89",
+    "@pikku/core": "^0.12.161",
     "kysely": "^0.29.0",
     "zod": "^4"
   },
   "devDependencies": {
-    "@pikku/cli": "^0.12.111",
-    "@pikku/core": "^0.12.89",
-    "kysely": "^0.29.5",
+    "@pikku/cli": "^0.12.213",
+    "@pikku/core": "^0.12.162",
+    "kysely": "^0.29.9",
     "typescript": "^5.7.2",
-    "zod": "^4"
+    "zod": "^4.6.7"
+  },
+  "installConfig": {
+    "hoistingLimits": "workspaces"
+  },
+  "dependencies": {
+    "@pikku/kysely": "^0.13.47"
   }
 }

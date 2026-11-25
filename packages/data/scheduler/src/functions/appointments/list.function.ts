@@ -1,4 +1,6 @@
 import { pikkuFunc } from '#pikku/addon/function'
+import { requireInstant } from '../../lib/input.js'
+import { toIso } from '../../lib/time.js'
 import { ListAppointmentsInput, ListAppointmentsOutput } from '../../lib/owner.schemas.js'
 
 export const listAppointments = pikkuFunc({
@@ -15,8 +17,8 @@ export const listAppointments = pikkuFunc({
       .select(['a.id', 'a.typeId', 't.name as typeName', 'a.startsAt', 'a.endsAt', 'a.timeZone', 'a.status', 'a.customerName', 'a.customerEmail', 'a.customerNotes'])
       .orderBy('a.startsAt')
       .limit(limit ?? 200)
-    if (from) query = query.where('a.endsAt', '>', new Date(from).toISOString())
-    if (to) query = query.where('a.startsAt', '<', new Date(to).toISOString())
+    if (from) query = query.where('a.endsAt', '>', toIso(requireInstant(from, 'from')))
+    if (to) query = query.where('a.startsAt', '<', toIso(requireInstant(to, 'to')))
     if (status) query = query.where('a.status', '=', status)
     return { appointments: await query.execute() }
   },

@@ -1,5 +1,5 @@
 import { pikkuFunc } from '#pikku/addon/function'
-import { AppointmentTypeNotFoundError } from '../../lib/scheduler-errors.js'
+import { refuse } from '../../lib/errors.js'
 import { SaveAppointmentTypeInput, SaveAppointmentTypeOutput } from '../../lib/owner.schemas.js'
 
 export const saveAppointmentType = pikkuFunc({
@@ -25,7 +25,7 @@ export const saveAppointmentType = pikkuFunc({
     const id = data.id ?? crypto.randomUUID()
     if (data.id) {
       const updated = await kysely.updateTable('schedulerAppointmentType').set(fields).where('id', '=', id).executeTakeFirst()
-      if (!updated.numUpdatedRows) throw new AppointmentTypeNotFoundError()
+      if (!updated.numUpdatedRows) throw refuse('TYPE_NOT_FOUND')
     } else {
       await kysely
         .insertInto('schedulerAppointmentType')

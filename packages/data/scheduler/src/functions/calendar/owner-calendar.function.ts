@@ -1,4 +1,3 @@
-import { z } from 'zod'
 import { pikkuFunc } from '#pikku/addon/function'
 import { buildIcs } from '../../lib/ics.js'
 import { EmptyInput, IcsOutput } from '../../lib/schemas.js'
@@ -29,7 +28,7 @@ export const getOwnerCalendar = pikkuFunc({
           uid: `${row.id}@scheduler.pikku`,
           start: Date.parse(row.startsAt),
           end: Date.parse(row.endsAt),
-          stamp: Date.parse(row.updatedAt),
+          updatedAt: Date.parse(row.updatedAt),
           summary: `${row.typeName}: ${row.customerName}`,
           description: [row.customerEmail, row.customerNotes].filter(Boolean).join('\n'),
           status: 'CONFIRMED' as const,

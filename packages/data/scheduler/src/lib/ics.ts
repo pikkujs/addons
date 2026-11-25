@@ -2,7 +2,8 @@ export interface IcsEvent {
   uid: string
   start: number
   end: number
-  stamp: number
+  /** When the appointment last changed; it orders the revisions of one UID. */
+  updatedAt: number
   summary: string
   description?: string | null
   status: 'CONFIRMED' | 'CANCELLED'
@@ -11,7 +12,7 @@ export interface IcsEvent {
 const utc = (instant: number): string => new Date(instant).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '')
 
 const escapeText = (text: string): string =>
-  text.replace(/\\/g, '\\\\').replace(/;/g, '\;').replace(/,/g, '\\,').replace(/\r\n|\r|\n/g, '\\n')
+  text.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r\n|\r|\n/g, '\\n')
 
 /** Folds a content line at 75 octets, never inside a UTF-8 sequence. */
 const fold = (line: string): string => {
@@ -39,7 +40,9 @@ export const buildIcs = (name: string, events: IcsEvent[]): string => {
     lines.push(
       'BEGIN:VEVENT',
       `UID:${event.uid}`,
-      `DTSTAMP:${utc(event.stamp)}`,
+      `DTSTAMP:${utc(event.updatedAt)}`,
+      `LAST-MODIFIED:${utc(event.updatedAt)}`,
+      `SEQUENCE:${Math.floor(event.updatedAt / 1000)}`,
       `DTSTART:${utc(event.start)}`,
       `DTEND:${utc(event.end)}`,
       `SUMMARY:${escapeText(event.summary)}`

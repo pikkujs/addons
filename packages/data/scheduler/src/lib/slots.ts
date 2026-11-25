@@ -69,27 +69,43 @@ const windows = (rules: SlotRule[], exceptions: SlotException[], from: number, t
   return found
 }
 
+/** The candidates that no busy interval overlaps, in one pass over both. Candidates are sorted and equally long. */
+const clearOf = (candidates: Slot[], busy: Slot[]): Slot[] => {
+  const sorted = [...busy].sort((a, b) => a.start - b.start)
+  let next = 0
+  let busyUntil = -Infinity
+  return candidates.filter((slot) => {
+    // Every interval starting before this slot ends overlaps it if one of them ends after it starts.
+    while (next < sorted.length && sorted[next]!.start < slot.end) {
+      busyUntil = Math.max(busyUntil, sorted[next]!.end)
+      next++
+    }
+    return busyUntil <= slot.start
+  })
+}
+
 /**
  * Every start the type could be booked at inside `[from, to)`: stepped by the
  * type's duration through each opening window, at least the minimum notice from
  * now, within the horizon, and clear of every busy interval. Sorted, no repeats.
  * Stepping happens on the UTC timeline, so a window crossing a clock change
- * offers only times that exist.
+ * offers only times that exist. Only the days between now and the horizon are
+ * walked, however wide the range asked for.
  */
 export const computeSlots = (query: SlotQuery): Slot[] => {
   const { type, busy, now, from, to } = query
+  const walkFrom = Math.max(from, now)
+  const walkTo = Math.min(to, now + (type.maxHorizonDays + 1) * DAY)
+  if (!(walkFrom < walkTo)) return []
   const duration = type.durationMinutes * MINUTE
   const earliest = Math.max(from, now + type.minNoticeMinutes * MINUTE)
   const latest = Math.min(to - 1, now + type.maxHorizonDays * DAY)
   const starts = new Set<number>()
-  if (earliest > latest) return []
-  for (const window of windows(query.rules, query.exceptions, from, to)) {
+  for (const window of windows(query.rules, query.exceptions, walkFrom, walkTo)) {
     for (let start = window.start; start + duration <= window.end; start += duration) {
-      if (start < earliest || start > latest) continue
-      const end = start + duration
-      if (busy.some((other) => other.start < end && other.end > start)) continue
-      starts.add(start)
+      if (start >= earliest && start <= latest) starts.add(start)
     }
   }
-  return [...starts].sort((a, b) => a - b).map((start) => ({ start, end: start + duration }))
+  const candidates = [...starts].sort((a, b) => a - b).map((start) => ({ start, end: start + duration }))
+  return clearOf(candidates, busy)
 }

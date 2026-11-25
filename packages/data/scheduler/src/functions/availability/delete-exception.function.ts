@@ -1,5 +1,5 @@
 import { pikkuFunc } from '#pikku/addon/function'
-import { AvailabilityNotFoundError } from '../../lib/scheduler-errors.js'
+import { refuse } from '../../lib/errors.js'
 import { DeletedOutput, IdInput } from '../../lib/owner.schemas.js'
 
 export const deleteAvailabilityException = pikkuFunc({
@@ -11,7 +11,7 @@ export const deleteAvailabilityException = pikkuFunc({
   scopes: ['scheduler:manage'],
   func: async ({ kysely }, { id }) => {
     const deleted = await kysely.deleteFrom('schedulerAvailabilityException').where('id', '=', id).executeTakeFirst()
-    if (!deleted.numDeletedRows) throw new AvailabilityNotFoundError()
+    if (!deleted.numDeletedRows) throw refuse('AVAILABILITY_NOT_FOUND')
     return { deleted: true }
   },
 })

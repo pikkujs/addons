@@ -113,3 +113,49 @@ test('overlapping windows do not repeat a start', () => {
   const slots = computeSlots({ type: hourType, rules, exceptions: [], busy: [], now: ago, ...day('2026-06-08', 'Europe/Berlin') })
   assert.deepEqual(startsOf(slots, 'Europe/Berlin'), ['2026-06-08T09:00', '2026-06-08T10:00', '2026-06-08T11:00'])
 })
+
+test('a range reaching centuries ahead only walks the days up to the horizon', () => {
+  const now = Date.parse('2026-06-01T00:00:00Z')
+  const started = performance.now()
+  const slots = computeSlots({
+    type: { durationMinutes: 60, minNoticeMinutes: 0, maxHorizonDays: 7 },
+    rules: [rule('Europe/Berlin', 1, '09:00', '12:00')],
+    exceptions: [],
+    busy: [],
+    now,
+    from: Date.parse('1000-01-01T00:00:00Z'),
+    to: Date.parse('2526-01-01T00:00:00Z'),
+  })
+  assert.equal(slots.length, 3)
+  assert.ok(performance.now() - started < 200)
+  assert.deepEqual(computeSlots({ type: hourType, rules: [], exceptions: [], busy: [], now, from: Number.NaN, to: Number.NaN }), [])
+})
+
+test('the busy sweep agrees with a pairwise check, unsorted and overlapping intervals included', () => {
+  const base = zonedInstant('2026-06-08', '00:00', 'UTC')
+  const query = { type: hourType, rules: [rule('UTC', 1, '00:00', '23:59')], exceptions: [], now: ago, ...day('2026-06-08', 'UTC') }
+  const open = computeSlots({ ...query, busy: [] })
+  let seed = 7
+  const random = (limit: number) => (seed = (seed * 48271) % 2147483647) % limit
+  for (let round = 0; round < 500; round++) {
+    const busy = Array.from({ length: random(6) }, () => {
+      const start = base + random(24 * 60) * 60_000
+      return { start, end: start + (1 + random(round % 2 ? 600 : 90)) * 60_000 }
+    })
+    const expected = open.filter((slot) => !busy.some((other) => other.start < slot.end && other.end > slot.start))
+    assert.deepEqual(computeSlots({ ...query, busy }), expected)
+  }
+})
+
+test('the longest search over a full calendar stays fast', () => {
+  const now = Date.parse('2026-06-01T00:00:00Z')
+  const type = { durationMinutes: 5, minNoticeMinutes: 0, maxHorizonDays: 730 }
+  const rules = [1, 2, 3, 4, 5, 6, 7].map((weekday) => rule('UTC', weekday, '00:00', '23:55'))
+  const busy = Array.from({ length: 8000 }, (_, index) => ({ start: now + index * 10 * 60_000, end: now + (index * 10 + 5) * 60_000 }))
+  const started = performance.now()
+  const slots = computeSlots({ type, rules, exceptions: [], busy, now, from: now, to: now + 62 * 24 * HOUR })
+  const elapsed = performance.now() - started
+  console.log(`# ${slots.length} free slots among ${busy.length} bookings over 62 days in ${elapsed.toFixed(0)} ms`)
+  assert.ok(slots.length > 0)
+  assert.ok(elapsed < 1000)
+})

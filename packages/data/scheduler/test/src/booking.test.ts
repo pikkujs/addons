@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import {
+  cancelAppointment,
   cancelBooking,
   createBooking,
   getBooking,
@@ -9,15 +10,15 @@ import {
   listFreeSlots,
   rescheduleBooking,
 } from '@pikku/addon-scheduler'
-import { call, createTestDb, refusal, seedBusiness, upcomingMonday } from './harness.js'
+import { addType, call, createTestDb, insertBooking, openTestDb, refusal, seedBusiness, upcomingMonday } from './harness.js'
 
 const customer = { customerName: 'Ada Lovelace', customerEmail: 'ada@example.com', timeZone: 'Europe/Berlin' }
 
-const slotsOf = async (kysely: ReturnType<typeof createTestDb>, date: string, timeZone = 'Europe/Berlin') =>
+const slotsOf = async (kysely: Awaited<ReturnType<typeof createTestDb>>, date: string, timeZone = 'Europe/Berlin') =>
   (await call(listFreeSlots, kysely, { typeId: 'consult', from: date, to: date, timeZone })).slots
 
 test('only active types are listed', async () => {
-  const kysely = createTestDb()
+  const kysely = await createTestDb()
   await seedBusiness(kysely)
   const now = new Date().toISOString()
   await kysely
@@ -31,7 +32,7 @@ test('only active types are listed', async () => {
 })
 
 test('free slots follow the weekly rules in the customer zone', async () => {
-  const kysely = createTestDb()
+  const kysely = await createTestDb()
   await seedBusiness(kysely)
   const monday = upcomingMonday()
   const berlin = await slotsOf(kysely, monday)
@@ -45,7 +46,7 @@ test('free slots follow the weekly rules in the customer zone', async () => {
 })
 
 test('a booking removes its slot and returns a manage token that is stored hashed', async () => {
-  const kysely = createTestDb()
+  const kysely = await createTestDb()
   await seedBusiness(kysely)
   const monday = upcomingMonday()
   const [first] = await slotsOf(kysely, monday)
@@ -68,7 +69,7 @@ test('a booking removes its slot and returns a manage token that is stored hashe
 })
 
 test('a taken, off-grid, closed or invalid time is refused', async () => {
-  const kysely = createTestDb()
+  const kysely = await createTestDb()
   await seedBusiness(kysely)
   const monday = upcomingMonday()
   const [first] = await slotsOf(kysely, monday)
@@ -85,13 +86,9 @@ test('a taken, off-grid, closed or invalid time is refused', async () => {
 })
 
 test('a booking of one type blocks the overlapping times of another', async () => {
-  const kysely = createTestDb()
+  const kysely = await createTestDb()
   await seedBusiness(kysely)
-  const now = new Date().toISOString()
-  await kysely
-    .insertInto('schedulerAppointmentType')
-    .values({ id: 'short', name: 'Quick call', description: null, durationMinutes: 30, priceMinor: 0, currency: 'EUR', minNoticeMinutes: 0, maxHorizonDays: 60, active: 1, createdAt: now, updatedAt: now })
-    .execute()
+  await addType(kysely, 'short', 30)
   const monday = upcomingMonday()
   const [first] = await slotsOf(kysely, monday)
   await call(createBooking, kysely, { typeId: 'consult', startsAt: first!.startsAt, ...customer })
@@ -102,7 +99,7 @@ test('a booking of one type blocks the overlapping times of another', async () =
 })
 
 test('cancelling frees the slot and cancelling again changes nothing', async () => {
-  const kysely = createTestDb()
+  const kysely = await createTestDb()
   await seedBusiness(kysely)
   const monday = upcomingMonday()
   const [first] = await slotsOf(kysely, monday)
@@ -116,7 +113,7 @@ test('cancelling frees the slot and cancelling again changes nothing', async () 
 })
 
 test('rescheduling moves the booking, may land on its own current time, and refuses taken times', async () => {
-  const kysely = createTestDb()
+  const kysely = await createTestDb()
   await seedBusiness(kysely)
   const monday = upcomingMonday()
   const slots = await slotsOf(kysely, monday)
@@ -138,11 +135,61 @@ test('rescheduling moves the booking, may land on its own current time, and refu
 })
 
 test('an unknown token is refused the same way for every operation', async () => {
-  const kysely = createTestDb()
+  const kysely = await createTestDb()
   await seedBusiness(kysely)
   const manageToken = 'x'.repeat(43)
   assert.equal(await refusal(call(getBooking, kysely, { manageToken })), 'BOOKING_NOT_FOUND')
   assert.equal(await refusal(call(cancelBooking, kysely, { manageToken })), 'BOOKING_NOT_FOUND')
   assert.equal(await refusal(call(rescheduleBooking, kysely, { manageToken, startsAt: new Date().toISOString() })), 'BOOKING_NOT_FOUND')
   assert.equal(await refusal(call(getBookingIcs, kysely, { manageToken })), 'BOOKING_NOT_FOUND')
+})
+
+test('a customer cannot cancel or move an appointment that has started', async () => {
+  const kysely = await createTestDb()
+  await seedBusiness(kysely)
+  const monday = upcomingMonday()
+  const [free] = await slotsOf(kysely, monday)
+  const past = await insertBooking(kysely, 'consult', Date.now() - 60_000)
+  assert.equal(await refusal(call(cancelBooking, kysely, { manageToken: past.manageToken })), 'BOOKING_PAST')
+  assert.equal(await refusal(call(rescheduleBooking, kysely, { manageToken: past.manageToken, startsAt: free!.startsAt })), 'BOOKING_PAST')
+  assert.equal((await call(getBooking, kysely, { manageToken: past.manageToken })).status, 'booked')
+  assert.equal((await call(cancelAppointment, kysely, { id: past.id })).status, 'cancelled', 'the owner still may')
+  assert.equal((await call(cancelBooking, kysely, { manageToken: past.manageToken })).status, 'cancelled')
+})
+
+test("inside the type's minimum notice a booking can be cancelled but not moved", async () => {
+  const kysely = await createTestDb()
+  await seedBusiness(kysely)
+  const monday = upcomingMonday()
+  const [free] = await slotsOf(kysely, monday)
+  const soon = await insertBooking(kysely, 'consult', Date.now() + 60 * 60_000)
+  assert.equal(await refusal(call(rescheduleBooking, kysely, { manageToken: soon.manageToken, startsAt: free!.startsAt })), 'TOO_LATE_TO_RESCHEDULE')
+  assert.equal((await call(cancelBooking, kysely, { manageToken: soon.manageToken })).status, 'cancelled')
+
+  const later = await insertBooking(kysely, 'consult', Date.now() + 3 * 60 * 60_000)
+  assert.equal((await call(rescheduleBooking, kysely, { manageToken: later.manageToken, startsAt: free!.startsAt })).startsAt, free!.startsAt)
+})
+
+test('a reschedule never moves a booking cancelled after it was read', async () => {
+  let armed = false
+  // Cancels the row on the same connection right after the reschedule reads it.
+  const kysely = await openTestDb((sqlite) => ({
+    transformQuery: ({ node }) => node,
+    transformResult: async ({ result }) => {
+      const row = result.rows[0]
+      if (armed && row && 'customerEmail' in row && 'typeName' in row) {
+        armed = false
+        sqlite.prepare("update scheduler_appointment set status = 'cancelled' where id = ?").run(row.id)
+      }
+      return result
+    },
+  }))
+  await seedBusiness(kysely)
+  const monday = upcomingMonday()
+  const slots = await slotsOf(kysely, monday)
+  const booked = await call(createBooking, kysely, { typeId: 'consult', startsAt: slots[0]!.startsAt, ...customer })
+  armed = true
+  assert.equal(await refusal(call(rescheduleBooking, kysely, { manageToken: booked.manageToken, startsAt: slots[1]!.startsAt })), 'BOOKING_CANCELLED')
+  assert.equal(armed, false, 'the cancel ran between the read and the update')
+  assert.equal((await call(getBooking, kysely, { manageToken: booked.manageToken })).startsAt, slots[0]!.startsAt)
 })

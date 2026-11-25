@@ -1,5 +1,5 @@
 import { pikkuFunc } from '#pikku/addon/function'
-import { AppointmentTypeInUseError, AppointmentTypeNotFoundError } from '../../lib/scheduler-errors.js'
+import { refuse } from '../../lib/errors.js'
 import { DeletedOutput, IdInput } from '../../lib/owner.schemas.js'
 
 export const deleteAppointmentType = pikkuFunc({
@@ -11,9 +11,9 @@ export const deleteAppointmentType = pikkuFunc({
   scopes: ['scheduler:manage'],
   func: async ({ kysely }, { id }) => {
     const used = await kysely.selectFrom('schedulerAppointment').select('id').where('typeId', '=', id).limit(1).executeTakeFirst()
-    if (used) throw new AppointmentTypeInUseError()
+    if (used) throw refuse('TYPE_IN_USE')
     const deleted = await kysely.deleteFrom('schedulerAppointmentType').where('id', '=', id).executeTakeFirst()
-    if (!deleted.numDeletedRows) throw new AppointmentTypeNotFoundError()
+    if (!deleted.numDeletedRows) throw refuse('TYPE_NOT_FOUND')
     return { deleted: true }
   },
 })

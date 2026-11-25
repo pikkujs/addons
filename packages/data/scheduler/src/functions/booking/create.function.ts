@@ -1,7 +1,8 @@
 import { pikkuSessionlessFunc } from '#pikku/addon/function'
-import { assertSlotFree, hashManageToken, lockCalendar, newManageToken } from '../../lib/bookings.js'
+import { assertSlotFree, hashManageToken, loadAvailability, lockCalendar, newManageToken } from '../../lib/bookings.js'
 import { CreateBookingInput, CreateBookingOutput } from '../../lib/booking.schemas.js'
-import { AppointmentTypeNotFoundError } from '../../lib/scheduler-errors.js'
+import { refuse } from '../../lib/errors.js'
+import { requireInstant, requireTimeZone } from '../../lib/input.js'
 import { toIso } from '../../lib/time.js'
 
 /**
@@ -17,21 +18,23 @@ export const createBooking = pikkuSessionlessFunc({
   output: CreateBookingOutput,
   tags: ['addon'],
   func: async ({ kysely }, data) => {
-    const start = Date.parse(data.startsAt)
+    requireTimeZone(data.timeZone)
+    const start = requireInstant(data.startsAt, 'startsAt')
     const manageToken = newManageToken()
     const id = crypto.randomUUID()
-    const now = Date.now()
+    const availability = await loadAvailability(kysely)
 
     return await kysely.transaction().execute(async (trx) => {
       await lockCalendar(trx)
+      const now = Date.now()
       const type = await trx
         .selectFrom('schedulerAppointmentType')
         .selectAll()
         .where('id', '=', data.typeId)
         .where('active', '=', 1)
         .executeTakeFirst()
-      if (!type) throw new AppointmentTypeNotFoundError()
-      await assertSlotFree(trx, type, start, now)
+      if (!type) throw refuse('TYPE_NOT_FOUND')
+      await assertSlotFree(trx, availability, type, start, now)
       const startsAt = toIso(start)
       const endsAt = toIso(start + type.durationMinutes * 60_000)
       await trx

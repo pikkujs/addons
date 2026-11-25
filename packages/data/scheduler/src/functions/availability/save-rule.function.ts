@@ -1,5 +1,6 @@
 import { pikkuFunc } from '#pikku/addon/function'
-import { AvailabilityNotFoundError } from '../../lib/scheduler-errors.js'
+import { requireOpeningWindow, requireTimeZone } from '../../lib/input.js'
+import { refuse } from '../../lib/errors.js'
 import { AvailabilityRuleOutput, SaveAvailabilityRuleInput } from '../../lib/owner.schemas.js'
 
 export const saveAvailabilityRule = pikkuFunc({
@@ -10,9 +11,11 @@ export const saveAvailabilityRule = pikkuFunc({
   tags: ['addon'],
   scopes: ['scheduler:manage'],
   func: async ({ kysely }, { id, ...fields }) => {
+    requireTimeZone(fields.timeZone)
+    requireOpeningWindow(fields.startTime, fields.endTime)
     if (id) {
       const updated = await kysely.updateTable('schedulerAvailabilityRule').set(fields).where('id', '=', id).executeTakeFirst()
-      if (!updated.numUpdatedRows) throw new AvailabilityNotFoundError()
+      if (!updated.numUpdatedRows) throw refuse('AVAILABILITY_NOT_FOUND')
       return { id, ...fields }
     }
     const created = crypto.randomUUID()

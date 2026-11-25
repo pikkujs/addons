@@ -2,14 +2,12 @@ import type { CoreConfig, CoreServices, CoreSingletonServices, CoreUserSession }
 import type { Kysely } from 'kysely'
 
 /**
- * The tables this addon ships, declared in `db/sqlite` and `db/postgres` and
- * published to consumers by `pikku db export`. Both dialect files are
- * byte-identical.
+ * The tables declared in `db/tables.ts`, as functions query them.
  *
  * Instants (`startsAt`, `endsAt`, the timestamps) are UTC ISO-8601 strings with
  * a fixed `.sssZ` shape, so string order is time order. Wall-clock fields
  * (`date`, `startTime`, `endTime`) are local to the row's `timeZone`.
- * Money is an integer in the currency's minor unit. Booleans are INTEGER 0/1.
+ * Money is an integer in the currency's minor unit. `active` is 0 or 1.
  */
 export interface SchedulerDatabase {
   schedulerAppointmentType: {

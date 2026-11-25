@@ -1,8 +1,5 @@
-import { z } from 'zod'
 import { pikkuSessionlessFunc } from '#pikku/addon/function'
-import { EmptyInput, AppointmentTypeOutput } from '../../lib/schemas.js'
-
-export const ListAppointmentTypesOutput = z.object({ types: z.array(AppointmentTypeOutput) })
+import { EmptyInput, ListAppointmentTypesOutput } from '../../lib/schemas.js'
 
 export const listAppointmentTypes = pikkuSessionlessFunc({
   description: 'List the active appointment types a customer can book, with duration and price',

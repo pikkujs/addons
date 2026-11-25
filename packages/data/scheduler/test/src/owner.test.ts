@@ -15,9 +15,7 @@ import {
   saveAvailabilityException,
   saveAvailabilityRule,
 } from '@pikku/addon-scheduler'
-import { SaveAppointmentTypeInput, SaveAvailabilityExceptionInput, SaveAvailabilityRuleInput } from '../../src/lib/owner.schemas.js'
-import { CreateBookingInput, ListFreeSlotsInput } from '../../src/lib/booking.schemas.js'
-import { call, createTestDb, refusal, seedBusiness, upcomingMonday } from './harness.js'
+import { call, createTestDb, invoke, refusal, seedBusiness, upcomingMonday, validateInput } from './harness.js'
 
 const ownerFunctions = [
   saveAppointmentType,
@@ -45,7 +43,7 @@ test('the public functions require no scope', () => {
 })
 
 test('types can be created, updated, deactivated and deleted', async () => {
-  const kysely = createTestDb()
+  const kysely = await createTestDb()
   const created = await call(saveAppointmentType, kysely, {
     name: 'Massage',
     durationMinutes: 45,
@@ -69,7 +67,7 @@ test('types can be created, updated, deactivated and deleted', async () => {
 })
 
 test('a type with appointments cannot be deleted', async () => {
-  const kysely = createTestDb()
+  const kysely = await createTestDb()
   await seedBusiness(kysely)
   const monday = upcomingMonday()
   const { slots } = await call(listFreeSlots, kysely, { typeId: 'consult', from: monday, to: monday, timeZone: 'Europe/Berlin' })
@@ -78,7 +76,7 @@ test('a type with appointments cannot be deleted', async () => {
 })
 
 test('availability rules and exceptions drive the slots', async () => {
-  const kysely = createTestDb()
+  const kysely = await createTestDb()
   const type = await call(saveAppointmentType, kysely, { name: 'Tour', durationMinutes: 60, priceMinor: 0, currency: 'EUR', minNoticeMinutes: 0 })
   const monday = upcomingMonday()
   const search = () => call(listFreeSlots, kysely, { typeId: type.id, from: monday, to: monday, timeZone: 'Europe/Berlin' })
@@ -107,7 +105,7 @@ test('availability rules and exceptions drive the slots', async () => {
 })
 
 test('the owner lists and cancels appointments', async () => {
-  const kysely = createTestDb()
+  const kysely = await createTestDb()
   await seedBusiness(kysely)
   const monday = upcomingMonday()
   const { slots } = await call(listFreeSlots, kysely, { typeId: 'consult', from: monday, to: monday, timeZone: 'Europe/Berlin' })
@@ -123,28 +121,77 @@ test('the owner lists and cancels appointments', async () => {
   assert.equal(await refusal(call(cancelAppointment, kysely, { id: 'nope' })), 'BOOKING_NOT_FOUND')
 })
 
-test('inputs reject bad zones, dates, times and ranges', () => {
+test('the generated JSON Schema refuses malformed input', () => {
   const rule = { timeZone: 'Europe/Berlin', weekday: 1, startTime: '09:00', endTime: '12:00' }
-  assert.ok(SaveAvailabilityRuleInput.safeParse(rule).success)
-  assert.ok(!SaveAvailabilityRuleInput.safeParse({ ...rule, timeZone: 'Mars/Base' }).success)
-  assert.ok(!SaveAvailabilityRuleInput.safeParse({ ...rule, weekday: 0 }).success)
-  assert.ok(!SaveAvailabilityRuleInput.safeParse({ ...rule, startTime: '25:00' }).success)
-  assert.ok(!SaveAvailabilityRuleInput.safeParse({ ...rule, startTime: '13:00' }).success)
   const exception = { timeZone: 'Europe/Berlin', date: '2026-12-24' }
-  assert.ok(SaveAvailabilityExceptionInput.safeParse(exception).success)
-  assert.ok(!SaveAvailabilityExceptionInput.safeParse({ ...exception, date: '2026-02-30' }).success)
-  assert.ok(!SaveAvailabilityExceptionInput.safeParse({ ...exception, startTime: '09:00' }).success)
   const type = { name: 'x', durationMinutes: 30, priceMinor: 0, currency: 'EUR' }
-  assert.ok(SaveAppointmentTypeInput.safeParse(type).success)
-  assert.ok(!SaveAppointmentTypeInput.safeParse({ ...type, currency: 'eur' }).success)
-  assert.ok(!SaveAppointmentTypeInput.safeParse({ ...type, priceMinor: -1 }).success)
   const search = { typeId: 't', from: '2026-06-01', to: '2026-06-30', timeZone: 'UTC' }
-  assert.ok(ListFreeSlotsInput.safeParse(search).success)
-  assert.ok(!ListFreeSlotsInput.safeParse({ ...search, to: '2026-05-31' }).success)
-  assert.ok(!ListFreeSlotsInput.safeParse({ ...search, to: '2026-09-01' }).success)
   const booking = { typeId: 't', startsAt: '2026-06-08T07:00:00.000Z', timeZone: 'UTC', customerName: 'Ada', customerEmail: 'ada@example.com' }
-  assert.ok(CreateBookingInput.safeParse(booking).success)
-  assert.ok(!CreateBookingInput.safeParse({ ...booking, customerEmail: 'nope' }).success)
-  assert.ok(!CreateBookingInput.safeParse({ ...booking, startsAt: 'tomorrow' }).success)
-  assert.ok(!CreateBookingInput.safeParse({ ...booking, customerName: '   ' }).success)
+  const valid: [string, object][] = [
+    ['saveAvailabilityRule', rule],
+    ['saveAvailabilityException', exception],
+    ['saveAppointmentType', type],
+    ['listFreeSlots', search],
+    ['createBooking', booking],
+  ]
+  for (const [name, data] of valid) assert.doesNotThrow(() => validateInput(name, data), name)
+  const invalid: [string, object][] = [
+    ['saveAvailabilityRule', { ...rule, weekday: 0 }],
+    ['saveAvailabilityRule', { ...rule, startTime: '25:00' }],
+    ['saveAvailabilityRule', { ...rule, timeZone: '' }],
+    ['saveAvailabilityException', { ...exception, date: '24.12.2026' }],
+    ['saveAppointmentType', { ...type, currency: 'eur' }],
+    ['saveAppointmentType', { ...type, priceMinor: -1 }],
+    ['saveAppointmentType', { ...type, name: '   ' }],
+    ['listFreeSlots', { ...search, from: 'garbage' }],
+    ['listFreeSlots', { ...search, timeZone: 'x'.repeat(65) }],
+    ['createBooking', { ...booking, customerEmail: 'nope' }],
+    ['createBooking', { ...booking, startsAt: 'tomorrow' }],
+    ['createBooking', { ...booking, customerName: '   ' }],
+    ['createBooking', { ...booking, customerNotes: 'x'.repeat(2001) }],
+    ['getBooking', { manageToken: 'short' }],
+    ['listAppointments', { status: 'lost' }],
+    ['listAppointments', { limit: 501 }],
+  ]
+  for (const [name, data] of invalid) assert.throws(() => validateInput(name, data), `${name} ${JSON.stringify(data)}`)
+})
+
+test('the bodies refuse what the schema cannot express', async () => {
+  const kysely = await createTestDb()
+  await seedBusiness(kysely)
+  const search = { typeId: 'consult', from: '2026-06-01', to: '2026-06-30', timeZone: 'UTC' }
+  const slots = (data: object) => refusal(invoke('listFreeSlots', listFreeSlots, kysely, { ...search, ...data }))
+  assert.equal(await slots({ timeZone: 'Mars/Base' }), 'INVALID_INPUT')
+  assert.equal(await slots({ from: '2026-02-30' }), 'INVALID_INPUT')
+  assert.equal(await slots({ to: '2026-05-31' }), 'INVALID_INPUT')
+  assert.equal(await slots({ to: '2026-08-02' }), 'INVALID_INPUT')
+  assert.equal(await slots({ to: '2026-08-01' }), 'accepted')
+
+  const started = performance.now()
+  assert.equal(await slots({ to: '2526-01-01' }), 'INVALID_INPUT')
+  assert.ok(performance.now() - started < 200, 'a five hundred year range is refused without walking it')
+  await assert.rejects(invoke('listFreeSlots', listFreeSlots, kysely, { ...search, from: 'garbage' }))
+  await assert.rejects(call(listFreeSlots, kysely, { ...search, from: 'garbage' }), /INVALID_INPUT/)
+
+  const rule = { timeZone: 'Europe/Berlin', weekday: 1, startTime: '09:00', endTime: '12:00' }
+  const saveRule = (data: object) => refusal(invoke('saveAvailabilityRule', saveAvailabilityRule, kysely, { ...rule, ...data }))
+  const rulesBefore = (await call(getAvailability, kysely, {})).rules.length
+  assert.equal(await saveRule({ timeZone: 'Mars/Base' }), 'INVALID_INPUT')
+  assert.equal(await saveRule({ startTime: '13:00' }), 'INVALID_INPUT')
+  assert.equal(await saveRule({ startTime: '12:00' }), 'INVALID_INPUT')
+  assert.equal((await call(getAvailability, kysely, {})).rules.length, rulesBefore)
+
+  const saveException = (data: object) =>
+    refusal(invoke('saveAvailabilityException', saveAvailabilityException, kysely, { timeZone: 'Europe/Berlin', date: '2026-12-24', ...data }))
+  assert.equal(await saveException({ timeZone: 'Mars/Base' }), 'INVALID_INPUT')
+  assert.equal(await saveException({ date: '2026-02-30' }), 'INVALID_INPUT')
+  assert.equal(await saveException({ startTime: '09:00' }), 'INVALID_INPUT')
+  assert.equal(await saveException({ endTime: '09:00' }), 'INVALID_INPUT')
+  assert.equal(await saveException({ startTime: '10:00', endTime: '09:00' }), 'INVALID_INPUT')
+  assert.equal((await call(getAvailability, kysely, {})).exceptions.length, 0)
+
+  const monday = upcomingMonday()
+  assert.equal((await call(listFreeSlots, kysely, { ...search, from: monday, to: monday })).slots.length, 7)
+  const booking = { typeId: 'consult', startsAt: new Date().toISOString(), timeZone: 'Mars/Base', customerName: 'Ada', customerEmail: 'ada@example.com' }
+  assert.equal(await refusal(invoke('createBooking', createBooking, kysely, booking)), 'INVALID_INPUT')
 })

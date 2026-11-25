@@ -5,7 +5,6 @@
     "src",
     "types"
   ],
-  "outDir": "./.pikku",
   "addon": {
     "displayName": "Scheduler",
     "description": "Appointment scheduling with its own tables: appointment types, weekly availability and date exceptions, free-slot search, race-free booking, and booking management by secret link. Backend only.",

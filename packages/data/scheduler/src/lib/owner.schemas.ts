@@ -26,14 +26,12 @@ const Window = {
   endTime: LocalTime.describe('Closing time, HH:MM, in `timeZone`, after the opening time'),
 }
 
-export const SaveAvailabilityRuleInput = z
-  .object({
-    id: z.string().optional().describe('Omit to create a rule, provide to update one'),
-    timeZone: TimeZone.describe('The business time zone the times are read in'),
-    weekday: z.number().int().min(1).max(7).describe('1 = Monday to 7 = Sunday'),
-    ...Window,
-  })
-  .refine((rule) => rule.startTime < rule.endTime, { message: 'endTime must be after startTime', path: ['endTime'] })
+export const SaveAvailabilityRuleInput = z.object({
+  id: z.string().optional().describe('Omit to create a rule, provide to update one'),
+  timeZone: TimeZone.describe('The business IANA time zone the times are read in'),
+  weekday: z.number().int().min(1).max(7).describe('1 = Monday to 7 = Sunday'),
+  ...Window,
+})
 
 export const AvailabilityRuleOutput = z.object({
   id: z.string(),
@@ -43,22 +41,13 @@ export const AvailabilityRuleOutput = z.object({
   endTime: z.string(),
 })
 
-export const SaveAvailabilityExceptionInput = z
-  .object({
-    id: z.string().optional().describe('Omit to create an exception, provide to update one'),
-    timeZone: TimeZone,
-    date: LocalDate.describe('The local day this exception replaces the weekly rules for'),
-    startTime: Window.startTime.optional().describe('Omit both times to close the whole day'),
-    endTime: Window.endTime.optional(),
-  })
-  .refine((entry) => (entry.startTime === undefined) === (entry.endTime === undefined), {
-    message: 'Give both startTime and endTime, or neither to close the day',
-    path: ['endTime'],
-  })
-  .refine((entry) => entry.startTime === undefined || entry.endTime === undefined || entry.startTime < entry.endTime, {
-    message: 'endTime must be after startTime',
-    path: ['endTime'],
-  })
+export const SaveAvailabilityExceptionInput = z.object({
+  id: z.string().optional().describe('Omit to create an exception, provide to update one'),
+  timeZone: TimeZone,
+  date: LocalDate.describe('The local day this exception replaces the weekly rules for'),
+  startTime: Window.startTime.optional().describe('Give both times, or neither to close the whole day'),
+  endTime: Window.endTime.optional(),
+})
 
 export const AvailabilityExceptionOutput = z.object({
   id: z.string(),
