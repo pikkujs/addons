@@ -152,7 +152,7 @@ jobs:
           node-version: 22
           cache: yarn
       - run: yarn install
-      - run: cd ${{ matrix.addon }} && npx pikku all
+      - run: cd ${{ matrix.addon }} && yarn exec pikku all
       - run: cd ${{ matrix.addon }} && npx tsc --noEmit
 
   release:
