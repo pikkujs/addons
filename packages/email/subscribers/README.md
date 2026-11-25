@@ -24,22 +24,32 @@ Closing this needs changes in Studio and Pikku. Until then, call the owner funct
 | Public (no session) | |
 | --- | --- |
 | `subscribe` | Starts a double opt-in |
-| `confirmSubscription` | Takes the emailed token: stored hashed, 48 hours, one use |
+| `confirmSubscription` | Takes the emailed token: stored hashed, 48 hours, one use. Confirming ends the address's other outstanding signups |
 | `unsubscribe` | Takes the signed token of an unsubscribe link. Also the one-click POST target |
 
 | Owner (`subscribers:manage`) | |
 | --- | --- |
-| Subscribers | `listSubscribers`, `addSubscriber`, `updateSubscriber`, `unsubscribeSubscriber`, `deleteSubscriber` |
+| Subscribers | `listSubscribers`, `addSubscriber`, `updateSubscriber`, `unsubscribeSubscriber`, `deleteSubscriber`, `liftBounceSuppression` |
 | Lists and tags | `listLists`, `saveList`, `deleteList`, `listTags`, `saveTag`, `deleteTag` |
-| Broadcasts | `listBroadcastTemplates`, `previewBroadcast`, `sendTestEmail`, `sendBroadcast`, `resumeBroadcast`, `listBroadcasts`, `getBroadcast` |
+| Broadcasts | `listBroadcastTemplates`, `previewBroadcast`, `sendTestEmail`, `sendBroadcast`, `haltBroadcast`, `resumeBroadcast`, `listBroadcasts`, `getBroadcast` |
 
-Server only, not callable by clients: `recordDeliveryFailure` (call it after verifying your provider's webhook signature), and the workflow steps `recordSubscriptionSignup`, `deliverSubscriptionConfirmation`, `sendBroadcastBatch`, `finishBroadcast`.
+Server only, not callable by clients: `recordDeliveryFailure` (call it after verifying your provider's webhook signature), `purgeExpiredSignups`, and the workflow steps `recordSubscriptionSignup`, `deliverSubscriptionConfirmation`, `sendBroadcastBatch`, `finishBroadcast`.
 
 ## Tables
 
-`subscribersSubscriber`, `subscribersList`, `subscribersTag`, `subscribersListMember`, `subscribersSubscriberTag`, `subscribersBroadcast`, `subscribersSend`, `subscribersSuppression`.
+`subscribersSubscriber`, `subscribersSignup`, `subscribersSignupLimit`, `subscribersList`, `subscribersTag`, `subscribersListMember`, `subscribersSubscriberTag`, `subscribersBroadcast`, `subscribersSend`, `subscribersSuppression`.
 
-An email address alone never links a subscriber to an app account: only an owner's `updateSubscriber` sets `appUserId`. An owner cannot make someone confirmed: adding them sends the confirmation email. Deleting a subscriber erases their row and memberships. A suppression of the address stays, and send records stay, which hold no address.
+An email address alone never links a subscriber to an app account: only an owner's `updateSubscriber` sets `appUserId`. An owner cannot make someone confirmed: adding them sends the confirmation email, within the same limits as a signup.
+
+`liftBounceSuppression` removes a `bounced` suppression once the owner knows the address works. A `complained` one cannot be lifted.
+
+## Personal data
+
+- `deleteSubscriber` erases the subscriber, memberships, tags and outstanding signups. A suppression stays, with the address. Send records stay and hold no address.
+- **Workflow runs hold no address, name or token**: a signup run carries a random request id, a broadcast run a broadcast id and batch numbers. So erasure has nothing to remove from the workflow store. Core can delete runs (`WorkflowRunService.deleteRun`), but the addon does not need it.
+- Signups expire after 48 hours. Each later signup removes expired ones and up to 100 pending subscribers older than 48 hours with no live signup. Confirmed and unsubscribed subscribers stay. If signups are rare, schedule `purgeExpiredSignups`. A pending subscriber's lists and tags go with it.
+- The signup limits are keyed by an unsalted SHA-256 of the canonical address. It is forgotten after a day, **except for a mailbox that unsubscribed and has not confirmed since**: that marker stays, also after erasure. It can be matched by someone who already knows the address.
+- Provider errors are stored on the send record and logged with mail addresses and `token=` values removed. This is pattern matching: other personal data a provider puts in an error stays. Your email service and request logs are outside the addon.
 
 ## Sending
 
@@ -47,7 +57,7 @@ A send names the template version and the audience hash of a preview, with `conf
 
 Recipients are the confirmed, unsuppressed members of any chosen list or tag, each once, at most 10,000. They are recorded in the same transaction that checks the audience. A durable workflow then sends them in batches of 50. Right before each send it checks that the broadcast is still sending, that the deployed template is the confirmed version, and that the person is still confirmed and not suppressed.
 
-A broadcast halts, with the reason on the record, when the template changed or disappeared, fails to render or loses its unsubscribe link, or when 5 sends in a row fail. `resumeBroadcast` continues with the pending recipients, only while the deployed version is the one the broadcast started with. To send changed content, start a new broadcast: it goes to its whole audience, including people who got the earlier version.
+A broadcast halts, with the reason on the record, when the template changed or disappeared, fails to render or loses its unsubscribe link, or when 5 sends in a row fail. `haltBroadcast` (the screen's **Stop sending**) halts a queued or sending one: no further email starts, and one already with the provider still arrives. `resumeBroadcast` continues with the pending recipients, only while the deployed version is the one the broadcast started with. To send changed content, start a new broadcast: it goes to its whole audience, including people who got the earlier version.
 
 ### What can go wrong
 
@@ -55,14 +65,28 @@ A broadcast halts, with the reason on the record, when the template changed or d
 - **Retrying failures** (`retryFailed`) can deliver twice if the provider accepted an email and still reported an error. `EmailService` has no idempotency key. Each broadcast email carries `X-Subscribers-Send-Id`, stable per recipient and broadcast, which your email service can map to a provider's key.
 - **Without a queue service** the workflow runs inside the request. A large broadcast can outlast the request. Resume it, and use a queue in production.
 
+## Signup limits
+
+**The app must provide `rateLimitService`.** `subscribe` declares a core rate limit of 30 calls a minute. Without the service, HTTP calls to it fail with a 500. `InMemoryRateLimitService` counts per process and forgets on restart: with several instances or serverless, use a shared store. A store failure refuses the call (503).
+
+How core applies it:
+
+- Only HTTP and MCP calls are counted, not rpc from server code, queues or workflows.
+- It names no `ipHeader`, since that depends on your proxy, so **all visitors share one bucket per route**. It caps signup email, but one abuser can use it up and block other signups.
+- It replaces your app's global limiter (`addGlobalRateLimiter`) for this function, including a per-IP one.
+- A route's own `rateLimit` overrides it.
+- **A route you wire with `ref('subscribers:subscribe')` removes the limit, from that route and from `/rpc/:rpcName` too**: core 0.12.162 registers the `ref` wrapper, which declares no limit, under the same name. If you wire such a route, set `rateLimit` on it, and prefer calling `subscribe` through the generic rpc route only. For a per-visitor limit, a route with `rateLimit: { limit, windowMs, ipHeader }` does it, and then every other way in needs its own limit too.
+
+Per mailbox, the addon sends at most 3 confirmation emails a day: the second no sooner than 5 minutes after the first, the third an hour after the second. A failed send counts, lifts the wait, and is not retried. A mailbox that unsubscribed gets one confirmation on request (the way back), then at most one a week until someone confirms. For counting only, `+tag` is dropped everywhere and dots are dropped for `gmail.com` and `googlemail.com`; subscribers keep their exact addresses. On a domain where `+` addresses are separate mailboxes, they share one allowance.
+
+Someone else can use up a mailbox's allowance. Its owner then holds the emails that were sent, and every link works for 48 hours: a later signup does not replace an earlier one. Use a captcha on a public site.
+
 ## Signup privacy
 
-`subscribe` answers `{ ok: true }` for a new, pending, confirmed, unsubscribed or suppressed address. Every address that is not suppressed and was not asked for in the last 5 minutes gets a confirmation email, including confirmed ones. Nothing about an existing subscriber changes until the token comes back.
+`subscribe` answers `{ ok: true }` for a new, pending, confirmed, unsubscribed, suppressed or limited address. A confirmed address gets a confirmation email like a new one. Nothing about an existing subscriber changes until a token comes back.
 
-- With a queue service, the request does no work that depends on the address.
-- Without one, the email is sent within the request, so **response time can reveal** that an address is suppressed or in its cooldown. A failed send is logged and still answered `{ ok: true }`, so a provider error does not reveal it either, and the visitor is not told the email failed.
-- The workflow store keeps each signup's input, which includes the address and name. Include it in your retention and erasure handling: `deleteSubscriber` does not reach it.
-- The addon does not limit how many addresses one visitor submits. Add a rate limit and, on a public site, a captcha.
+- With a queue service, the request does the same work for every address.
+- Without one, the email is sent within the request, so **response time can reveal** that an address is suppressed or limited. A failed send is logged and still answered `{ ok: true }`, so a provider error does not reveal it either, and the visitor is not told the email failed.
 
 ## Unsubscribe links
 

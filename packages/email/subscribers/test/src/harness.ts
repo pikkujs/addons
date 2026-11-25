@@ -7,6 +7,7 @@ import { applyPikkuSchemas } from '@pikku/kysely'
 import { rpcService } from '@pikku/core/rpc'
 import {
   createMiddlewareSessionWireProps,
+  InMemoryRateLimitService,
   LocalSecretService,
   LocalVariablesService,
   PikkuSessionService,
@@ -100,6 +101,7 @@ export const createApp = async (options: AppOptions = {}) => {
     schema: new CFWorkerSchemaService(logger),
     kysely,
     emailService: mail,
+    rateLimitService: new InMemoryRateLimitService(),
     subscribersEmails: { ...appEmails } as SubscribersEmails,
     workflowService,
   }
@@ -146,6 +148,45 @@ export const createApp = async (options: AppOptions = {}) => {
 }
 
 export type App = Awaited<ReturnType<typeof createApp>>
+
+/** As if this much time had passed for everything the signup limits look at. */
+export const later = async (app: Pick<App, 'kysely'>, minutes: number) => {
+  const shift = (value: string | null) =>
+    value === null ? null : new Date(Date.parse(value) - minutes * 60_000).toISOString()
+  for (const row of await app.kysely.selectFrom('subscribersSignupLimit').selectAll().execute()) {
+    await app.kysely
+      .updateTable('subscribersSignupLimit')
+      .set({
+        windowStartedAt: shift(row.windowStartedAt)!,
+        lastSentAt: shift(row.lastSentAt),
+        optedOutAt: shift(row.optedOutAt),
+      })
+      .where('addressKey', '=', row.addressKey)
+      .execute()
+  }
+  for (const row of await app.kysely.selectFrom('subscribersSignup').selectAll().execute()) {
+    await app.kysely
+      .updateTable('subscribersSignup')
+      .set({ expiresAt: shift(row.expiresAt)!, createdAt: shift(row.createdAt)! })
+      .where('requestId', '=', row.requestId)
+      .execute()
+  }
+  for (const row of await app.kysely.selectFrom('subscribersSubscriber').select(['id', 'createdAt']).execute()) {
+    await app.kysely
+      .updateTable('subscribersSubscriber')
+      .set({ createdAt: shift(row.createdAt)! })
+      .where('id', '=', row.id)
+      .execute()
+  }
+}
+
+/** Everything the workflow store holds, as text. */
+export const workflowDump = (app: App): string =>
+  JSON.stringify(
+    Object.values(app.workflowService as unknown as Record<string, unknown>).map((value) =>
+      value instanceof Map ? [...value.entries()] : null
+    )
+  )
 
 export const generatedSchema = (name: string): Record<string, unknown> =>
   JSON.parse(

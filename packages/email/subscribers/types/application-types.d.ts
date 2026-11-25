@@ -24,19 +24,34 @@ export interface SubscribersDatabase {
     consentAt: string | null
     consentSource: string | null
     unsubscribedAt: string | null
-    /** SHA-256 of the confirmation token. The token itself is never stored. */
-    confirmTokenHash: string | null
-    confirmExpiresAt: string | null
-    confirmRequestedAt: string | null
-    confirmRequestId: string | null
-    /** What the latest signup asked for. Applied only when it is confirmed. */
-    pendingName: string | null
-    pendingLocale: string | null
-    pendingSource: string | null
-    /** JSON array of list ids. */
-    pendingListIds: string | null
     createdAt: string
     updatedAt: string
+  }
+  /** A signup waiting for its emailed link. Purged once it expires. */
+  subscribersSignup: {
+    requestId: string
+    email: string
+    name: string | null
+    locale: string | null
+    source: string
+    /** JSON array of list ids. */
+    listIds: string
+    /** SHA-256 of the confirmation token, once one is mailed. The token itself is never stored. */
+    tokenHash: string | null
+    expiresAt: string
+    createdAt: string
+  }
+  /** Confirmation emails per mailbox. Only for limiting: it identifies no subscriber. */
+  subscribersSignupLimit: {
+    /** SHA-256 of the canonical address. */
+    addressKey: string
+    windowStartedAt: string
+    /** Confirmation emails in the window. */
+    sent: number
+    lastSentAt: string | null
+    lastRequestId: string | null
+    /** Set while the mailbox has unsubscribed and not confirmed since. */
+    optedOutAt: string | null
   }
   subscribersList: {
     id: string
@@ -72,7 +87,7 @@ export interface SubscribersDatabase {
     /** Unique per template version and audience selection. */
     sendKey: string
     status: 'queued' | 'sending' | 'sent' | 'halted'
-    haltReason: 'template-missing' | 'template-changed' | 'template-error' | 'provider-errors' | null
+    haltReason: 'template-missing' | 'template-changed' | 'template-error' | 'provider-errors' | 'owner' | null
     recipientCount: number
     createdBy: string | null
     createdAt: string

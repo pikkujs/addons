@@ -11,6 +11,6 @@ export const deliverSubscriptionConfirmation = pikkuSessionlessFunc({
   func: async ({ kysely, variables, emailService, subscribersEmails }, data) => ({
     sent:
       data.due &&
-      (await mailConfirmation({ kysely, variables, emailService, subscribersEmails }, data)),
+      (await mailConfirmation({ kysely, variables, emailService, subscribersEmails }, data.requestId)),
   }),
 })

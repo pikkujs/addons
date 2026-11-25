@@ -21,12 +21,14 @@ wireAddon({
 ```
 
 - `name` must be `subscribers`. The screen calls `subscribers:<function>`.
-- Without `expose: true` no client can call any function, the signup form included. With it, only the 3 public functions and the 18 owner functions are reachable. The owner ones still require the scope.
+- Without `expose: true` no client can call any function, the signup form included. With it, only the 3 public functions and the 20 owner functions are reachable. The owner ones still require the scope.
 - Do not set `auth: true` on the wiring: signup, confirm and unsubscribe have no session.
 
 ## 2. Give it the services
 
-The addon needs `kysely` with `CamelCasePlugin`, `emailService`, `workflowService`, `secrets`, `variables` and one service your app provides, `subscribersEmails`.
+The addon needs `kysely` with `CamelCasePlugin`, `emailService`, `workflowService`, `secrets`, `variables`, `rateLimitService` and one service your app provides, `subscribersEmails`.
+
+`subscribe` declares a rate limit, so without `rateLimitService` HTTP calls to it return 500. `InMemoryRateLimitService` from `@pikku/core/services` suits one long-running process. With several instances or serverless, provide a shared store.
 
 ```ts
 // types/application-types.d.ts
@@ -64,7 +66,7 @@ Each template is three files: `templates/<name>.html`, `templates/<name>.subject
 
 ### `subscribers-confirm` (required, exactly this name)
 
-| Sent when | Someone signs up, or an owner adds them. At most once per address in 5 minutes. |
+| Sent when | Someone signs up, or an owner adds them. At most 3 a day per mailbox, and at most weekly after an unsubscribe. |
 | --- | --- |
 | Variables | `{{confirmUrl}}` and what the theme and locale files provide, such as `{{appName}}` |
 
@@ -123,7 +125,9 @@ wireHTTP({ method: 'post', route: '/unsubscribe/one-click', func: ref('subscribe
 
 Wire only POST. If the app has CSRF protection, exempt this route: the caller is a mail provider and the signed token is the authority. Keep query strings of these three URLs out of access logs and analytics where you can, since they carry tokens.
 
-**Signup form**: call `subscribers:subscribe` with `{ email, name?, locale?, listIds?, source? }`. Only lists marked public can be joined this way. Always show the same "check your inbox" message. Protect the form with a rate limit and, if the site is public, a captcha: the addon limits each address to one email per 5 minutes, not how many addresses one visitor can submit.
+**Signup form**: call `subscribers:subscribe` with `{ email, name?, locale?, listIds?, source? }`. Only lists marked public can be joined this way. Always show the same "check your inbox" message. Call it through the generic rpc route. **Do not wire your own route or MCP tool with `ref('subscribers:subscribe')` without a `rateLimit` on it**: core then drops the function's limit, from `/rpc/:rpcName` too.
+
+The built-in limit is 30 HTTP calls a minute shared by all visitors, and it replaces the app's global limiter for this function. Tell the user this. One abuser can block other signups, so on a public site add a captcha and a per-IP limit at the proxy. See "Signup limits" in the package README.
 
 ## 6. Grant the scope
 

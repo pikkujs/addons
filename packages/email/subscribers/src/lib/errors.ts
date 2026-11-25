@@ -19,6 +19,8 @@ const CONFLICTS = {
   ALREADY_SENT: 'this template version was already sent to this audience selection',
   NAME_TAKEN: 'that name is already in use',
   NOTHING_TO_RESUME: 'the broadcast has nothing left to send',
+  NOTHING_TO_HALT: 'the broadcast is not being sent',
+  COMPLAINT_STAYS: 'the address complained, so its suppression cannot be lifted',
 }
 
 /**

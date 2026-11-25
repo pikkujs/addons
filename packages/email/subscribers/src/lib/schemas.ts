@@ -12,11 +12,11 @@ export const email = z
   .max(254)
   .regex(/^[^\s\u0000-\u001f\u007f<>()\[\]\\,;:"@]+@[^\s\u0000-\u001f\u007f<>()\[\]\\,;:"@]+\.[^\s\u0000-\u001f\u007f<>()\[\]\\,;:"@.]+$/)
 
-/** No control characters, so no line breaks, and no angle brackets. */
+/** No control characters, so no line breaks, no angle brackets, and no `=`, which an unquoted attribute would take for another one. */
 export const personName = z
   .string()
   .max(200)
-  .regex(/^[^\u0000-\u001f\u007f\u2028\u2029<>]*$/)
+  .regex(/^[^\u0000-\u001f\u007f\u2028\u2029<>=]*$/)
 
 export const locale = z
   .string()

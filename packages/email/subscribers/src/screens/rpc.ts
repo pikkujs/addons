@@ -22,6 +22,7 @@ interface Calls {
   sendBroadcast: [z.infer<typeof broadcast.SendBroadcastInput>, { broadcastId: string; recipientCount: number }]
   listBroadcasts: [z.infer<typeof broadcast.ListBroadcastsInput>, { broadcasts: Broadcast[] }]
   getBroadcast: [z.infer<typeof broadcast.GetBroadcastInput>, BroadcastDetail]
+  haltBroadcast: [z.infer<typeof broadcast.HaltBroadcastInput>, { ok: boolean }]
   resumeBroadcast: [z.infer<typeof broadcast.ResumeBroadcastInput>, { ok: boolean }]
 }
 
@@ -50,6 +51,7 @@ const ERRORS: Record<string, () => I18nString> = {
   TEMPLATE_NOT_SENDABLE: () => m.subscribers_error__template_not_sendable(),
   TEST_RECIPIENT_NOT_SET: () => m.subscribers_error__test_recipient_not_set(),
   NOTHING_TO_RESUME: () => m.subscribers_error__nothing_to_resume(),
+  NOTHING_TO_HALT: () => m.subscribers_error__nothing_to_halt(),
 }
 
 export const errorCode = (error: unknown): string | undefined =>

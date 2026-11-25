@@ -8,5 +8,5 @@ export const recordSubscriptionSignup = pikkuSessionlessFunc({
   input: ConfirmationRequest,
   output: SignupResult,
   tags: ['addon'],
-  func: async ({ kysely }, data) => ({ due: await recordSignup({ kysely }, data) }),
+  func: async ({ kysely }, data) => ({ due: await recordSignup({ kysely }, data.requestId) }),
 })

@@ -11,10 +11,12 @@ import {
 import { randomToken, sha256Hex } from './crypto.js'
 import { CONFIRM_TEMPLATE, hasLink, pickLocale } from './email-templates.js'
 import { requireEmail, requireName, unique } from './input.js'
+import { purgeExpired, signupExpiry } from './purge.js'
+import { scrubbed } from './scrub.js'
+import { claimConfirmation, liftWait } from './signup-limit.js'
 
-export const CONFIRM_TOKEN_HOURS = 48
-/** One address is sent at most one confirmation in this long, however often it is signed up. */
-export const CONFIRM_COOLDOWN_MINUTES = 5
+/** Stale pending subscribers each signup clears away. */
+const PURGE_PER_SIGNUP = 100
 
 export type ConfirmationServices = Pick<
   SingletonServices,
@@ -22,7 +24,6 @@ export type ConfirmationServices = Pick<
 >
 
 export interface SignupData {
-  requestId: string
   email: string
   name?: string
   locale?: string
@@ -31,63 +32,78 @@ export interface SignupData {
 }
 
 /**
- * Records a signup and says whether a confirmation email is due. Nothing about a
- * subscriber who already exists changes until the emailed token comes back. A
- * suppressed address, or one asked for within the cooldown, is due nothing.
+ * Stores what a signup asked for and returns the id its workflow carries, so no
+ * address or name enters the workflow store. The same for every address.
  */
-export const recordSignup = async ({ kysely }: Pick<SingletonServices, 'kysely'>, data: SignupData): Promise<boolean> => {
-  const address = requireEmail(data.email)
-  const name = data.name === undefined ? null : requireName(data.name) || null
-
-  const suppressed = await kysely
-    .selectFrom('subscribersSuppression')
-    .select('email')
-    .where('email', '=', address)
-    .executeTakeFirst()
-  if (suppressed) return false
-
+export const storeSignup = async (
+  { kysely }: Pick<SingletonServices, 'kysely'>,
+  data: SignupData
+): Promise<string> => {
+  const requestId = crypto.randomUUID()
   const now = new Date()
-  const stamp = now.toISOString()
   await kysely
-    .insertInto('subscribersSubscriber')
+    .insertInto('subscribersSignup')
     .values({
-      id: crypto.randomUUID(),
-      email: address,
-      appUserId: null,
-      name,
+      requestId,
+      email: requireEmail(data.email),
+      name: data.name === undefined ? null : requireName(data.name) || null,
       locale: data.locale ?? null,
-      status: 'pending',
-      createdAt: stamp,
-      updatedAt: stamp,
+      source: data.source,
+      listIds: JSON.stringify(unique(data.listIds)),
+      tokenHash: null,
+      expiresAt: signupExpiry(now),
+      createdAt: now.toISOString(),
     })
-    .onConflict((conflict) => conflict.column('email').doNothing())
     .execute()
+  return requestId
+}
 
-  // One conditional update decides which request gets the email. A retry of the same request passes it again.
-  const cooledDown = new Date(now.getTime() - CONFIRM_COOLDOWN_MINUTES * 60_000).toISOString()
-  const claimed = await kysely
-    .updateTable('subscribersSubscriber')
-    .set({
-      confirmTokenHash: null,
-      confirmExpiresAt: null,
-      confirmRequestedAt: stamp,
-      confirmRequestId: data.requestId,
-      pendingName: name,
-      pendingLocale: data.locale ?? null,
-      pendingSource: data.source,
-      pendingListIds: JSON.stringify(unique(data.listIds)),
-      updatedAt: stamp,
-    })
-    .where('email', '=', address)
-    .where((eb) =>
-      eb.or([
-        eb('confirmRequestedAt', 'is', null),
-        eb('confirmRequestedAt', '<', cooledDown),
-        eb('confirmRequestId', '=', data.requestId),
-      ])
-    )
-    .executeTakeFirst()
-  return !!claimed.numUpdatedRows
+/**
+ * Says whether a stored signup is due a confirmation email, and records its
+ * subscriber if so. One that is not due is dropped: its address is suppressed or
+ * has had its allowance. Nothing about an existing subscriber, and no other
+ * outstanding signup, changes.
+ */
+export const recordSignup = async (
+  { kysely }: Pick<SingletonServices, 'kysely'>,
+  requestId: string
+): Promise<boolean> => {
+  await purgeExpired(kysely, PURGE_PER_SIGNUP)
+  return await kysely.transaction().execute(async (trx) => {
+    const signup = await trx
+      .selectFrom('subscribersSignup')
+      .selectAll()
+      .where('requestId', '=', requestId)
+      .executeTakeFirst()
+    if (!signup) return false
+
+    const suppressed = await trx
+      .selectFrom('subscribersSuppression')
+      .select('email')
+      .where('email', '=', signup.email)
+      .executeTakeFirst()
+    if (suppressed || !(await claimConfirmation(trx, signup.email, requestId))) {
+      await trx.deleteFrom('subscribersSignup').where('requestId', '=', requestId).execute()
+      return false
+    }
+
+    const stamp = new Date().toISOString()
+    await trx
+      .insertInto('subscribersSubscriber')
+      .values({
+        id: crypto.randomUUID(),
+        email: signup.email,
+        appUserId: null,
+        name: signup.name,
+        locale: signup.locale,
+        status: 'pending',
+        createdAt: stamp,
+        updatedAt: stamp,
+      })
+      .onConflict((conflict) => conflict.column('email').doNothing())
+      .execute()
+    return true
+  })
 }
 
 /** What a confirmation email needs from the application, none of it depending on who signs up. */
@@ -107,23 +123,25 @@ export const requireConfirmationSetup = async (services: Omit<ConfirmationServic
  */
 export const mailConfirmation = async (
   services: ConfirmationServices,
-  data: { requestId: string; email: string; locale?: string }
+  requestId: string
 ): Promise<boolean> => {
   const { kysely } = services
   const { emails, emailService, confirmPage, from, asset } = await requireConfirmationSetup(services)
 
-  const address = requireEmail(data.email)
+  // Confirming, unsubscribing and erasing all drop the signup: its email is then not wanted.
+  const signup = await kysely
+    .selectFrom('subscribersSignup')
+    .select(['email', 'locale'])
+    .where('requestId', '=', requestId)
+    .executeTakeFirst()
+  if (!signup) return false
+
   const token = randomToken()
   const stored = await kysely
-    .updateTable('subscribersSubscriber')
-    .set({
-      confirmTokenHash: await sha256Hex(token),
-      confirmExpiresAt: new Date(Date.now() + CONFIRM_TOKEN_HOURS * 3_600_000).toISOString(),
-    })
-    .where('email', '=', address)
-    .where('confirmRequestId', '=', data.requestId)
+    .updateTable('subscribersSignup')
+    .set({ tokenHash: await sha256Hex(token), expiresAt: signupExpiry() })
+    .where('requestId', '=', requestId)
     .executeTakeFirst()
-  // A newer request, a confirmation or an unsubscribe has replaced this one.
   if (!stored.numUpdatedRows) return false
 
   const confirmUrl = withToken(confirmPage, token)
@@ -132,28 +150,23 @@ export const mailConfirmation = async (
     // text they choose must not reach that inbox.
     const rendered = emails.render({
       name: CONFIRM_TEMPLATE,
-      locale: pickLocale(asset, data.locale),
+      locale: pickLocale(asset, signup.locale),
       data: { confirmUrl },
     })
     if (!hasLink(rendered.html, confirmUrl)) {
       throw new InternalServerError(`The email template ${CONFIRM_TEMPLATE} has no link to {{confirmUrl}}`)
     }
     await emailService.send({
-      to: address,
+      to: signup.email,
       ...(from && { from }),
       subject: rendered.subject.replace(/[\r\n]+/g, ' ').trim(),
       html: rendered.html,
       ...(rendered.text && { text: rendered.text }),
     })
   } catch (error) {
-    // Nothing went out, so the next signup need not wait.
-    await kysely
-      .updateTable('subscribersSubscriber')
-      .set({ confirmRequestedAt: null })
-      .where('email', '=', address)
-      .where('confirmRequestId', '=', data.requestId)
-      .execute()
-    throw error
+    await liftWait(kysely, signup.email, requestId)
+    // The workflow stores and logs what is thrown here.
+    throw new InternalServerError(`The confirmation email was not sent: ${scrubbed(error)}`)
   }
   return true
 }

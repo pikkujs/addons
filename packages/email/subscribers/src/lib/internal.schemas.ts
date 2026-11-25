@@ -1,18 +1,12 @@
 import { z } from 'zod'
-import { email, failureReason, id, listIds, locale, MAX_RECIPIENTS, BATCH_SIZE, personName, source, Ok } from './schemas.js'
+import { email, failureReason, id, MAX_RECIPIENTS, BATCH_SIZE, Ok } from './schemas.js'
 
-export const ConfirmationRequest = z.object({
-  requestId: id,
-  email,
-  name: personName.optional(),
-  locale: locale.optional(),
-  listIds,
-  source,
-})
+/** All a signup's workflow carries: no address and no name. */
+export const ConfirmationRequest = z.object({ requestId: id })
 
 export const SignupResult = z.object({ due: z.boolean() })
 
-export const MailConfirmationInput = z.object({ requestId: id, email, locale: locale.optional(), due: z.boolean() })
+export const MailConfirmationInput = z.object({ requestId: id, due: z.boolean() })
 
 export const ConfirmationResult = z.object({ sent: z.boolean() })
 
@@ -28,5 +22,9 @@ export const BroadcastRef = z.object({ broadcastId: id })
 export const BroadcastState = z.object({ status: z.enum(['queued', 'sending', 'sent', 'halted']) })
 
 export const DeliveryFailureInput = z.object({ email, reason: failureReason })
+
+export const PurgeInput = z.object({})
+
+export const PurgeResult = z.object({ removed: z.number() })
 
 export { Ok }

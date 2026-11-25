@@ -81,18 +81,29 @@ const decodeEntities = (value: string): string =>
 const visibleMarkup = (html: string): string =>
   html.replace(/<!--[\s\S]*?(?:-->|$)/g, '').replace(/<(script|style|template|title|textarea|noscript)\b[\s\S]*?(?:<\/\1\s*>|$)/gi, '')
 
-const attributeValues = (tag: string, attribute: string): string[] =>
-  Array.from(
-    tag.matchAll(new RegExp(`\\s(?:${attribute})\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>"']+))`, 'gi')),
-    (match) => decodeEntities(match[1] ?? match[2] ?? match[3] ?? '')
-  )
+/**
+ * Opening tags, read as a browser does: a quote opens a value only right after
+ * `=`, so `>` inside a quoted value does not end the tag.
+ */
+const TAG = /<[a-z](?:=\s*"[^"]*"|=\s*'[^']*'|=(?!\s*["'])|[^>=])*>/gi
 
-const tags = (html: string, name: string): string[] =>
-  html.match(new RegExp(`<${name}(?=[\\s/>])(?:[^>"']|"[^"]*"|'[^']*')*>`, 'gi')) ?? []
+const ATTRIBUTE = /([^\s/>"'=][^\s/>=]*)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?/g
 
-/** Whether the HTML has an anchor pointing at exactly this address. */
+const tags = (html: string): string[] => html.match(TAG) ?? []
+
+const tagName = (tag: string): string => /^<([^\s/>]+)/.exec(tag)![1]!.toLowerCase()
+
+/** The value a browser uses: of a repeated attribute, the first. */
+const attribute = (tag: string, wanted: string): string | undefined => {
+  for (const match of tag.slice(tagName(tag).length + 1, -1).matchAll(ATTRIBUTE)) {
+    if (match[1]!.toLowerCase() === wanted) return decodeEntities(match[2] ?? match[3] ?? match[4] ?? '')
+  }
+  return undefined
+}
+
+/** Whether the HTML has an anchor that leads to exactly this address. */
 export const hasLink = (html: string, url: string): boolean =>
-  tags(visibleMarkup(html), 'a').some((tag) => attributeValues(tag, 'href').includes(url))
+  tags(visibleMarkup(html)).some((tag) => tagName(tag) === 'a' && attribute(tag, 'href') === url)
 
 const singleLine = (value: string): string => value.replace(/[\u0000-\u001f\u007f\u2028\u2029]+/g, ' ').trim()
 
@@ -124,12 +135,16 @@ export const renderBroadcast = (
 const PROBE_NAME = 'javascript:<x-probe a="1">'
 const PROBE_URL = 'https://unsubscribe.invalid/probe?token=probe&check=1'
 
-/** A recipient's name is chosen by whoever signed up, so it must stay text. */
+/**
+ * A recipient's name is chosen by whoever signed up, so it must stay text. Inside
+ * a tag it is refused even when quoted and escaped: unquoted, a space and what
+ * follows become further attributes. So is a name inside a script or style.
+ */
 const letsNameAct = (html: string): boolean => {
   if (html.includes('<x-probe')) return true
-  return (html.match(/<[a-z][^\s/>]*(?:[^>"']|"[^"]*"|'[^']*')*>/gi) ?? []).some((tag) =>
-    attributeValues(tag, 'href|src|action|formaction|background').some((value) => value.trim().startsWith('javascript:<x-probe'))
-  )
+  const markup = html.replace(/<!--[\s\S]*?(?:-->|$)/g, '')
+  const code = markup.match(/<(script|style)\b[\s\S]*?(?:<\/\1\s*>|$)/gi) ?? []
+  return [...tags(markup), ...code].some((part) => part.includes('x-probe'))
 }
 
 /**

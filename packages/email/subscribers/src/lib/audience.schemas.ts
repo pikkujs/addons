@@ -56,6 +56,8 @@ export const UpdateSubscriberInput = z.object({
   tagIds: tagIds.optional().describe('Replaces the tags'),
 })
 
+export const LiftSuppressionInput = z.object({ email })
+
 export const IdInput = z.object({ id })
 
 export const SaveListInput = z.object({

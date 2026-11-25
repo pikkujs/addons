@@ -20,11 +20,13 @@ test('only broadcast templates are listed, each with what stops it from being se
   )
   assert.deepEqual(problems, {
     'broadcast-extra-variable': ['UNSUPPORTED_VARIABLES'],
+    'broadcast-name-attribute': ['UNSAFE_NAME'],
     'broadcast-name-link': ['UNSAFE_NAME'],
     'broadcast-news': [],
     'broadcast-no-link': ['MISSING_UNSUBSCRIBE_LINK'],
     'broadcast-no-text': ['MISSING_UNSUBSCRIBE_TEXT'],
     'broadcast-raw-name': ['UNSAFE_NAME'],
+    'broadcast-shadowed-link': ['MISSING_UNSUBSCRIBE_LINK'],
   })
 })
 
@@ -33,7 +35,7 @@ test('a template with a problem can be neither previewed, tested nor sent', asyn
   const { templates } = await app.owner('subscribers:listBroadcastTemplates')
   const good = await confirmFor(app, { listIds: [list] })
   const bad = templates.filter((template: { problems: unknown[] }) => template.problems.length)
-  assert.equal(bad.length, 5)
+  assert.equal(bad.length, 7)
   for (const { name, version } of bad) {
     await assert.rejects(confirmFor(app, { templateName: name, listIds: [list] }), /TEMPLATE_NOT_SENDABLE/, name)
     await assert.rejects(app.owner('subscribers:sendTestEmail', { templateName: name, templateVersion: version }), /TEMPLATE_NOT_SENDABLE/, name)
@@ -77,7 +79,7 @@ test('each recipient gets their own locale and name', async () => {
 
 test('a name cannot carry markup or a line break, on any way in', async () => {
   const { app } = await withAudience()
-  const names = ['<img src=x onerror=alert(1)>', 'Ada\r\nBcc: x@evil.example', 'Ada\nSubject: hi', 'Ada\u2028x', 'Ada\u0000', 'x'.repeat(500)]
+  const names = ['<img src=x onerror=alert(1)>', 'Ada\r\nBcc: x@evil.example', 'Ada\nSubject: hi', 'Ada\u2028x', 'Ada\u0000', 'x href=https://evil.example', 'x'.repeat(500)]
   for (const name of names) {
     await assert.rejects(app.client().call('subscribers:subscribe', { email: 'new@example.com', name }), { name: 'UnprocessableContentError' }, JSON.stringify(name))
     await assert.rejects(app.owner('subscribers:addSubscriber', { email: 'new@example.com', name, source: 's' }), { name: 'UnprocessableContentError' }, JSON.stringify(name))

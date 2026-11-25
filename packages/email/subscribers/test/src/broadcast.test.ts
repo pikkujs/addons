@@ -207,6 +207,31 @@ test('a restart in the middle of a send does not send again to anyone recorded o
   await assert.rejects(restarted.owner('subscribers:resumeBroadcast', { broadcastId }), /NOTHING_TO_RESUME/)
 })
 
+test('an owner stops a send: nothing further goes out, and resume sends the rest once', async () => {
+  const app = await createApp()
+  const list = await makeList(app, 'news')
+  for (const name of ['a', 'b', 'c']) await addConfirmed(app, `${name}@example.com`, { listIds: [list] })
+  let stopped = false
+  app.mail.before = async () => {
+    if (stopped) return
+    stopped = true
+    const { id } = await app.kysely.selectFrom('subscribersBroadcast').select('id').executeTakeFirstOrThrow()
+    await app.owner('subscribers:haltBroadcast', { broadcastId: id })
+  }
+  const { broadcastId } = await app.owner('subscribers:sendBroadcast', await confirmFor(app, { listIds: [list] }))
+  assert.equal(app.mail.sent.length, 1, 'only the email already with the provider')
+  const halted = await app.owner('subscribers:getBroadcast', { broadcastId })
+  assert.equal(halted.status, 'halted')
+  assert.equal(halted.haltReason, 'owner')
+  assert.deepEqual(halted.counts, { pending: 2, sending: 0, sent: 1, failed: 0, skipped: 0 })
+  await assert.rejects(app.owner('subscribers:haltBroadcast', { broadcastId }), /NOTHING_TO_HALT/)
+  await assert.rejects(app.owner('subscribers:haltBroadcast', { broadcastId: 'unknown' }), /NOT_FOUND/)
+
+  await app.owner('subscribers:resumeBroadcast', { broadcastId })
+  assert.deepEqual(app.mail.sent.map((email) => email.to).sort(), ['a@example.com', 'b@example.com', 'c@example.com'])
+  await assert.rejects(app.owner('subscribers:haltBroadcast', { broadcastId }), /NOTHING_TO_HALT/)
+})
+
 test('a deploy that changes the template during a send stops it, and the rest get nothing else', async () => {
   const { app, list } = await audience(4)
   app.mail.before = () => {

@@ -9,11 +9,12 @@ export const subscriptionConfirmationWorkflow = pikkuWorkflowFunc({
   auth: false,
   func: async (_services, data, { workflow }) => {
     const signup = await workflow.do('Record the signup', 'recordSubscriptionSignup', data)
-    return await workflow.do('Send the confirmation email', 'deliverSubscriptionConfirmation', {
-      requestId: data.requestId,
-      email: data.email,
-      locale: data.locale,
-      due: signup.due,
-    })
+    // Not retried: the allowance counted one email, and a provider can accept one and still report an error.
+    return await workflow.do(
+      'Send the confirmation email',
+      'deliverSubscriptionConfirmation',
+      { requestId: data.requestId, due: signup.due },
+      { retries: 0 }
+    )
   },
 })

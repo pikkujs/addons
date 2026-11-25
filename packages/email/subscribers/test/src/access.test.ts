@@ -10,6 +10,8 @@ const OWNER_FUNCTIONS = [
   'deleteSubscriber',
   'deleteTag',
   'getBroadcast',
+  'haltBroadcast',
+  'liftBounceSuppression',
   'listBroadcasts',
   'listBroadcastTemplates',
   'listLists',
@@ -28,6 +30,7 @@ const PUBLIC_FUNCTIONS = ['confirmSubscription', 'subscribe', 'unsubscribe']
 const SERVER_ONLY = [
   'deliverSubscriptionConfirmation',
   'finishBroadcast',
+  'purgeExpiredSignups',
   'recordDeliveryFailure',
   'recordSubscriptionSignup',
   'sendBroadcastBatch',

@@ -10,6 +10,7 @@ import {
   withToken,
 } from './config.js'
 import { broadcastTemplate, pickLocale, renderBroadcast, templateVersion } from './email-templates.js'
+import { scrubbed } from './scrub.js'
 
 /** This many failed sends in a row stop the broadcast, with the rest still pending. */
 export const MAX_CONSECUTIVE_FAILURES = 5
@@ -37,13 +38,15 @@ export const loadMailSettings = async (services: Pick<SingletonServices, 'subscr
   }
 }
 
-const halt = async (kysely: Kysely<SubscribersDatabase>, broadcastId: string, haltReason: HaltReason) => {
-  await kysely
+/** Halts a queued or sending broadcast, and says whether it was one. */
+export const halt = async (kysely: Kysely<SubscribersDatabase>, broadcastId: string, haltReason: HaltReason) => {
+  const halted = await kysely
     .updateTable('subscribersBroadcast')
     .set({ status: 'halted', haltReason })
     .where('id', '=', broadcastId)
     .where('status', 'in', ['queued', 'sending'])
-    .execute()
+    .executeTakeFirst()
+  return !!halted.numUpdatedRows
 }
 
 const statusOf = async (kysely: Kysely<SubscribersDatabase>, broadcastId: string) =>
@@ -88,9 +91,13 @@ export const deliverBatch = async (services: DeliveryServices, broadcastId: stri
 
   for (const row of pending) {
     const asset = broadcastTemplate(emails, broadcast.templateName)
-    if (!asset) return await halt(kysely, broadcastId, 'template-missing')
+    if (!asset) {
+      await halt(kysely, broadcastId, 'template-missing')
+      return
+    }
     if ((await templateVersion(asset)) !== broadcast.templateVersion) {
-      return await halt(kysely, broadcastId, 'template-changed')
+      await halt(kysely, broadcastId, 'template-changed')
+      return
     }
 
     const claim = await kysely
@@ -139,18 +146,21 @@ export const deliverBatch = async (services: DeliveryServices, broadcastId: stri
         unsubscribeUrl,
       })
     } catch (error) {
-      logger.error(`Broadcast ${broadcastId}: the template failed to render: ${describe(error)}`)
+      logger.error(`Broadcast ${broadcastId}: the template failed to render: ${scrubbed(error)}`)
       await release()
-      return await halt(kysely, broadcastId, 'template-error')
+      await halt(kysely, broadcastId, 'template-error')
+      return
     }
     if (rendered.hash !== asset.hashes[locale]?.contentHash) {
       await release()
-      return await halt(kysely, broadcastId, 'template-changed')
+      await halt(kysely, broadcastId, 'template-changed')
+      return
     }
     if (rendered.problems.length) {
       logger.error(`Broadcast ${broadcastId}: ${rendered.problems.join(', ')}`)
       await release()
-      return await halt(kysely, broadcastId, 'template-error')
+      await halt(kysely, broadcastId, 'template-error')
+      return
     }
 
     let messageId: string | undefined
@@ -170,8 +180,11 @@ export const deliverBatch = async (services: DeliveryServices, broadcastId: stri
       })
       messageId = result.messageId
     } catch (error) {
-      await record({ status: 'failed', detail: describe(error) })
-      if (++failures >= MAX_CONSECUTIVE_FAILURES) return await halt(kysely, broadcastId, 'provider-errors')
+      await record({ status: 'failed', detail: scrubbed(error) })
+      if (++failures >= MAX_CONSECUTIVE_FAILURES) {
+        await halt(kysely, broadcastId, 'provider-errors')
+        return
+      }
       continue
     }
     // Outside the try: failing to record a sent email must not mark it as failed.
@@ -179,8 +192,6 @@ export const deliverBatch = async (services: DeliveryServices, broadcastId: stri
     await record({ status: 'sent', sentAt: new Date().toISOString(), messageId: messageId ?? null, detail: null })
   }
 }
-
-const describe = (error: unknown): string => (error instanceof Error ? error.message : String(error)).slice(0, 500)
 
 /** Marks a broadcast sent once nobody is left pending. */
 export const completeBroadcast = async (kysely: Kysely<SubscribersDatabase>, broadcastId: string) => {

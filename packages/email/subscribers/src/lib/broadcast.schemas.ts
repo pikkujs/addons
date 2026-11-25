@@ -2,7 +2,7 @@ import { z } from 'zod'
 import { hash, id, listIds, locale, personName, tagIds, templateName } from './schemas.js'
 
 const status = z.enum(['queued', 'sending', 'sent', 'halted'])
-const haltReason = z.enum(['template-missing', 'template-changed', 'template-error', 'provider-errors'])
+const haltReason = z.enum(['template-missing', 'template-changed', 'template-error', 'provider-errors', 'owner'])
 const problem = z.object({
   code: z.enum([
     'UNSUPPORTED_VARIABLES',
@@ -68,6 +68,8 @@ export const SendBroadcastInput = z.object({
 })
 
 export const SendBroadcastOutput = z.object({ broadcastId: z.string(), recipientCount: z.number() })
+
+export const HaltBroadcastInput = z.object({ broadcastId: id })
 
 export const ResumeBroadcastInput = z.object({
   broadcastId: id,

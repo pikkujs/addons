@@ -3,5 +3,6 @@
   "srcDirectories": ["./src", "./types"],
   "tsconfig": "./tsconfig.json",
   "emailTemplatesDir": "emails",
+  "scaffold": { "pikkuDir": "src/scaffold", "rpc": true },
   "backends": { "api": { "filter": {} } }
 }
