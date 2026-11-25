@@ -115,7 +115,7 @@ export const cancelById = async (trx: Db, id: string): Promise<Booking> => {
   const now = new Date().toISOString()
   await trx
     .updateTable('schedulerAppointment')
-    .set({ status: 'cancelled', cancelledAt: now, updatedAt: now })
+    .set((eb) => ({ status: 'cancelled', cancelledAt: now, updatedAt: now, revision: eb('revision', '+', 1) }))
     .where('id', '=', id)
     .where('status', '=', 'booked')
     .execute()

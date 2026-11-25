@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { createBooking, getBookingIcs, getOwnerCalendar, cancelBooking, listFreeSlots } from '@pikku/addon-scheduler'
+import { createBooking, getBookingIcs, getOwnerCalendar, cancelBooking, listFreeSlots, rescheduleBooking } from '@pikku/addon-scheduler'
 import { buildIcs } from '../../src/lib/ics.js'
 import { call, createTestDb, seedBusiness, upcomingMonday } from './harness.js'
 
@@ -52,6 +52,7 @@ test('text is escaped and long lines fold at 75 octets without splitting a chara
       start: 0,
       end: 3_600_000,
       updatedAt: 86_400_500,
+      revision: 3,
       summary: 'A, B; C\\D\nE',
       description: 'é'.repeat(100),
       status: 'CONFIRMED',
@@ -65,24 +66,33 @@ test('text is escaped and long lines fold at 75 octets without splitting a chara
   assert.ok(unfolded.includes('DTSTART:19700101T000000Z'))
   assert.ok(unfolded.includes('LAST-MODIFIED:19700102T000000Z'))
   assert.ok(unfolded.includes('DTSTAMP:19700102T000000Z'))
-  assert.ok(unfolded.includes('SEQUENCE:86400'))
+  assert.ok(unfolded.includes('SEQUENCE:3\r\n'))
 })
 
-test('a change to a booking raises its SEQUENCE and keeps its UID', async () => {
+test('creating, moving and cancelling within one second each raise the SEQUENCE of one UID', async () => {
   const kysely = await createTestDb()
   await seedBusiness(kysely)
   const monday = upcomingMonday()
   const { slots } = await call(listFreeSlots, kysely, { typeId: 'consult', from: monday, to: monday, timeZone: 'Europe/Berlin' })
+  const started = performance.now()
   const booked = await call(createBooking, kysely, { typeId: 'consult', startsAt: slots[0]!.startsAt, timeZone: 'UTC', customerName: 'Ada', customerEmail: 'ada@example.com' })
+  const { manageToken } = booked
   const read = async () => {
-    const { content } = await call(getBookingIcs, kysely, { manageToken: booked.manageToken })
+    const { content } = await call(getBookingIcs, kysely, { manageToken })
+    assert.ok(content.includes(`UID:${booked.id}@scheduler.pikku`))
     return { sequence: Number(/SEQUENCE:(\d+)/.exec(content)![1]), content }
   }
-  const before = await read()
-  await new Promise((resolve) => setTimeout(resolve, 1100))
-  await call(cancelBooking, kysely, { manageToken: booked.manageToken })
-  const after = await read()
-  assert.ok(after.sequence > before.sequence)
-  assert.ok(after.content.includes('STATUS:CANCELLED'))
-  assert.ok(after.content.includes(`UID:${booked.id}@scheduler.pikku`))
+  const created = await read()
+  await call(rescheduleBooking, kysely, { manageToken, startsAt: slots[1]!.startsAt })
+  const moved = await read()
+  const feed = await call(getOwnerCalendar, kysely, {})
+  await call(cancelBooking, kysely, { manageToken })
+  const cancelled = await read()
+  await call(cancelBooking, kysely, { manageToken })
+  const again = await read()
+  assert.ok(performance.now() - started < 1000)
+  assert.deepEqual([created.sequence, moved.sequence, cancelled.sequence], [0, 1, 2])
+  assert.ok(feed.content.includes('SEQUENCE:1\r\n'))
+  assert.ok(cancelled.content.includes('STATUS:CANCELLED'))
+  assert.equal(again.sequence, 2, 'cancelling a cancelled booking is not a change')
 })

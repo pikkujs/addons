@@ -66,8 +66,9 @@ into its own migrations: `scheduler_appointment_type`,
 table itself, and uses the application's `kysely` (with the camel-case plugin).
 
 Both sides need a `@pikku/cli` that publishes and reads addon `db/tables.ts`
-declarations. 0.12.213 does not: it publishes an empty declaration, so
-`prepublishOnly` refuses to publish a build made with it. SQLite gets no `CHECK`
+declarations. 0.12.213 does not: it publishes an empty declaration. The package
+is therefore `private`, and `prepublishOnly` refuses to publish a build with an
+empty declaration. SQLite gets no `CHECK`
 constraints from the declaration; Postgres does.
 
 Instants are UTC ISO strings. Availability rules and exceptions are wall-clock
@@ -82,8 +83,8 @@ instants and local times.
 - **No double booking.** `createBooking` and `rescheduleBooking` run in one transaction that first updates the single `scheduler_calendar_lock` row, then re-checks the slot against the committed appointments and inserts. Concurrent requests queue behind the lock on SQLite and Postgres, and all but one get `SLOT_UNAVAILABLE`.
 - **Manage token.** 32 random bytes, returned once by `createBooking`. Only its SHA-256 is stored. Whoever holds it can read, move and cancel that booking, so send it only to the customer (in the confirmation link).
 - **Input** is checked twice: shapes, patterns, lengths and enums by the generated JSON Schema, and time zones, real calendar dates, a range of at most 62 days, and opening times in order by the function itself.
-- **Errors** answer 422 with a leading code: `INVALID_INPUT`, `TYPE_NOT_FOUND`, `BOOKING_NOT_FOUND`, `SLOT_UNAVAILABLE`, `BOOKING_CANCELLED`, `BOOKING_PAST`, `TOO_LATE_TO_RESCHEDULE`, `AVAILABILITY_NOT_FOUND`, `TYPE_IN_USE`.
-- **ICS** is built in the package instead of with `ical-generator`, because these are plain UTC events and it keeps the addon free of that dependency. `SEQUENCE` and `LAST-MODIFIED` come from the appointment's last change.
+- **Errors** answer 422. A refusal by a function starts with a code: `INVALID_INPUT`, `TYPE_NOT_FOUND`, `BOOKING_NOT_FOUND`, `SLOT_UNAVAILABLE`, `BOOKING_CANCELLED`, `BOOKING_PAST`, `TOO_LATE_TO_RESCHEDULE`, `AVAILABILITY_NOT_FOUND`, `TYPE_IN_USE`. The exception is input the JSON Schema rejects: it is a 422 too, but the runtime writes its message, with no code.
+- **ICS** is built in the package instead of with `ical-generator`, because these are plain UTC events and it keeps the addon free of that dependency. `SEQUENCE` counts the moves and cancellations of the appointment, and `LAST-MODIFIED` is the time of the last one.
 
 ## Customer data
 
@@ -102,5 +103,5 @@ None.
 
 ## Dependencies
 
-`@pikku/kysely`. Tests need Docker: the concurrency tests start Postgres with
-testcontainers.
+No runtime dependencies beyond the `@pikku/core`, `kysely` and `zod` peers. Tests
+need Docker: the concurrency tests start Postgres with testcontainers.

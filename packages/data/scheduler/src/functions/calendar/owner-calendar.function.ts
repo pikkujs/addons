@@ -14,7 +14,7 @@ export const getOwnerCalendar = pikkuFunc({
     const rows = await kysely
       .selectFrom('schedulerAppointment as a')
       .innerJoin('schedulerAppointmentType as t', 't.id', 'a.typeId')
-      .select(['a.id', 't.name as typeName', 'a.startsAt', 'a.endsAt', 'a.updatedAt', 'a.customerName', 'a.customerEmail', 'a.customerNotes'])
+      .select(['a.id', 't.name as typeName', 'a.startsAt', 'a.endsAt', 'a.updatedAt', 'a.revision', 'a.customerName', 'a.customerEmail', 'a.customerNotes'])
       .where('a.status', '=', 'booked')
       .where('a.endsAt', '>', now)
       .orderBy('a.startsAt')
@@ -29,6 +29,7 @@ export const getOwnerCalendar = pikkuFunc({
           start: Date.parse(row.startsAt),
           end: Date.parse(row.endsAt),
           updatedAt: Date.parse(row.updatedAt),
+          revision: row.revision,
           summary: `${row.typeName}: ${row.customerName}`,
           description: [row.customerEmail, row.customerNotes].filter(Boolean).join('\n'),
           status: 'CONFIRMED' as const,

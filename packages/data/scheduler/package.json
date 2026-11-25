@@ -1,6 +1,7 @@
 {
   "name": "@pikku/addon-scheduler",
   "version": "0.1.0",
+  "private": true,
   "description": "Appointment scheduling for small-business sites: appointment types, weekly availability and date exceptions per time zone, free-slot search, race-free booking, booking management by secret token, and ICS feeds. Backend only, shipping its own tables.",
   "license": "MIT",
   "type": "module",
@@ -62,14 +63,12 @@
   "devDependencies": {
     "@pikku/cli": "^0.12.213",
     "@pikku/core": "^0.12.162",
+    "@pikku/kysely": "^0.13.47",
     "kysely": "^0.29.9",
     "typescript": "^5.7.2",
     "zod": "^4.6.7"
   },
   "installConfig": {
     "hoistingLimits": "workspaces"
-  },
-  "dependencies": {
-    "@pikku/kysely": "^0.13.47"
   }
 }

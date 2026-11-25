@@ -140,6 +140,7 @@ export const insertBooking = async (kysely: Kysely<SchedulerDatabase>, typeId: s
       createdAt: now,
       updatedAt: now,
       cancelledAt: null,
+      revision: 0,
     })
     .execute()
   return { id, manageToken }

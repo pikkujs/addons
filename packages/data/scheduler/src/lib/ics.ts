@@ -2,8 +2,10 @@ export interface IcsEvent {
   uid: string
   start: number
   end: number
-  /** When the appointment last changed; it orders the revisions of one UID. */
+  /** When the appointment last changed. */
   updatedAt: number
+  /** Orders the versions of one UID: it rises with every change. */
+  revision: number
   summary: string
   description?: string | null
   status: 'CONFIRMED' | 'CANCELLED'
@@ -42,7 +44,7 @@ export const buildIcs = (name: string, events: IcsEvent[]): string => {
       `UID:${event.uid}`,
       `DTSTAMP:${utc(event.updatedAt)}`,
       `LAST-MODIFIED:${utc(event.updatedAt)}`,
-      `SEQUENCE:${Math.floor(event.updatedAt / 1000)}`,
+      `SEQUENCE:${event.revision}`,
       `DTSTART:${utc(event.start)}`,
       `DTEND:${utc(event.end)}`,
       `SUMMARY:${escapeText(event.summary)}`

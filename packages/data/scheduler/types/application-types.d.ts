@@ -66,6 +66,8 @@ export interface SchedulerDatabase {
     createdAt: string
     updatedAt: string
     cancelledAt: string | null
+    /** Starts at 0 and rises with every move and cancellation. */
+    revision: number
   }
   /**
    * One row, `calendar`. A booking transaction updates it first, so concurrent

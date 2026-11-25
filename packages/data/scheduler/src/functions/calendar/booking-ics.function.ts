@@ -15,7 +15,7 @@ export const getBookingIcs = pikkuSessionlessFunc({
     const booking = await kysely
       .selectFrom('schedulerAppointment as a')
       .innerJoin('schedulerAppointmentType as t', 't.id', 'a.typeId')
-      .select(['a.id', 't.name as typeName', 'a.startsAt', 'a.endsAt', 'a.status', 'a.updatedAt'])
+      .select(['a.id', 't.name as typeName', 'a.startsAt', 'a.endsAt', 'a.status', 'a.updatedAt', 'a.revision'])
       .where('a.manageTokenHash', '=', hashManageToken(manageToken))
       .executeTakeFirst()
     if (!booking) throw refuse('BOOKING_NOT_FOUND')
@@ -28,6 +28,7 @@ export const getBookingIcs = pikkuSessionlessFunc({
           start: Date.parse(booking.startsAt),
           end: Date.parse(booking.endsAt),
           updatedAt: Date.parse(booking.updatedAt),
+          revision: booking.revision,
           summary: booking.typeName,
           status: booking.status === 'booked' ? 'CONFIRMED' : 'CANCELLED',
         },

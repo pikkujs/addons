@@ -60,6 +60,7 @@ export const tables = defineTables({
       createdAt: { type: 'text', required: true },
       updatedAt: { type: 'text', required: true },
       cancelledAt: { type: 'text' },
+      revision: { type: 'integer', required: true, default: 0, min: 0 },
     },
   },
   schedulerCalendarLock: {

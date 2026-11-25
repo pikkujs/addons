@@ -38,7 +38,7 @@ export const rescheduleBooking = pikkuSessionlessFunc({
       }
       const updated = await trx
         .updateTable('schedulerAppointment')
-        .set({ ...moved, updatedAt: toIso(now) })
+        .set((eb) => ({ ...moved, updatedAt: toIso(now), revision: eb('revision', '+', 1) }))
         .where('id', '=', booking.id)
         .where('status', '=', 'booked')
         .executeTakeFirst()

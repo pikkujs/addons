@@ -53,6 +53,7 @@ export const createBooking = pikkuSessionlessFunc({
           createdAt: toIso(now),
           updatedAt: toIso(now),
           cancelledAt: null,
+          revision: 0,
         })
         .execute()
       return { id, manageToken, typeId: type.id, typeName: type.name, startsAt, endsAt, timeZone: data.timeZone }
