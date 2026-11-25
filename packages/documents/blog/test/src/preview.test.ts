@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { MarkdownPreview } from '../../src/screens/markdown.js'
 
 /** The HTML the preview puts in the page. */
-const render = (source: string): string => renderToStaticMarkup(createElement(MarkdownPreview, { source }))
+const render = (source: string): string => renderToStaticMarkup(createElement(MarkdownPreview, { source, fallback: null }))
 
 const tags = (html: string): string[] => [...html.matchAll(/<([a-z][a-z0-9]*)/g)].map((match) => match[1]!)
 const hrefs = (html: string): string[] => [...html.matchAll(/ href="([^"]*)"/g)].map((match) => match[1]!)

@@ -1,5 +1,5 @@
 import { asI18n, type I18nNode } from '@pikku/react'
-import { Children, isValidElement, type ReactNode } from 'react'
+import { Children, Component, isValidElement, type ReactNode } from 'react'
 import ReactMarkdown, { type Components } from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 
@@ -64,12 +64,41 @@ const COMPONENTS: Components = {
   td: ({ children }) => <td className="border border-border px-2 py-1">{outside(children)}</td>,
 }
 
-export function MarkdownPreview({ source }: { source: string }) {
+interface BoundaryProps {
+  source: string
+  fallback: I18nNode
+  children: I18nNode
+}
+
+/**
+ * Some input makes the parser throw while rendering, such as thousands of nested
+ * quotes. Caught here, the editor around the preview stays mounted with its text.
+ * A change of text tries again.
+ */
+class PreviewBoundary extends Component<BoundaryProps, { source: string; failed: boolean }> {
+  state = { source: this.props.source, failed: false }
+
+  static getDerivedStateFromError() {
+    return { failed: true }
+  }
+
+  static getDerivedStateFromProps({ source }: BoundaryProps, state: { source: string }) {
+    return source === state.source ? null : { source, failed: false }
+  }
+
+  render() {
+    return this.state.failed ? this.props.fallback : this.props.children
+  }
+}
+
+export function MarkdownPreview({ source, fallback }: { source: string; fallback: I18nNode }) {
   return (
-    <div className="flex min-w-0 flex-col gap-2">
-      <ReactMarkdown remarkPlugins={REMARK_PLUGINS} components={COMPONENTS} urlTransform={safeUrl} disallowedElements={DISALLOWED} unwrapDisallowed>
-        {source}
-      </ReactMarkdown>
-    </div>
+    <PreviewBoundary source={source} fallback={fallback}>
+      <div className="flex min-w-0 flex-col gap-2">
+        <ReactMarkdown remarkPlugins={REMARK_PLUGINS} components={COMPONENTS} urlTransform={safeUrl} disallowedElements={DISALLOWED} unwrapDisallowed>
+          {source}
+        </ReactMarkdown>
+      </div>
+    </PreviewBoundary>
   )
 }

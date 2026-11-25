@@ -182,7 +182,8 @@ The package ships three screens (`src/screens.ts`), each requiring
 markdown preview and publish and schedule, and the comment queue. Destructive
 actions ask first. The preview uses `react-markdown` with GitHub-flavoured
 markdown: raw HTML shows as text, images are left out, and only `http`, `https`
-and `mailto` addresses become links.
+and `mailto` addresses become links. If the text
+cannot be rendered, the preview says so and the editor keeps the text.
 
 Studio compiles addon screens into its own build, so it is Studio's own backend
 that wires the addon with them. Wiring the addon in a site's project does not

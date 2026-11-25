@@ -174,7 +174,7 @@ function Form({ initial, navigate, back }: { initial: Post | null; navigate: (pa
         <section className="flex flex-col gap-2">
           <p className="text-sm text-muted-foreground">{m.blog_editor__preview_note()}</p>
           <div className="rounded-md border border-border p-4">
-            <MarkdownPreview source={draft.body} />
+            <MarkdownPreview source={draft.body} fallback={<p role="alert">{m.blog_editor__preview_failed()}</p>} />
           </div>
         </section>
       )}
