@@ -30,7 +30,7 @@
   "blog_editor__comments_moderated": "Hold comments for approval",
   "blog_editor__tab_write": "Write",
   "blog_editor__tab_preview": "Preview",
-  "blog_editor__preview_note": "An approximate preview. HTML is shown as text and images as links. Your site renders the final page.",
+  "blog_editor__preview_note": "An approximate preview. HTML is shown as text and images are left out. Your site renders the final page.",
   "blog_editor__save": "Save",
   "blog_editor__create": "Create draft",
   "blog_editor__saved": "Saved.",

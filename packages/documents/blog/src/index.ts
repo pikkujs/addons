@@ -1,3 +1,5 @@
+import './scopes.js'
+
 export { listPublishedPosts } from './functions/posts/list-published.function.js'
 export { getPublishedPost } from './functions/posts/get-published.function.js'
 export { listTags } from './functions/posts/list-tags.function.js'

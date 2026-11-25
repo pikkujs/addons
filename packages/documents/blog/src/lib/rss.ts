@@ -31,22 +31,26 @@ export const escapeXml = (value: string): string => value.replace(NOT_XML, '').r
 
 const element = (name: string, value: string): string => `<${name}>${escapeXml(value)}</${name}>`
 
+const HTML_TEXT: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;' }
+
 /**
- * A feed reader renders an item's description as HTML after reading the XML, so
- * a plain-text summary is escaped for HTML first and for XML second.
+ * Text a person typed: titles, summaries, author names and tags. Feed readers
+ * render some of these as HTML after reading the XML, so each is escaped as HTML
+ * text first and for XML second. Quotes need no HTML escaping outside a tag.
  */
-const textDescription = (value: string): string => element('description', escapeXml(value))
+const textElement = (name: string, value: string): string =>
+  element(name, value.replace(/[&<>]/g, (char) => HTML_TEXT[char]!))
 
 const item = (entry: FeedItem): string =>
   [
     '<item>',
-    element('title', entry.title),
+    textElement('title', entry.title),
     element('link', entry.link),
     `<guid isPermaLink="false">${escapeXml(`urn:uuid:${entry.id}`)}</guid>`,
     element('pubDate', new Date(entry.publishedAt).toUTCString()),
-    ...(entry.summary ? [textDescription(entry.summary)] : []),
-    ...(entry.authorName ? [element('dc:creator', entry.authorName)] : []),
-    ...entry.tags.map((tag) => element('category', tag)),
+    ...(entry.summary ? [textElement('description', entry.summary)] : []),
+    ...(entry.authorName ? [textElement('dc:creator', entry.authorName)] : []),
+    ...entry.tags.map((tag) => textElement('category', tag)),
     '</item>',
   ].join('\n')
 
@@ -55,9 +59,9 @@ export const buildRss = (feed: Feed): string =>
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">',
     '<channel>',
-    element('title', feed.title),
+    textElement('title', feed.title),
     element('link', feed.link),
-    textDescription(feed.description),
+    textElement('description', feed.description),
     ...(feed.language ? [element('language', feed.language)] : []),
     ...feed.items.map(item),
     '</channel>',

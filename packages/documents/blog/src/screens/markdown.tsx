@@ -1,112 +1,75 @@
-/*
- * A small markdown preview for the editor. It builds React elements only, never
- * an HTML string, so whatever is typed, raw HTML included, shows as text. Links
- * are kept for safe addresses, and an image is shown as a link, so opening a
- * preview loads nothing from elsewhere. It covers headings, paragraphs, lists,
- * quotes, code, emphasis and links; anything else stays as written.
- */
 import { asI18n, type I18nNode } from '@pikku/react'
-import { createElement } from 'react'
+import { Children, isValidElement, type ReactNode } from 'react'
+import ReactMarkdown, { type Components } from 'react-markdown'
+import remarkGfm from 'remark-gfm'
 
-const text = (value: string): I18nNode => asI18n(value)
-
-/** http, https and mailto addresses, and paths on the site. */
-export const safeHref = (href: string): string | null => {
-  const scheme = /^([a-z][a-z0-9+.-]*):/i.exec(href)?.[1]?.toLowerCase()
-  if (/[\s\p{Cc}\\]/u.test(href) || (scheme && !['http', 'https', 'mailto'].includes(scheme))) return null
-  return href
+/** The words inside rendered markdown are the author's, so each text piece is marked as outside data here, once. */
+const outside = (children: ReactNode): I18nNode => {
+  const parts: I18nNode[] = []
+  for (const child of Children.toArray(children)) {
+    if (typeof child === 'string') parts.push(asI18n(child))
+    else if (typeof child === 'number' || isValidElement(child)) parts.push(child)
+  }
+  return parts
 }
+
+const REMARK_PLUGINS = [remarkGfm]
 
 /*
- * Each alternative stops at the character that would end it, so a long run of
- * unmatched markers is scanned once per start and not backtracked over.
+ * Raw HTML stays off (react-markdown's default), links may only be web or mail,
+ * and images are left out, so opening a preview loads nothing.
  */
-const INLINE = /`([^`\n]+)`|(!?)\[([^\]\[\n]{0,500})\]\(([^()\s]{1,2048})\)|\*\*([^*\n]+)\*\*|\*([^*\n]+)\*|\b_([^_\n]+)_\b/g
+const SAFE_LINK = /^(https?:|mailto:)/i
+const safeUrl = (url: string) => (SAFE_LINK.test(url.trim()) ? url : '')
+const DISALLOWED = ['img']
 
-const inline = (source: string, depth = 0): I18nNode[] => {
-  const nodes: I18nNode[] = []
-  let end = 0
-  for (const match of source.matchAll(INLINE)) {
-    const [whole, code, bang, label, href, strong, star, underscore] = match
-    if (match.index > end) nodes.push(text(source.slice(end, match.index)))
-    end = match.index + whole.length
-    const key = match.index
-    const nested = (value: string) => (depth < 3 ? inline(value, depth + 1) : [text(value)])
-    if (code !== undefined) {
-      nodes.push(createElement('code', { key, className: 'rounded bg-secondary px-1 font-mono' }, text(code)))
-    } else if (href !== undefined) {
-      const target = safeHref(href)
-      const shown = label || href
-      nodes.push(
-        target
-          ? createElement('a', { key, href: target, target: '_blank', rel: 'noopener noreferrer', className: 'underline' }, text(bang ? `[${shown}]` : shown))
-          : text(whole)
-      )
-    } else if (strong !== undefined) {
-      nodes.push(createElement('strong', { key }, ...nested(strong)))
-    } else {
-      nodes.push(createElement('em', { key }, ...nested((star ?? underscore)!)))
-    }
-  }
-  if (end < source.length) nodes.push(text(source.slice(end)))
-  return nodes
-}
-
-const FENCE = /^```/
-const HEADING = /^(#{1,6}) (.*)$/
-const BULLET = /^[-*+] (.*)$/
-const NUMBERED = /^\d{1,9}[.)] (.*)$/
-const QUOTE = /^> ?(.*)$/
-
-const startsBlock = (line: string): boolean => [FENCE, HEADING, BULLET, NUMBERED, QUOTE].some((pattern) => pattern.test(line))
-
-export const renderMarkdown = (source: string): I18nNode[] => {
-  const lines = source.replace(/\r\n?/g, '\n').split('\n')
-  const blocks: I18nNode[] = []
-  let at = 0
-
-  const take = (matches: (line: string) => boolean): string[] => {
-    const taken: string[] = []
-    while (at < lines.length && matches(lines[at]!)) taken.push(lines[at++]!)
-    return taken
-  }
-
-  while (at < lines.length) {
-    const line = lines[at]!
-    const key = at
-    const heading = HEADING.exec(line)
-    if (!line.trim()) {
-      at++
-    } else if (FENCE.test(line)) {
-      at++
-      const code = take((next) => !FENCE.test(next))
-      at++
-      blocks.push(createElement('pre', { key, className: 'overflow-x-auto rounded bg-secondary p-3 font-mono' }, createElement('code', null, text(code.join('\n')))))
-    } else if (heading) {
-      at++
-      blocks.push(createElement(`h${heading[1]!.length}`, { key, className: 'font-semibold' }, ...inline(heading[2]!)))
-    } else if (BULLET.test(line) || NUMBERED.test(line)) {
-      const pattern = BULLET.test(line) ? BULLET : NUMBERED
-      const items = take((next) => pattern.test(next))
-      blocks.push(
-        createElement(
-          pattern === BULLET ? 'ul' : 'ol',
-          { key, className: pattern === BULLET ? 'list-disc ps-6' : 'list-decimal ps-6' },
-          ...items.map((item, index) => createElement('li', { key: index }, ...inline(pattern.exec(item)![1]!)))
-        )
-      )
-    } else if (QUOTE.test(line)) {
-      const quoted = take((next) => QUOTE.test(next)).map((next) => QUOTE.exec(next)![1]!)
-      blocks.push(createElement('blockquote', { key, className: 'border-s-2 border-border ps-3' }, ...inline(quoted.join(' '))))
-    } else {
-      at++
-      const rest = take((next) => !!next.trim() && !startsBlock(next))
-      blocks.push(createElement('p', { key }, ...inline([line, ...rest].join(' '))))
-    }
-  }
-  return blocks
+const COMPONENTS: Components = {
+  p: ({ children }) => <p className="break-words">{outside(children)}</p>,
+  h1: ({ children }) => <h2 className="text-lg font-bold">{outside(children)}</h2>,
+  h2: ({ children }) => <h3 className="text-base font-bold">{outside(children)}</h3>,
+  h3: ({ children }) => <h4 className="font-bold">{outside(children)}</h4>,
+  h4: ({ children }) => <h4 className="font-semibold">{outside(children)}</h4>,
+  h5: ({ children }) => <h5 className="font-semibold">{outside(children)}</h5>,
+  h6: ({ children }) => <h6 className="font-semibold">{outside(children)}</h6>,
+  ul: ({ children }) => <ul className="list-disc ps-5">{outside(children)}</ul>,
+  ol: ({ children, start }) => (
+    <ol start={start} className="list-decimal ps-5">
+      {outside(children)}
+    </ol>
+  ),
+  li: ({ children }) => <li className="break-words">{outside(children)}</li>,
+  a: ({ children, href }) => (
+    <a href={href || undefined} className="underline" target="_blank" rel="noopener noreferrer">
+      {outside(children)}
+    </a>
+  ),
+  blockquote: ({ children }) => <blockquote className="border-s-2 border-border ps-3 text-muted-foreground">{outside(children)}</blockquote>,
+  hr: () => <hr className="border-border" />,
+  pre: ({ children }) => (
+    <pre dir="ltr" className="overflow-x-auto rounded bg-secondary p-3 font-mono">
+      {outside(children)}
+    </pre>
+  ),
+  code: ({ children, className }) => (
+    <code dir="ltr" className={`${className ?? ''} rounded bg-secondary px-1 font-mono break-words`}>
+      {outside(children)}
+    </code>
+  ),
+  table: ({ children }) => (
+    <div className="overflow-x-auto">
+      <table className="w-full border-collapse">{outside(children)}</table>
+    </div>
+  ),
+  th: ({ children }) => <th className="border border-border bg-secondary px-2 py-1 text-start font-semibold">{outside(children)}</th>,
+  td: ({ children }) => <td className="border border-border px-2 py-1">{outside(children)}</td>,
 }
 
 export function MarkdownPreview({ source }: { source: string }) {
-  return createElement('div', { className: 'flex flex-col gap-3 break-words' }, ...renderMarkdown(source))
+  return (
+    <div className="flex min-w-0 flex-col gap-2">
+      <ReactMarkdown remarkPlugins={REMARK_PLUGINS} components={COMPONENTS} urlTransform={safeUrl} disallowedElements={DISALLOWED} unwrapDisallowed>
+        {source}
+      </ReactMarkdown>
+    </div>
+  )
 }

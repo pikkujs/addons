@@ -98,15 +98,17 @@ No secrets.
 ## Rendering safely
 
 - A post `body` is markdown exactly as written, raw HTML included. **The
-  frontend must sanitise the HTML it renders from it.** The addon never turns
+  frontend must sanitise the HTML it renders from it.** No function turns
   markdown into HTML.
 - A comment's `name` and `body` are text typed by a stranger. Escape them. Never
   render them as HTML or markdown.
 - `coverImage` is an http(s) URL or a reference without a scheme. Nothing is
   uploaded or fetched.
 - The feed holds titles, summaries, author names, tags and links, never bodies
-  or comments. All of it is escaped, and summaries are escaped a second time so
-  a feed reader shows them as text.
+  or comments. All of it is escaped for XML. Titles, descriptions, author names
+  and tags are escaped as HTML text first, because a feed reader may render them
+  as HTML. A reader that treats a title as plain text shows `&`, `<` and `>` as
+  `&amp;`, `&lt;` and `&gt;`.
 
 ## Comments and spam
 
@@ -178,22 +180,35 @@ catch-all route. Redirect to the new address from there.
 The package ships three screens (`src/screens.ts`), each requiring
 `blog:manage`: posts by status with unpublish and delete, a post editor with a
 markdown preview and publish and schedule, and the comment queue. Destructive
-actions ask first. The preview builds elements, never an HTML string: raw HTML
-shows as text, images show as links, and it covers only common markdown.
+actions ask first. The preview uses `react-markdown` with GitHub-flavoured
+markdown: raw HTML shows as text, images are left out, and only `http`, `https`
+and `mailto` addresses become links.
 
-A host that compiles addon screens wires the addon with them:
+Studio compiles addon screens into its own build, so it is Studio's own backend
+that wires the addon with them. Wiring the addon in a site's project does not
+add the screens to Studio.
 
 ```ts
 wireAddon({ name: 'blog', package: '@pikku/addon-blog', expose: true, ui: true })
 ```
 
-**Check which database you are writing to.** The screens call `blog:*` through
-the Pikku client the host gives them. They have no setting for a target of their
-own: posts are stored by whichever backend that client points at. A local one
-and a deployed one have separate databases, so a post written against a local
-backend is not on the deployed site. Where Studio gives addon screens a client
-for its own backend, they edit the blog wired into Studio's backend, not the one
-in the project you have open.
+### Which database the screens write to
+
+**The screens edit the blog in Studio's own backend and its database, whatever
+project stage or workspace is selected.** They call `blog:*` on that backend,
+which needs the addon wired and the `blog_` tables migrated. Posts written there
+do not appear on a site that runs its own backend and database.
+
+- **Local Studio.** For a signed-in addon call that comes straight from this
+  computer, Studio grants the addon the scopes its functions declare, so the
+  screens can read and write with `blog:manage`.
+- **Cloud Studio in service mode.** The session holds only Studio's own console
+  scope, so every call from these screens is refused for a missing scope.
+- **Any other remote access** keeps only the viewer's own scopes, so it needs a
+  viewer who holds `blog:manage`.
+
+This is the behaviour of Studio's addon middleware, and a Studio release can
+change it.
 
 ## Tables
 
@@ -228,7 +243,9 @@ post, linked translations of a post, full-text search.
 
 ## Development
 
-No runtime dependencies beyond the peers. `react` and `@pikku/react` are optional
-peers, used only by the screens. `bun run tsc:screens` type-checks them,
+No runtime dependencies beyond the peers. `react`, `@pikku/react`,
+`react-markdown` and `remark-gfm` are optional peers, used only by the screens.
+`bun run tsc:screens`, which `bun run build` runs, type-checks the screens,
 including that every message key exists in `messages/en.json` and no text is
-hard-coded. `bun run test` needs Docker: it starts Postgres with testcontainers.
+hard-coded. `bun run test` needs Docker: it starts Postgres with
+testcontainers.

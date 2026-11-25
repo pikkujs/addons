@@ -11,6 +11,9 @@ const parse = (xml: string) => {
   return parser.parse(xml).rss.channel
 }
 
+/** What a reader shows after rendering a value as HTML text. */
+const fromHtmlText = (value: string) => value.replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&')
+
 /** What XML 1.0 allows in a document at all. */
 const FORBIDDEN = /[\u0000-\u0008\u000B\u000C\u000E-\u001F￾￿]|\p{Surrogate}/u
 
@@ -38,13 +41,31 @@ test('hostile text cannot break out of the feed or reach a reader as HTML', asyn
 
   const channel = parse(content)
   const [item] = channel.item
-  assert.equal(item.title, hostile.title)
-  assert.equal(item['dc:creator'], hostile.authorName)
-  assert.deepEqual([...item.category].sort(), [...hostile.tags].sort())
-  assert.equal(channel.title, 'A <b>&</b> B')
-  // A reader renders a description as HTML, so after the XML is read it must still be escaped.
-  for (const description of [item.description, channel.description]) assert.ok(!/[<>]/.test(description), description)
+  // A reader may render any of these as HTML, so after the XML is read each must still be escaped.
+  const typed = [channel.title, channel.description, item.title, item.description, item['dc:creator'], ...item.category]
+  for (const value of typed) assert.ok(!/[<>]/.test(value), value)
+  assert.equal(fromHtmlText(item.title), hostile.title)
+  assert.equal(fromHtmlText(item['dc:creator']), hostile.authorName)
+  assert.deepEqual(item.category.map(fromHtmlText).sort(), [...hostile.tags].sort())
+  assert.equal(fromHtmlText(channel.title), 'A <b>&</b> B')
   assert.ok(item.description.startsWith('&lt;img src=x onerror=alert(1)&gt; Fish &amp;amp; chips'))
+})
+
+test('titles, summaries, author names and tags are escaped the same way', () => {
+  const typed = `Q&A: "x" isn't <b> &lt;i&gt;`
+  const built = buildRss({
+    title: typed,
+    link: 'https://example.com',
+    description: typed,
+    items: [{ id: '1', title: typed, link: 'https://example.com/?a=1&b=2', summary: typed, authorName: typed, tags: [typed], publishedAt: '2026-01-01T00:00:00Z' }],
+  })
+  const channel = parse(built)
+  const [item] = channel.item
+  const expected = `Q&amp;A: "x" isn't &lt;b&gt; &amp;lt;i&amp;gt;`
+  for (const value of [channel.title, channel.description, item.title, item.description, item['dc:creator'], item.category[0]]) {
+    assert.equal(value, expected)
+  }
+  assert.equal(item.link, 'https://example.com/?a=1&b=2', 'a link is an address, escaped for XML only')
 })
 
 test('characters XML forbids are removed, others survive', async () => {

@@ -1,71 +1,68 @@
 import assert from 'node:assert/strict'
 import { describe, test } from 'node:test'
-import { isValidElement, type ReactNode } from 'react'
-import { renderMarkdown, safeHref } from '../../src/screens/markdown.js'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { MarkdownPreview } from '../../src/screens/markdown.js'
 
-interface Rendered {
-  tags: string[]
-  hrefs: string[]
-  text: string
-  props: string[]
-}
+/** The HTML the preview puts in the page. */
+const render = (source: string): string => renderToStaticMarkup(createElement(MarkdownPreview, { source }))
 
-/** Walks the element tree the preview returns, which is everything React would put in the page. */
-const render = (source: string): Rendered => {
-  const found: Rendered = { tags: [], hrefs: [], text: '', props: [] }
-  const walk = (node: ReactNode) => {
-    if (Array.isArray(node)) return node.forEach(walk)
-    if (typeof node === 'string') {
-      found.text += node
-    } else if (isValidElement<Record<string, unknown>>(node)) {
-      assert.equal(typeof node.type, 'string')
-      found.tags.push(node.type as string)
-      found.props.push(...Object.keys(node.props))
-      if (typeof node.props.href === 'string') found.hrefs.push(node.props.href)
-      walk(node.props.children as ReactNode)
-    }
-  }
-  walk(renderMarkdown(source) as ReactNode)
-  return found
-}
+const tags = (html: string): string[] => [...html.matchAll(/<([a-z][a-z0-9]*)/g)].map((match) => match[1]!)
+const hrefs = (html: string): string[] => [...html.matchAll(/ href="([^"]*)"/g)].map((match) => match[1]!)
 
 describe('editor markdown preview', () => {
-  test('raw HTML stays text and never becomes an element or an HTML property', () => {
-    const source = '<img src=x onerror=alert(1)>\n\n# <script>alert(2)</script>\n\n```\n<iframe></iframe>\n```'
-    const out = render(source)
-    assert.deepEqual(out.tags, ['p', 'h1', 'pre', 'code'])
-    assert.ok(out.text.includes('<img src=x onerror=alert(1)>'))
-    assert.ok(out.text.includes('<script>alert(2)</script>'))
-    assert.ok(!out.props.includes('dangerouslySetInnerHTML'))
-    assert.ok(!out.props.includes('src'))
-  })
-
-  test('only http, https, mailto and site paths become links', () => {
-    for (const href of ['javascript:alert(1)', 'JaVaScRiPt:alert(1)', 'data:text/html,x', 'vbscript:x', 'file:///etc', 'java\tscript:x', '\u0001javascript:x', '\\\\host\\x']) {
-      assert.equal(safeHref(href), null, JSON.stringify(href))
+  test('raw HTML shows as text and never becomes an element', () => {
+    const html = render(
+      [
+        '<img src=x onerror=alert(1)>',
+        '<script>alert(2)</script>',
+        '<iframe src="https://evil.example"></iframe>',
+        'inline <a href="javascript:alert(3)" onclick="alert(4)">x</a> text',
+        '# heading <style>body{}</style>',
+        '```\n<object></object>\n```',
+      ].join('\n\n')
+    )
+    for (const tag of tags(html)) assert.ok(['div', 'p', 'h2', 'pre', 'code'].includes(tag), `${tag} in ${html}`)
+    assert.ok(!/<[^>]*\son[a-z]+=/i.test(html), 'no event handler attributes')
+    for (const shown of ['&lt;script&gt;', '&lt;img src=x onerror=alert(1)&gt;', '&lt;object&gt;']) {
+      assert.ok(html.includes(shown), shown)
     }
-    for (const href of ['https://example.com/', 'http://example.com/', 'mailto:a@example.com', '/post/old', 'images/a.png']) {
-      assert.equal(safeHref(href), href)
+  })
+
+  test('only http, https and mailto addresses become links', () => {
+    const unsafe = [
+      '[a](javascript:alert(1))',
+      '[b](JaVaScRiPt:alert(1))',
+      '[c](data:text/html,x)',
+      '[d](vbscript:x)',
+      '[e](file:///etc/passwd)',
+      '[f](java&#x09;script:alert(1))',
+      '[g](&#x6A;avascript:alert(1))',
+      '<javascript:alert(1)>',
+      '[h][ref]\n\n[ref]: javascript:alert(1)',
+      '[i](//evil.example)',
+      '[j](/relative)',
+    ]
+    assert.deepEqual(hrefs(render(unsafe.join('\n\n'))), [])
+    assert.deepEqual(hrefs(render('[a](https://example.com/a) [b](http://example.com/b) [c](mailto:a@example.com)')), [
+      'https://example.com/a',
+      'http://example.com/b',
+      'mailto:a@example.com',
+    ])
+    assert.match(render('[a](https://example.com/)'), /target="_blank" rel="noopener noreferrer"/)
+  })
+
+  test('images are left out, so the preview loads nothing', () => {
+    const html = render('![pic](https://tracker.example/p.png)\n\n![ref][i]\n\n[i]: https://tracker.example/q.png\n\n[![linked](https://tracker.example/r.png)](https://example.com/)')
+    assert.ok(!tags(html).includes('img'))
+    assert.ok(!html.includes('tracker.example'), html)
+    assert.ok(!/\ssrc(set)?=/.test(html))
+  })
+
+  test('common and GitHub-flavoured markdown renders', () => {
+    const found = tags(render('## T\n\n**b** *i* `c` ~~d~~\n\n- a\n\n1. c\n\n> q\n\n| h |\n|---|\n| v |'))
+    for (const tag of ['h3', 'strong', 'em', 'code', 'del', 'ul', 'ol', 'li', 'blockquote', 'table', 'th', 'td']) {
+      assert.ok(found.includes(tag), tag)
     }
-    assert.deepEqual(render('[a](javascript:alert) [b](https://example.com/b) **[c](data:x)**').hrefs, ['https://example.com/b'])
-  })
-
-  test('an image is shown as a link, so the preview loads nothing', () => {
-    const out = render('![pic](https://tracker.example/p.png)')
-    assert.deepEqual(out.tags, ['p', 'a'])
-    assert.equal(out.text, '[pic]')
-  })
-
-  test('the common blocks and inline marks render', () => {
-    const out = render('## Title\n\ntext **bold** *soft* `x`\n\n- a\n- b\n\n1. c\n\n> quoted')
-    assert.deepEqual(out.tags, ['h2', 'p', 'strong', 'em', 'code', 'ul', 'li', 'li', 'ol', 'li', 'blockquote'])
-  })
-
-  test('long runs of unmatched markers at the body limit finish quickly', () => {
-    const started = Date.now()
-    for (const unit of ['*', '_', '`', '[', '![', '[a](', '**a', '_a ', '> ', '- ', '#', '```\n']) {
-      render(unit.repeat(Math.floor(200_000 / unit.length)))
-    }
-    assert.ok(Date.now() - started < 20_000, `${Date.now() - started}ms`)
   })
 })
