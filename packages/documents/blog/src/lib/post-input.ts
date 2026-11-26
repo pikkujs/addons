@@ -1,6 +1,6 @@
 import { normalizePath, requireDisplayName, requireLine, requireReference, requireSlug, requireText } from './input.js'
 
-interface WrittenFields {
+export interface WrittenFields {
   language?: string
   slug?: string
   title?: string

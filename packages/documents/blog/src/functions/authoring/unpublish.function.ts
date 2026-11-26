@@ -1,4 +1,5 @@
 import { pikkuFunc } from '#pikku/addon/function'
+import { unpublish } from '../../lib/authoring.js'
 import { PostOutput } from '../../lib/post.schemas.js'
 import { loadManagedPost } from '../../lib/posts.js'
 import { IdInput } from '../../lib/schemas.js'
@@ -12,11 +13,7 @@ export const unpublishPost = pikkuFunc({
   scopes: ['blog:manage'],
   expose: true,
   func: async ({ kysely }, { id }) => {
-    await kysely
-      .updateTable('blogPost')
-      .set({ status: 'draft', publishedAt: null, updatedAt: new Date().toISOString() })
-      .where('id', '=', id)
-      .execute()
+    await unpublish(kysely, id)
     return await loadManagedPost(kysely, id)
   },
 })

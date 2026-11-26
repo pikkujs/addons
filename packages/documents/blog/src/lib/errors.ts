@@ -6,6 +6,7 @@ const REFUSALS = {
   COMMENT_NOT_FOUND: [NotFoundError, 'no such comment'],
   SLUG_TAKEN: [ConflictError, 'another post in this language has this slug'],
   PATH_TAKEN: [ConflictError, 'another post has this original path'],
+  POST_CHANGED: [ConflictError, 'the post has changed since it was read'],
   COMMENTS_CLOSED: [ForbiddenError, 'comments are closed for this post'],
 } as const
 

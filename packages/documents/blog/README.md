@@ -211,6 +211,21 @@ do not appear on a site that runs its own backend and database.
 This is the behaviour of Studio's addon middleware, and a Studio release can
 change it.
 
+## Pikku CMS
+
+The blog ships two CMS collections, posts (`blogPost`) and comments (`blogComment`). An app wires the addon under `blog` and switches on the ones it wants in its own `db/cms.ts`:
+
+```ts
+export const cms = defineCmsCollections<typeof tables>()({
+  blogPost: { from: 'blog' },
+  blogComment: { from: 'blog', delete: false },
+})
+```
+
+An entry can switch operations and actions off and add checks of the app's own, and cannot add anything. `pikku all` writes the functions into the app. Each has its own scope (`cms:blogPost:read`, `:create`, `:edit`, `:delete`, `:publish`, `:unpublish`, and `cms:blogComment:read`, `:delete`, `:approve`, `:reject`) and calls the handlers this package exports from `@pikku/addon-blog/cms`, so the rules above apply: publication changes only through the actions, slugs, paths, bylines and tags are checked and normalised, and the Markdown is stored as written. A post's author is the signed-in user. The two comment flags are 0 or 1.
+
+These scopes do not close the other ways in. `blog:manage` still opens every authoring and moderation function of the addon, and the app's own code can write the `blog_` tables directly.
+
 ## Tables
 
 The tables are declared in `db/tables.ts` with `defineTables`. `pikku all`

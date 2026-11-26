@@ -21,3 +21,9 @@ export const moderate = async (db: Db, id: string, status: 'approved' | 'rejecte
   if (!row) throw refuse('COMMENT_NOT_FOUND')
   return toModeratedComment(row)
 }
+
+/** Answers whether there was such a comment. */
+export const removeComment = async (db: Db, id: string): Promise<boolean> => {
+  const deleted = await db.deleteFrom('blogComment').where('id', '=', id).executeTakeFirst()
+  return Boolean(deleted.numDeletedRows)
+}

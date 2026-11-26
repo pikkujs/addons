@@ -1,7 +1,7 @@
 import { pikkuFunc } from '#pikku/addon/function'
 import { normalizeTag, requireText } from '../../lib/input.js'
 import { ListAllPostsInput, ListAllPostsOutput } from '../../lib/post.schemas.js'
-import { postIdsWithTag, tagsOf, toManagedPost } from '../../lib/posts.js'
+import { ofStatus, postIdsWithTag, tagsOf, toManagedPost } from '../../lib/posts.js'
 
 export const listAllPosts = pikkuFunc({
   description: 'List posts of every status, last changed first, without their bodies',
@@ -14,9 +14,7 @@ export const listAllPosts = pikkuFunc({
   func: async ({ kysely }, { status, language, tag, authorId, limit = 20, offset = 0 }) => {
     const now = new Date().toISOString()
     let query = kysely.selectFrom('blogPost')
-    if (status === 'draft') query = query.where('status', '=', 'draft')
-    if (status === 'scheduled') query = query.where('status', '!=', 'draft').where('publishedAt', '>', now)
-    if (status === 'published') query = query.where('status', '!=', 'draft').where('publishedAt', '<=', now)
+    if (status) query = query.where((eb) => ofStatus(eb, status, now))
     if (language) query = query.where('language', '=', language)
     if (authorId) query = query.where('authorId', '=', requireText(authorId, 'authorId'))
     if (tag) query = query.where('id', 'in', postIdsWithTag(kysely, normalizeTag(tag)))

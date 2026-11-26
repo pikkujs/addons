@@ -1,4 +1,4 @@
-import type { Kysely, Selectable } from 'kysely'
+import type { ExpressionBuilder, Kysely, Selectable } from 'kysely'
 import type { BlogDatabase } from '../../types/application-types.js'
 import { refuse } from './errors.js'
 
@@ -15,6 +15,12 @@ export const publicPosts = (db: Db, now: string = new Date().toISOString()) =>
     .selectFrom('blogPost')
     .where('blogPost.status', 'in', ['published', 'scheduled'])
     .where('blogPost.publishedAt', '<=', now)
+
+/** The rows that are of a status at `now`, as `statusAt` reads one. */
+export const ofStatus = (eb: ExpressionBuilder<BlogDatabase, 'blogPost'>, status: PostRow['status'], now: string) =>
+  status === 'draft'
+    ? eb('status', '=', 'draft')
+    : eb.and([eb('status', '!=', 'draft'), eb('publishedAt', status === 'scheduled' ? '>' : '<=', now)])
 
 export const postIdsWithTag = (db: Db, tag: string) =>
   db.selectFrom('blogPostTag').select('blogPostTag.postId').where('blogPostTag.tag', '=', tag)
@@ -78,7 +84,7 @@ type ManagedRow = Omit<PostRow, 'commentsEnabled' | 'commentsModerated' | 'body'
 }
 
 /** What a row is at `now`: past a draft, the publication date alone tells scheduled from published. */
-const statusAt = (post: Pick<PostRow, 'status' | 'publishedAt'>, now: string): PostRow['status'] => {
+export const statusAt = (post: Pick<PostRow, 'status' | 'publishedAt'>, now: string): PostRow['status'] => {
   if (post.status === 'draft') return 'draft'
   return isPublic(post, now) ? 'published' : 'scheduled'
 }

@@ -1,4 +1,5 @@
 import { pikkuFunc } from '#pikku/addon/function'
+import { removePost } from '../../lib/authoring.js'
 import { refuse } from '../../lib/errors.js'
 import { DeletedOutput, IdInput } from '../../lib/schemas.js'
 
@@ -11,13 +12,7 @@ export const deletePost = pikkuFunc({
   scopes: ['blog:manage'],
   expose: true,
   func: async ({ kysely }, { id }) => {
-    // The children are deleted here too, because SQLite cascades only with foreign keys switched on.
-    await kysely.transaction().execute(async (trx) => {
-      await trx.deleteFrom('blogComment').where('postId', '=', id).execute()
-      await trx.deleteFrom('blogPostTag').where('postId', '=', id).execute()
-      const deleted = await trx.deleteFrom('blogPost').where('id', '=', id).executeTakeFirst()
-      if (!deleted.numDeletedRows) throw refuse('POST_NOT_FOUND')
-    })
+    if (!(await removePost(kysely, id))) throw refuse('POST_NOT_FOUND')
     return { deleted: true }
   },
 })
