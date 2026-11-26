@@ -1,10 +1,10 @@
 /**
- * The blog's side of its CMS collections (`db/cms.ts`). The application
+ * The blog's side of its CRUD collections (`db/crud.ts`). The application
  * generates the functions in front of these: they check the input against the
  * collection, its scopes and the application's own checks, and audit each
  * change. The blog's rules apply here, as in the authoring functions.
  */
-import type { CmsCollectionHandlers, CmsHandlers, CmsListQuery } from '@pikku/core/cms'
+import type { CrudCollectionHandlers, CrudHandlers, CrudListQuery } from '@pikku/core/crud'
 import { sql, type SelectQueryBuilder } from 'kysely'
 import type { SingletonServices } from '../types/application-types.js'
 import { changePost, createDraft, publish, removePost, unpublish, type DraftFields } from './lib/authoring.js'
@@ -21,7 +21,7 @@ const OPERATORS = { equals: '=', in: 'in', gt: '>', gte: '>=', lt: '<', lte: '<=
 /** The search, the sort and the page of a list request, and one row more to tell whether others follow. */
 const paged = async <Table extends 'blogPost' | 'blogComment', Row>(
   query: SelectQueryBuilder<any, Table, Row>,
-  { search, sort, limit, offset }: CmsListQuery,
+  { search, sort, limit, offset }: CrudListQuery,
   searched: string[],
   fallback: { column: string; direction: 'asc' | 'desc' }
 ): Promise<{ rows: Row[]; hasMore: boolean }> => {
@@ -48,7 +48,7 @@ const record = async (db: Db, id: string) => {
   return { ...row, status: statusAt(row, new Date().toISOString()), tags: (await tagsOf(db, [id])).get(id) ?? [] }
 }
 
-/** The CMS holds the two flags as the columns do, 0 or 1. */
+/** The CRUD functions hold the two flags as the columns do, 0 or 1. */
 const written = (values: Record<string, unknown>): WrittenFields & { tags?: string[] } => {
   const { commentsEnabled, commentsModerated, ...fields } = values
   if (typeof fields.language === 'string' && !Language.safeParse(fields.language).success) {
@@ -61,7 +61,7 @@ const written = (values: Record<string, unknown>): WrittenFields & { tags?: stri
   }
 }
 
-const blogPost: CmsCollectionHandlers<Services> = {
+const blogPost: CrudCollectionHandlers<Services> = {
   list: async ({ kysely }, request) => {
     const now = new Date().toISOString()
     let query = kysely.selectFrom('blogPost').selectAll()
@@ -104,7 +104,7 @@ const comment = async (db: Db, id: string) => {
   return row
 }
 
-const blogComment: CmsCollectionHandlers<Services> = {
+const blogComment: CrudCollectionHandlers<Services> = {
   list: async ({ kysely }, request) => {
     let query = kysely.selectFrom('blogComment').selectAll()
     for (const { column, operator, value } of request.conditions) {
@@ -126,4 +126,4 @@ const blogComment: CmsCollectionHandlers<Services> = {
   },
 }
 
-export const cmsHandlers: CmsHandlers<Services> = { blogPost, blogComment }
+export const crudHandlers: CrudHandlers<Services> = { blogPost, blogComment }

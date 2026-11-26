@@ -34,9 +34,9 @@
     "./types": {
       "types": "./dist/types/application-types.d.ts"
     },
-    "./cms": {
-      "types": "./dist/src/cms.d.ts",
-      "import": "./dist/src/cms.js"
+    "./crud": {
+      "types": "./dist/src/crud.d.ts",
+      "import": "./dist/src/crud.js"
     },
     "./.pikku/*": "./dist/.pikku/addon/*",
     "./.pikku/pikku-metadata.gen.json": "./dist/.pikku/addon/pikku-metadata.gen.json",

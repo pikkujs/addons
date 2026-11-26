@@ -1,6 +1,6 @@
 /**
  * The changes an editor makes to a post, each with the blog's rules in it. The
- * authoring functions and the CMS handlers are two callers of these.
+ * authoring functions and the CRUD handlers are two callers of these.
  */
 import { refuse } from './errors.js'
 import { normalizeTags, requireInstant } from './input.js'

@@ -1,13 +1,13 @@
-import { defineCmsCollections } from '@pikku/core/cms'
+import { defineCrud } from '@pikku/core/crud'
 import type { tables } from './tables.js'
 
 /**
- * What a Pikku CMS may show and change of the blog. An app switches a
- * collection on in its own `db/cms.ts` with `{ from: 'blog' }`, and can only
+ * What the CRUD backend may show and change of the blog. An app switches a
+ * collection on in its own `db/crud.ts` with `{ from: 'blog' }`, and can only
  * switch parts of it off or add checks. Every read and write goes through the
- * handlers in `src/cms.ts`: publication changes through actions only.
+ * handlers in `src/crud.ts`: publication changes through actions only.
  */
-export const cms = defineCmsCollections<typeof tables>()({
+export const crud = defineCrud<typeof tables>()({
   blogPost: {
     label: 'Posts',
     title: 'title',
