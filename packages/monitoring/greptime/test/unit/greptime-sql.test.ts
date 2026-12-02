@@ -560,6 +560,22 @@ describe('function, wire type and run views', () => {
     )
   })
 
+  test('root spans list the newest first and narrow by every filter', () => {
+    const text = q.rootSpansQuery(
+      scope,
+      { since: 7, until: 9, functionId: hostile, wireType: 'http', status: 'error', minDurationMs: 2.5, limit: 3 },
+      schema
+    )!
+    assert.ok(text.includes(`= 'a\\b''c'`))
+    assert.ok(text.includes(`span_status_code = 'STATUS_CODE_ERROR'`))
+    assert.ok(text.includes('duration_nano >= 2500000'))
+    assert.match(text, /ORDER BY timestamp DESC, span_id DESC LIMIT 3$/)
+    assert.match(q.rootSpansQuery(scope, { since: 1 }, schema)!, /LIMIT 100$/)
+    assert.throws(() => q.rootSpansQuery(scope, { since: 1, limit: 0 }, schema), RangeError)
+    const bare: Schema = { ...schema, traces: new Set() }
+    assert.equal(q.rootSpansQuery(scope, { since: 1 }, bare), null)
+  })
+
   test('root durations take the longest root span of each trace', () => {
     const text = q.rootDurationsQuery(scope, ['t1', hostile], schema)!
     assert.ok(text.includes('max(duration_nano) / 1000000.0 AS duration_ms'))

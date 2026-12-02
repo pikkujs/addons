@@ -205,6 +205,42 @@ const scalarAttributes = (
   return Object.keys(out).length ? out : undefined
 }
 
+const toSpan = (row: Row): SpanRecord => {
+  const attributes: TelemetryAttributes = {}
+  for (const [column, value] of Object.entries(row)) {
+    if (!column.startsWith('span_attributes.') || value == null)
+      continue
+    attributes[column.slice('span_attributes.'.length)] =
+      value as string
+  }
+  const status = String(row.span_status_code)
+  const kind = String(row.span_kind)
+    .replace(/^SPAN_KIND_/, '')
+    .toLowerCase()
+  const start = num(row.start_ms)
+  const duration = num(row.duration_nano) / 1e6
+  const span: SpanRecord = {
+    traceId: String(row.trace_id),
+    spanId: String(row.span_id),
+    name: String(row.span_name),
+    kind,
+    startAt: start,
+    endAt: start + Math.round(duration),
+    durationMs: duration,
+    status: status.endsWith('ERROR')
+      ? 'error'
+      : status.endsWith('OK')
+        ? 'ok'
+        : 'unset',
+    attributes,
+  }
+  const parent = str(row.parent_span_id)
+  if (parent) span.parentSpanId = parent
+  const message = str(row.span_status_message)
+  if (message) span.statusMessage = message
+  return span
+}
+
 export class GreptimeTelemetryStore implements TelemetryStore {
   readonly database: string
   private readonly base: string
@@ -994,42 +1030,28 @@ export class GreptimeTelemetryStore implements TelemetryStore {
     return this.read(
       (schema) => sql.traceQuery(scope, traceId, schema),
       [],
-      (rows) =>
-        rows.map((row) => {
-          const attributes: TelemetryAttributes = {}
-          for (const [column, value] of Object.entries(row)) {
-            if (!column.startsWith('span_attributes.') || value == null)
-              continue
-            attributes[column.slice('span_attributes.'.length)] =
-              value as string
-          }
-          const status = String(row.span_status_code)
-          const kind = String(row.span_kind)
-            .replace(/^SPAN_KIND_/, '')
-            .toLowerCase()
-          const start = num(row.start_ms)
-          const duration = num(row.duration_nano) / 1e6
-          const span: SpanRecord = {
-            traceId: String(row.trace_id),
-            spanId: String(row.span_id),
-            name: String(row.span_name),
-            kind,
-            startAt: start,
-            endAt: start + Math.round(duration),
-            durationMs: duration,
-            status: status.endsWith('ERROR')
-              ? 'error'
-              : status.endsWith('OK')
-                ? 'ok'
-                : 'unset',
-            attributes,
-          }
-          const parent = str(row.parent_span_id)
-          if (parent) span.parentSpanId = parent
-          const message = str(row.span_status_message)
-          if (message) span.statusMessage = message
-          return span
-        })
+      (rows) => rows.map(toSpan)
+    )
+  }
+
+  async rootSpans(
+    scope: TelemetryScope,
+    q: {
+      since: number
+      until?: number
+      limit?: number
+      functionId?: string
+      wireType?: string
+      status?: 'ok' | 'error'
+      minDurationMs?: number
+      tenant?: TenantFilter
+    }
+  ): Promise<SpanRecord[]> {
+    sql.requireScope(scope)
+    return this.read(
+      (schema) => sql.rootSpansQuery(scope, q, schema),
+      [],
+      (rows) => rows.map(toSpan)
     )
   }
 
