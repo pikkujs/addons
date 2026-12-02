@@ -570,6 +570,12 @@ describe('function, wire type and run views', () => {
     assert.ok(text.includes(`span_status_code = 'STATUS_CODE_ERROR'`))
     assert.ok(text.includes('duration_nano >= 2500000'))
     assert.match(text, /ORDER BY timestamp DESC, span_id DESC LIMIT 3$/)
+    assert.ok(
+      q.rootSpansQuery(scope, { since: 1, status: 'ok' }, schema)!.includes(
+        `(span_status_code IS NULL OR span_status_code <> 'STATUS_CODE_ERROR')`
+      )
+    )
+    assert.ok(q.rootSpansQuery(scope, { since: 1, minDurationMs: 1.1 }, schema)!.includes('duration_nano >= 1100000'))
     assert.match(q.rootSpansQuery(scope, { since: 1 }, schema)!, /LIMIT 100$/)
     assert.throws(() => q.rootSpansQuery(scope, { since: 1, limit: 0 }, schema), RangeError)
     const bare: Schema = { ...schema, traces: new Set() }

@@ -448,11 +448,11 @@ export const rootSpansQuery = (
       ? ''
       : q.status === 'error'
         ? ` AND ${IS_ERROR}`
-        : ` AND span_status_code = 'STATUS_CODE_OK'`
+        : ` AND (span_status_code IS NULL OR span_status_code <> 'STATUS_CODE_ERROR')`
   const slow =
     q.minDurationMs === undefined
       ? ''
-      : ` AND duration_nano >= ${int(Math.ceil(q.minDurationMs * 1e6))}`
+      : ` AND duration_nano >= ${int(Math.round(q.minDurationMs * 1e6))}`
   return `SELECT ${spanColumns(schema).join(', ')} FROM ${TRACES_TABLE} WHERE ${scoped} AND ${ROOT} AND timestamp >= ${tsMs(q.since)}${upper}${onlyFunction(schema, q.functionId)}${wire}${status}${slow}${spanTenant(schema, q.tenant)} ORDER BY timestamp DESC, span_id DESC LIMIT ${limit}`
 }
 
