@@ -520,8 +520,9 @@ export const metricTables = (
 /**
  * One metric table's points. The stage is `deployment_environment_name`, which
  * every metric table carries. The project is the `pikku_project` tag where the
- * table has one (what this store writes); the exporter's own tables have no such
- * column, so for those only the stage can scope them: an owner question.
+ * table has one (what this store writes), else `service_name`: a Pikku app's
+ * exporter names its service after its project (`PIKKU_PROJECT`). A table with
+ * neither is never read, so one project never sees another's points.
  */
 export const metricsQuery = (
   table: string,
@@ -537,12 +538,16 @@ export const metricsQuery = (
     `deployment_environment_name = ${lit(scope.stage)}`,
     `greptime_timestamp >= ${tsMs(q.since)}`,
   ]
-  if (has('pikku_project')) {
-    where.push(`pikku_project = ${lit(scope.project)}`)
-    const deletedAt = schema.tombstones?.get(scope.project)
-    if (deletedAt !== undefined) {
-      where.push(`greptime_timestamp > ${tsMs(deletedAt)}`)
-    }
+  const projectColumn = has('pikku_project')
+    ? 'pikku_project'
+    : has('service_name')
+      ? 'service_name'
+      : null
+  if (!projectColumn) return null
+  where.push(`${projectColumn} = ${lit(scope.project)}`)
+  const deletedAt = schema.tombstones?.get(scope.project)
+  if (deletedAt !== undefined) {
+    where.push(`greptime_timestamp > ${tsMs(deletedAt)}`)
   }
   if (q.until !== undefined) where.push(`greptime_timestamp < ${tsMs(q.until)}`)
   if (q.name !== undefined && has('pikku_metric_name')) {
