@@ -32,6 +32,7 @@ const schema: Schema = {
         'greptime_timestamp',
         'greptime_value',
         'deployment_environment_name',
+        'service_name',
       ]),
     ],
     ['pikku_queue_depth', new Set(['greptime_timestamp', 'greptime_value'])],
@@ -152,6 +153,7 @@ describe('logs', () => {
             'greptime_value',
             'greptime_timestamp',
             'deployment_environment_name',
+            'service_name',
           ]),
         ],
       ]),
@@ -328,7 +330,7 @@ describe('metrics', () => {
       `SELECT CAST(greptime_timestamp AS BIGINT) AS at_ms, greptime_value AS value, pikku_metric_name AS metric_name, "http_x" FROM "pikku_process_cpu" WHERE deployment_environment_name = 'production' AND greptime_timestamp >= to_timestamp_millis(1) AND pikku_project = 'it''s' AND greptime_timestamp > to_timestamp_millis(5000) AND greptime_timestamp < to_timestamp_millis(9) AND (pikku_metric_name IS NULL OR strpos(pikku_metric_name, 'pikku.process.') = 1) ORDER BY greptime_timestamp DESC LIMIT 3`
     )
   })
-  test('a table the exporter wrote is scoped by stage alone', () => {
+  test('a table the exporter wrote is scoped by its service name', () => {
     const sqlText = q.metricsQuery(
       'pikku_process_memory_rss_bytes',
       scope,
@@ -337,6 +339,23 @@ describe('metrics', () => {
     )!
     assert.doesNotMatch(sqlText, /pikku_project/)
     assert.match(sqlText, /deployment_environment_name = 'production'/)
+    assert.match(sqlText, /service_name = 'it''s'/)
+  })
+  test('a table with no project column is never read', () => {
+    const stageOnly = {
+      ...schema,
+      metrics: new Map([
+        [
+          'm',
+          new Set([
+            'greptime_timestamp',
+            'greptime_value',
+            'deployment_environment_name',
+          ]),
+        ],
+      ]),
+    }
+    assert.equal(q.metricsQuery('m', scope, { since: 1 }, stageOnly), null)
   })
   test('a table with no stage column is never read', () => {
     assert.equal(
