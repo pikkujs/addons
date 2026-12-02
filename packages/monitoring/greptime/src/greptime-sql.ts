@@ -397,6 +397,20 @@ export const spanAttributeColumns = (schema: Schema): Array<[string, string]> =>
     .sort()
     .map((column) => [column, column.slice('span_attributes.'.length)])
 
+const spanColumns = (schema: Schema): string[] => [
+  nsText('timestamp') + ' AS start_ns',
+  msOf('timestamp') + ' AS start_ms',
+  'duration_nano',
+  'parent_span_id',
+  'trace_id',
+  'span_id',
+  'span_kind',
+  'span_name',
+  'span_status_code',
+  'span_status_message',
+  ...spanAttributeColumns(schema).map(([column]) => ident(column)),
+]
+
 export const traceQuery = (
   scope: TelemetryScope,
   traceId: string,
@@ -404,23 +418,42 @@ export const traceQuery = (
 ): string | null => {
   const scoped = spanScope(scope, schema)
   if (!scoped) return null
-  const attributes = spanAttributeColumns(schema).map(([column]) =>
-    ident(column)
-  )
-  const columns = [
-    nsText('timestamp') + ' AS start_ns',
-    msOf('timestamp') + ' AS start_ms',
-    'duration_nano',
-    'parent_span_id',
-    'trace_id',
-    'span_id',
-    'span_kind',
-    'span_name',
-    'span_status_code',
-    'span_status_message',
-    ...attributes,
-  ]
-  return `SELECT ${columns.join(', ')} FROM ${TRACES_TABLE} WHERE ${scoped} AND trace_id = ${lit(traceId)} ORDER BY timestamp, span_id LIMIT ${MAX_LIMIT}`
+  return `SELECT ${spanColumns(schema).join(', ')} FROM ${TRACES_TABLE} WHERE ${scoped} AND trace_id = ${lit(traceId)} ORDER BY timestamp, span_id LIMIT ${MAX_LIMIT}`
+}
+
+export const rootSpansQuery = (
+  scope: TelemetryScope,
+  q: {
+    since: number
+    until?: number
+    limit?: number
+    functionId?: string
+    wireType?: string
+    status?: 'ok' | 'error'
+    minDurationMs?: number
+    tenant?: TenantFilter
+  },
+  schema: Schema
+): string | null => {
+  const limit = limitOf(q.limit, 100)
+  const scoped = spanScope(scope, schema)
+  if (!scoped) return null
+  const upper = q.until === undefined ? '' : ` AND timestamp < ${tsMs(q.until)}`
+  const wire =
+    q.wireType === undefined
+      ? ''
+      : ` AND ${spanAttr(schema, 'pikku.wire.type')} = ${lit(q.wireType)}`
+  const status =
+    q.status === undefined
+      ? ''
+      : q.status === 'error'
+        ? ` AND ${IS_ERROR}`
+        : ` AND span_status_code = 'STATUS_CODE_OK'`
+  const slow =
+    q.minDurationMs === undefined
+      ? ''
+      : ` AND duration_nano >= ${int(Math.ceil(q.minDurationMs * 1e6))}`
+  return `SELECT ${spanColumns(schema).join(', ')} FROM ${TRACES_TABLE} WHERE ${scoped} AND ${ROOT} AND timestamp >= ${tsMs(q.since)}${upper}${onlyFunction(schema, q.functionId)}${wire}${status}${slow}${spanTenant(schema, q.tenant)} ORDER BY timestamp DESC, span_id DESC LIMIT ${limit}`
 }
 
 const QUEUE_WIRE = `${'$WIRE'} = 'queue'`
