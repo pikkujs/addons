@@ -5,11 +5,12 @@ import type { StripeSignature } from '../src/stripe-signature.service.js'
 import type { PaymentOwner } from '../src/payment-owner.service.js'
 
 /**
- * The tables this addon ships, declared in `db/sqlite` and `db/postgres` and
- * published to consumers by `pikku db export`.
+ * The tables this addon ships, declared in `db/tables.ts` and published to
+ * consumers by `pikku db export`; the consumer's `pikku db generate` writes the
+ * SQL for its engine.
  *
- * Both dialect files are byte-identical: every column stays inside the subset
- * SQLite and Postgres share, so there is one schema rather than two that drift.
+ * Every column stays inside the subset SQLite and Postgres share, so the same
+ * column types hold on both.
  * Money is an integer in the currency's minor unit — never a float, and never
  * assumed to be 1/100, since JPY and KRW are zero-decimal and KWD is three.
  *
