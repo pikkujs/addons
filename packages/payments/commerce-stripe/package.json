@@ -46,8 +46,8 @@
     "README.md"
   ],
   "scripts": {
-    "prebuild": "pikku all && pikku db export",
-    "build": "tsc && cp -r .pikku types db dist/",
+    "prebuild": "rm -rf dist && pikku all && pikku db export",
+    "build": "tsc && cp -r .pikku types dist/",
     "pikku": "pikku all && pikku db export",
     "ncu": "npx npm-check-updates",
     "prepublishOnly": "bun run build"
