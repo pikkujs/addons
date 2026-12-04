@@ -10,7 +10,7 @@
  * passes must be taken off the list.
  *
  *   node scripts/lint-secret-docs.mjs            check
- *   node scripts/lint-secret-docs.mjs --update   rewrite the baseline from what fails now
+ *   node scripts/lint-secret-docs.mjs --update   take what now passes off the baseline (never adds)
  */
 import { readdirSync, readFileSync, writeFileSync, statSync } from 'node:fs'
 import { join, relative, dirname } from 'node:path'
@@ -61,7 +61,8 @@ const topLevelKeys = (text, open) => {
       const word = text.slice(i).match(/^\w+/)[0]
       if (/^\s*:/.test(text.slice(i + word.length, i + word.length + 8))) {
         keys.add(word)
-        values.set(word, text.slice(i + word.length).match(/^\s*:\s*([\w.]+)/)?.[1])
+        // The whole initializer, so `true && false` is not read as `true`.
+        values.set(word, text.slice(i + word.length).match(/^\s*:\s*([\w.]+)\s*(?=[,}\n]|\/[/*])/)?.[1])
       }
       i += word.length - 1
     }
@@ -69,10 +70,37 @@ const topLevelKeys = (text, open) => {
   return { keys, values }
 }
 
+/** The text with comments and string contents blanked, same length, so only real calls match. */
+const code = (text) => {
+  let out = ''
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i]
+    let end = -1
+    if (c === '/' && text[i + 1] === '/') {
+      end = text.indexOf('\n', i)
+      if (end < 0) end = text.length
+    } else if (c === '/' && text[i + 1] === '*') {
+      const close = text.indexOf('*/', i + 2)
+      end = close < 0 ? text.length : close + 2
+    } else if (c === "'" || c === '"' || c === '`') {
+      let j = i + 1
+      for (; j < text.length && text[j] !== c; j++) if (text[j] === '\\') j++
+      end = Math.min(j + 1, text.length)
+    }
+    if (end < 0) {
+      out += c
+      continue
+    }
+    out += text.slice(i, end).replace(/[^\n]/g, ' ')
+    i = end - 1
+  }
+  return out
+}
+
 const problems = []
 for (const file of sourceFiles(join(root, 'packages'))) {
   const text = readFileSync(file, 'utf8')
-  for (const match of text.matchAll(/\b(defineSecret|defineCredential|defineVariable)\(\s*\{/g)) {
+  for (const match of code(text).matchAll(/\b(defineSecret|defineCredential|defineVariable)\(\s*\{/g)) {
     const kind = KINDS[match[1]]
     const { keys, values } = topLevelKeys(text, match.index + match[0].length - 1)
     const name = text.slice(match.index).match(/name:\s*['"]([^'"]+)['"]/)?.[1] ?? '?'
@@ -95,15 +123,20 @@ const baseline = (() => {
   }
 })()
 
-if (process.argv.includes('--update')) {
-  const ids = [...new Set(problems.map((p) => p.id))].sort()
-  writeFileSync(baselinePath, `${JSON.stringify(ids, null, 2)}\n`)
-  console.log(`baseline: ${ids.length} declarations`)
-  process.exit(0)
-}
-
 const allowed = new Set(baseline)
 const failing = problems.filter((p) => !allowed.has(p.id))
+
+if (process.argv.includes('--update')) {
+  // Only shrinks: what now passes comes off, and a new failure is never added.
+  const ids = baseline.filter((id) => problems.some((p) => p.id === id)).sort()
+  writeFileSync(baselinePath, `${JSON.stringify(ids, null, 2)}\n`)
+  console.log(`baseline: ${ids.length} declarations`)
+  for (const p of failing) {
+    console.error(`${p.file}: ${p.kind} '${p.name}' is missing ${p.missing.join(' and ')}`)
+  }
+  process.exit(failing.length ? 1 : 0)
+}
+
 const stale = baseline.filter((id) => !problems.some((p) => p.id === id))
 for (const p of failing) {
   console.error(`${p.file}: ${p.kind} '${p.name}' is missing ${p.missing.join(' and ')}`)
