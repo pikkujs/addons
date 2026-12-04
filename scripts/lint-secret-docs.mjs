@@ -4,9 +4,10 @@
  * go and get, so each one needs a plain-language `description` and a `docsUrl`
  * saying where to get it. Every variable needs a `description`.
  *
- * Add-ons written before this rule are listed in scripts/secret-docs-baseline.json.
- * That list only shrinks: a new or edited declaration must pass, and a baselined
- * file that now passes must be taken off the list.
+ * Declarations written before this rule are listed in scripts/secret-docs-baseline.json,
+ * one `file::name` each. That list only shrinks: a new or edited declaration must
+ * pass (even in a file that has older ones), and a baselined declaration that now
+ * passes must be taken off the list.
  *
  *   node scripts/lint-secret-docs.mjs            check
  *   node scripts/lint-secret-docs.mjs --update   rewrite the baseline from what fails now
@@ -32,6 +33,7 @@ const sourceFiles = (dir, out = []) => {
 /** The top-level keys of the object literal whose `{` is at `open`, and where it ends. */
 const topLevelKeys = (text, open) => {
   const keys = new Set()
+  const values = new Map()
   let depth = 0
   let i = open
   for (; i < text.length; i++) {
@@ -47,7 +49,9 @@ const topLevelKeys = (text, open) => {
     } else if (c === '/' && text[i + 1] === '/') {
       while (i < text.length && text[i] !== '\n') i++
     } else if (c === '/' && text[i + 1] === '*') {
-      i = text.indexOf('*/', i) + 1
+      // An unterminated comment runs to the end of the file, never back to the start.
+      const close = text.indexOf('*/', i + 2)
+      i = close < 0 ? text.length : close + 1
     } else if (c === '{' || c === '[' || c === '(') {
       depth++
     } else if (c === '}' || c === ']' || c === ')') {
@@ -55,11 +59,14 @@ const topLevelKeys = (text, open) => {
       if (depth === 0) break
     } else if (depth === 1 && /[A-Za-z_]/.test(c) && !/[\w$]/.test(text[i - 1] ?? '')) {
       const word = text.slice(i).match(/^\w+/)[0]
-      if (/^\s*:/.test(text.slice(i + word.length, i + word.length + 8))) keys.add(word)
+      if (/^\s*:/.test(text.slice(i + word.length, i + word.length + 8))) {
+        keys.add(word)
+        values.set(word, text.slice(i + word.length).match(/^\s*:\s*([\w.]+)/)?.[1])
+      }
       i += word.length - 1
     }
   }
-  return keys
+  return { keys, values }
 }
 
 const problems = []
@@ -67,14 +74,15 @@ for (const file of sourceFiles(join(root, 'packages'))) {
   const text = readFileSync(file, 'utf8')
   for (const match of text.matchAll(/\b(defineSecret|defineCredential|defineVariable)\(\s*\{/g)) {
     const kind = KINDS[match[1]]
-    const keys = topLevelKeys(text, match.index + match[0].length - 1)
+    const { keys, values } = topLevelKeys(text, match.index + match[0].length - 1)
     const name = text.slice(match.index).match(/name:\s*['"]([^'"]+)['"]/)?.[1] ?? '?'
     const missing = []
     if (!keys.has('description')) missing.push('description')
-    const nobodySupplies = keys.has('generate') || keys.has('hostProvided')
+    // Nobody has to be asked for it when Pikku generates it, or the host fills it in (`hostProvided: false` is not that).
+    const nobodySupplies = keys.has('generate') || values.get('hostProvided') === 'true'
     if (kind !== 'variable' && !nobodySupplies && !keys.has('docsUrl')) missing.push('docsUrl')
     if (missing.length) {
-      problems.push({ file: relative(root, file), name, kind, missing })
+      problems.push({ file: relative(root, file), name, kind, missing, id: `${relative(root, file)}::${name}` })
     }
   }
 }
@@ -88,20 +96,20 @@ const baseline = (() => {
 })()
 
 if (process.argv.includes('--update')) {
-  const files = [...new Set(problems.map((p) => p.file))].sort()
-  writeFileSync(baselinePath, `${JSON.stringify(files, null, 2)}\n`)
-  console.log(`baseline: ${files.length} files`)
+  const ids = [...new Set(problems.map((p) => p.id))].sort()
+  writeFileSync(baselinePath, `${JSON.stringify(ids, null, 2)}\n`)
+  console.log(`baseline: ${ids.length} declarations`)
   process.exit(0)
 }
 
 const allowed = new Set(baseline)
-const failing = problems.filter((p) => !allowed.has(p.file))
-const stale = baseline.filter((file) => !problems.some((p) => p.file === file))
+const failing = problems.filter((p) => !allowed.has(p.id))
+const stale = baseline.filter((id) => !problems.some((p) => p.id === id))
 for (const p of failing) {
   console.error(`${p.file}: ${p.kind} '${p.name}' is missing ${p.missing.join(' and ')}`)
 }
 for (const file of stale) {
-  console.error(`${file}: now complete, remove it from scripts/secret-docs-baseline.json (run with --update)`)
+  console.error(`${file}: now complete or gone, remove it from scripts/secret-docs-baseline.json (run with --update)`)
 }
 if (failing.length || stale.length) {
   console.error(
@@ -109,4 +117,4 @@ if (failing.length || stale.length) {
   )
   process.exit(1)
 }
-console.log(`✓ every secret, credential and variable is described (${baseline.length} older files still listed in the baseline)`)
+console.log(`✓ every secret, credential and variable is described (${baseline.length} older declarations still listed in the baseline)`)
