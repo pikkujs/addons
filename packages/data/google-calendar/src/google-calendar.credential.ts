@@ -9,7 +9,9 @@ export const googleCalendarTokenSchema = z.object({
 defineCredential({
   name: 'googleCalendar',
   displayName: 'Google Calendar',
-  description: 'Google Calendar integration for Pikku',
+  description:
+    'Connects a Google account so this app can use Google Calendar. Needs an OAuth client ID and secret from a Google Cloud project.',
+  docsUrl: 'https://console.cloud.google.com/apis/credentials',
   type: 'wire',
   schema: googleCalendarTokenSchema,
   oauth2: {

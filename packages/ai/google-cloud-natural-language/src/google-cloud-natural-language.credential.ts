@@ -9,7 +9,9 @@ export const googleCloudNaturalLanguageTokenSchema = z.object({
 defineCredential({
   name: 'googleCloudNaturalLanguage',
   displayName: 'Google Cloud Natural Language',
-  description: 'Consume the Google Cloud Natural Language API',
+  description:
+    'Connects a Google account so this app can use Google Cloud Natural Language. Needs an OAuth client ID and secret from a Google Cloud project.',
+  docsUrl: 'https://console.cloud.google.com/apis/credentials',
   type: 'wire',
   schema: googleCloudNaturalLanguageTokenSchema,
   oauth2: {

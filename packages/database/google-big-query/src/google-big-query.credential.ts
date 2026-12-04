@@ -9,7 +9,9 @@ export const googleBigQueryTokenSchema = z.object({
 defineCredential({
   name: 'googleBigQuery',
   displayName: 'Google BigQuery',
-  description: 'Google BigQuery integration for Pikku',
+  description:
+    'Connects a Google account so this app can use Google BigQuery. Needs an OAuth client ID and secret from a Google Cloud project.',
+  docsUrl: 'https://console.cloud.google.com/apis/credentials',
   type: 'wire',
   schema: googleBigQueryTokenSchema,
   oauth2: {

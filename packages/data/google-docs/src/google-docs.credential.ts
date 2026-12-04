@@ -9,7 +9,9 @@ export const googleDocsTokenSchema = z.object({
 defineCredential({
   name: 'googleDocs',
   displayName: 'Google Docs',
-  description: 'Google Docs integration for Pikku',
+  description:
+    'Connects a Google account so this app can use Google Docs. Needs an OAuth client ID and secret from a Google Cloud project.',
+  docsUrl: 'https://console.cloud.google.com/apis/credentials',
   type: 'wire',
   schema: googleDocsTokenSchema,
   oauth2: {

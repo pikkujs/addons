@@ -4,7 +4,9 @@ import { defineCredential } from '@pikku/core/credential'
 defineCredential({
   name: 'googleCloudStorageOAuth',
   displayName: 'Google Cloud Storage',
-  description: 'Google OAuth2 credentials for Cloud Storage API access',
+  description:
+    'Connects a Google account so this app can use Google Cloud Storage. Needs an OAuth client ID and secret from a Google Cloud project.',
+  docsUrl: 'https://console.cloud.google.com/apis/credentials',
   type: 'singleton',
   schema: z.object({
     accessToken: z.string(),

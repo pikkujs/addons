@@ -9,7 +9,9 @@ export const googleDriveTokenSchema = z.object({
 defineCredential({
   name: 'googleDrive',
   displayName: 'Google Drive',
-  description: 'Google Drive integration for Pikku',
+  description:
+    'Connects a Google account so this app can use Google Drive. Needs an OAuth client ID and secret from a Google Cloud project.',
+  docsUrl: 'https://console.cloud.google.com/apis/credentials',
   type: 'wire',
   schema: googleDriveTokenSchema,
   oauth2: {

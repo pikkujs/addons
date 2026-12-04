@@ -2,12 +2,13 @@ import { z } from 'zod'
 import { defineSecret } from '@pikku/core/secret'
 import { defineVariable } from '@pikku/core/variable'
 
-export const stripeSecretKeySchema = z.string().describe('Stripe secret key (starts with sk_)')
+export const stripeSecretKeySchema = z.string().describe('Stripe restricted key (rk_) or secret key (sk_)')
 
 defineSecret({
   name: 'secret_key',
   displayName: 'Stripe Secret Key',
-  description: 'Stripe API secret key used for every call this addon makes',
+  description: 'Stripe API key, used for every call this add-on makes to Stripe: a restricted key (starts with rk_) limited to what it uses, or a secret key (starts with sk_).',
+  docsUrl: 'https://dashboard.stripe.com/apikeys',
   secretId: 'STRIPE_SECRET_KEY',
   schema: stripeSecretKeySchema,
 })
@@ -21,6 +22,7 @@ defineSecret({
   displayName: 'Stripe Webhook Signing Secret',
   description:
     'Signing secret for the registered webhook endpoint. Absent, the receiver refuses every caller and payment state is only updated on redirect.',
+  docsUrl: 'https://dashboard.stripe.com/webhooks',
   secretId: 'STRIPE_WEBHOOK_SECRET',
   schema: stripeWebhookSecretSchema,
   optional: true,
