@@ -9,7 +9,9 @@ export const gSuiteAdminTokenSchema = z.object({
 defineCredential({
   name: 'gSuiteAdmin',
   displayName: 'Google Workspace Admin',
-  description: 'Manage Google Workspace users and groups via the Admin SDK Directory API',
+  description:
+    'Connects a Google account so this app can use Google Workspace Admin. Needs an OAuth client ID and secret from a Google Cloud project.',
+  docsUrl: 'https://console.cloud.google.com/apis/credentials',
   type: 'wire',
   schema: gSuiteAdminTokenSchema,
   oauth2: {

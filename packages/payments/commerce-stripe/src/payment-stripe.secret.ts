@@ -7,7 +7,8 @@ export const stripeSecretKeySchema = z.string().describe('Stripe secret key (sta
 defineSecret({
   name: 'secret_key',
   displayName: 'Stripe Secret Key',
-  description: 'Stripe API secret key used for every call this addon makes',
+  description: 'Stripe API secret key (starts with sk_), used for every call this add-on makes to Stripe.',
+  docsUrl: 'https://dashboard.stripe.com/apikeys',
   secretId: 'STRIPE_SECRET_KEY',
   schema: stripeSecretKeySchema,
 })
@@ -21,6 +22,7 @@ defineSecret({
   displayName: 'Stripe Webhook Signing Secret',
   description:
     'Signing secret for the registered webhook endpoint. Absent, the receiver refuses every caller and payment state is only updated on redirect.',
+  docsUrl: 'https://dashboard.stripe.com/webhooks',
   secretId: 'STRIPE_WEBHOOK_SECRET',
   schema: stripeWebhookSecretSchema,
   optional: true,

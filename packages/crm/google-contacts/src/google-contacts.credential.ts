@@ -9,7 +9,9 @@ export const googleContactsTokenSchema = z.object({
 defineCredential({
   name: 'googleContacts',
   displayName: 'Google Contacts',
-  description: 'Consume the Google Contacts (People) API',
+  description:
+    'Connects a Google account so this app can use Google Contacts. Needs an OAuth client ID and secret from a Google Cloud project.',
+  docsUrl: 'https://console.cloud.google.com/apis/credentials',
   type: 'wire',
   schema: googleContactsTokenSchema,
   oauth2: {

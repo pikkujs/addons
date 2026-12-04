@@ -9,7 +9,8 @@ export const githubTokenSchema = z.object({
 defineCredential({
   name: 'github',
   displayName: 'GitHub',
-  description: 'GitHub integration for Pikku',
+  description: 'Connects a GitHub account so this app can work with its repositories, issues and pull requests.',
+  docsUrl: 'https://github.com/settings/developers',
   type: 'wire',
   schema: githubTokenSchema,
   oauth2: {

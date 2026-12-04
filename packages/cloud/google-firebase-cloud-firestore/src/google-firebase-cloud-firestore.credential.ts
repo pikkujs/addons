@@ -9,7 +9,9 @@ export const googleFirebaseCloudFirestoreTokenSchema = z.object({
 defineCredential({
   name: 'googleFirebaseCloudFirestore',
   displayName: 'Google Cloud Firestore',
-  description: 'Interact with Google Firebase Cloud Firestore',
+  description:
+    'Connects a Google account so this app can use Google Cloud Firestore. Needs an OAuth client ID and secret from a Google Cloud project.',
+  docsUrl: 'https://console.cloud.google.com/apis/credentials',
   type: 'wire',
   schema: googleFirebaseCloudFirestoreTokenSchema,
   oauth2: {

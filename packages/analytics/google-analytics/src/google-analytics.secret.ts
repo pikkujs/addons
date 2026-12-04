@@ -19,7 +19,8 @@ export type GoogleAnalyticsOAuthTokens = z.infer<typeof googleAnalyticsOAuthSche
 defineSecret({
   name: 'googleAnalytics',
   displayName: 'Google Analytics 4 Measurement Protocol',
-  description: 'API key and Measurement ID for sending events via Measurement Protocol',
+  description: 'Your GA4 Measurement ID (like G-XXXXXXXXXX) and its Measurement Protocol API secret. Let this app send events to Google Analytics.',
+  docsUrl: 'https://analytics.google.com/analytics/web/#/admin',
   secretId: 'GOOGLE_ANALYTICS_CREDENTIALS',
   schema: googleAnalyticsSecretsSchema,
 })
@@ -27,7 +28,9 @@ defineSecret({
 defineCredential({
   name: 'googleAnalyticsOAuth',
   displayName: 'Google Analytics 4 Reporting',
-  description: 'Google OAuth2 credentials for GA4 Data API (reporting)',
+  description:
+    'Connects a Google account so this app can use Google Analytics 4 Reporting. Needs an OAuth client ID and secret from a Google Cloud project.',
+  docsUrl: 'https://console.cloud.google.com/apis/credentials',
   type: 'singleton',
   schema: googleAnalyticsOAuthSchema,
   oauth2: {

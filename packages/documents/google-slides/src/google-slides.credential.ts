@@ -9,7 +9,9 @@ export const googleSlidesTokenSchema = z.object({
 defineCredential({
   name: 'googleSlides',
   displayName: 'Google Slides',
-  description: 'Consume the Google Slides API',
+  description:
+    'Connects a Google account so this app can use Google Slides. Needs an OAuth client ID and secret from a Google Cloud project.',
+  docsUrl: 'https://console.cloud.google.com/apis/credentials',
   type: 'wire',
   schema: googleSlidesTokenSchema,
   oauth2: {

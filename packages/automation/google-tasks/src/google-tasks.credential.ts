@@ -9,7 +9,9 @@ export const googleTasksTokenSchema = z.object({
 defineCredential({
   name: 'googleTasks',
   displayName: 'Google Tasks',
-  description: 'Consume the Google Tasks API',
+  description:
+    'Connects a Google account so this app can use Google Tasks. Needs an OAuth client ID and secret from a Google Cloud project.',
+  docsUrl: 'https://console.cloud.google.com/apis/credentials',
   type: 'wire',
   schema: googleTasksTokenSchema,
   oauth2: {

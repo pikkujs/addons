@@ -9,7 +9,8 @@ export const slackTokenSchema = z.object({
 defineCredential({
   name: 'slack',
   displayName: 'Slack',
-  description: 'Slack integration for Pikku',
+  description: 'Connects a Slack workspace so this app can read and post messages as your Slack app.',
+  docsUrl: 'https://api.slack.com/apps',
   type: 'wire',
   schema: slackTokenSchema,
   oauth2: {
