@@ -9,7 +9,9 @@ export const googleSheetsTokenSchema = z.object({
 defineCredential({
   name: 'googleSheets',
   displayName: 'Google Sheets',
-  description: 'Google Sheets integration for Pikku',
+  description:
+    'Connects a Google account so this app can use Google Sheets. Needs an OAuth client ID and secret from a Google Cloud project.',
+  docsUrl: 'https://console.cloud.google.com/apis/credentials',
   type: 'wire',
   schema: googleSheetsTokenSchema,
   oauth2: {

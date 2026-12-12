@@ -11,7 +11,8 @@ export type ResendSecrets = z.infer<typeof resendSecretsSchema>
 defineSecret({
   name: 'resend',
   displayName: 'Resend API',
-  description: 'Email API for developers',
+  description: 'Resend API key (starts with re_). Lets this app send email through your Resend account.',
+  docsUrl: 'https://resend.com/api-keys',
   secretId: 'RESEND_CREDENTIALS',
   schema: resendSecretsSchema,
 })

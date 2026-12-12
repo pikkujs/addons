@@ -4,7 +4,9 @@ import { z } from 'zod'
 defineCredential({
   name: 'gmailOAuth',
   displayName: 'Gmail',
-  description: 'Google OAuth2 secrets for Gmail API access',
+  description:
+    'Connects a Google account so this app can use Gmail. Needs an OAuth client ID and secret from a Google Cloud project.',
+  docsUrl: 'https://console.cloud.google.com/apis/credentials',
   type: 'singleton',
   schema: z.object({
     accessToken: z.string(),
