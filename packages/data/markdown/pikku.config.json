@@ -5,7 +5,6 @@
     "src",
     "types"
   ],
-  "outDir": "./.pikku",
   "addon": {
     "displayName": "Markdown",
     "description": "Convert Markdown to/from HTML",

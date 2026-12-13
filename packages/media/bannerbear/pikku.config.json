@@ -5,7 +5,6 @@
     "src",
     "types"
   ],
-  "outDir": "./.pikku",
   "addon": {
     "displayName": "Bannerbear",
     "description": "Generate images from templates with the Bannerbear API",

@@ -5,7 +5,6 @@
     "src",
     "types"
   ],
-  "outDir": "./.pikku",
   "addon": {
     "displayName": "TypeSafe",
     "description": "Calibrated judgments and classifications instead of generated text",

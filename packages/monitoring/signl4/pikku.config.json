@@ -5,7 +5,6 @@
     "src",
     "types"
   ],
-  "outDir": "./.pikku",
   "addon": {
     "displayName": "SIGNL4",
     "description": "Send and resolve SIGNL4 alerts",

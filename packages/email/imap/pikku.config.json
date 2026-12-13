@@ -5,7 +5,6 @@
     "src",
     "types"
   ],
-  "outDir": "./.pikku",
   "addon": {
     "displayName": "IMAP Email",
     "description": "Read emails via IMAP protocol",

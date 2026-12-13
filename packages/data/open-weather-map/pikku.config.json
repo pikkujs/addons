@@ -5,7 +5,6 @@
     "src",
     "types"
   ],
-  "outDir": "./.pikku",
   "addon": {
     "displayName": "OpenWeatherMap",
     "description": "Gets current and future weather information",

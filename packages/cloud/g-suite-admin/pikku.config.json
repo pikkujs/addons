@@ -5,7 +5,6 @@
     "src",
     "types"
   ],
-  "outDir": "./.pikku",
   "addon": {
     "displayName": "Google Workspace Admin",
     "description": "Manage Google Workspace users and groups via the Admin SDK Directory API",

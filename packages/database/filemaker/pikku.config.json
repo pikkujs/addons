@@ -5,7 +5,6 @@
     "src",
     "types"
   ],
-  "outDir": "./.pikku",
   "addon": {
     "displayName": "FileMaker",
     "description": "Retrieve and manage data via the FileMaker Data API",

@@ -355,7 +355,7 @@ def ensure_config_dir():
     if not config.exists():
         config.write_text(json.dumps({
             "$schema": "https://raw.githubusercontent.com/pikkujs/pikku/refs/heads/main/packages/cli/cli.schema.json",
-            "tsconfig": "./tsconfig.json", "srcDirectories": ["src"], "outDir": ".pikku",
+            "tsconfig": "./tsconfig.json", "srcDirectories": ["src"],
         }, indent=2))
         (OUTPUT_DIR / "tsconfig.json").write_text(json.dumps({
             "compilerOptions": {"target": "ES2022", "module": "Node16", "moduleResolution": "Node16", "strict": True, "outDir": "dist"}
