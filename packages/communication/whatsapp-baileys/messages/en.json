@@ -1,0 +1,6 @@
+{
+  "baileys__title": "WhatsApp (Baileys)",
+  "baileys_gateway__title": "WhatsApp (linked device)",
+  "baileys_link": "Scan this QR code in WhatsApp, under Linked devices, on the phone you want to connect.",
+  "baileys_message": "Send a message to that WhatsApp account to see it arrive."
+}
