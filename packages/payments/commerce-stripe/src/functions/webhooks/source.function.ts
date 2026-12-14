@@ -3,7 +3,7 @@ import { pikkuSessionlessFunc } from '#pikku/addon/function'
 import { pikkuWebhookReceive } from '#pikku/addon/trigger'
 import { parseJson } from '#pikku/addon/utils'
 import { UnauthorizedError } from '@pikku/core/errors'
-import { applyStripeEvent, type StripeEvent } from '../../lib/apply-stripe-event.js'
+import { applyStripeEvent } from '../../lib/apply-stripe-event.js'
 
 /**
  * The `receive` step of a Stripe webhook source. Verifies `Stripe-Signature`
@@ -30,7 +30,9 @@ export const receiveStripeWebhook = pikkuWebhookReceive({
     } catch {
       throw new UnauthorizedError('Invalid Stripe webhook signature')
     }
-    const event = parseJson<StripeEvent>(raw)
+    // Typed inline, not as the lib's named StripeEvent: the Rust schema generator
+    // panics on a named type in an inferred output (PKU456).
+    const event = parseJson<{ id: string; type: string; data?: unknown }>(raw)
     return { events: [{ name: event.type, id: event.id, data: event }] }
   },
 })
