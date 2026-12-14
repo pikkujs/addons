@@ -5,7 +5,6 @@
     "src",
     "types"
   ],
-  "outDir": "./.pikku",
   "addon": {
     "displayName": "ServiceNow",
     "description": "Consume the ServiceNow ITSM API",

@@ -5,7 +5,6 @@
     "src",
     "types"
   ],
-  "outDir": "./.pikku",
   "addon": {
     "displayName": "HTML Extract",
     "description": "Extract data from HTML using CSS selectors",

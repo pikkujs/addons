@@ -5,7 +5,6 @@
     "src",
     "types"
   ],
-  "outDir": "./.pikku",
   "addon": {
     "displayName": "Facebook Graph API",
     "description": "Interact with Facebook using the Graph API",

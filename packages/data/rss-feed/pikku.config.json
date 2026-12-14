@@ -5,7 +5,6 @@
     "src",
     "types"
   ],
-  "outDir": "./.pikku",
   "addon": {
     "displayName": "RSS Feed",
     "description": "Read and parse RSS/Atom feeds",

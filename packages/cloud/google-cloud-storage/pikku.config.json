@@ -5,7 +5,6 @@
     "src",
     "types"
   ],
-  "outDir": "./.pikku",
   "addon": {
     "displayName": "Google Cloud Storage",
     "description": "Google Cloud Storage file management",

@@ -5,7 +5,6 @@
     "src",
     "types"
   ],
-  "outDir": "./.pikku",
   "addon": {
     "displayName": "HTML",
     "description": "HTML operations - convert to text, markdown, and tables",

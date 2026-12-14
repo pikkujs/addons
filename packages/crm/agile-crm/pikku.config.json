@@ -5,7 +5,6 @@
     "src",
     "types"
   ],
-  "outDir": "./.pikku",
   "addon": {
     "displayName": "Agile CRM",
     "description": "Consume the Agile CRM API (contacts, companies, deals)",

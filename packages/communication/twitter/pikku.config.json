@@ -5,7 +5,6 @@
     "src",
     "types"
   ],
-  "outDir": "./.pikku",
   "addon": {
     "displayName": "X (Twitter)",
     "description": "Post, like, search tweets, send DMs, manage lists and users via the X API",

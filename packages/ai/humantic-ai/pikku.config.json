@@ -5,7 +5,6 @@
     "src",
     "types"
   ],
-  "outDir": "./.pikku",
   "addon": {
     "displayName": "Humantic AI",
     "description": "Consume the Humantic AI personality API",

@@ -5,7 +5,6 @@
     "src",
     "types"
   ],
-  "outDir": "./.pikku",
   "addon": {
     "displayName": "Elasticsearch",
     "description": "Consume the Elasticsearch API",

@@ -5,7 +5,6 @@
     "src",
     "types"
   ],
-  "outDir": "./.pikku",
   "addon": {
     "displayName": "Monday.com",
     "description": "Consume the Monday.com GraphQL API",

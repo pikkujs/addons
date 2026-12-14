@@ -5,7 +5,6 @@
     "src",
     "types"
   ],
-  "outDir": "./.pikku",
   "addon": {
     "displayName": "ElevenLabs",
     "description": "ElevenLabs speech-to-text and text-to-speech",
