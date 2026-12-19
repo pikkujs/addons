@@ -1,19 +1,7 @@
-import {
-  ConsoleLogger,
-  LocalVariablesService,
-  LocalSecretService,
-} from '@pikku/core/services'
-import { pikkuServices } from '#pikku/addon/setup'
+import { pikkuServices } from '#pikku/setup'
 
 import '../.pikku/pikku-bootstrap.gen.js'
 
-export const createSingletonServices = pikkuServices(async (_config, existingServices) => {
-  const variables = existingServices?.variables ?? new LocalVariablesService(process.env)
-  const secrets = existingServices?.secrets ?? new LocalSecretService(variables)
-
-  return {
-    logger: existingServices?.logger ?? new ConsoleLogger(),
-    variables,
-    secrets,
-  }
-})
+// logger, variables and secrets come from the platform layer: the test passes
+// them in as existing services.
+export const createSingletonServices = pikkuServices(async () => ({}))
