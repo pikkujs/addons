@@ -5,7 +5,6 @@
     "src",
     "types"
   ],
-  "outDir": "./.pikku",
   "addon": {
     "displayName": "Pinecone",
     "description": "Vector search over a Pinecone index — embed a query and retrieve the nearest matches",

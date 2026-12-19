@@ -5,7 +5,6 @@
     "src",
     "types"
   ],
-  "outDir": "./.pikku",
   "addon": {
     "displayName": "Wise",
     "description": "Consume the Wise (TransferWise) payments API",

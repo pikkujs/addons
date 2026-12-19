@@ -5,7 +5,6 @@
     "src",
     "types"
   ],
-  "outDir": "./.pikku",
   "addon": {
     "displayName": "Mailjet",
     "description": "Send transactional email and SMS via the Mailjet API",

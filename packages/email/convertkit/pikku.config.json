@@ -5,7 +5,6 @@
     "src",
     "types"
   ],
-  "outDir": "./.pikku",
   "addon": {
     "displayName": "ConvertKit",
     "description": "Consume the ConvertKit API",

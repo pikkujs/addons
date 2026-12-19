@@ -5,7 +5,6 @@
     "src",
     "types"
   ],
-  "outDir": "./.pikku",
   "addon": {
     "displayName": "Edit Image",
     "description": "Image manipulation (resize, crop, rotate, blur)",

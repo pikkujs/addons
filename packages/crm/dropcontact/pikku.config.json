@@ -5,7 +5,6 @@
     "src",
     "types"
   ],
-  "outDir": "./.pikku",
   "addon": {
     "displayName": "Dropcontact",
     "description": "Find B2B emails and enrich contacts",

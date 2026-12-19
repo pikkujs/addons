@@ -13,6 +13,7 @@
 # and starting every addon at once exhausts the CI runner. Every addon runs
 # even after a failure; each one's output is grouped in the Actions log, the
 # failures are listed at the end, and the script exits non-zero if any failed.
+# KEEP_LOGS=<dir> keeps each addon's log there (<dir>/<addon_path>.log/.ok/.fail).
 set -uo pipefail
 cd "$(dirname "$0")/.."
 
@@ -65,7 +66,8 @@ if [ -z "$addons" ]; then
 fi
 
 JOBS=${JOBS:-$(nproc 2>/dev/null || sysctl -n hw.ncpu)}
-LOGS=$(mktemp -d)
+LOGS=${KEEP_LOGS:-$(mktemp -d)}
+mkdir -p "$LOGS"
 CMD=$(printf '%q ' "$@")
 total=$(echo "$addons" | wc -l | tr -d ' ')
 echo "Running '$*' in $total addon(s), $JOBS at a time"
@@ -98,7 +100,7 @@ while IFS= read -r dir; do
   cat "$log.log" 2>/dev/null
   echo "::endgroup::"
 done <<<"$addons"
-rm -rf "$LOGS"
+[ -n "${KEEP_LOGS:-}" ] || rm -rf "$LOGS"
 
 if [ ${#failed[@]} -gt 0 ]; then
   echo "::error::${#failed[@]} of $total addon(s) failed:"

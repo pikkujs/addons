@@ -5,7 +5,6 @@
     "src",
     "types"
   ],
-  "outDir": "./.pikku",
   "addon": {
     "displayName": "CoinGecko",
     "description": "Cryptocurrency data from CoinGecko API",

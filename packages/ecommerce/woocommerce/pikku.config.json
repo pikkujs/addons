@@ -5,7 +5,6 @@
     "src",
     "types"
   ],
-  "outDir": "./.pikku",
   "addon": {
     "displayName": "WooCommerce",
     "description": "Consume the WooCommerce REST API (products, orders, customers)",
