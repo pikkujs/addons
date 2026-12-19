@@ -1,5 +1,5 @@
 ---
-'@pikku/addon-commerce-stripe': minor
+'@pikku/addon-commerce-stripe': patch
 ---
 
 Declare the addon's tables with `defineTables` in `db/tables.ts` instead of shipping SQL per dialect in `db/sqlite` and `db/postgres`, which the current Pikku CLI refuses. The consumer's `pikku db generate` now writes the migration for its engine.
@@ -10,4 +10,4 @@ The addon must be wired as `payment`: the CLI requires every addon table to star
 
 On SQLite the enum columns (`status`, `capture_method`, `fulfillment_status`, `dispute_status`) no longer get `CHECK` constraints in a new install, as Pikku generates none on SQLite; they are still checked by validation and kept in existing databases. On Postgres they are named `<table>_<column>_<hash>_enum_check` in a new install.
 
-Builds with @pikku/cli 0.12.221 and @pikku/core 0.12.166; @pikku/kysely to 0.13.48.
+Builds with @pikku/cli 0.12.225 and @pikku/core 0.12.171; @pikku/kysely to 0.13.51.
