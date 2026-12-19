@@ -1,7 +1,7 @@
 # @pikku/addon-commerce-stripe
 
 A ready-made Stripe storefront: catalogue, cart, checkout, orders, fulfilment
-and refunds, with the tables it needs shipped as addon schema.
+and refunds, with the tables it needs declared in `db/tables.ts`.
 
 Commerce only — one-off purchases. Subscriptions, plans, seats and licensing
 belong to whatever owns access in your app; better-auth's Stripe plugin already
@@ -24,7 +24,7 @@ compare; request bodies are form-encoded in-package.
 ## Wiring
 
 ```ts
-wireAddon({ name: 'shop', package: '@pikku/addon-commerce-stripe' })
+wireAddon({ name: 'payment', package: '@pikku/addon-commerce-stripe' })
 
 for (const event of [
   'checkout.session.completed',
@@ -36,12 +36,31 @@ for (const event of [
   'charge.dispute.created',
   'charge.dispute.closed',
 ]) {
-  wireTrigger({ name: `shop:${event}`, func: ref('shop:applyStripeWebhookEvent') })
+  wireTrigger({ name: `payment:${event}`, func: ref('payment:applyStripeWebhookEvent') })
 }
 ```
 
+Wire it as `payment`. Every table an addon ships starts with the name it is
+wired under, and this addon's tables are `payment_*`, so the CLI refuses any
+other name.
+
+## Tables
+
+The tables are declared with `defineTables` in `db/tables.ts` and published
+with the package. Your `pikku db generate` writes the migration for your engine
+(SQLite or Postgres) alongside your own tables, and `pikku db migrate` applies it.
+
+Upgrading from 0.2.x, which shipped SQL per dialect: the declaration keeps that
+SQL's tables, columns, types, defaults and index names, so `pikku db generate`
+writes no table or column changes for an app that already ran it. It adds two
+partial unique indexes on `payment_customer`
+(`payment_customer_owner_default_unique`, `payment_customer_owner_account_unique`),
+which say what the old `payment_customer_owner_unique` expression index said;
+the old index is left in place. An app that wired the addon under another name
+than `payment` has to rename the wiring.
+
 The addon declares its webhook source, so wiring the addon mounts it at
-`/webhooks/shop`, named after the addon's namespace. It stays off until it is
+`/webhooks/payment`, named after the addon's namespace. It stays off until it is
 turned on (`admin:triggerSourceEnable`, or the console).
 
 ## Who a purchase belongs to
