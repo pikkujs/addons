@@ -18,6 +18,6 @@ one GreptimeDB share those metric points. Logs and traces are not affected: thei
 resource attributes are real columns.
 
 Options: make the exporter add `pikku.project` as a data point attribute; require one
-database per project (the contributor's `PIKKU_GREPTIME_DB` already allows it); or
+database per project (`PIKKU_GREPTIME_DB` already allows it); or
 accept stage-only scoping for exporter metrics. Current behaviour: stage-only for those
 tables, project and stage for the store's own. Needs an owner decision.

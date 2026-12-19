@@ -5,7 +5,6 @@
     "src",
     "types"
   ],
-  "outDir": "./.pikku",
   "addon": {
     "displayName": "Google Drive",
     "description": "Google Drive integration for Pikku",

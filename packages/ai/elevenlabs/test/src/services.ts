@@ -1,17 +1,6 @@
-import { pikkuServices } from '#pikku/addon/setup'
-import {
-  ConsoleLogger,
-  LocalVariablesService,
-  LocalSecretService,
-} from '@pikku/core/services'
+import { pikkuServices } from '#pikku/setup'
 
 export const createSingletonServices = pikkuServices(async (_config, existingServices) => {
-  const variables = existingServices?.variables ?? new LocalVariablesService(process.env)
-  const secrets = existingServices?.secrets ?? new LocalSecretService(variables)
-
-  return {
-    logger: existingServices?.logger ?? new ConsoleLogger(),
-    variables,
-    secrets,
-  }
+  const { logger, variables, secrets } = existingServices
+  return { logger, variables, secrets }
 })

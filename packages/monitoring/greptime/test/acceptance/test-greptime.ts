@@ -1,8 +1,8 @@
 /**
  * Verifier for @pikku/addon-greptime: a tiny app opts in with
- * `wireAddon({ package: '@pikku/addon-greptime', contributors: ['greptime'] })`,
- * a real `pikku dev` process provisions the `telemetryStore` service through
- * the contributor, and an HTTP function reads it back, against a real GreptimeDB.
+ * `wireAddon({ package: '@pikku/addon-greptime' })`, builds the `telemetryStore`
+ * service itself in `pikkuServices` and starts it in `pikkuServerLifecycle`, and an
+ * HTTP function reads it back through a real `pikku dev`, against a real GreptimeDB.
  *
  * The server comes from GREPTIME_BIN (a v1.3.0 `greptime` binary) or PATH.
  * Without one the run-side checks are skipped and the build checks still run.
@@ -64,24 +64,12 @@ const until = async (
   throw new Error(`timed out waiting for ${what}`)
 }
 
-console.log('\nBuild: the contributor is generated into the app')
+console.log('\nBuild')
 rmSync(join(HERE, '.pikku'), { recursive: true, force: true })
 execFileSync('node', [PIKKU_BIN, 'all'], {
   cwd: HERE,
   stdio: 'pipe',
   timeout: 300_000,
-})
-await check('the addon contributor is wired for dev', () => {
-  const file = join(
-    HERE,
-    '.pikku',
-    'contributors',
-    'pikku-dev-contributors.gen.ts'
-  )
-  assert(existsSync(file), 'pikku-dev-contributors.gen.ts was not generated')
-  const text = readFileSync(file, 'utf8')
-  assert(/greptimeTelemetry/.test(text), `no greptime contributor in:\n${text}`)
-  assert(/addon-greptime/.test(text), 'not imported from @pikku/addon-greptime')
 })
 
 /** Starts `pikku dev`; resolves with the base url once it is ready. */
@@ -254,7 +242,7 @@ enable = true
         }
       )
       await check(
-        'the contributor provides a TelemetryStore the app can write to and read from',
+        'the TelemetryStore the app builds the app can write to and read from',
         async () => {
           const marker = `verifier-${Date.now()}`
           const response = await fetch(`${app.url}/roundtrip`, {
@@ -278,7 +266,7 @@ enable = true
         }
       )
       await check(
-        'the database the contributor created holds the row',
+        'the database the app startup created holds the row',
         async () => {
           const response = await fetch(
             `http://127.0.0.1:${http}/v1/sql?db=verifier`,

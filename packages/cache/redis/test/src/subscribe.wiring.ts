@@ -1,4 +1,4 @@
-import { wireTrigger, wireTriggerSource } from '#pikku/addon/trigger'
+import { wireTrigger, wireTriggerSource } from '#pikku/trigger'
 import { subscribe } from '@pikku/addon-redis'
 import { onSubscribe } from './on-subscribe.function.js'
 

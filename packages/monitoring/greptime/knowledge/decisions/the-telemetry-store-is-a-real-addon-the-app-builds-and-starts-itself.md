@@ -1,11 +1,11 @@
 ---
 type: decision
-title: The telemetry store is a real addon that provides TelemetryStore through a contributor
-description: an app opts in with wireAddon and contributors greptime; the addon has no functions and shows as installed in Studio; the contributor fails closed
-tags: [addon, contributors, telemetry, greptime, fail-closed]
+title: The telemetry store is a real addon the app builds and starts itself
+description: an app wires the addon, builds the store in pikkuServices and starts it in pikkuServerLifecycle; the addon has no functions and shows as installed in Studio; the store fails closed
+tags: [addon, services, telemetry, greptime, fail-closed]
 ---
 
-# The telemetry store is a real addon that provides TelemetryStore through a contributor
+# The telemetry store is a real addon the app builds and starts itself
 
 Owner decision, 2026-11-11: the GreptimeDB store is an addon in the Pikku repo
 (`@pikku/addon-greptime`), not a bare package, so it is listed as installed in
@@ -13,24 +13,21 @@ Studio even when none of its functions is used. It has no functions: a zero-func
 addon builds under `pikku all` (verified), and `wireAddon` is what registers it in
 `pikkuState(null, 'addons', 'packages')`, which is what Studio lists.
 
-An app opts in with:
+Contributors were removed from core (0.12.171), so the app does the wiring:
 
 ```ts
-wireAddon({
-  name: 'greptime',
-  package: '@pikku/addon-greptime',
-  contributors: ['greptime'],
-})
+wireAddon({ name: 'greptime', package: '@pikku/addon-greptime' })
 ```
 
-The `greptime` contributor (the same object for `dev` and `deploy`) provides
-`telemetryStore`. `run` only builds the store: no network, no SQL.
-`onServerStart` pings `/health` and creates the database, so a wrong address stops the
-start and not the first request. `onServerStop` closes the store.
+`createGreptimeTelemetry(process.env)` in `pikkuServices` builds the store: no
+network, no SQL. `startGreptimeTelemetry(store, logger)` in `pikkuServerLifecycle`
+pings `/health`, creates the database and starts the retention job, so a wrong address
+stops the start and not the first request. The store's own `stop()` stops retention and
+closes it; `stopSingletonServices` calls it.
 
 ## Fail closed
 
-- `PIKKU_GREPTIME_URL` is required. There is no fallback to the in-memory store.
+- `PIKKU_GREPTIME_URL` is required: `createGreptimeTelemetry` throws without it. There is no fallback to the in-memory store.
 - `PIKKU_GREPTIME_USER` and `PIKKU_GREPTIME_PASSWORD` are both set or both absent.
 - A host that is not loopback needs the credentials, and must be https even with them:
   an http remote is refused. Credentials inside the URL are refused too, and no error
@@ -55,14 +52,13 @@ start and not the first request. `onServerStop` closes the store.
 
 ## Package shape
 
-Exports: `.` (the addon bootstrap), `./store` (the store and error classes),
-`./src/*.js` (the contributor module the host imports, built to `dist/src`) and
-`./.pikku/contributors/*` (the contributor metadata). The build copies the generated
-JSON next to the compiled output, because the host refuses an addon whose
+Exports: `.` (the addon bootstrap), `./store` (the store, the service factory and error
+classes) and `./src/*.js`. The build copies the generated JSON next to the compiled
+output, because the host refuses an addon whose
 `dist/.pikku/addon/function/pikku-functions-meta.gen.json` is missing.
 
 ## Verified
 
 `test/acceptance` (with the app in `test/`) starts a real GreptimeDB and a real `pikku dev` on an app
-that opts in as above, reads the addon from the installed list, writes and reads a log
+that wires the addon as above, reads the addon from the installed list, writes and reads a log
 through the provided service, and checks the three refusals to start.

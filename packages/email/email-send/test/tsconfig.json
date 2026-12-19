@@ -8,11 +8,26 @@
     "noEmit": true,
     "skipLibCheck": true,
     "resolveJsonModule": true,
-    "types": ["node"],
+    "types": [
+      "node"
+    ],
     "paths": {
-      "#pikku": ["./.pikku/pikku-types.gen.ts"]
+      "#pikku/*.js": [
+        "./.pikku/*.ts"
+      ],
+      "#pikku/*": [
+        "./.pikku/*/index.ts",
+        "./.pikku/*"
+      ]
     }
   },
-  "include": ["src/*", ".pikku/**/*", "types/**/*"],
-  "exclude": ["node_modules", ".pikku/**/*.d.ts"]
+  "include": [
+    "src/*",
+    ".pikku/**/*",
+    "types/**/*"
+  ],
+  "exclude": [
+    "node_modules",
+    ".pikku/**/*.d.ts"
+  ]
 }

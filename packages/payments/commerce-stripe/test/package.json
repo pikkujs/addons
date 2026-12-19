@@ -11,10 +11,10 @@
   },
   "devDependencies": {
     "@types/better-sqlite3": "^9.6.0",
-    "@types/node": "^24",
-    "@typescript/native": "npm:typescript@^7.0.2",
-    "better-sqlite3": "^13.0.3",
-    "kysely": "^0.29.5",
+    "@types/node": "^26",
+    "@typescript/native": "npm:typescript@^7.1.2",
+    "better-sqlite3": "^13.2.0",
+    "kysely": "^0.29.10",
     "tsx": "^4"
   }
 }

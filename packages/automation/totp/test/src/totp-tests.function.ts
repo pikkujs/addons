@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { pikkuSessionlessFunc } from '#pikku/addon/function'
+import { pikkuSessionlessFunc } from '#pikku/function'
 
 export type TestTotpInput = {}
 export type TestTotpOutput = { passed: number; failed: string[] }

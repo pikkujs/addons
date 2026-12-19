@@ -1,4 +1,3 @@
-import type { Contributor } from '@pikku/core/contributors'
 import {
   GreptimeTelemetryStore,
   checkTimeoutMs,
@@ -15,7 +14,7 @@ const required = (env: Env, name: string, why: string): string => {
   const value = env[name]
   if (!value) {
     throw new Error(
-      `The greptime contributor needs ${name} (${why}). It never falls back to the in-memory telemetry store: set ${name}, or remove 'greptime' from the addon's contributors.`
+      `The greptime telemetry store needs ${name} (${why}). It never falls back to the in-memory telemetry store: set ${name}.`
     )
   }
   return value
@@ -77,20 +76,8 @@ export const greptimeOptionsFromEnv = (env: Env): GreptimeStoreOptions => {
   }
 }
 
-/**
- * Provides `telemetryStore`: a `TelemetryStore` over GreptimeDB. `run` only
- * builds it (no network); `onServerStart` checks the server answers and creates
- * the database, so a bad address fails the start, not the first request.
- */
-const stops = new WeakMap<GreptimeTelemetryStore, () => void>()
-/** What `run` read from the environment for the start hook, which gets no env. */
-const retention = new WeakMap<
-  GreptimeTelemetryStore,
-  { days: number; maxMb?: number }
->()
-
 /** Opt in: Studio schedules retention itself, so an app runs the job only when told how many days to keep. */
-const retentionFromEnv = (env: Env) => {
+export const greptimeRetentionFromEnv = (env: Env) => {
   const days = env.PIKKU_GREPTIME_RETENTION_DAYS
   if (!days) return undefined
   const keep = Number(days)
@@ -106,44 +93,52 @@ const retentionFromEnv = (env: Env) => {
   return { days: keep, maxMb: cap ? Number(cap) : undefined }
 }
 
-/**
- * Provides `telemetryStore`: a `TelemetryStore` over GreptimeDB. `run` only
- * builds it (no network); `onServerStart` checks the server answers and creates
- * the database, so a bad address fails the start, not the first request.
- */
-export const createGreptimeContributor = (
-  create: (options: GreptimeStoreOptions) => GreptimeTelemetryStore = (
-    options
-  ) => new GreptimeTelemetryStore(options)
-): Contributor => ({
-  provides: ['telemetryStore'],
-  run(services, env) {
-    const store = create(greptimeOptionsFromEnv(env))
-    const job = retentionFromEnv(env)
-    if (job) retention.set(store, job)
-    services.telemetryStore = store
-  },
-  async onServerStart(services) {
-    const store: GreptimeTelemetryStore = services.telemetryStore
-    await store.ping()
-    await store.ensureDatabase()
-    const job = retention.get(store)
-    if (job) {
-      stops.set(
-        store,
-        startRetentionJob(store, {
-          ...job,
-          warn: (message) => services.logger?.warn(message),
-        })
-      )
-    }
-  },
-  async onServerStop(services) {
-    const store: GreptimeTelemetryStore = services.telemetryStore
-    stops.get(store)?.()
-    stops.delete(store)
-    await store.close()
-  },
-})
+type RetentionSettings = { days: number; maxMb?: number }
+type Warn = { warn(message: string): void }
 
-export const greptimeTelemetry = createGreptimeContributor()
+/**
+ * A `GreptimeTelemetryStore` that owns its retention job. Build it in
+ * `pikkuServices`, call `start` from `pikkuServerLifecycle`, and let
+ * `stopSingletonServices` call `stop`.
+ */
+export class GreptimeTelemetryService extends GreptimeTelemetryStore {
+  private stopRetention?: () => void
+
+  constructor(
+    options: GreptimeStoreOptions,
+    private readonly retention?: RetentionSettings
+  ) {
+    super(options)
+  }
+
+  /** Checks the server answers and creates the database, so a bad address fails the start, not the first request. */
+  async start(logger?: Warn): Promise<void> {
+    await this.ping()
+    await this.ensureDatabase()
+    if (this.retention && !this.stopRetention) {
+      this.stopRetention = startRetentionJob(this, {
+        ...this.retention,
+        warn: (message) => logger?.warn(message),
+      })
+    }
+  }
+
+  async stop(): Promise<void> {
+    this.stopRetention?.()
+    this.stopRetention = undefined
+    await this.close()
+  }
+}
+
+/** Builds the store from the environment without touching the network. Throws when it is not configured. */
+export const createGreptimeTelemetry = (env: Env): GreptimeTelemetryService =>
+  new GreptimeTelemetryService(
+    greptimeOptionsFromEnv(env),
+    greptimeRetentionFromEnv(env)
+  )
+
+/** Startup work for `pikkuServerLifecycle`'s `beforeStart`. */
+export const startGreptimeTelemetry = (
+  store: GreptimeTelemetryService,
+  logger?: Warn
+): Promise<void> => store.start(logger)

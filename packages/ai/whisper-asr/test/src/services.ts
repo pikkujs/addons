@@ -1,4 +1,4 @@
-import { pikkuServices } from '#pikku/addon/setup'
+import { pikkuServices } from '#pikku/setup'
 import {
   ConsoleLogger,
   LocalVariablesService,

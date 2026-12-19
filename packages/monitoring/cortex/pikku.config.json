@@ -5,7 +5,6 @@
     "src",
     "types"
   ],
-  "outDir": "./.pikku",
   "addon": {
     "displayName": "Cortex",
     "description": "Run Cortex analyzers and responders on observables and entities",

@@ -5,7 +5,6 @@
     "src",
     "types"
   ],
-  "outDir": "./.pikku",
   "addon": {
     "displayName": "Microsoft To Do",
     "description": "Consume the Microsoft To Do API (tasks, lists, linked resources).",

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { pikkuSessionlessFunc } from '#pikku/addon/function'
+import { pikkuSessionlessFunc } from '#pikku/function'
 
 export type TestStripeInput = {}
 export type TestStripeOutput = { passed: number; failed: string[] }
@@ -98,7 +98,7 @@ export const testStripe = pikkuSessionlessFunc<TestStripeInput, TestStripeOutput
     // expMonth, expYear, funding, customer), and stripe-mock simply cannot
     // produce it here. Skipping customerCardAdd/Get/Remove for the same
     // reason meterEventCreate is skipped below.
-    let cardCustomerId: string
+    let cardCustomerId = ''
 
     await run('customerCreate for card tests', async () => {
       const result = await rpc.invoke('stripe:customerCreate', {

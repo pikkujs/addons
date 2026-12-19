@@ -5,7 +5,6 @@
     "src",
     "types"
   ],
-  "outDir": "./.pikku",
   "addon": {
     "displayName": "ERPNext",
     "description": "Consume the ERPNext REST API",

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { pikkuSessionlessFunc } from '#pikku/addon/function'
+import { pikkuSessionlessFunc } from '#pikku/function'
 import { onSubscribeMessages } from './on-subscribe.function.js'
 
 export type TestRedisInput = {}

@@ -5,7 +5,6 @@
     "src",
     "types"
   ],
-  "outDir": "./.pikku",
   "addon": {
     "displayName": "Human Design",
     "description": "Human Design bodygraph and transit calculations using Swiss Ephemeris",

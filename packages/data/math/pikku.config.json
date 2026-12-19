@@ -5,7 +5,6 @@
     "src",
     "types"
   ],
-  "outDir": "./.pikku",
   "addon": {
     "displayName": "Math",
     "description": "Evaluate mathematical expressions, take symbolic derivatives, and simplify — arithmetic, trigonometry, units, and calculus via mathjs",

@@ -6,9 +6,10 @@ import {
   TelemetryUnavailableError,
 } from '../../src/greptime-store.js'
 import {
-  createGreptimeContributor,
+  GreptimeTelemetryService,
+  createGreptimeTelemetry,
   greptimeOptionsFromEnv,
-} from '../../src/greptime-contributor.js'
+} from '../../src/greptime-service.js'
 
 const scope = { project: 'p', stage: 's' }
 const respond = (status: number, body: unknown = {}): typeof fetch =>
@@ -116,7 +117,7 @@ describe('failure handling (transport only; the data path is tested against a re
   })
 })
 
-describe('contributor environment', () => {
+describe('service environment', () => {
   test('the url is required', () => {
     assert.throws(() => greptimeOptionsFromEnv({}), /PIKKU_GREPTIME_URL/)
   })
@@ -180,37 +181,32 @@ describe('contributor environment', () => {
       /both/
     )
   })
-  test('run builds the store without touching the network and provides telemetryStore', () => {
-    const contributor = createGreptimeContributor()
-    assert.deepEqual(contributor.provides, ['telemetryStore'])
-    const services: Record<string, unknown> = {}
-    void contributor.run(
-      services,
-      { PIKKU_GREPTIME_URL: 'http://127.0.0.1:1' },
-      {},
-      {} as never
-    )
-    assert.ok(services.telemetryStore instanceof GreptimeTelemetryStore)
-  })
-  test('run with nothing set throws instead of falling back to a memory store', () => {
-    const services: Record<string, unknown> = {}
-    assert.throws(() => {
-      void createGreptimeContributor().run(services, {}, {}, {} as never)
+  test('create builds the store without touching the network', () => {
+    const service = createGreptimeTelemetry({
+      PIKKU_GREPTIME_URL: 'http://127.0.0.1:1',
     })
-    assert.equal(services.telemetryStore, undefined)
+    assert.ok(service instanceof GreptimeTelemetryService)
+    assert.ok(service instanceof GreptimeTelemetryStore)
+  })
+  test('create with nothing set throws instead of falling back to a memory store', () => {
+    assert.throws(() => createGreptimeTelemetry({}), /PIKKU_GREPTIME_URL/)
+  })
+  test('stop without start is safe, and start against a dead server fails', async () => {
+    const service = createGreptimeTelemetry({
+      PIKKU_GREPTIME_URL: 'http://127.0.0.1:1',
+      PIKKU_GREPTIME_TIMEOUT_MS: '500',
+      PIKKU_GREPTIME_RETENTION_DAYS: '14',
+    })
+    await assert.rejects(service.start(), TelemetryUnavailableError)
+    await service.stop()
   })
   test('a retention setting that is not a number of days is refused', () => {
     for (const days of ['soon', '0', '1.5']) {
       assert.throws(() => {
-        void createGreptimeContributor().run(
-          {},
-          {
-            PIKKU_GREPTIME_URL: 'http://127.0.0.1:1',
-            PIKKU_GREPTIME_RETENTION_DAYS: days,
-          },
-          {},
-          {} as never
-        )
+        createGreptimeTelemetry({
+          PIKKU_GREPTIME_URL: 'http://127.0.0.1:1',
+          PIKKU_GREPTIME_RETENTION_DAYS: days,
+        })
       }, /PIKKU_GREPTIME_RETENTION_DAYS/)
     }
   })

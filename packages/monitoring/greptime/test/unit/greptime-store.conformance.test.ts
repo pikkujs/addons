@@ -10,7 +10,7 @@
  * complete one.) Without GREPTIME_URL the suite is skipped, because a mock
  * would prove nothing.
  */
-import { conformance } from '@pikku/core/telemetry-store/testing'
+import { conformance } from '@pikku/test/telemetry-store'
 import { GreptimeTelemetryStore } from '../../src/greptime-store.js'
 
 const url = process.env.GREPTIME_URL

@@ -8,7 +8,7 @@ import { createSingletonServices } from './services.js'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
-const fixturesDir = new URL('../fixtures', import.meta.url).pathname
+const fixturesDir = new URL('../fixtures/private/ssh', import.meta.url).pathname
 try { mkdirSync(fixturesDir, { recursive: true }) } catch {}
 writeFileSync(join(fixturesDir, 'ssh-upload.txt'), 'Hello from SSH test!')
 
@@ -75,7 +75,7 @@ test('ssh addon', { timeout: 120_000 }, async (t) => {
 
     await t.test('sshUpload uploads a file', async () => {
       const result = await rpc.invoke('ssh:sshUpload', {
-        bucket: '.',
+        bucket: '',
         contentKey: 'ssh-upload.txt',
         remotePath: '/tmp/uploaded.txt',
       })
@@ -92,7 +92,7 @@ test('ssh addon', { timeout: 120_000 }, async (t) => {
 
     await t.test('sshDownload downloads a file', async () => {
       const result = await rpc.invoke('ssh:sshDownload', {
-        bucket: '.',
+        bucket: '',
         remotePath: '/tmp/uploaded.txt',
         outputContentKey: 'ssh-downloaded.txt',
       })

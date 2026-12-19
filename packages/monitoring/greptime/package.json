@@ -6,7 +6,7 @@
     "url": "git+https://github.com/pikkujs/addons.git",
     "directory": "packages/monitoring/greptime"
   },
-  "description": "GreptimeDB telemetry store for Pikku Studio: an addon that provides the TelemetryStore service through a contributor",
+  "description": "GreptimeDB telemetry store for Pikku Studio: an addon with a TelemetryStore service the app builds and starts itself",
   "type": "module",
   "imports": {
     "#pikku/*.js": "./dist/.pikku/*.js",
@@ -19,14 +19,12 @@
       "default": "./dist/src/index.js"
     },
     "./src/*.js": "./dist/src/*.js",
-    "./.pikku/contributors/*": "./.pikku/addon/contributors/*",
     "./.pikku/*": "./dist/.pikku/addon/*",
     "./.pikku/pikku-metadata.gen.json": "./dist/.pikku/addon/pikku-metadata.gen.json",
     "./package.json": "./package.json"
   },
   "files": [
     "dist",
-    ".pikku/addon/contributors",
     "!dist/**/*.tsbuildinfo"
   ],
   "scripts": {
@@ -37,13 +35,14 @@
     "clean": "rm -rf dist tsconfig.tsbuildinfo"
   },
   "peerDependencies": {
-    "@pikku/core": "^0.12.158"
+    "@pikku/core": "^0.12.171"
   },
   "devDependencies": {
-    "@pikku/cli": "^0.12.212",
-    "@pikku/core": "^0.12.158",
+    "@pikku/cli": "^0.12.225",
+    "@pikku/core": "^0.12.171",
     "@standard-schema/spec": "^1.1.0",
-    "@types/node": "^24"
+    "@types/node": "^26",
+    "@pikku/test": "^0.12.4"
   },
   "license": "MIT"
 }

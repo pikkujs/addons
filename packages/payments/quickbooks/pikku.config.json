@@ -5,7 +5,6 @@
     "src",
     "types"
   ],
-  "outDir": "./.pikku",
   "addon": {
     "displayName": "QuickBooks Online",
     "description": "Consume the QuickBooks Online accounting API",

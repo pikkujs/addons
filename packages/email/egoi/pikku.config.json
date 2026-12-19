@@ -5,7 +5,6 @@
     "src",
     "types"
   ],
-  "outDir": "./.pikku",
   "addon": {
     "displayName": "E-goi",
     "description": "Consume the E-goi marketing API (contacts)",

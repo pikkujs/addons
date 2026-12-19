@@ -5,7 +5,6 @@
     "src",
     "types"
   ],
-  "outDir": "./.pikku",
   "addon": {
     "displayName": "Linear",
     "description": "Consume the Linear issue tracking GraphQL API",

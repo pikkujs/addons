@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { pikkuSessionlessFunc } from '#pikku/addon/function'
+import { pikkuSessionlessFunc } from '#pikku/function'
 
 export type TestSupabaseInput = {}
 export type TestSupabaseOutput = { passed: number; failed: string[] }
@@ -39,7 +39,7 @@ export const testSupabase = pikkuSessionlessFunc<TestSupabaseInput, TestSupabase
         ],
         returning: true,
       })
-      assert.ok(result.data.length >= 2, 'Expected 2 inserted rows')
+      assert.ok((result.data?.length ?? 0) >= 2, 'Expected 2 inserted rows')
     })
 
     // -- Select --

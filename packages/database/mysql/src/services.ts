@@ -5,7 +5,7 @@ import { pikkuAddonServices } from '#pikku/addon/setup'
 export type MysqlService = Pool & { stop: () => Promise<void> }
 
 export const createSingletonServices = pikkuAddonServices(async (config, { variables, secrets }) => {
-  const params = await variables.get<{ host: string; port: string; database: string; ssl?: string }>('MYSQL_PARAMS')
+  const params = await variables.get<{ host: string; port: string; database: string; ssl?: string; allowPublicKeyRetrieval?: string }>('MYSQL_PARAMS')
   const host = params?.host ?? 'localhost'
   const port = parseInt(params?.port ?? '3306', 10)
   const database = params?.database
@@ -21,6 +21,7 @@ export const createSingletonServices = pikkuAddonServices(async (config, { varia
     waitForConnections: true,
     connectionLimit: 10,
     queueLimit: 0,
+    allowPublicKeyRetrieval: params?.allowPublicKeyRetrieval === 'true',
   }
 
   if (ssl) {

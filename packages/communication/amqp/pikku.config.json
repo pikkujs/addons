@@ -5,7 +5,6 @@
     "src",
     "types"
   ],
-  "outDir": "./.pikku",
   "addon": {
     "displayName": "AMQP",
     "description": "AMQP sender integration for Pikku",

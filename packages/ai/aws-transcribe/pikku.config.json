@@ -5,7 +5,6 @@
     "src",
     "types"
   ],
-  "outDir": "./.pikku",
   "addon": {
     "displayName": "AWS Transcribe",
     "description": "Sends data to AWS Transcribe",

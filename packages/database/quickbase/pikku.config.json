@@ -5,7 +5,6 @@
     "src",
     "types"
   ],
-  "outDir": "./.pikku",
   "addon": {
     "displayName": "Quick Base",
     "description": "Integrate with the Quick Base RESTful API",

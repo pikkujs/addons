@@ -5,11 +5,15 @@ import assert from 'node:assert/strict'
 import { stopSingletonServices } from '@pikku/core/utils'
 import { rpcService } from '@pikku/core/rpc'
 import { createSingletonServices } from './services.js'
+import { createPlatformServices } from './platform.js'
 
 test('elevenlabs external package', async () => {
   console.log('\n  Testing ElevenLabs TTS + STT...')
 
-  const singletonServices = await createSingletonServices()
+  const singletonServices = await createSingletonServices(
+    {},
+    await createPlatformServices(process.env, {}, { requiredServices: [] })
+  )
   const rpc = rpcService.getContextRPCService(singletonServices as any, {})
 
   try {

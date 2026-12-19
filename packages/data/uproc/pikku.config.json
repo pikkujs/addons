@@ -5,7 +5,6 @@
     "src",
     "types"
   ],
-  "outDir": "./.pikku",
   "addon": {
     "displayName": "uProc",
     "description": "uProc data tools API (email/phone/address/company data enrichment and validation)",

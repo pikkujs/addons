@@ -5,7 +5,6 @@
     "src",
     "types"
   ],
-  "outDir": "./.pikku",
   "addon": {
     "displayName": "Wikipedia",
     "description": "Search Wikipedia and fetch article summaries and plain-text content via the public Wikimedia APIs",

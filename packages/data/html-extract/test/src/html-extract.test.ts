@@ -2,6 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { rpcService } from '@pikku/core/rpc'
 import { createSingletonServices } from './services.js'
+import { createPlatformServices } from './platform.js'
 
 const sampleHtml = `
 <html>
@@ -24,7 +25,10 @@ const sampleHtml = `
 `
 
 test('html-extract addon', async (t) => {
-  const singletonServices = await createSingletonServices({}, {})
+  const singletonServices = await createSingletonServices(
+    {},
+    await createPlatformServices(process.env, {}, { requiredServices: [] })
+  )
   const rpc = rpcService.getContextRPCService(singletonServices, {})
 
   await t.test('extracts text content', async () => {

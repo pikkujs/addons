@@ -5,7 +5,6 @@
     "src",
     "types"
   ],
-  "outDir": "./.pikku",
   "addon": {
     "displayName": "Clearbit",
     "description": "Consume the Clearbit API for company and person enrichment",

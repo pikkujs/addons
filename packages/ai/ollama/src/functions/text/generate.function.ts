@@ -31,7 +31,6 @@ export const OllamaGenerateTextOutput = z.object({
 })
 
 type Input = z.infer<typeof OllamaGenerateTextInput>
-type Output = z.infer<typeof OllamaGenerateTextOutput>
 
 export const ollamaGenerateText = pikkuSessionlessFunc({
   description: 'Generate text using an Ollama model',
@@ -41,10 +40,11 @@ export const ollamaGenerateText = pikkuSessionlessFunc({
   func: async ({ ollama }, data) => {
     const result = await generateText({
       model: ollama(data.model),
-      prompt: data.prompt,
-      messages: data.messages,
+      ...(data.messages
+        ? { messages: data.messages }
+        : { prompt: data.prompt ?? '' }),
       system: data.system,
-      maxTokens: data.maxTokens,
+      maxOutputTokens: data.maxTokens,
       temperature: data.temperature,
       topP: data.topP,
       seed: data.seed,
@@ -52,7 +52,11 @@ export const ollamaGenerateText = pikkuSessionlessFunc({
     return {
       text: result.text,
       finishReason: result.finishReason,
-      usage: result.usage,
-    } as Output
+      usage: {
+        promptTokens: result.usage.inputTokens ?? 0,
+        completionTokens: result.usage.outputTokens ?? 0,
+        totalTokens: result.usage.totalTokens ?? 0,
+      },
+    }
   },
 })
