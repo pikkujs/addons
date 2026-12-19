@@ -6,7 +6,7 @@
 // GET /registry/addons is public and paginated — 50 per page by default, with a
 // `nextCursor` — so page through it before diffing.
 
-const registryUrl = process.env.REGISTRY_URL ?? 'https://api.pikkufabric.com'
+const registryUrl = process.env.REGISTRY_URL ?? 'https://api.appi.studio'
 
 const local = (await new Promise((resolve) => {
   let buf = ''
