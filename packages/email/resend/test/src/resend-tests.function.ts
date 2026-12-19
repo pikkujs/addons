@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict'
-import { pikkuSessionlessFunc } from '#pikku/addon/function'
+import { pikkuSessionlessFunc } from '#pikku/function'
 
 export type TestResendInput = {}
 export type TestResendOutput = { passed: number; failed: string[] }
 
 export const testResend = pikkuSessionlessFunc<TestResendInput, TestResendOutput>({
+  expose: true,
   func: async (_services, _data, { rpc }) => {
     let passed = 0
     const failed: string[] = []
