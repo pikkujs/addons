@@ -17,7 +17,9 @@ export type UnleashSecrets = z.infer<typeof unleashSecretsSchema>
 defineSecret({
   name: 'unleash',
   displayName: 'Unleash',
-  description: 'Feature flag service',
+  description:
+    'The address of your Unleash server and a client API token. Lets this app read your feature flags.',
+  docsUrl: 'https://docs.getunleash.io/reference/api-tokens-and-client-keys',
   secretId: 'UNLEASH_CREDENTIALS',
   schema: unleashSecretsSchema,
 })

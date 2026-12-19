@@ -348,7 +348,9 @@
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
+        "@types/node": "^26",
         "@typescript/native": "npm:typescript@^7.1.2",
+        "tsx": "^4",
         "zod": "^4",
       },
       "peerDependencies": {
@@ -362,7 +364,9 @@
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
+        "@types/node": "^26",
         "@typescript/native": "npm:typescript@^7.1.2",
+        "tsx": "^4",
         "zod": "^4",
       },
       "peerDependencies": {
@@ -405,7 +409,9 @@
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
+        "@types/node": "^26",
         "@typescript/native": "npm:typescript@^7.1.2",
+        "tsx": "^4",
         "zod": "^4",
       },
       "peerDependencies": {
@@ -421,6 +427,7 @@
         "@pikku/core": "^0.12.171",
         "@types/node": "^26",
         "@typescript/native": "npm:typescript@^7.1.2",
+        "tsx": "^4",
         "zod": "^4",
       },
       "peerDependencies": {
@@ -4294,6 +4301,21 @@
         "zod": "^4",
       },
     },
+    "packages/devops/unleash": {
+      "name": "@pikku/addon-unleash",
+      "version": "0.0.1",
+      "devDependencies": {
+        "@pikku/cli": "^0.12.225",
+        "@pikku/core": "^0.12.171",
+        "@typescript/native": "npm:typescript@^7.1.2",
+        "tsx": "^4",
+        "zod": "^4",
+      },
+      "peerDependencies": {
+        "@pikku/core": "^0.12.171",
+        "zod": "^4",
+      },
+    },
     "packages/documents/docraptor": {
       "name": "@pikku/addon-docraptor",
       "version": "0.1.7",
@@ -6755,6 +6777,8 @@
 
     "@pikku/addon-typesafe": ["@pikku/addon-typesafe@workspace:packages/ai/typesafe"],
 
+    "@pikku/addon-unleash": ["@pikku/addon-unleash@workspace:packages/devops/unleash"],
+
     "@pikku/addon-uplead": ["@pikku/addon-uplead@workspace:packages/crm/uplead"],
 
     "@pikku/addon-uproc": ["@pikku/addon-uproc@workspace:packages/data/uproc"],
@@ -8194,6 +8218,8 @@
     "@nats-io/nkeys/tweetnacl": ["tweetnacl@1.0.3", "", {}, "sha512-6rt+RN7aOi1nGMyC4Xa5DdYiukl2UWCbcJft7YhxReBGQD7OAM8Pbxw6YMo4r2diNEA8FEmu32YOn9rhaiE5yw=="],
 
     "@openapi-contrib/json-schema-to-openapi-schema/yargs": ["yargs@18.2.0", "", { "dependencies": { "cliui": "^9.0.1", "escalade": "^3.1.1", "get-caller-file": "^2.0.5", "string-width": "^8.2.1", "y18n": "^5.0.5", "yargs-parser": "^22.0.0" } }, "sha512-9OpKOLeaoNFecEp7P6iYbzze/5CqWoH7N3SMs/6y1XF4nMvFMspEGZzJ6uFi9MmQwXhyzqYoSEKO3tvA3Z/o2w=="],
+
+    "@pikku/addon-unleash/zod": ["zod@4.6.7", "", {}, "sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg=="],
 
     "@pikku/cli/zod": ["zod@4.6.7", "", {}, "sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg=="],
 
