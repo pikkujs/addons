@@ -5,7 +5,9 @@
 #   scripts/upgrade-addons.sh pikku    # bump @pikku/* to latest, drop outDir (removed from the CLI), install
 #   scripts/upgrade-addons.sh deps     # bump every other dependency to its latest major, install
 #   scripts/upgrade-addons.sh check    # rm -rf .pikku && pikku all && tsc --noEmit in every addon
-#   scripts/upgrade-addons.sh all      # pikku, deps, check
+#   scripts/upgrade-addons.sh harness  # migrate every test/ harness to the current CLI layout
+#   scripts/upgrade-addons.sh check-tests  # build each addon, then pikku all + tsc in its test/ harness
+#   scripts/upgrade-addons.sh all      # pikku, deps, check, harness, check-tests
 #
 # check writes one log per addon to $REPORT_DIR (default: .upgrade-report) and
 # a summary.tsv of addon, result and first error code (PKU###/TS####).
@@ -45,6 +47,16 @@ bump_deps() {
 }
 
 check() {
+  run_check "$REPORT_DIR" 'rm -rf .pikku && npx pikku all && npx tsc --noEmit'
+}
+
+check_tests() {
+  run_check "$REPORT_DIR/tests" \
+    '[ ! -f test/pikku.config.json ] || { bun run build && cd test && rm -rf .pikku && npx pikku all && npx tsc --noEmit; }'
+}
+
+run_check() {
+  local REPORT_DIR=$1 cmd=$2
   rm -rf "$REPORT_DIR"
   mkdir -p "$REPORT_DIR"
   local selection=(--all)
@@ -53,7 +65,7 @@ check() {
       | xargs -n1 dirname | sort | grep -vxF -f <(printf '%s\n' $EXCLUDE)))
   fi
   KEEP_LOGS="$PWD/$REPORT_DIR/logs" scripts/foreach-addon.sh "${selection[@]}" -- \
-    sh -c 'rm -rf .pikku && npx pikku all && npx tsc --noEmit' >"$REPORT_DIR/run.log" 2>&1
+    sh -c "$cmd" >"$REPORT_DIR/run.log" 2>&1
   local status=$?
   {
     printf 'addon\tresult\tfirst_error\n'
@@ -76,6 +88,8 @@ case "${1:-}" in
   pikku) bump_pikku ;;
   deps) bump_deps ;;
   check) check ;;
-  all) bump_pikku && bump_deps && check ;;
-  *) sed -n '2,13p' "$0"; exit 2 ;;
+  harness) EXCLUDE="$EXCLUDE" node scripts/migrate-test-harnesses.mjs ;;
+  check-tests) check_tests ;;
+  all) bump_pikku && bump_deps && check && EXCLUDE="$EXCLUDE" node scripts/migrate-test-harnesses.mjs && check_tests ;;
+  *) sed -n '2,15p' "$0"; exit 2 ;;
 esac
