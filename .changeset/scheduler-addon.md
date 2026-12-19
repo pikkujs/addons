@@ -1,5 +1,5 @@
 ---
-'@pikku/addon-scheduler': patch
+'@pikku/addon-scheduler': minor
 ---
 
 Add `@pikku/addon-scheduler`, backend-only appointment scheduling for small-business sites, declaring its own tables with `defineTables` for `pikku db generate`. It is wired under the name `scheduler`.

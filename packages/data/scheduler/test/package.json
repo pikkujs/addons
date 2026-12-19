@@ -9,23 +9,20 @@
   },
   "dependencies": {
     "@pikku/addon-scheduler": "workspace:*",
-    "@pikku/core": "^0.12.162",
-    "@pikku/kysely": "^0.13.47"
+    "@pikku/core": "^0.12.171",
+    "@pikku/kysely": "^0.13.51"
   },
   "devDependencies": {
-    "@pikku/schema-cfworker": "^0.12.9",
+    "@pikku/schema-cfworker": "^0.12.10",
     "@testcontainers/postgresql": "^10",
     "@types/better-sqlite3": "^9.6.0",
-    "@types/node": "^24",
+    "@types/node": "^26",
     "@types/pg": "^8.15.0",
+    "@typescript/native": "npm:typescript@^7.1.2",
     "better-sqlite3": "^13.0.3",
-    "kysely": "^0.29.9",
+    "kysely": "^0.29.10",
     "pg": "^8.16.0",
     "tsx": "^4",
-    "typescript": "^5.9",
-    "zod": "^4.6.7"
-  },
-  "installConfig": {
-    "hoistingLimits": "workspaces"
+    "zod": "^4"
   }
 }
