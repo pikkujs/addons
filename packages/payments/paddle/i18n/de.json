@@ -1,0 +1,54 @@
+{
+  "function": {
+    "productsList": {
+      "description": "Listet Paddle-Produkte auf"
+    },
+    "subscriptionsList": {
+      "description": "Listet Paddle-Abonnements auf"
+    },
+    "transactionsList": {
+      "description": "Listet Paddle-Transaktionen auf"
+    },
+    "paddleWebhookCheck": {
+      "description": "Prüft das Paddle-Benachrichtigungsziel dieses Deployments"
+    },
+    "paddleWebhookSetup": {
+      "description": "Erstellt oder aktualisiert das Paddle-Benachrichtigungsziel dieses Deployments"
+    },
+    "paddleWebhookTeardown": {
+      "description": "Löscht das Paddle-Benachrichtigungsziel dieses Deployments"
+    },
+    "paddleWebhookReceive": {
+      "description": "Liest einen Paddle-Webhook in Trigger-Ereignisse ein"
+    }
+  },
+  "node": {
+    "productsList": {
+      "displayName": "Produkte auflisten",
+      "category": "Produkte",
+      "description": "Listet Paddle-Produkte auf"
+    },
+    "subscriptionsList": {
+      "displayName": "Abonnements auflisten",
+      "category": "Abonnements",
+      "description": "Listet Paddle-Abonnements auf"
+    },
+    "transactionsList": {
+      "displayName": "Transaktionen auflisten",
+      "category": "Transaktionen",
+      "description": "Listet Paddle-Transaktionen auf"
+    }
+  },
+  "secret": {
+    "paddle": {
+      "displayName": "Paddle-API",
+      "description": "Zahlungen und Abonnements"
+    }
+  },
+  "credential": {
+    "paddleWebhookSecret": {
+      "displayName": "Paddle Webhook-Secret",
+      "description": "Der geheime Schlüssel des Benachrichtigungsziels"
+    }
+  }
+}

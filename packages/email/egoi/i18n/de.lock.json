@@ -1,0 +1,34 @@
+{
+  "function.contactCreate.description": {
+    "en": "e6e7ba65bd12",
+    "by": "machine"
+  },
+  "function.contactGet.description": {
+    "en": "2f70f9c1edf7",
+    "by": "machine"
+  },
+  "function.contactGetAll.description": {
+    "en": "9efd431961ec",
+    "by": "machine"
+  },
+  "function.contactUpdate.description": {
+    "en": "b09f135a4265",
+    "by": "machine"
+  },
+  "variable.EGOI_BASE_URL.displayName": {
+    "en": "053fb5478f5e",
+    "by": "machine"
+  },
+  "variable.EGOI_BASE_URL.description": {
+    "en": "d7bd06585555",
+    "by": "machine"
+  },
+  "credential.egoi.displayName": {
+    "en": "44acf1614d00",
+    "by": "machine"
+  },
+  "credential.egoi.description": {
+    "en": "9322d732f2f3",
+    "by": "machine"
+  }
+}

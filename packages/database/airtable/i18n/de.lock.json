@@ -1,0 +1,118 @@
+{
+  "function.createRecord.description": {
+    "en": "e081444ae936",
+    "by": "machine"
+  },
+  "function.deleteRecord.description": {
+    "en": "3a0a9cf8010a",
+    "by": "machine"
+  },
+  "function.getRecord.description": {
+    "en": "682e0fc5c8d0",
+    "by": "machine"
+  },
+  "function.listRecordItems.description": {
+    "en": "efffc0d6fd60",
+    "by": "machine"
+  },
+  "function.listRecords.description": {
+    "en": "4bb9c6a3af5d",
+    "by": "machine"
+  },
+  "function.updateRecord.description": {
+    "en": "072c5e532ee4",
+    "by": "machine"
+  },
+  "function.airtableWebhookReceive.description": {
+    "en": "68aa217452e7",
+    "by": "machine"
+  },
+  "node.createRecord.displayName": {
+    "en": "b890817a7ae4",
+    "by": "machine"
+  },
+  "node.createRecord.category": {
+    "en": "fa7fe67124e9",
+    "by": "machine"
+  },
+  "node.createRecord.description": {
+    "en": "e081444ae936",
+    "by": "machine"
+  },
+  "node.deleteRecord.displayName": {
+    "en": "642c3a02dbd8",
+    "by": "machine"
+  },
+  "node.deleteRecord.category": {
+    "en": "fa7fe67124e9",
+    "by": "machine"
+  },
+  "node.deleteRecord.description": {
+    "en": "3a0a9cf8010a",
+    "by": "machine"
+  },
+  "node.getRecord.displayName": {
+    "en": "c85991c0c5b0",
+    "by": "machine"
+  },
+  "node.getRecord.category": {
+    "en": "fa7fe67124e9",
+    "by": "machine"
+  },
+  "node.getRecord.description": {
+    "en": "682e0fc5c8d0",
+    "by": "machine"
+  },
+  "node.listRecordItems.displayName": {
+    "en": "f752e3417d27",
+    "by": "machine"
+  },
+  "node.listRecordItems.category": {
+    "en": "fa7fe67124e9",
+    "by": "machine"
+  },
+  "node.listRecordItems.description": {
+    "en": "efffc0d6fd60",
+    "by": "machine"
+  },
+  "node.listRecords.displayName": {
+    "en": "5ce62c270ee3",
+    "by": "machine"
+  },
+  "node.listRecords.category": {
+    "en": "fa7fe67124e9",
+    "by": "machine"
+  },
+  "node.listRecords.description": {
+    "en": "4bb9c6a3af5d",
+    "by": "machine"
+  },
+  "node.updateRecord.displayName": {
+    "en": "ccc96af0c39c",
+    "by": "machine"
+  },
+  "node.updateRecord.category": {
+    "en": "fa7fe67124e9",
+    "by": "machine"
+  },
+  "node.updateRecord.description": {
+    "en": "072c5e532ee4",
+    "by": "machine"
+  },
+  "secret.api_key.displayName": {
+    "en": "baaaeda8a595",
+    "by": "machine"
+  },
+  "secret.api_key.description": {
+    "en": "21eb1de0c6b8",
+    "by": "machine"
+  },
+  "credential.airtableWebhookSecret.displayName": {
+    "en": "5cb17b152ec8",
+    "by": "machine"
+  },
+  "credential.airtableWebhookSecret.description": {
+    "en": "8192a7d7f604",
+    "by": "machine"
+  }
+}

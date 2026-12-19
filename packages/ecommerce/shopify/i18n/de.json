@@ -1,0 +1,166 @@
+{
+  "function": {
+    "createCustomer": {
+      "description": "Neuen Kunden erstellen"
+    },
+    "deleteCustomer": {
+      "description": "Kunden löschen"
+    },
+    "getCustomer": {
+      "description": "Kunden anhand der ID abrufen"
+    },
+    "listCustomers": {
+      "description": "Alle Kunden auflisten"
+    },
+    "updateCustomer": {
+      "description": "Bestehenden Kunden aktualisieren"
+    },
+    "adjustInventory": {
+      "description": "Lagerbestand eines Produkts anpassen"
+    },
+    "cancelOrder": {
+      "description": "Bestellung stornieren"
+    },
+    "createOrder": {
+      "description": "Neue Bestellung erstellen"
+    },
+    "deleteOrder": {
+      "description": "Bestellung löschen"
+    },
+    "getOrder": {
+      "description": "Bestellung anhand der ID abrufen"
+    },
+    "listOrders": {
+      "description": "Alle Bestellungen auflisten"
+    },
+    "updateOrder": {
+      "description": "Bestehende Bestellung aktualisieren"
+    },
+    "createProduct": {
+      "description": "Neues Produkt erstellen"
+    },
+    "deleteProduct": {
+      "description": "Produkt löschen"
+    },
+    "getProduct": {
+      "description": "Produkt anhand der ID abrufen"
+    },
+    "listProducts": {
+      "description": "Alle Produkte auflisten"
+    },
+    "updateProduct": {
+      "description": "Bestehendes Produkt aktualisieren"
+    },
+    "shopifyWebhookCheck": {
+      "description": "Prüft die Shopify-Webhook-Abonnements dieses Deployments"
+    },
+    "shopifyWebhookSetup": {
+      "description": "Abonniert den Shopify-Webhook dieses Deployments für seine Ereignisse"
+    },
+    "shopifyWebhookTeardown": {
+      "description": "Entfernt die Shopify-Webhook-Abonnements dieses Deployments"
+    },
+    "shopifyWebhookReceive": {
+      "description": "Liest einen Shopify-Webhook in Trigger-Ereignisse ein"
+    }
+  },
+  "node": {
+    "createCustomer": {
+      "displayName": "Kunden erstellen",
+      "category": "E-Commerce",
+      "description": "Neuen Kunden erstellen"
+    },
+    "deleteCustomer": {
+      "displayName": "Kunden löschen",
+      "category": "E-Commerce",
+      "description": "Kunden löschen"
+    },
+    "getCustomer": {
+      "displayName": "Kunden abrufen",
+      "category": "E-Commerce",
+      "description": "Kunden anhand der ID abrufen"
+    },
+    "listCustomers": {
+      "displayName": "Kunden auflisten",
+      "category": "E-Commerce",
+      "description": "Alle Kunden auflisten"
+    },
+    "updateCustomer": {
+      "displayName": "Kunden aktualisieren",
+      "category": "E-Commerce",
+      "description": "Bestehenden Kunden aktualisieren"
+    },
+    "adjustInventory": {
+      "displayName": "Lagerbestand anpassen",
+      "category": "E-Commerce",
+      "description": "Lagerbestand eines Produkts anpassen"
+    },
+    "cancelOrder": {
+      "displayName": "Bestellung stornieren",
+      "category": "E-Commerce",
+      "description": "Bestellung stornieren"
+    },
+    "createOrder": {
+      "displayName": "Bestellung erstellen",
+      "category": "E-Commerce",
+      "description": "Neue Bestellung erstellen"
+    },
+    "deleteOrder": {
+      "displayName": "Bestellung löschen",
+      "category": "E-Commerce",
+      "description": "Bestellung löschen"
+    },
+    "getOrder": {
+      "displayName": "Bestellung abrufen",
+      "category": "E-Commerce",
+      "description": "Bestellung anhand der ID abrufen"
+    },
+    "listOrders": {
+      "displayName": "Bestellungen auflisten",
+      "category": "E-Commerce",
+      "description": "Alle Bestellungen auflisten"
+    },
+    "updateOrder": {
+      "displayName": "Bestellung aktualisieren",
+      "category": "E-Commerce",
+      "description": "Bestehende Bestellung aktualisieren"
+    },
+    "createProduct": {
+      "displayName": "Produkt erstellen",
+      "category": "E-Commerce",
+      "description": "Neues Produkt erstellen"
+    },
+    "deleteProduct": {
+      "displayName": "Produkt löschen",
+      "category": "E-Commerce",
+      "description": "Produkt löschen"
+    },
+    "getProduct": {
+      "displayName": "Produkt abrufen",
+      "category": "E-Commerce",
+      "description": "Produkt anhand der ID abrufen"
+    },
+    "listProducts": {
+      "displayName": "Produkte auflisten",
+      "category": "E-Commerce",
+      "description": "Alle Produkte auflisten"
+    },
+    "updateProduct": {
+      "displayName": "Produkt aktualisieren",
+      "category": "E-Commerce",
+      "description": "Bestehendes Produkt aktualisieren"
+    }
+  },
+  "secret": {
+    "shopify": {
+      "displayName": "Shopify-API",
+      "description": "Shopify-Admin-API-Secrets"
+    }
+  },
+  "credential": {
+    "shopifyWebhookSecret": {
+      "displayName": "Shopify Webhook-Secret",
+      "description": "Das Client-Secret der App, mit dem Shopify Webhooks signiert"
+    }
+  }
+}

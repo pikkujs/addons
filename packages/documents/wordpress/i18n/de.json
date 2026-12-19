@@ -1,0 +1,14 @@
+{
+  "variable": {
+    "WORDPRESS_BASE_URL": {
+      "displayName": "WordPress-Basis-URL",
+      "description": "Die Basis-URL der WordPress-API."
+    }
+  },
+  "credential": {
+    "wordpress": {
+      "displayName": "WordPress",
+      "description": "WordPress-Integration für Pikku"
+    }
+  }
+}

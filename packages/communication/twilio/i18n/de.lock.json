@@ -1,0 +1,54 @@
+{
+  "function.callMake.description": {
+    "en": "067163fe8405",
+    "by": "machine"
+  },
+  "function.smsSend.description": {
+    "en": "bde60f482c0f",
+    "by": "machine"
+  },
+  "function.twilioWebhookReceive.description": {
+    "en": "2929e9fc89ec",
+    "by": "machine"
+  },
+  "node.callMake.displayName": {
+    "en": "0b5251812e7d",
+    "by": "machine"
+  },
+  "node.callMake.category": {
+    "en": "d6e645b7d2b2",
+    "by": "machine"
+  },
+  "node.callMake.description": {
+    "en": "067163fe8405",
+    "by": "machine"
+  },
+  "node.smsSend.displayName": {
+    "en": "eaa2090d6781",
+    "by": "machine"
+  },
+  "node.smsSend.category": {
+    "en": "40b601a10ca5",
+    "by": "machine"
+  },
+  "node.smsSend.description": {
+    "en": "bde60f482c0f",
+    "by": "machine"
+  },
+  "secret.secrets.displayName": {
+    "en": "0f8bea69a780",
+    "by": "machine"
+  },
+  "secret.secrets.description": {
+    "en": "4efa6d7710ee",
+    "by": "machine"
+  },
+  "credential.twilioWebhookSecret.displayName": {
+    "en": "f0ff038f688a",
+    "by": "machine"
+  },
+  "credential.twilioWebhookSecret.description": {
+    "en": "e65c890e1ba8",
+    "by": "machine"
+  }
+}

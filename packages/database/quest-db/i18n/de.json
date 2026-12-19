@@ -1,0 +1,22 @@
+{
+  "function": {
+    "executeQuery": {
+      "description": "Abfrage ausführen"
+    },
+    "insert": {
+      "description": "Einfügen"
+    }
+  },
+  "variable": {
+    "QUEST_DB_BASE_URL": {
+      "displayName": "questdb-Basis-URL",
+      "description": "Die Basis-URL der questdb-API."
+    }
+  },
+  "credential": {
+    "questDb": {
+      "displayName": "questdb",
+      "description": "questdb-Addon"
+    }
+  }
+}

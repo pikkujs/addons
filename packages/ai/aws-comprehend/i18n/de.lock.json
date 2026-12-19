@@ -1,0 +1,30 @@
+{
+  "function.detectDominantLanguage.description": {
+    "en": "45cb9ba3f32c",
+    "by": "machine"
+  },
+  "function.detectEntities.description": {
+    "en": "7833d59c9800",
+    "by": "machine"
+  },
+  "function.detectSentiment.description": {
+    "en": "8fd62cc2afdc",
+    "by": "machine"
+  },
+  "variable.AWS_COMPREHEND_BASE_URL.displayName": {
+    "en": "a91f926e01d8",
+    "by": "machine"
+  },
+  "variable.AWS_COMPREHEND_BASE_URL.description": {
+    "en": "d5fa18d9bc07",
+    "by": "machine"
+  },
+  "credential.awsComprehend.displayName": {
+    "en": "b169a5133c54",
+    "by": "machine"
+  },
+  "credential.awsComprehend.description": {
+    "en": "952c58f983da",
+    "by": "machine"
+  }
+}

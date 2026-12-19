@@ -1,0 +1,134 @@
+{
+  "function": {
+    "adminCreate": {
+      "description": "Administrator erstellen"
+    },
+    "adminDelete": {
+      "description": "Administrator löschen"
+    },
+    "adminGetAll": {
+      "description": "Mehrere Administratoren abrufen"
+    },
+    "adminUpdate": {
+      "description": "Administrator aktualisieren"
+    },
+    "containerAddTask": {
+      "description": "Aufgaben zu einem Container hinzufügen"
+    },
+    "containerGet": {
+      "description": "Container abrufen"
+    },
+    "containerUpdateTask": {
+      "description": "Aufgaben eines Containers aktualisieren"
+    },
+    "destinationCreate": {
+      "description": "Ziel erstellen"
+    },
+    "destinationGet": {
+      "description": "Ziel abrufen"
+    },
+    "hubCreate": {
+      "description": "Hub erstellen"
+    },
+    "hubGetAll": {
+      "description": "Mehrere Hubs abrufen"
+    },
+    "hubUpdate": {
+      "description": "Hub aktualisieren"
+    },
+    "organizationGet": {
+      "description": "Eigene Organisation abrufen"
+    },
+    "organizationGetDelegatee": {
+      "description": "Delegierte Organisation abrufen"
+    },
+    "recipientCreate": {
+      "description": "Empfänger erstellen"
+    },
+    "recipientGet": {
+      "description": "Empfänger abrufen"
+    },
+    "recipientUpdate": {
+      "description": "Empfänger aktualisieren"
+    },
+    "taskClone": {
+      "description": "Aufgabe klonen"
+    },
+    "taskComplete": {
+      "description": "Aufgabe abschließen"
+    },
+    "taskCreate": {
+      "description": "Aufgabe erstellen"
+    },
+    "taskDelete": {
+      "description": "Aufgabe löschen"
+    },
+    "taskGet": {
+      "description": "Aufgabe abrufen"
+    },
+    "taskGetAll": {
+      "description": "Mehrere Aufgaben abrufen"
+    },
+    "taskUpdate": {
+      "description": "Aufgabe aktualisieren"
+    },
+    "teamAutoDispatch": {
+      "description": "Team automatisch disponieren"
+    },
+    "teamCreate": {
+      "description": "Team erstellen"
+    },
+    "teamDelete": {
+      "description": "Team löschen"
+    },
+    "teamGet": {
+      "description": "Team abrufen"
+    },
+    "teamGetAll": {
+      "description": "Mehrere Teams abrufen"
+    },
+    "teamGetTimeEstimates": {
+      "description": "Zeitschätzungen für ein Team abrufen"
+    },
+    "teamUpdate": {
+      "description": "Team aktualisieren"
+    },
+    "onfleetWebhookReceive": {
+      "description": "Liest einen Onfleet-Webhook in Trigger-Ereignisse ein"
+    },
+    "workerCreate": {
+      "description": "Mitarbeiter erstellen"
+    },
+    "workerDelete": {
+      "description": "Mitarbeiter löschen"
+    },
+    "workerGet": {
+      "description": "Mitarbeiter abrufen"
+    },
+    "workerGetAll": {
+      "description": "Mehrere Mitarbeiter abrufen"
+    },
+    "workerGetSchedule": {
+      "description": "Zeitplan eines Mitarbeiters abrufen"
+    },
+    "workerUpdate": {
+      "description": "Mitarbeiter aktualisieren"
+    }
+  },
+  "variable": {
+    "ONFLEET_BASE_URL": {
+      "displayName": "Onfleet-Basis-URL",
+      "description": "Die Basis-URL der Onfleet-API."
+    }
+  },
+  "credential": {
+    "onfleet": {
+      "displayName": "Onfleet",
+      "description": "Onfleet-Addon"
+    },
+    "onfleetWebhookSecret": {
+      "displayName": "Onfleet Webhook-Secret",
+      "description": "Das Webhook-Secret der Organisation als Hex-Wert"
+    }
+  }
+}

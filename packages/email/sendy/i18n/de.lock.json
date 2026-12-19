@@ -1,0 +1,42 @@
+{
+  "function.campaignCreate.description": {
+    "en": "ec2ea1fd6658",
+    "by": "machine"
+  },
+  "function.subscriberAdd.description": {
+    "en": "820db9835cda",
+    "by": "machine"
+  },
+  "function.subscriberCount.description": {
+    "en": "32916039cc58",
+    "by": "machine"
+  },
+  "function.subscriberDelete.description": {
+    "en": "01e10bd9bae9",
+    "by": "machine"
+  },
+  "function.subscriberRemove.description": {
+    "en": "2e2707620968",
+    "by": "machine"
+  },
+  "function.subscriberStatus.description": {
+    "en": "2f5f1a98c9eb",
+    "by": "machine"
+  },
+  "variable.SENDY_BASE_URL.displayName": {
+    "en": "33dc6b42e78d",
+    "by": "machine"
+  },
+  "variable.SENDY_BASE_URL.description": {
+    "en": "1bc7e031b940",
+    "by": "machine"
+  },
+  "credential.sendy.displayName": {
+    "en": "065407f5f88b",
+    "by": "machine"
+  },
+  "credential.sendy.description": {
+    "en": "8b5c271e843b",
+    "by": "machine"
+  }
+}

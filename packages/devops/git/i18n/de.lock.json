@@ -1,0 +1,418 @@
+{
+  "function.gitAdd.description": {
+    "en": "a5dbd4e3d0fc",
+    "by": "machine"
+  },
+  "function.gitBranchList.description": {
+    "en": "15f5a70cb186",
+    "by": "machine"
+  },
+  "function.gitBranchCreate.description": {
+    "en": "94a68ba2986a",
+    "by": "machine"
+  },
+  "function.gitBranchDelete.description": {
+    "en": "94f03736b310",
+    "by": "machine"
+  },
+  "function.gitCheckout.description": {
+    "en": "89a8b6d86669",
+    "by": "machine"
+  },
+  "function.gitClean.description": {
+    "en": "0f3cbc8027f7",
+    "by": "machine"
+  },
+  "function.gitClone.description": {
+    "en": "862b5f593da6",
+    "by": "machine"
+  },
+  "function.gitCommit.description": {
+    "en": "a637d222ea01",
+    "by": "machine"
+  },
+  "function.gitDiff.description": {
+    "en": "d8f32f93e8fc",
+    "by": "machine"
+  },
+  "function.gitFetch.description": {
+    "en": "c6f666136652",
+    "by": "machine"
+  },
+  "function.gitInit.description": {
+    "en": "92ce66a7864a",
+    "by": "machine"
+  },
+  "function.gitLog.description": {
+    "en": "1bd292c2a799",
+    "by": "machine"
+  },
+  "function.gitMerge.description": {
+    "en": "93ac5b663762",
+    "by": "machine"
+  },
+  "function.gitPull.description": {
+    "en": "c73592287b61",
+    "by": "machine"
+  },
+  "function.gitPush.description": {
+    "en": "9ea264e91739",
+    "by": "machine"
+  },
+  "function.gitRaw.description": {
+    "en": "e435edb1dd78",
+    "by": "machine"
+  },
+  "function.gitRemoteList.description": {
+    "en": "41bd925bd912",
+    "by": "machine"
+  },
+  "function.gitRemoteAdd.description": {
+    "en": "69a87a3d7ed3",
+    "by": "machine"
+  },
+  "function.gitRemoteRemove.description": {
+    "en": "4cfa822c8b2a",
+    "by": "machine"
+  },
+  "function.gitReset.description": {
+    "en": "81d92c53f411",
+    "by": "machine"
+  },
+  "function.gitRevert.description": {
+    "en": "562d88fb91d8",
+    "by": "machine"
+  },
+  "function.gitShow.description": {
+    "en": "a083210f759b",
+    "by": "machine"
+  },
+  "function.gitStash.description": {
+    "en": "f185d9c809e7",
+    "by": "machine"
+  },
+  "function.gitStatus.description": {
+    "en": "b8f15446b414",
+    "by": "machine"
+  },
+  "function.gitTagCreate.description": {
+    "en": "eb2f4cd1e576",
+    "by": "machine"
+  },
+  "function.gitTagList.description": {
+    "en": "df56dab5ffa9",
+    "by": "machine"
+  },
+  "node.gitAdd.displayName": {
+    "en": "81eeee2eb34b",
+    "by": "machine"
+  },
+  "node.gitAdd.category": {
+    "en": "8cfcfcab3d76",
+    "by": "machine"
+  },
+  "node.gitAdd.description": {
+    "en": "a5dbd4e3d0fc",
+    "by": "machine"
+  },
+  "node.gitBranchList.displayName": {
+    "en": "4a6a11bdaaf7",
+    "by": "machine"
+  },
+  "node.gitBranchList.category": {
+    "en": "8cfcfcab3d76",
+    "by": "machine"
+  },
+  "node.gitBranchList.description": {
+    "en": "15f5a70cb186",
+    "by": "machine"
+  },
+  "node.gitBranchCreate.displayName": {
+    "en": "ec270eb43c18",
+    "by": "machine"
+  },
+  "node.gitBranchCreate.category": {
+    "en": "8cfcfcab3d76",
+    "by": "machine"
+  },
+  "node.gitBranchCreate.description": {
+    "en": "94a68ba2986a",
+    "by": "machine"
+  },
+  "node.gitBranchDelete.displayName": {
+    "en": "413ffffa4d39",
+    "by": "machine"
+  },
+  "node.gitBranchDelete.category": {
+    "en": "8cfcfcab3d76",
+    "by": "machine"
+  },
+  "node.gitBranchDelete.description": {
+    "en": "94f03736b310",
+    "by": "machine"
+  },
+  "node.gitCheckout.displayName": {
+    "en": "2e5067ffa187",
+    "by": "machine"
+  },
+  "node.gitCheckout.category": {
+    "en": "8cfcfcab3d76",
+    "by": "machine"
+  },
+  "node.gitCheckout.description": {
+    "en": "89a8b6d86669",
+    "by": "machine"
+  },
+  "node.gitClean.displayName": {
+    "en": "aa4b1f59d4c5",
+    "by": "machine"
+  },
+  "node.gitClean.category": {
+    "en": "8cfcfcab3d76",
+    "by": "machine"
+  },
+  "node.gitClean.description": {
+    "en": "0f3cbc8027f7",
+    "by": "machine"
+  },
+  "node.gitClone.displayName": {
+    "en": "80e03e1af60b",
+    "by": "machine"
+  },
+  "node.gitClone.category": {
+    "en": "8cfcfcab3d76",
+    "by": "machine"
+  },
+  "node.gitClone.description": {
+    "en": "862b5f593da6",
+    "by": "machine"
+  },
+  "node.gitCommit.displayName": {
+    "en": "2bf4f35f054e",
+    "by": "machine"
+  },
+  "node.gitCommit.category": {
+    "en": "8cfcfcab3d76",
+    "by": "machine"
+  },
+  "node.gitCommit.description": {
+    "en": "a637d222ea01",
+    "by": "machine"
+  },
+  "node.gitDiff.displayName": {
+    "en": "fbb3d471d470",
+    "by": "machine"
+  },
+  "node.gitDiff.category": {
+    "en": "8cfcfcab3d76",
+    "by": "machine"
+  },
+  "node.gitDiff.description": {
+    "en": "d8f32f93e8fc",
+    "by": "machine"
+  },
+  "node.gitFetch.displayName": {
+    "en": "cb0aa31da134",
+    "by": "machine"
+  },
+  "node.gitFetch.category": {
+    "en": "8cfcfcab3d76",
+    "by": "machine"
+  },
+  "node.gitFetch.description": {
+    "en": "c6f666136652",
+    "by": "machine"
+  },
+  "node.gitInit.displayName": {
+    "en": "b1c462b91638",
+    "by": "machine"
+  },
+  "node.gitInit.category": {
+    "en": "8cfcfcab3d76",
+    "by": "machine"
+  },
+  "node.gitInit.description": {
+    "en": "92ce66a7864a",
+    "by": "machine"
+  },
+  "node.gitLog.displayName": {
+    "en": "1e408c226f1c",
+    "by": "machine"
+  },
+  "node.gitLog.category": {
+    "en": "8cfcfcab3d76",
+    "by": "machine"
+  },
+  "node.gitLog.description": {
+    "en": "1bd292c2a799",
+    "by": "machine"
+  },
+  "node.gitMerge.displayName": {
+    "en": "da2edbfa9c15",
+    "by": "machine"
+  },
+  "node.gitMerge.category": {
+    "en": "8cfcfcab3d76",
+    "by": "machine"
+  },
+  "node.gitMerge.description": {
+    "en": "93ac5b663762",
+    "by": "machine"
+  },
+  "node.gitPull.displayName": {
+    "en": "c98cca31f516",
+    "by": "machine"
+  },
+  "node.gitPull.category": {
+    "en": "8cfcfcab3d76",
+    "by": "machine"
+  },
+  "node.gitPull.description": {
+    "en": "c73592287b61",
+    "by": "machine"
+  },
+  "node.gitPush.displayName": {
+    "en": "d0f3c00f63ff",
+    "by": "machine"
+  },
+  "node.gitPush.category": {
+    "en": "8cfcfcab3d76",
+    "by": "machine"
+  },
+  "node.gitPush.description": {
+    "en": "9ea264e91739",
+    "by": "machine"
+  },
+  "node.gitRaw.displayName": {
+    "en": "64a37bb27b9c",
+    "by": "machine"
+  },
+  "node.gitRaw.category": {
+    "en": "8cfcfcab3d76",
+    "by": "machine"
+  },
+  "node.gitRaw.description": {
+    "en": "e435edb1dd78",
+    "by": "machine"
+  },
+  "node.gitRemoteList.displayName": {
+    "en": "1ea0c4756510",
+    "by": "machine"
+  },
+  "node.gitRemoteList.category": {
+    "en": "8cfcfcab3d76",
+    "by": "machine"
+  },
+  "node.gitRemoteList.description": {
+    "en": "41bd925bd912",
+    "by": "machine"
+  },
+  "node.gitRemoteAdd.displayName": {
+    "en": "e6eccfc9843b",
+    "by": "machine"
+  },
+  "node.gitRemoteAdd.category": {
+    "en": "8cfcfcab3d76",
+    "by": "machine"
+  },
+  "node.gitRemoteAdd.description": {
+    "en": "69a87a3d7ed3",
+    "by": "machine"
+  },
+  "node.gitRemoteRemove.displayName": {
+    "en": "a343ef72507a",
+    "by": "machine"
+  },
+  "node.gitRemoteRemove.category": {
+    "en": "8cfcfcab3d76",
+    "by": "machine"
+  },
+  "node.gitRemoteRemove.description": {
+    "en": "4cfa822c8b2a",
+    "by": "machine"
+  },
+  "node.gitReset.displayName": {
+    "en": "f1c5c72656a1",
+    "by": "machine"
+  },
+  "node.gitReset.category": {
+    "en": "8cfcfcab3d76",
+    "by": "machine"
+  },
+  "node.gitReset.description": {
+    "en": "81d92c53f411",
+    "by": "machine"
+  },
+  "node.gitRevert.displayName": {
+    "en": "ae606747f64b",
+    "by": "machine"
+  },
+  "node.gitRevert.category": {
+    "en": "8cfcfcab3d76",
+    "by": "machine"
+  },
+  "node.gitRevert.description": {
+    "en": "562d88fb91d8",
+    "by": "machine"
+  },
+  "node.gitShow.displayName": {
+    "en": "d3c3c78e1e99",
+    "by": "machine"
+  },
+  "node.gitShow.category": {
+    "en": "8cfcfcab3d76",
+    "by": "machine"
+  },
+  "node.gitShow.description": {
+    "en": "a083210f759b",
+    "by": "machine"
+  },
+  "node.gitStash.displayName": {
+    "en": "468e90e488bd",
+    "by": "machine"
+  },
+  "node.gitStash.category": {
+    "en": "8cfcfcab3d76",
+    "by": "machine"
+  },
+  "node.gitStash.description": {
+    "en": "f185d9c809e7",
+    "by": "machine"
+  },
+  "node.gitStatus.displayName": {
+    "en": "acdb254dd568",
+    "by": "machine"
+  },
+  "node.gitStatus.category": {
+    "en": "8cfcfcab3d76",
+    "by": "machine"
+  },
+  "node.gitStatus.description": {
+    "en": "b8f15446b414",
+    "by": "machine"
+  },
+  "node.gitTagCreate.displayName": {
+    "en": "043ad254299d",
+    "by": "machine"
+  },
+  "node.gitTagCreate.category": {
+    "en": "8cfcfcab3d76",
+    "by": "machine"
+  },
+  "node.gitTagCreate.description": {
+    "en": "eb2f4cd1e576",
+    "by": "machine"
+  },
+  "node.gitTagList.displayName": {
+    "en": "a0dcbd99f8f6",
+    "by": "machine"
+  },
+  "node.gitTagList.category": {
+    "en": "8cfcfcab3d76",
+    "by": "machine"
+  },
+  "node.gitTagList.description": {
+    "en": "df56dab5ffa9",
+    "by": "machine"
+  }
+}

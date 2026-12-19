@@ -1,0 +1,342 @@
+{
+  "function.hashDelete.description": {
+    "en": "9ef7ea555956",
+    "by": "machine"
+  },
+  "function.hashGet.description": {
+    "en": "4e0352b6999d",
+    "by": "machine"
+  },
+  "function.hashGetAll.description": {
+    "en": "f710c2217128",
+    "by": "machine"
+  },
+  "function.hashSet.description": {
+    "en": "5288c67061d4",
+    "by": "machine"
+  },
+  "function.keyDelete.description": {
+    "en": "f80c90e7482b",
+    "by": "machine"
+  },
+  "function.keyGet.description": {
+    "en": "fd7a8e31c267",
+    "by": "machine"
+  },
+  "function.keyIncr.description": {
+    "en": "5f885bc4c4fe",
+    "by": "machine"
+  },
+  "function.info.description": {
+    "en": "3b06f59389a9",
+    "by": "machine"
+  },
+  "function.keys.description": {
+    "en": "69de5fbf66f2",
+    "by": "machine"
+  },
+  "function.keySet.description": {
+    "en": "4ade0638fc78",
+    "by": "machine"
+  },
+  "function.listLength.description": {
+    "en": "d9eb7079e77d",
+    "by": "machine"
+  },
+  "function.listPop.description": {
+    "en": "58a6c9511c15",
+    "by": "machine"
+  },
+  "function.listPush.description": {
+    "en": "66c0c2fcc9bf",
+    "by": "machine"
+  },
+  "function.listRange.description": {
+    "en": "025ffbfd9bb4",
+    "by": "machine"
+  },
+  "function.publish.description": {
+    "en": "143e7042071a",
+    "by": "machine"
+  },
+  "function.subscribe.title": {
+    "en": "440e88de9d84",
+    "by": "machine"
+  },
+  "function.subscribe.description": {
+    "en": "5451ef68f1ca",
+    "by": "machine"
+  },
+  "function.setAdd.description": {
+    "en": "9c0675423be9",
+    "by": "machine"
+  },
+  "function.setIsMember.description": {
+    "en": "6abbb7c5ccf8",
+    "by": "machine"
+  },
+  "function.setMembers.description": {
+    "en": "fa2086d4c2b1",
+    "by": "machine"
+  },
+  "function.setRemove.description": {
+    "en": "93721f2fa820",
+    "by": "machine"
+  },
+  "node.hashDelete.displayName": {
+    "en": "e11279ed9fe3",
+    "by": "machine"
+  },
+  "node.hashDelete.category": {
+    "en": "39d933d44f7a",
+    "by": "machine"
+  },
+  "node.hashDelete.description": {
+    "en": "9ef7ea555956",
+    "by": "machine"
+  },
+  "node.hashGet.displayName": {
+    "en": "15694b2437e6",
+    "by": "machine"
+  },
+  "node.hashGet.category": {
+    "en": "39d933d44f7a",
+    "by": "machine"
+  },
+  "node.hashGet.description": {
+    "en": "4e0352b6999d",
+    "by": "machine"
+  },
+  "node.hashGetAll.displayName": {
+    "en": "3f6d97acc570",
+    "by": "machine"
+  },
+  "node.hashGetAll.category": {
+    "en": "39d933d44f7a",
+    "by": "machine"
+  },
+  "node.hashGetAll.description": {
+    "en": "f710c2217128",
+    "by": "machine"
+  },
+  "node.hashSet.displayName": {
+    "en": "ca1ebc3229b3",
+    "by": "machine"
+  },
+  "node.hashSet.category": {
+    "en": "39d933d44f7a",
+    "by": "machine"
+  },
+  "node.hashSet.description": {
+    "en": "5288c67061d4",
+    "by": "machine"
+  },
+  "node.keyDelete.displayName": {
+    "en": "00727245851b",
+    "by": "machine"
+  },
+  "node.keyDelete.category": {
+    "en": "f0d66a79c138",
+    "by": "machine"
+  },
+  "node.keyDelete.description": {
+    "en": "f80c90e7482b",
+    "by": "machine"
+  },
+  "node.keyGet.displayName": {
+    "en": "fea963f6648e",
+    "by": "machine"
+  },
+  "node.keyGet.category": {
+    "en": "f0d66a79c138",
+    "by": "machine"
+  },
+  "node.keyGet.description": {
+    "en": "fd7a8e31c267",
+    "by": "machine"
+  },
+  "node.keyIncr.displayName": {
+    "en": "2130a3da842e",
+    "by": "machine"
+  },
+  "node.keyIncr.category": {
+    "en": "f0d66a79c138",
+    "by": "machine"
+  },
+  "node.keyIncr.description": {
+    "en": "5f885bc4c4fe",
+    "by": "machine"
+  },
+  "node.info.displayName": {
+    "en": "912e0c12fd53",
+    "by": "machine"
+  },
+  "node.info.category": {
+    "en": "f0d66a79c138",
+    "by": "machine"
+  },
+  "node.info.description": {
+    "en": "3b06f59389a9",
+    "by": "machine"
+  },
+  "node.keys.displayName": {
+    "en": "dae0bfda9ea3",
+    "by": "machine"
+  },
+  "node.keys.category": {
+    "en": "f0d66a79c138",
+    "by": "machine"
+  },
+  "node.keys.description": {
+    "en": "69de5fbf66f2",
+    "by": "machine"
+  },
+  "node.keySet.displayName": {
+    "en": "a6308dbf730e",
+    "by": "machine"
+  },
+  "node.keySet.category": {
+    "en": "f0d66a79c138",
+    "by": "machine"
+  },
+  "node.keySet.description": {
+    "en": "4ade0638fc78",
+    "by": "machine"
+  },
+  "node.listLength.displayName": {
+    "en": "4d694bc25f59",
+    "by": "machine"
+  },
+  "node.listLength.category": {
+    "en": "308d5a0903f2",
+    "by": "machine"
+  },
+  "node.listLength.description": {
+    "en": "d9eb7079e77d",
+    "by": "machine"
+  },
+  "node.listPop.displayName": {
+    "en": "5bc6fea08ac8",
+    "by": "machine"
+  },
+  "node.listPop.category": {
+    "en": "308d5a0903f2",
+    "by": "machine"
+  },
+  "node.listPop.description": {
+    "en": "58a6c9511c15",
+    "by": "machine"
+  },
+  "node.listPush.displayName": {
+    "en": "4868713915f2",
+    "by": "machine"
+  },
+  "node.listPush.category": {
+    "en": "308d5a0903f2",
+    "by": "machine"
+  },
+  "node.listPush.description": {
+    "en": "66c0c2fcc9bf",
+    "by": "machine"
+  },
+  "node.listRange.displayName": {
+    "en": "b44df8fde00b",
+    "by": "machine"
+  },
+  "node.listRange.category": {
+    "en": "308d5a0903f2",
+    "by": "machine"
+  },
+  "node.listRange.description": {
+    "en": "025ffbfd9bb4",
+    "by": "machine"
+  },
+  "node.publish.displayName": {
+    "en": "bd9d7fb7c2e8",
+    "by": "machine"
+  },
+  "node.publish.category": {
+    "en": "dba1fb552caa",
+    "by": "machine"
+  },
+  "node.publish.description": {
+    "en": "143e7042071a",
+    "by": "machine"
+  },
+  "node.subscribe.displayName": {
+    "en": "b676d751ada1",
+    "by": "machine"
+  },
+  "node.subscribe.category": {
+    "en": "dba1fb552caa",
+    "by": "machine"
+  },
+  "node.subscribe.description": {
+    "en": "5451ef68f1ca",
+    "by": "machine"
+  },
+  "node.setAdd.displayName": {
+    "en": "b34b23531e39",
+    "by": "machine"
+  },
+  "node.setAdd.category": {
+    "en": "fbb0f1b48888",
+    "by": "machine"
+  },
+  "node.setAdd.description": {
+    "en": "9c0675423be9",
+    "by": "machine"
+  },
+  "node.setIsMember.displayName": {
+    "en": "395251c99444",
+    "by": "machine"
+  },
+  "node.setIsMember.category": {
+    "en": "fbb0f1b48888",
+    "by": "machine"
+  },
+  "node.setIsMember.description": {
+    "en": "6abbb7c5ccf8",
+    "by": "machine"
+  },
+  "node.setMembers.displayName": {
+    "en": "dc41689175cf",
+    "by": "machine"
+  },
+  "node.setMembers.category": {
+    "en": "fbb0f1b48888",
+    "by": "machine"
+  },
+  "node.setMembers.description": {
+    "en": "fa2086d4c2b1",
+    "by": "machine"
+  },
+  "node.setRemove.displayName": {
+    "en": "fdaba71cb2a1",
+    "by": "machine"
+  },
+  "node.setRemove.category": {
+    "en": "fbb0f1b48888",
+    "by": "machine"
+  },
+  "node.setRemove.description": {
+    "en": "93721f2fa820",
+    "by": "machine"
+  },
+  "secret.password.displayName": {
+    "en": "5dd87d2aace1",
+    "by": "machine"
+  },
+  "secret.password.description": {
+    "en": "268bfdccaa00",
+    "by": "machine"
+  },
+  "variable.redis_params.displayName": {
+    "en": "1c99ee2d748e",
+    "by": "machine"
+  },
+  "variable.redis_params.description": {
+    "en": "639724ebcb1b",
+    "by": "machine"
+  }
+}

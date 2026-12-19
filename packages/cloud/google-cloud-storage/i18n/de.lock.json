@@ -1,0 +1,202 @@
+{
+  "function.bucketCreate.description": {
+    "en": "ee58a420d407",
+    "by": "machine"
+  },
+  "function.bucketDelete.description": {
+    "en": "8e6c19583abf",
+    "by": "machine"
+  },
+  "function.bucketGet.description": {
+    "en": "e0ec2f1cf1d6",
+    "by": "machine"
+  },
+  "function.bucketList.description": {
+    "en": "ba6e093a2be0",
+    "by": "machine"
+  },
+  "function.bucketUpdate.description": {
+    "en": "46b171b23038",
+    "by": "machine"
+  },
+  "function.objectDelete.description": {
+    "en": "1baaace07bfd",
+    "by": "machine"
+  },
+  "function.objectDownload.description": {
+    "en": "c8551ad6b1e3",
+    "by": "machine"
+  },
+  "function.objectGet.description": {
+    "en": "6504edd3d824",
+    "by": "machine"
+  },
+  "function.objectList.description": {
+    "en": "eb1038538abb",
+    "by": "machine"
+  },
+  "function.objectUpdateMetadata.description": {
+    "en": "ad4c54749212",
+    "by": "machine"
+  },
+  "function.objectUpload.description": {
+    "en": "e69ad0ee7086",
+    "by": "machine"
+  },
+  "node.bucketCreate.displayName": {
+    "en": "95344cdf37c1",
+    "by": "machine"
+  },
+  "node.bucketCreate.category": {
+    "en": "9b5cc8b75975",
+    "by": "machine"
+  },
+  "node.bucketCreate.description": {
+    "en": "ee58a420d407",
+    "by": "machine"
+  },
+  "node.bucketDelete.displayName": {
+    "en": "2acd9b972fee",
+    "by": "machine"
+  },
+  "node.bucketDelete.category": {
+    "en": "9b5cc8b75975",
+    "by": "machine"
+  },
+  "node.bucketDelete.description": {
+    "en": "8e6c19583abf",
+    "by": "machine"
+  },
+  "node.bucketGet.displayName": {
+    "en": "1bd471498a8e",
+    "by": "machine"
+  },
+  "node.bucketGet.category": {
+    "en": "9b5cc8b75975",
+    "by": "machine"
+  },
+  "node.bucketGet.description": {
+    "en": "e0ec2f1cf1d6",
+    "by": "machine"
+  },
+  "node.bucketList.displayName": {
+    "en": "225357b3e2da",
+    "by": "machine"
+  },
+  "node.bucketList.category": {
+    "en": "9b5cc8b75975",
+    "by": "machine"
+  },
+  "node.bucketList.description": {
+    "en": "ba6e093a2be0",
+    "by": "machine"
+  },
+  "node.bucketUpdate.displayName": {
+    "en": "b46b1891c540",
+    "by": "machine"
+  },
+  "node.bucketUpdate.category": {
+    "en": "9b5cc8b75975",
+    "by": "machine"
+  },
+  "node.bucketUpdate.description": {
+    "en": "46b171b23038",
+    "by": "machine"
+  },
+  "node.objectDelete.displayName": {
+    "en": "055e8ddb9b39",
+    "by": "machine"
+  },
+  "node.objectDelete.category": {
+    "en": "de5236ee1561",
+    "by": "machine"
+  },
+  "node.objectDelete.description": {
+    "en": "1baaace07bfd",
+    "by": "machine"
+  },
+  "node.objectDownload.displayName": {
+    "en": "1587626d7226",
+    "by": "machine"
+  },
+  "node.objectDownload.category": {
+    "en": "de5236ee1561",
+    "by": "machine"
+  },
+  "node.objectDownload.description": {
+    "en": "c8551ad6b1e3",
+    "by": "machine"
+  },
+  "node.objectGet.displayName": {
+    "en": "433884a609cb",
+    "by": "machine"
+  },
+  "node.objectGet.category": {
+    "en": "de5236ee1561",
+    "by": "machine"
+  },
+  "node.objectGet.description": {
+    "en": "6504edd3d824",
+    "by": "machine"
+  },
+  "node.objectList.displayName": {
+    "en": "7954c3b39347",
+    "by": "machine"
+  },
+  "node.objectList.category": {
+    "en": "de5236ee1561",
+    "by": "machine"
+  },
+  "node.objectList.description": {
+    "en": "eb1038538abb",
+    "by": "machine"
+  },
+  "node.objectUpdateMetadata.displayName": {
+    "en": "29642f1fe0f9",
+    "by": "machine"
+  },
+  "node.objectUpdateMetadata.category": {
+    "en": "de5236ee1561",
+    "by": "machine"
+  },
+  "node.objectUpdateMetadata.description": {
+    "en": "ad4c54749212",
+    "by": "machine"
+  },
+  "node.objectUpload.displayName": {
+    "en": "8a33b35c92de",
+    "by": "machine"
+  },
+  "node.objectUpload.category": {
+    "en": "de5236ee1561",
+    "by": "machine"
+  },
+  "node.objectUpload.description": {
+    "en": "e69ad0ee7086",
+    "by": "machine"
+  },
+  "secret.googleCloudStorageOAuthApp.displayName": {
+    "en": "034e847636dd",
+    "by": "machine"
+  },
+  "secret.googleCloudStorageOAuthApp.description": {
+    "en": "c02962485c23",
+    "by": "machine"
+  },
+  "variable.googleCloudStorage_projectId.displayName": {
+    "en": "2537b11d10be",
+    "by": "machine"
+  },
+  "variable.googleCloudStorage_projectId.description": {
+    "en": "559844510a49",
+    "by": "machine"
+  },
+  "credential.googleCloudStorageOAuth.displayName": {
+    "en": "53fa0ba12faa",
+    "by": "machine"
+  },
+  "credential.googleCloudStorageOAuth.description": {
+    "en": "26843641d0aa",
+    "by": "machine"
+  }
+}

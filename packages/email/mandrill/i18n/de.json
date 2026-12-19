@@ -1,0 +1,46 @@
+{
+  "function": {
+    "mandrillMessageSendTemplate": {
+      "description": "Sendet eine E-Mail mit einer Mandrill-Vorlage"
+    },
+    "mandrillMessageSend": {
+      "description": "Sendet eine E-Mail über Mandrill"
+    },
+    "mandrillWebhookCheck": {
+      "description": "Prüft den Mandrill-Webhook dieses Deployments"
+    },
+    "mandrillWebhookSetup": {
+      "description": "Erstellt oder aktualisiert den Mandrill-Webhook dieses Deployments"
+    },
+    "mandrillWebhookTeardown": {
+      "description": "Löscht den Mandrill-Webhook dieses Deployments"
+    },
+    "mandrillWebhookReceive": {
+      "description": "Liest einen Mandrill-Webhook in Trigger-Ereignisse ein"
+    }
+  },
+  "node": {
+    "mandrillMessageSendTemplate": {
+      "displayName": "Vorlagen-E-Mail senden",
+      "category": "Nachrichten",
+      "description": "Sendet eine E-Mail mit einer Mandrill-Vorlage"
+    },
+    "mandrillMessageSend": {
+      "displayName": "E-Mail senden",
+      "category": "Nachrichten",
+      "description": "Sendet eine E-Mail über Mandrill"
+    }
+  },
+  "secret": {
+    "api_key": {
+      "displayName": "Mandrill-API-Schlüssel",
+      "description": "Mandrill-E-Mail-API-Schlüssel"
+    }
+  },
+  "credential": {
+    "mandrillWebhookSecret": {
+      "displayName": "Mandrill Webhook-Secret",
+      "description": "Der Schlüssel des Webhooks"
+    }
+  }
+}

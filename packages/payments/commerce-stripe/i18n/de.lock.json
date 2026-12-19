@@ -1,0 +1,418 @@
+{
+  "function.getCart.description": {
+    "en": "78a9a704c191",
+    "by": "machine"
+  },
+  "function.setCartItem.description": {
+    "en": "5f682d71cb6a",
+    "by": "machine"
+  },
+  "function.attachPaymentToInvoice.description": {
+    "en": "ba987bfe9052",
+    "by": "machine"
+  },
+  "function.cancelPaymentIntent.description": {
+    "en": "fd2857d2bf48",
+    "by": "machine"
+  },
+  "function.createBankTransferIntent.description": {
+    "en": "0b4b1e33dd22",
+    "by": "machine"
+  },
+  "function.createCartCheckout.description": {
+    "en": "7229a81b10f0",
+    "by": "machine"
+  },
+  "function.createCheckout.description": {
+    "en": "f3f84dff75cd",
+    "by": "machine"
+  },
+  "function.getBankTransferInstructions.description": {
+    "en": "be6a949fc3fb",
+    "by": "machine"
+  },
+  "function.updateInvoice.description": {
+    "en": "8290793d11c4",
+    "by": "machine"
+  },
+  "function.voidInvoice.description": {
+    "en": "d576e1caacfa",
+    "by": "machine"
+  },
+  "function.captureOrder.description": {
+    "en": "52d568ac71bb",
+    "by": "machine"
+  },
+  "function.fulfillOrder.description": {
+    "en": "1f2a2d8844f6",
+    "by": "machine"
+  },
+  "function.getOrder.description": {
+    "en": "56ef8b977e0c",
+    "by": "machine"
+  },
+  "function.listOrders.description": {
+    "en": "0e9708fbdec3",
+    "by": "machine"
+  },
+  "function.refundOrder.description": {
+    "en": "87b1df64b0d0",
+    "by": "machine"
+  },
+  "function.archiveProduct.description": {
+    "en": "8792666d841f",
+    "by": "machine"
+  },
+  "function.listProducts.description": {
+    "en": "aa9f07d83719",
+    "by": "machine"
+  },
+  "function.saveProduct.description": {
+    "en": "07556f3fc311",
+    "by": "machine"
+  },
+  "function.unarchiveProduct.description": {
+    "en": "5e530a1bc11b",
+    "by": "machine"
+  },
+  "function.listShippingRates.description": {
+    "en": "e7cd84a0d607",
+    "by": "machine"
+  },
+  "function.saveShippingRate.description": {
+    "en": "c7808a9a8b92",
+    "by": "machine"
+  },
+  "function.createInstallmentSchedule.description": {
+    "en": "d9b0a6e522de",
+    "by": "machine"
+  },
+  "function.receiveStripeWebhook.description": {
+    "en": "83247376b1ed",
+    "by": "machine"
+  },
+  "function.applyStripeWebhookEvent.description": {
+    "en": "1c791188d016",
+    "by": "machine"
+  },
+  "node.getCart.displayName": {
+    "en": "42ffe6dbdab3",
+    "by": "machine"
+  },
+  "node.getCart.category": {
+    "en": "6d2d59aed44f",
+    "by": "machine"
+  },
+  "node.getCart.description": {
+    "en": "78a9a704c191",
+    "by": "machine"
+  },
+  "node.setCartItem.displayName": {
+    "en": "163117a08e4b",
+    "by": "machine"
+  },
+  "node.setCartItem.category": {
+    "en": "6d2d59aed44f",
+    "by": "machine"
+  },
+  "node.setCartItem.description": {
+    "en": "5f682d71cb6a",
+    "by": "machine"
+  },
+  "node.attachPaymentToInvoice.displayName": {
+    "en": "cf2fbca85006",
+    "by": "machine"
+  },
+  "node.attachPaymentToInvoice.category": {
+    "en": "99e71f48c48f",
+    "by": "machine"
+  },
+  "node.attachPaymentToInvoice.description": {
+    "en": "ba987bfe9052",
+    "by": "machine"
+  },
+  "node.cancelPaymentIntent.displayName": {
+    "en": "54d5cd9c7d88",
+    "by": "machine"
+  },
+  "node.cancelPaymentIntent.category": {
+    "en": "99e71f48c48f",
+    "by": "machine"
+  },
+  "node.cancelPaymentIntent.description": {
+    "en": "fd2857d2bf48",
+    "by": "machine"
+  },
+  "node.createBankTransferIntent.displayName": {
+    "en": "954cbeb81fa9",
+    "by": "machine"
+  },
+  "node.createBankTransferIntent.category": {
+    "en": "99e71f48c48f",
+    "by": "machine"
+  },
+  "node.createBankTransferIntent.description": {
+    "en": "0b4b1e33dd22",
+    "by": "machine"
+  },
+  "node.createCartCheckout.displayName": {
+    "en": "1fae3b29b592",
+    "by": "machine"
+  },
+  "node.createCartCheckout.category": {
+    "en": "99e71f48c48f",
+    "by": "machine"
+  },
+  "node.createCartCheckout.description": {
+    "en": "7229a81b10f0",
+    "by": "machine"
+  },
+  "node.createCheckout.displayName": {
+    "en": "935d569c0315",
+    "by": "machine"
+  },
+  "node.createCheckout.category": {
+    "en": "99e71f48c48f",
+    "by": "machine"
+  },
+  "node.createCheckout.description": {
+    "en": "f3f84dff75cd",
+    "by": "machine"
+  },
+  "node.getBankTransferInstructions.displayName": {
+    "en": "fae0cff60d74",
+    "by": "machine"
+  },
+  "node.getBankTransferInstructions.category": {
+    "en": "99e71f48c48f",
+    "by": "machine"
+  },
+  "node.getBankTransferInstructions.description": {
+    "en": "be6a949fc3fb",
+    "by": "machine"
+  },
+  "node.updateInvoice.displayName": {
+    "en": "4d01165a2cf8",
+    "by": "machine"
+  },
+  "node.updateInvoice.category": {
+    "en": "99e71f48c48f",
+    "by": "machine"
+  },
+  "node.updateInvoice.description": {
+    "en": "8290793d11c4",
+    "by": "machine"
+  },
+  "node.voidInvoice.displayName": {
+    "en": "d5fec48ac875",
+    "by": "machine"
+  },
+  "node.voidInvoice.category": {
+    "en": "99e71f48c48f",
+    "by": "machine"
+  },
+  "node.voidInvoice.description": {
+    "en": "d576e1caacfa",
+    "by": "machine"
+  },
+  "node.captureOrder.displayName": {
+    "en": "758f55b905f6",
+    "by": "machine"
+  },
+  "node.captureOrder.category": {
+    "en": "b7e8acdd522e",
+    "by": "machine"
+  },
+  "node.captureOrder.description": {
+    "en": "52d568ac71bb",
+    "by": "machine"
+  },
+  "node.fulfillOrder.displayName": {
+    "en": "6f8824376d82",
+    "by": "machine"
+  },
+  "node.fulfillOrder.category": {
+    "en": "b7e8acdd522e",
+    "by": "machine"
+  },
+  "node.fulfillOrder.description": {
+    "en": "1f2a2d8844f6",
+    "by": "machine"
+  },
+  "node.getOrder.displayName": {
+    "en": "59fa92f35f62",
+    "by": "machine"
+  },
+  "node.getOrder.category": {
+    "en": "b7e8acdd522e",
+    "by": "machine"
+  },
+  "node.getOrder.description": {
+    "en": "56ef8b977e0c",
+    "by": "machine"
+  },
+  "node.listOrders.displayName": {
+    "en": "e57260f73a1d",
+    "by": "machine"
+  },
+  "node.listOrders.category": {
+    "en": "b7e8acdd522e",
+    "by": "machine"
+  },
+  "node.listOrders.description": {
+    "en": "0e9708fbdec3",
+    "by": "machine"
+  },
+  "node.refundOrder.displayName": {
+    "en": "a8f937f8ca4b",
+    "by": "machine"
+  },
+  "node.refundOrder.category": {
+    "en": "b7e8acdd522e",
+    "by": "machine"
+  },
+  "node.refundOrder.description": {
+    "en": "87b1df64b0d0",
+    "by": "machine"
+  },
+  "node.archiveProduct.displayName": {
+    "en": "2bd6becc75f0",
+    "by": "machine"
+  },
+  "node.archiveProduct.category": {
+    "en": "103451395067",
+    "by": "machine"
+  },
+  "node.archiveProduct.description": {
+    "en": "8792666d841f",
+    "by": "machine"
+  },
+  "node.listProducts.displayName": {
+    "en": "e61a38fa2959",
+    "by": "machine"
+  },
+  "node.listProducts.category": {
+    "en": "103451395067",
+    "by": "machine"
+  },
+  "node.listProducts.description": {
+    "en": "aa9f07d83719",
+    "by": "machine"
+  },
+  "node.saveProduct.displayName": {
+    "en": "4261fa973aa3",
+    "by": "machine"
+  },
+  "node.saveProduct.category": {
+    "en": "103451395067",
+    "by": "machine"
+  },
+  "node.saveProduct.description": {
+    "en": "07556f3fc311",
+    "by": "machine"
+  },
+  "node.unarchiveProduct.displayName": {
+    "en": "08d0f0ed17a1",
+    "by": "machine"
+  },
+  "node.unarchiveProduct.category": {
+    "en": "103451395067",
+    "by": "machine"
+  },
+  "node.unarchiveProduct.description": {
+    "en": "5e530a1bc11b",
+    "by": "machine"
+  },
+  "node.listShippingRates.displayName": {
+    "en": "1c91328c8b87",
+    "by": "machine"
+  },
+  "node.listShippingRates.category": {
+    "en": "ad5751430e29",
+    "by": "machine"
+  },
+  "node.listShippingRates.description": {
+    "en": "e7cd84a0d607",
+    "by": "machine"
+  },
+  "node.saveShippingRate.displayName": {
+    "en": "12a04c190046",
+    "by": "machine"
+  },
+  "node.saveShippingRate.category": {
+    "en": "ad5751430e29",
+    "by": "machine"
+  },
+  "node.saveShippingRate.description": {
+    "en": "c7808a9a8b92",
+    "by": "machine"
+  },
+  "node.createInstallmentSchedule.displayName": {
+    "en": "687bb5c10110",
+    "by": "machine"
+  },
+  "node.createInstallmentSchedule.category": {
+    "en": "99e71f48c48f",
+    "by": "machine"
+  },
+  "node.createInstallmentSchedule.description": {
+    "en": "d9b0a6e522de",
+    "by": "machine"
+  },
+  "secret.secret_key.displayName": {
+    "en": "91737b44fb8b",
+    "by": "machine"
+  },
+  "secret.secret_key.description": {
+    "en": "507f3859f683",
+    "by": "machine"
+  },
+  "secret.webhook_secret.displayName": {
+    "en": "00f8a9512ce5",
+    "by": "machine"
+  },
+  "secret.webhook_secret.description": {
+    "en": "7974f196a03a",
+    "by": "machine"
+  },
+  "variable.api_url.displayName": {
+    "en": "c7281797a6f7",
+    "by": "machine"
+  },
+  "variable.api_url.description": {
+    "en": "d8332bae7d27",
+    "by": "machine"
+  },
+  "variable.api_version.displayName": {
+    "en": "7f40bc74f338",
+    "by": "machine"
+  },
+  "variable.api_version.description": {
+    "en": "a7cdb898f3af",
+    "by": "machine"
+  },
+  "variable.accounts.displayName": {
+    "en": "40613d8ee428",
+    "by": "machine"
+  },
+  "variable.accounts.description": {
+    "en": "6395a0043289",
+    "by": "machine"
+  },
+  "variable.webhook_secrets.displayName": {
+    "en": "c26c2122feb7",
+    "by": "machine"
+  },
+  "variable.webhook_secrets.description": {
+    "en": "4baec2de9687",
+    "by": "machine"
+  },
+  "variable.account_by_country.displayName": {
+    "en": "6d0770b93fe2",
+    "by": "machine"
+  },
+  "variable.account_by_country.description": {
+    "en": "da1898ba48bf",
+    "by": "machine"
+  }
+}

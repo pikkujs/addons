@@ -1,0 +1,46 @@
+{
+  "function.eventTrack.description": {
+    "en": "352487f575d0",
+    "by": "machine"
+  },
+  "function.userAddTags.description": {
+    "en": "aeafda9554b0",
+    "by": "machine"
+  },
+  "function.userAlias.description": {
+    "en": "fbbedf5b9671",
+    "by": "machine"
+  },
+  "function.userCreate.description": {
+    "en": "f163a3fea4cc",
+    "by": "machine"
+  },
+  "function.userDelete.description": {
+    "en": "6fd6f9594348",
+    "by": "machine"
+  },
+  "function.userResubscribe.description": {
+    "en": "14c49d305dd5",
+    "by": "machine"
+  },
+  "function.userUnsubscribe.description": {
+    "en": "c22bc865c52c",
+    "by": "machine"
+  },
+  "variable.VERO_BASE_URL.displayName": {
+    "en": "9d65b51d3633",
+    "by": "machine"
+  },
+  "variable.VERO_BASE_URL.description": {
+    "en": "7481e53864a5",
+    "by": "machine"
+  },
+  "credential.vero.displayName": {
+    "en": "9d08b5549387",
+    "by": "machine"
+  },
+  "credential.vero.description": {
+    "en": "f10c66b871f2",
+    "by": "machine"
+  }
+}

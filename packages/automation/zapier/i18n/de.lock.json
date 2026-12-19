@@ -1,0 +1,42 @@
+{
+  "function.webhookTriggerNamed.description": {
+    "en": "37cebbee81e1",
+    "by": "machine"
+  },
+  "function.webhookTrigger.description": {
+    "en": "363ee06eb287",
+    "by": "machine"
+  },
+  "node.webhookTriggerNamed.displayName": {
+    "en": "70bb5e15b2b7",
+    "by": "machine"
+  },
+  "node.webhookTriggerNamed.category": {
+    "en": "45808d75bf89",
+    "by": "machine"
+  },
+  "node.webhookTriggerNamed.description": {
+    "en": "37cebbee81e1",
+    "by": "machine"
+  },
+  "node.webhookTrigger.displayName": {
+    "en": "1f759c803571",
+    "by": "machine"
+  },
+  "node.webhookTrigger.category": {
+    "en": "45808d75bf89",
+    "by": "machine"
+  },
+  "node.webhookTrigger.description": {
+    "en": "363ee06eb287",
+    "by": "machine"
+  },
+  "secret.zapier.displayName": {
+    "en": "eb9edb59899c",
+    "by": "machine"
+  },
+  "secret.zapier.description": {
+    "en": "dc54320adfe5",
+    "by": "machine"
+  }
+}

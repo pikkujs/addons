@@ -25,7 +25,8 @@
   },
   "files": [
     "dist",
-    "!dist/**/*.tsbuildinfo"
+    "!dist/**/*.tsbuildinfo",
+    "i18n"
   ],
   "scripts": {
     "prepublishOnly": "bun run build",

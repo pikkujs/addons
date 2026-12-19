@@ -5,6 +5,7 @@
 #   scripts/upgrade-addons.sh pikku    # bump @pikku/* to latest, drop outDir (removed from the CLI), install
 #   scripts/upgrade-addons.sh deps     # bump every other dependency to its latest major, install
 #   scripts/upgrade-addons.sh check    # rm -rf .pikku && pikku all && tsc --noEmit in every addon
+#   scripts/upgrade-addons.sh i18n-check  # pikku all in every addon with an i18n/ catalog; fail on PKU379/380/382
 #   scripts/upgrade-addons.sh harness  # migrate every test/ harness to the current CLI layout
 #   scripts/upgrade-addons.sh check-tests  # build each addon, then pikku all + tsc in its test/ harness
 #   scripts/upgrade-addons.sh all      # pikku, deps, check, harness, check-tests
@@ -47,7 +48,12 @@ bump_deps() {
 }
 
 check() {
-  run_check "$REPORT_DIR" 'rm -rf .pikku && npx pikku all && npx tsc --noEmit'
+  run_check "$REPORT_DIR" 'rm -rf .pikku dist && npx pikku all && npx tsc --noEmit'
+}
+
+i18n_check() {
+  KEEP_LOGS="${REPORT_DIR:-.upgrade-report}/i18n-logs" scripts/foreach-addon.sh --all -- sh -c \
+    '[ -d i18n ] || exit 0; out=$(npx pikku all 2>&1); echo "$out"; ! echo "$out" | grep -E "PKU(379|380|382)"'
 }
 
 check_tests() {
@@ -89,6 +95,7 @@ case "${1:-}" in
   deps) bump_deps ;;
   check) check ;;
   harness) EXCLUDE="$EXCLUDE" node scripts/migrate-test-harnesses.mjs ;;
+  i18n-check) i18n_check ;;
   check-tests) check_tests ;;
   all) bump_pikku && bump_deps && check && EXCLUDE="$EXCLUDE" node scripts/migrate-test-harnesses.mjs && check_tests ;;
   *) sed -n '2,15p' "$0"; exit 2 ;;

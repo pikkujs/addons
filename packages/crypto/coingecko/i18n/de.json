@@ -1,0 +1,30 @@
+{
+  "function": {
+    "getCoinList": {
+      "description": "Ruft eine Liste aller unterstützten Coins mit ID, Name und Symbol ab"
+    },
+    "getCoinPrice": {
+      "description": "Ruft den aktuellen Preis von Kryptowährungen ab"
+    },
+    "getMarketChart": {
+      "description": "Ruft historische Marktdaten (Preis, Marktkapitalisierung, Volumen) für einen Coin ab"
+    }
+  },
+  "node": {
+    "getCoinList": {
+      "displayName": "Coin-Liste abrufen",
+      "category": "Krypto",
+      "description": "Ruft eine Liste aller unterstützten Coins mit ID, Name und Symbol ab"
+    },
+    "getCoinPrice": {
+      "displayName": "Coin-Preis abrufen",
+      "category": "Krypto",
+      "description": "Ruft den aktuellen Preis von Kryptowährungen ab"
+    },
+    "getMarketChart": {
+      "displayName": "Marktchart abrufen",
+      "category": "Krypto",
+      "description": "Ruft historische Marktdaten (Preis, Marktkapitalisierung, Volumen) für einen Coin ab"
+    }
+  }
+}

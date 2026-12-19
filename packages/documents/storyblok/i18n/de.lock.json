@@ -1,0 +1,50 @@
+{
+  "function.storyDelete.description": {
+    "en": "5413805cc5d1",
+    "by": "machine"
+  },
+  "function.storyGet.description": {
+    "en": "66e15054330e",
+    "by": "machine"
+  },
+  "function.storyGetAll.description": {
+    "en": "8c438a800f02",
+    "by": "machine"
+  },
+  "function.storyPublish.description": {
+    "en": "0fa4179f86ea",
+    "by": "machine"
+  },
+  "function.storyUnpublish.description": {
+    "en": "783b02047460",
+    "by": "machine"
+  },
+  "function.storyblokWebhookReceive.description": {
+    "en": "8296d11f40a2",
+    "by": "machine"
+  },
+  "variable.STORYBLOK_BASE_URL.displayName": {
+    "en": "bb16f4d5d86e",
+    "by": "machine"
+  },
+  "variable.STORYBLOK_BASE_URL.description": {
+    "en": "4500fdf45e70",
+    "by": "machine"
+  },
+  "credential.storyblok.displayName": {
+    "en": "1619fdaa576f",
+    "by": "machine"
+  },
+  "credential.storyblok.description": {
+    "en": "78cef857b8bd",
+    "by": "machine"
+  },
+  "credential.storyblokWebhookSecret.displayName": {
+    "en": "cafdd36aaaf6",
+    "by": "machine"
+  },
+  "credential.storyblokWebhookSecret.description": {
+    "en": "83f4cbb31009",
+    "by": "machine"
+  }
+}

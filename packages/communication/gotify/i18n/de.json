@@ -1,0 +1,25 @@
+{
+  "function": {
+    "messageCreate": {
+      "description": "Nachricht erstellen"
+    },
+    "messageDelete": {
+      "description": "Nachricht löschen"
+    },
+    "messageGetAll": {
+      "description": "Mehrere Nachrichten abrufen"
+    }
+  },
+  "variable": {
+    "GOTIFY_BASE_URL": {
+      "displayName": "Gotify-Basis-URL",
+      "description": "Die Basis-URL der Gotify-API."
+    }
+  },
+  "credential": {
+    "gotify": {
+      "displayName": "Gotify",
+      "description": "Gotify-Addon"
+    }
+  }
+}

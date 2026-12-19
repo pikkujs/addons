@@ -1,0 +1,158 @@
+{
+  "function.alertCount.description": {
+    "en": "760caaee5be0",
+    "by": "machine"
+  },
+  "function.alertCreate.description": {
+    "en": "0fd0bf350a56",
+    "by": "machine"
+  },
+  "function.alertExecuteResponder.description": {
+    "en": "e4448f0cbed1",
+    "by": "machine"
+  },
+  "function.alertGet.description": {
+    "en": "34953c7db041",
+    "by": "machine"
+  },
+  "function.alertGetAll.description": {
+    "en": "fa933165b133",
+    "by": "machine"
+  },
+  "function.alertMarkAsRead.description": {
+    "en": "087cb64c2a83",
+    "by": "machine"
+  },
+  "function.alertMarkAsUnread.description": {
+    "en": "9493508266e4",
+    "by": "machine"
+  },
+  "function.alertMerge.description": {
+    "en": "63e5cce0ed27",
+    "by": "machine"
+  },
+  "function.alertPromote.description": {
+    "en": "7abbdba2e81e",
+    "by": "machine"
+  },
+  "function.alertUpdate.description": {
+    "en": "2f5fd86ef07f",
+    "by": "machine"
+  },
+  "function.caseCount.description": {
+    "en": "fe25f5e507c7",
+    "by": "machine"
+  },
+  "function.caseCreate.description": {
+    "en": "5efa3486c2c0",
+    "by": "machine"
+  },
+  "function.caseExecuteResponder.description": {
+    "en": "2ce0230a8f30",
+    "by": "machine"
+  },
+  "function.caseGet.description": {
+    "en": "4841a06ad852",
+    "by": "machine"
+  },
+  "function.caseGetAll.description": {
+    "en": "2817f9745aff",
+    "by": "machine"
+  },
+  "function.caseUpdate.description": {
+    "en": "e269bc54eaa8",
+    "by": "machine"
+  },
+  "function.logCreate.description": {
+    "en": "618b3be76d19",
+    "by": "machine"
+  },
+  "function.logExecuteResponder.description": {
+    "en": "53ba3c366ec4",
+    "by": "machine"
+  },
+  "function.logGet.description": {
+    "en": "fbcaf933ddba",
+    "by": "machine"
+  },
+  "function.logGetAll.description": {
+    "en": "7ed21c892ae8",
+    "by": "machine"
+  },
+  "function.observableCount.description": {
+    "en": "f90c383b0da6",
+    "by": "machine"
+  },
+  "function.observableCreate.description": {
+    "en": "0a71f609da66",
+    "by": "machine"
+  },
+  "function.observableExecuteAnalyzer.description": {
+    "en": "b54470d5cd3d",
+    "by": "machine"
+  },
+  "function.observableExecuteResponder.description": {
+    "en": "6a668c2bdd1a",
+    "by": "machine"
+  },
+  "function.observableGet.description": {
+    "en": "3d63291954f6",
+    "by": "machine"
+  },
+  "function.observableGetAll.description": {
+    "en": "58d07d5db4b1",
+    "by": "machine"
+  },
+  "function.observableSearch.description": {
+    "en": "9468f174bb8a",
+    "by": "machine"
+  },
+  "function.observableUpdate.description": {
+    "en": "b6bcb25980f6",
+    "by": "machine"
+  },
+  "function.taskCount.description": {
+    "en": "380d5f0480f4",
+    "by": "machine"
+  },
+  "function.taskCreate.description": {
+    "en": "187858b28c93",
+    "by": "machine"
+  },
+  "function.taskExecuteResponder.description": {
+    "en": "ba0c55e352f8",
+    "by": "machine"
+  },
+  "function.taskGet.description": {
+    "en": "b342d92620e5",
+    "by": "machine"
+  },
+  "function.taskGetAll.description": {
+    "en": "7c630c51a5ec",
+    "by": "machine"
+  },
+  "function.taskSearch.description": {
+    "en": "46c6f1dea7e9",
+    "by": "machine"
+  },
+  "function.taskUpdate.description": {
+    "en": "7f324d183a45",
+    "by": "machine"
+  },
+  "variable.THE_HIVE_BASE_URL.displayName": {
+    "en": "4fd71d6f40c9",
+    "by": "machine"
+  },
+  "variable.THE_HIVE_BASE_URL.description": {
+    "en": "44a51a71679e",
+    "by": "machine"
+  },
+  "credential.theHive.displayName": {
+    "en": "3d38f183edfd",
+    "by": "machine"
+  },
+  "credential.theHive.description": {
+    "en": "8754caa21e62",
+    "by": "machine"
+  }
+}

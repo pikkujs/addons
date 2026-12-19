@@ -1,0 +1,50 @@
+{
+  "function.certificateDelete.description": {
+    "en": "b38f24a187c8",
+    "by": "machine"
+  },
+  "function.certificateDownload.description": {
+    "en": "684bd809e6bf",
+    "by": "machine"
+  },
+  "function.certificateGet.description": {
+    "en": "e44916414b53",
+    "by": "machine"
+  },
+  "function.certificateGetMany.description": {
+    "en": "fd4c679b1a88",
+    "by": "machine"
+  },
+  "function.certificateRenew.description": {
+    "en": "f91f6a3a7de1",
+    "by": "machine"
+  },
+  "function.certificateRequestCreate.description": {
+    "en": "275645d22e4d",
+    "by": "machine"
+  },
+  "function.certificateRequestGet.description": {
+    "en": "3d1bab8147e2",
+    "by": "machine"
+  },
+  "function.certificateRequestGetMany.description": {
+    "en": "e004d9abdd20",
+    "by": "machine"
+  },
+  "variable.VENAFI_TLS_PROTECT_CLOUD_BASE_URL.displayName": {
+    "en": "37096f30710e",
+    "by": "machine"
+  },
+  "variable.VENAFI_TLS_PROTECT_CLOUD_BASE_URL.description": {
+    "en": "5123c7394ae4",
+    "by": "machine"
+  },
+  "credential.venafiTlsProtectCloud.displayName": {
+    "en": "b1324c137903",
+    "by": "machine"
+  },
+  "credential.venafiTlsProtectCloud.description": {
+    "en": "5cf3d3a1705b",
+    "by": "machine"
+  }
+}

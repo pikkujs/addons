@@ -1,0 +1,37 @@
+{
+  "function": {
+    "transcribe": {
+      "description": "Wandelt Audio mit ElevenLabs Speech-to-Text in Text um"
+    },
+    "synthesize": {
+      "description": "Wandelt Text mit ElevenLabs Text-to-Speech in Sprache um"
+    },
+    "elevenlabsWebhookReceive": {
+      "description": "Liest einen ElevenLabs-Webhook in Trigger-Ereignisse ein"
+    }
+  },
+  "node": {
+    "transcribe": {
+      "displayName": "Audio transkribieren",
+      "category": "Sprache",
+      "description": "Wandelt Audio mit ElevenLabs Speech-to-Text in Text um"
+    },
+    "synthesize": {
+      "displayName": "Sprache synthetisieren",
+      "category": "Sprache",
+      "description": "Wandelt Text mit ElevenLabs Text-to-Speech in Sprache um"
+    }
+  },
+  "secret": {
+    "api_key": {
+      "displayName": "ElevenLabs-API-Schlüssel",
+      "description": "ElevenLabs-API-Schlüssel für Speech-to-Text und Text-to-Speech"
+    }
+  },
+  "credential": {
+    "elevenlabsWebhookSecret": {
+      "displayName": "ElevenLabs Webhook-Secret",
+      "description": "Das HMAC-Secret des Webhooks"
+    }
+  }
+}

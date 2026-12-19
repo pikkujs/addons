@@ -1,0 +1,26 @@
+{
+  "function.isAvailable.description": {
+    "en": "9f6ed3445ea2",
+    "by": "machine"
+  },
+  "function.preview.description": {
+    "en": "324b134f57c7",
+    "by": "machine"
+  },
+  "variable.PEEKALINK_BASE_URL.displayName": {
+    "en": "1fddcf2b1baa",
+    "by": "machine"
+  },
+  "variable.PEEKALINK_BASE_URL.description": {
+    "en": "0c28cd29b5ed",
+    "by": "machine"
+  },
+  "credential.peekalink.displayName": {
+    "en": "9a2ae76ca6da",
+    "by": "machine"
+  },
+  "credential.peekalink.description": {
+    "en": "5da3b579ccf6",
+    "by": "machine"
+  }
+}

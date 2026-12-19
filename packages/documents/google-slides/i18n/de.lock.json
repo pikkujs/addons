@@ -1,0 +1,50 @@
+{
+  "function.pageGet.description": {
+    "en": "26fdd893c413",
+    "by": "machine"
+  },
+  "function.pageGetThumbnail.description": {
+    "en": "6717eeaf0d16",
+    "by": "machine"
+  },
+  "function.presentationCreate.description": {
+    "en": "0a7deaeb3ad6",
+    "by": "machine"
+  },
+  "function.presentationGet.description": {
+    "en": "b6b284d3e269",
+    "by": "machine"
+  },
+  "function.presentationGetSlides.description": {
+    "en": "f4d4224bdcf8",
+    "by": "machine"
+  },
+  "function.presentationReplaceText.description": {
+    "en": "6bf0e5d7635b",
+    "by": "machine"
+  },
+  "secret.googleSlidesApp.displayName": {
+    "en": "30778660acb8",
+    "by": "machine"
+  },
+  "secret.googleSlidesApp.description": {
+    "en": "6e65a7accf15",
+    "by": "machine"
+  },
+  "variable.GOOGLE_SLIDES_BASE_URL.displayName": {
+    "en": "856e9ed8b82c",
+    "by": "machine"
+  },
+  "variable.GOOGLE_SLIDES_BASE_URL.description": {
+    "en": "7b3b0b4e5802",
+    "by": "machine"
+  },
+  "credential.googleSlides.displayName": {
+    "en": "6da41d861102",
+    "by": "machine"
+  },
+  "credential.googleSlides.description": {
+    "en": "e11776028614",
+    "by": "machine"
+  }
+}

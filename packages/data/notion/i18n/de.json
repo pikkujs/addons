@@ -1,0 +1,154 @@
+{
+  "function": {
+    "completeFileUpload": {
+      "description": "Schließt einen mehrteiligen Datei-Upload ab"
+    },
+    "createAComment": {
+      "description": "Kommentar erstellen"
+    },
+    "createADatabase": {
+      "description": "Datenquelle erstellen"
+    },
+    "createAToken": {
+      "description": "Tauscht einen Autorisierungscode gegen ein Zugriffs- und Refresh-Token ein"
+    },
+    "createDatabase": {
+      "description": "Datenbank erstellen"
+    },
+    "createFile": {
+      "description": "Datei-Upload erstellen"
+    },
+    "createView": {
+      "description": "Ansicht erstellen"
+    },
+    "createViewQuery": {
+      "description": "Ansichtsabfrage erstellen"
+    },
+    "deleteABlock": {
+      "description": "Block löschen"
+    },
+    "deleteAComment": {
+      "description": "Kommentar löschen"
+    },
+    "deleteView": {
+      "description": "Ansicht löschen"
+    },
+    "deleteViewQuery": {
+      "description": "Ansichtsabfrage löschen"
+    },
+    "getBlockChildren": {
+      "description": "Unterblöcke eines Blocks abrufen"
+    },
+    "getSelf": {
+      "description": "Bot-Benutzer Ihres Tokens abrufen"
+    },
+    "getUser": {
+      "description": "Benutzer abrufen"
+    },
+    "getUsers": {
+      "description": "Alle Benutzer auflisten"
+    },
+    "getViewQueryResults": {
+      "description": "Ergebnisse einer Ansichtsabfrage abrufen"
+    },
+    "introspectToken": {
+      "description": "Token introspizieren"
+    },
+    "listComments": {
+      "description": "Kommentare auflisten"
+    },
+    "listCustomEmojis": {
+      "description": "Benutzerdefinierte Emojis auflisten"
+    },
+    "listDataSourceTemplates": {
+      "description": "Vorlagen einer Datenquelle auflisten"
+    },
+    "listFileUploads": {
+      "description": "Datei-Uploads auflisten"
+    },
+    "listViews": {
+      "description": "Ansichten auflisten"
+    },
+    "movePage": {
+      "description": "Seite verschieben"
+    },
+    "patchBlockChildren": {
+      "description": "Unterblöcke anhängen"
+    },
+    "patchPage": {
+      "description": "Seite aktualisieren"
+    },
+    "postDatabaseQuery": {
+      "description": "Datenquelle abfragen"
+    },
+    "postPage": {
+      "description": "Seite erstellen"
+    },
+    "postSearch": {
+      "description": "Nach Titel suchen"
+    },
+    "queryMeetingNotes": {
+      "description": "Meeting-Notizen abfragen"
+    },
+    "retrieveABlock": {
+      "description": "Block abrufen"
+    },
+    "retrieveADataSource": {
+      "description": "Datenquelle abrufen"
+    },
+    "retrieveAPage": {
+      "description": "Seite abrufen"
+    },
+    "retrieveAPageProperty": {
+      "description": "Seiteneigenschaftselement abrufen"
+    },
+    "retrieveAView": {
+      "description": "Ansicht abrufen"
+    },
+    "retrieveAsyncTask": {
+      "description": "Asynchrone Aufgabe abrufen"
+    },
+    "retrieveComment": {
+      "description": "Kommentar abrufen"
+    },
+    "retrieveDatabase": {
+      "description": "Datenbank abrufen"
+    },
+    "retrieveFileUpload": {
+      "description": "Datei-Upload abrufen"
+    },
+    "retrievePageMarkdown": {
+      "description": "Seite als Markdown abrufen"
+    },
+    "revokeToken": {
+      "description": "Token widerrufen"
+    },
+    "updateABlock": {
+      "description": "Block aktualisieren"
+    },
+    "updateAComment": {
+      "description": "Kommentar aktualisieren"
+    },
+    "updateADataSource": {
+      "description": "Datenquelle aktualisieren"
+    },
+    "updateAView": {
+      "description": "Ansicht aktualisieren"
+    },
+    "updateDatabase": {
+      "description": "Datenbank aktualisieren"
+    },
+    "updatePageMarkdown": {
+      "description": "Seiteninhalt als Markdown aktualisieren"
+    },
+    "uploadFile": {
+      "description": "Datei hochladen"
+    }
+  },
+  "variable": {
+    "NOTION_BASE_URL": {
+      "displayName": "Notion-Basis-URL",
+      "description": "Die Basis-URL der Notion-API."
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "function.messagesSendTemplate.description": {
+    "en": "79080df02076",
+    "by": "machine"
+  },
+  "function.messagesSend.description": {
+    "en": "814719c45356",
+    "by": "machine"
+  },
+  "function.whatsappWebhookReceive.description": {
+    "en": "c88a966de929",
+    "by": "machine"
+  },
+  "node.messagesSendTemplate.displayName": {
+    "en": "bf2b4e2ad954",
+    "by": "machine"
+  },
+  "node.messagesSendTemplate.category": {
+    "en": "3981a2b9c1ef",
+    "by": "machine"
+  },
+  "node.messagesSendTemplate.description": {
+    "en": "79080df02076",
+    "by": "machine"
+  },
+  "node.messagesSend.displayName": {
+    "en": "0fe0571facd9",
+    "by": "machine"
+  },
+  "node.messagesSend.category": {
+    "en": "3981a2b9c1ef",
+    "by": "machine"
+  },
+  "node.messagesSend.description": {
+    "en": "814719c45356",
+    "by": "machine"
+  },
+  "secret.whatsapp.displayName": {
+    "en": "9206edb73771",
+    "by": "machine"
+  },
+  "secret.whatsapp.description": {
+    "en": "0d7596e2bb6e",
+    "by": "machine"
+  },
+  "credential.whatsappWebhookSecret.displayName": {
+    "en": "cd48d9b00d5b",
+    "by": "machine"
+  },
+  "credential.whatsappWebhookSecret.description": {
+    "en": "95f42f174242",
+    "by": "machine"
+  }
+}

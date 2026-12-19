@@ -1,0 +1,30 @@
+{
+  "function.executeQuery.description": {
+    "en": "ecf22781a41c",
+    "by": "machine"
+  },
+  "function.insert.description": {
+    "en": "3ceec66bca2e",
+    "by": "machine"
+  },
+  "function.update.description": {
+    "en": "51d00a1c4ee7",
+    "by": "machine"
+  },
+  "variable.SNOWFLAKE_BASE_URL.displayName": {
+    "en": "c226f8f34d00",
+    "by": "machine"
+  },
+  "variable.SNOWFLAKE_BASE_URL.description": {
+    "en": "7690e7499677",
+    "by": "machine"
+  },
+  "credential.snowflake.displayName": {
+    "en": "1dbd59f661d6",
+    "by": "machine"
+  },
+  "credential.snowflake.description": {
+    "en": "8b94282541e7",
+    "by": "machine"
+  }
+}

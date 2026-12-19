@@ -1,0 +1,102 @@
+{
+  "function.fileCreate.description": {
+    "en": "9dfcead1c044",
+    "by": "machine"
+  },
+  "function.fileDelete.description": {
+    "en": "53d0a1b27aa9",
+    "by": "machine"
+  },
+  "function.fileEdit.description": {
+    "en": "939e271f02ac",
+    "by": "machine"
+  },
+  "function.fileGet.description": {
+    "en": "ed7fdcde8781",
+    "by": "machine"
+  },
+  "function.fileList.description": {
+    "en": "e700817c9d5e",
+    "by": "machine"
+  },
+  "function.issueCreate.description": {
+    "en": "f3a0b68bee88",
+    "by": "machine"
+  },
+  "function.issueCreateComment.description": {
+    "en": "fc005cafafe0",
+    "by": "machine"
+  },
+  "function.issueEdit.description": {
+    "en": "f9dcf771ecfe",
+    "by": "machine"
+  },
+  "function.issueGet.description": {
+    "en": "612206bc5513",
+    "by": "machine"
+  },
+  "function.issueLock.description": {
+    "en": "2776dd93ade3",
+    "by": "machine"
+  },
+  "function.releaseCreate.description": {
+    "en": "e3eb6d9908e1",
+    "by": "machine"
+  },
+  "function.releaseDelete.description": {
+    "en": "c82b6336b9ad",
+    "by": "machine"
+  },
+  "function.releaseGet.description": {
+    "en": "e1bfe039e96c",
+    "by": "machine"
+  },
+  "function.releaseGetAll.description": {
+    "en": "d851d88a3642",
+    "by": "machine"
+  },
+  "function.releaseUpdate.description": {
+    "en": "5a321795ea98",
+    "by": "machine"
+  },
+  "function.repositoryGet.description": {
+    "en": "fc2d377f3125",
+    "by": "machine"
+  },
+  "function.repositoryGetIssues.description": {
+    "en": "ce9d2c02f96b",
+    "by": "machine"
+  },
+  "function.userGetRepositories.description": {
+    "en": "8e34f557f42e",
+    "by": "machine"
+  },
+  "function.gitlabWebhookReceive.description": {
+    "en": "1ffe7a8bfda7",
+    "by": "machine"
+  },
+  "variable.GITLAB_BASE_URL.displayName": {
+    "en": "cd93f2008e4a",
+    "by": "machine"
+  },
+  "variable.GITLAB_BASE_URL.description": {
+    "en": "6f0265807138",
+    "by": "machine"
+  },
+  "credential.gitlab.displayName": {
+    "en": "9151a836f996",
+    "by": "machine"
+  },
+  "credential.gitlab.description": {
+    "en": "32f1175b02ca",
+    "by": "machine"
+  },
+  "credential.gitlabWebhookSecret.displayName": {
+    "en": "b3000a4ae3a4",
+    "by": "machine"
+  },
+  "credential.gitlabWebhookSecret.description": {
+    "en": "4e3fd5fffba1",
+    "by": "machine"
+  }
+}

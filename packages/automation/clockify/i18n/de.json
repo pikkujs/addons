@@ -1,0 +1,98 @@
+{
+  "function": {
+    "clientCreate": {
+      "description": "Kunden erstellen"
+    },
+    "clientDelete": {
+      "description": "Kunden löschen"
+    },
+    "clientGet": {
+      "description": "Kunden abrufen"
+    },
+    "clientGetAll": {
+      "description": "Alle Kunden abrufen"
+    },
+    "clientUpdate": {
+      "description": "Kunden aktualisieren"
+    },
+    "projectCreate": {
+      "description": "Projekt erstellen"
+    },
+    "projectDelete": {
+      "description": "Projekt löschen"
+    },
+    "projectGet": {
+      "description": "Projekt abrufen"
+    },
+    "projectGetAll": {
+      "description": "Alle Projekte abrufen"
+    },
+    "projectUpdate": {
+      "description": "Projekt aktualisieren"
+    },
+    "tagCreate": {
+      "description": "Tag erstellen"
+    },
+    "tagDelete": {
+      "description": "Tag löschen"
+    },
+    "tagGetAll": {
+      "description": "Alle Tags abrufen"
+    },
+    "tagUpdate": {
+      "description": "Tag aktualisieren"
+    },
+    "taskCreate": {
+      "description": "Aufgabe erstellen"
+    },
+    "taskDelete": {
+      "description": "Aufgabe löschen"
+    },
+    "taskGet": {
+      "description": "Aufgabe abrufen"
+    },
+    "taskGetAll": {
+      "description": "Alle Aufgaben abrufen"
+    },
+    "taskUpdate": {
+      "description": "Aufgabe aktualisieren"
+    },
+    "timeEntryCreate": {
+      "description": "Zeiteintrag erstellen"
+    },
+    "timeEntryDelete": {
+      "description": "Zeiteintrag löschen"
+    },
+    "timeEntryGet": {
+      "description": "Zeiteintrag abrufen"
+    },
+    "timeEntryUpdate": {
+      "description": "Zeiteintrag aktualisieren"
+    },
+    "userGetAll": {
+      "description": "Alle Benutzer abrufen"
+    },
+    "clockifyWebhookReceive": {
+      "description": "Liest einen Clockify-Webhook in Trigger-Ereignisse ein"
+    },
+    "workspaceGetAll": {
+      "description": "Alle Workspaces abrufen"
+    }
+  },
+  "variable": {
+    "CLOCKIFY_BASE_URL": {
+      "displayName": "Clockify-Basis-URL",
+      "description": "Die Basis-URL der Clockify-API."
+    }
+  },
+  "credential": {
+    "clockify": {
+      "displayName": "Clockify",
+      "description": "Nutzt die Clockify-REST-API zur Zeiterfassung"
+    },
+    "clockifyWebhookSecret": {
+      "displayName": "Clockify Webhook-Secret",
+      "description": "Das Signatur-Token des Webhooks, das Clockify in Clockify-Signature sendet"
+    }
+  }
+}

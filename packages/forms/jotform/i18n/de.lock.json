@@ -1,0 +1,86 @@
+{
+  "function.formsGet.description": {
+    "en": "c7fc7401da48",
+    "by": "machine"
+  },
+  "function.formsList.description": {
+    "en": "e4b0b903a67b",
+    "by": "machine"
+  },
+  "function.submissionsGet.description": {
+    "en": "199f738b54ed",
+    "by": "machine"
+  },
+  "function.submissionsList.description": {
+    "en": "782c764c5b81",
+    "by": "machine"
+  },
+  "function.jotformWebhookReceive.description": {
+    "en": "4532849ea18c",
+    "by": "machine"
+  },
+  "node.formsGet.displayName": {
+    "en": "83beca4cef6a",
+    "by": "machine"
+  },
+  "node.formsGet.category": {
+    "en": "858451263b1b",
+    "by": "machine"
+  },
+  "node.formsGet.description": {
+    "en": "c7fc7401da48",
+    "by": "machine"
+  },
+  "node.formsList.displayName": {
+    "en": "5111073810b1",
+    "by": "machine"
+  },
+  "node.formsList.category": {
+    "en": "858451263b1b",
+    "by": "machine"
+  },
+  "node.formsList.description": {
+    "en": "e4b0b903a67b",
+    "by": "machine"
+  },
+  "node.submissionsGet.displayName": {
+    "en": "467baa337ea1",
+    "by": "machine"
+  },
+  "node.submissionsGet.category": {
+    "en": "858451263b1b",
+    "by": "machine"
+  },
+  "node.submissionsGet.description": {
+    "en": "199f738b54ed",
+    "by": "machine"
+  },
+  "node.submissionsList.displayName": {
+    "en": "f7a4a08ae79a",
+    "by": "machine"
+  },
+  "node.submissionsList.category": {
+    "en": "858451263b1b",
+    "by": "machine"
+  },
+  "node.submissionsList.description": {
+    "en": "782c764c5b81",
+    "by": "machine"
+  },
+  "secret.jotform.displayName": {
+    "en": "ee80ca3de478",
+    "by": "machine"
+  },
+  "secret.jotform.description": {
+    "en": "13ab9a25870c",
+    "by": "machine"
+  },
+  "credential.jotformWebhookSecret.displayName": {
+    "en": "71a61a4c7b74",
+    "by": "machine"
+  },
+  "credential.jotformWebhookSecret.description": {
+    "en": "01d83e93e0d6",
+    "by": "machine"
+  }
+}

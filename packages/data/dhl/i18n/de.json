@@ -1,0 +1,19 @@
+{
+  "function": {
+    "shipmentGet": {
+      "description": "Ruft Tracking-Details einer Sendung ab"
+    }
+  },
+  "variable": {
+    "DHL_BASE_URL": {
+      "displayName": "DHL-Basis-URL",
+      "description": "Die Basis-URL der DHL-API."
+    }
+  },
+  "credential": {
+    "dhl": {
+      "displayName": "DHL",
+      "description": "DHL-Addon"
+    }
+  }
+}

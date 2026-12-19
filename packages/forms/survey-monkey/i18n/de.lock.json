@@ -1,0 +1,86 @@
+{
+  "function.responsesGet.description": {
+    "en": "b1c07bf368da",
+    "by": "machine"
+  },
+  "function.responsesList.description": {
+    "en": "21da1e9d8488",
+    "by": "machine"
+  },
+  "function.surveysGet.description": {
+    "en": "c67fea570362",
+    "by": "machine"
+  },
+  "function.surveysList.description": {
+    "en": "db4d41361503",
+    "by": "machine"
+  },
+  "function.surveyMonkeyWebhookReceive.description": {
+    "en": "2cb5f164bbca",
+    "by": "machine"
+  },
+  "node.responsesGet.displayName": {
+    "en": "22f8a15b3dbb",
+    "by": "machine"
+  },
+  "node.responsesGet.category": {
+    "en": "858451263b1b",
+    "by": "machine"
+  },
+  "node.responsesGet.description": {
+    "en": "b1c07bf368da",
+    "by": "machine"
+  },
+  "node.responsesList.displayName": {
+    "en": "058b2dae1680",
+    "by": "machine"
+  },
+  "node.responsesList.category": {
+    "en": "858451263b1b",
+    "by": "machine"
+  },
+  "node.responsesList.description": {
+    "en": "21da1e9d8488",
+    "by": "machine"
+  },
+  "node.surveysGet.displayName": {
+    "en": "2e65325f4fe3",
+    "by": "machine"
+  },
+  "node.surveysGet.category": {
+    "en": "858451263b1b",
+    "by": "machine"
+  },
+  "node.surveysGet.description": {
+    "en": "c67fea570362",
+    "by": "machine"
+  },
+  "node.surveysList.displayName": {
+    "en": "7c86532850d3",
+    "by": "machine"
+  },
+  "node.surveysList.category": {
+    "en": "858451263b1b",
+    "by": "machine"
+  },
+  "node.surveysList.description": {
+    "en": "db4d41361503",
+    "by": "machine"
+  },
+  "secret.surveyMonkey.displayName": {
+    "en": "0a9d7894c828",
+    "by": "machine"
+  },
+  "secret.surveyMonkey.description": {
+    "en": "9b28be039fd8",
+    "by": "machine"
+  },
+  "credential.surveyMonkeyWebhookSecret.displayName": {
+    "en": "c133300cc2e9",
+    "by": "machine"
+  },
+  "credential.surveyMonkeyWebhookSecret.description": {
+    "en": "b85a949695a8",
+    "by": "machine"
+  }
+}

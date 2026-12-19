@@ -1,0 +1,86 @@
+{
+  "function.campaignDelete.description": {
+    "en": "81f6656debfb",
+    "by": "machine"
+  },
+  "function.campaignGet.description": {
+    "en": "915cd6267b98",
+    "by": "machine"
+  },
+  "function.campaignGetAll.description": {
+    "en": "cc9a44c86796",
+    "by": "machine"
+  },
+  "function.campaignReplicate.description": {
+    "en": "7aa81ea891c3",
+    "by": "machine"
+  },
+  "function.campaignResend.description": {
+    "en": "bd9abefcba7f",
+    "by": "machine"
+  },
+  "function.campaignSend.description": {
+    "en": "b728aa35cad2",
+    "by": "machine"
+  },
+  "function.listGroupGetAll.description": {
+    "en": "79d146b47ad0",
+    "by": "machine"
+  },
+  "function.memberCreate.description": {
+    "en": "fff24e463c2a",
+    "by": "machine"
+  },
+  "function.memberDelete.description": {
+    "en": "db9249f684b0",
+    "by": "machine"
+  },
+  "function.memberGet.description": {
+    "en": "5065b1873d1a",
+    "by": "machine"
+  },
+  "function.memberGetAll.description": {
+    "en": "1d71fd24536e",
+    "by": "machine"
+  },
+  "function.memberTagCreate.description": {
+    "en": "d29fbee18f8d",
+    "by": "machine"
+  },
+  "function.memberTagDelete.description": {
+    "en": "b304b93f08b5",
+    "by": "machine"
+  },
+  "function.memberUpdate.description": {
+    "en": "39d04902d7eb",
+    "by": "machine"
+  },
+  "function.mailchimpWebhookReceive.description": {
+    "en": "b54f5cd473db",
+    "by": "machine"
+  },
+  "variable.MAILCHIMP_BASE_URL.displayName": {
+    "en": "63fd128a0943",
+    "by": "machine"
+  },
+  "variable.MAILCHIMP_BASE_URL.description": {
+    "en": "4e1902252103",
+    "by": "machine"
+  },
+  "credential.mailchimp.displayName": {
+    "en": "9ddaab184c14",
+    "by": "machine"
+  },
+  "credential.mailchimp.description": {
+    "en": "e882f6e99e16",
+    "by": "machine"
+  },
+  "credential.mailchimpWebhookSecret.displayName": {
+    "en": "c5f30d472839",
+    "by": "machine"
+  },
+  "credential.mailchimpWebhookSecret.description": {
+    "en": "01d83e93e0d6",
+    "by": "machine"
+  }
+}

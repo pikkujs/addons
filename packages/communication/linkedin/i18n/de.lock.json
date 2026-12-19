@@ -1,0 +1,30 @@
+{
+  "function.postCreate.description": {
+    "en": "110a4418e4d8",
+    "by": "machine"
+  },
+  "secret.linkedinApp.displayName": {
+    "en": "b7047941d373",
+    "by": "machine"
+  },
+  "secret.linkedinApp.description": {
+    "en": "6145ae70a240",
+    "by": "machine"
+  },
+  "variable.LINKEDIN_BASE_URL.displayName": {
+    "en": "b54226ca6816",
+    "by": "machine"
+  },
+  "variable.LINKEDIN_BASE_URL.description": {
+    "en": "ffdb2785f40a",
+    "by": "machine"
+  },
+  "credential.linkedin.displayName": {
+    "en": "dd84425b72da",
+    "by": "machine"
+  },
+  "credential.linkedin.description": {
+    "en": "3c0288e4918e",
+    "by": "machine"
+  }
+}

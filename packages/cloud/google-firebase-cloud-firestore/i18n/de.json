@@ -1,0 +1,43 @@
+{
+  "function": {
+    "collectionGetAll": {
+      "description": "Collection-IDs auflisten"
+    },
+    "documentCreate": {
+      "description": "Dokument erstellen"
+    },
+    "documentDelete": {
+      "description": "Dokument löschen"
+    },
+    "documentGet": {
+      "description": "Dokumente abrufen"
+    },
+    "documentGetAll": {
+      "description": "Alle Dokumente abrufen"
+    },
+    "documentQuery": {
+      "description": "Dokumente abfragen"
+    },
+    "documentUpsert": {
+      "description": "Dokumente per Upsert schreiben"
+    }
+  },
+  "secret": {
+    "googleFirebaseCloudFirestoreApp": {
+      "displayName": "Google Cloud Firestore OAuth-App",
+      "description": "OAuth2-App-Client-ID und -Secret für Google Cloud Firestore."
+    }
+  },
+  "variable": {
+    "GOOGLE_FIREBASE_CLOUD_FIRESTORE_BASE_URL": {
+      "displayName": "Google-Cloud-Firestore-Basis-URL",
+      "description": "Die Basis-URL der Google-Cloud-Firestore-API."
+    }
+  },
+  "credential": {
+    "googleFirebaseCloudFirestore": {
+      "displayName": "Google Cloud Firestore",
+      "description": "Mit Google Firebase Cloud Firestore interagieren"
+    }
+  }
+}

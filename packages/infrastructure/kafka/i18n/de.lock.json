@@ -1,0 +1,74 @@
+{
+  "function.kafkaCreateTopic.description": {
+    "en": "5023e15658dc",
+    "by": "machine"
+  },
+  "function.kafkaDeleteTopic.description": {
+    "en": "00b50d6b5e84",
+    "by": "machine"
+  },
+  "function.kafkaListTopics.description": {
+    "en": "3f2b8951e52c",
+    "by": "machine"
+  },
+  "function.kafkaProduce.description": {
+    "en": "fdf845862621",
+    "by": "machine"
+  },
+  "node.kafkaCreateTopic.displayName": {
+    "en": "057730703d98",
+    "by": "machine"
+  },
+  "node.kafkaCreateTopic.category": {
+    "en": "ce0cff719a94",
+    "by": "machine"
+  },
+  "node.kafkaCreateTopic.description": {
+    "en": "5023e15658dc",
+    "by": "machine"
+  },
+  "node.kafkaDeleteTopic.displayName": {
+    "en": "cd245faf256f",
+    "by": "machine"
+  },
+  "node.kafkaDeleteTopic.category": {
+    "en": "ce0cff719a94",
+    "by": "machine"
+  },
+  "node.kafkaDeleteTopic.description": {
+    "en": "00b50d6b5e84",
+    "by": "machine"
+  },
+  "node.kafkaListTopics.displayName": {
+    "en": "6baaa5d7560d",
+    "by": "machine"
+  },
+  "node.kafkaListTopics.category": {
+    "en": "ce0cff719a94",
+    "by": "machine"
+  },
+  "node.kafkaListTopics.description": {
+    "en": "3f2b8951e52c",
+    "by": "machine"
+  },
+  "node.kafkaProduce.displayName": {
+    "en": "be0dc1517fa0",
+    "by": "machine"
+  },
+  "node.kafkaProduce.category": {
+    "en": "ce0cff719a94",
+    "by": "machine"
+  },
+  "node.kafkaProduce.description": {
+    "en": "fdf845862621",
+    "by": "machine"
+  },
+  "secret.secrets.displayName": {
+    "en": "8fd672a3ce31",
+    "by": "machine"
+  },
+  "secret.secrets.description": {
+    "en": "90bc57064c42",
+    "by": "machine"
+  }
+}

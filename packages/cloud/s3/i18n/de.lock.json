@@ -1,0 +1,138 @@
+{
+  "function.s3CopyObject.description": {
+    "en": "9bf592716621",
+    "by": "machine"
+  },
+  "function.s3CreateBucket.description": {
+    "en": "79895469f023",
+    "by": "machine"
+  },
+  "function.s3DeleteBucket.description": {
+    "en": "82bd1c2ad0b6",
+    "by": "machine"
+  },
+  "function.s3DeleteObject.description": {
+    "en": "226d7667fbe3",
+    "by": "machine"
+  },
+  "function.s3GetObject.description": {
+    "en": "b7fc268e3284",
+    "by": "machine"
+  },
+  "function.s3ListBuckets.description": {
+    "en": "493c4e570e1b",
+    "by": "machine"
+  },
+  "function.s3ListObjects.description": {
+    "en": "fffc80b7a25a",
+    "by": "machine"
+  },
+  "function.s3PutObject.description": {
+    "en": "203afd9ea658",
+    "by": "machine"
+  },
+  "node.s3CopyObject.displayName": {
+    "en": "62e25093f9c8",
+    "by": "machine"
+  },
+  "node.s3CopyObject.category": {
+    "en": "b977b950c1ae",
+    "by": "machine"
+  },
+  "node.s3CopyObject.description": {
+    "en": "9bf592716621",
+    "by": "machine"
+  },
+  "node.s3CreateBucket.displayName": {
+    "en": "346886bf6c24",
+    "by": "machine"
+  },
+  "node.s3CreateBucket.category": {
+    "en": "b977b950c1ae",
+    "by": "machine"
+  },
+  "node.s3CreateBucket.description": {
+    "en": "79895469f023",
+    "by": "machine"
+  },
+  "node.s3DeleteBucket.displayName": {
+    "en": "921258437e35",
+    "by": "machine"
+  },
+  "node.s3DeleteBucket.category": {
+    "en": "b977b950c1ae",
+    "by": "machine"
+  },
+  "node.s3DeleteBucket.description": {
+    "en": "82bd1c2ad0b6",
+    "by": "machine"
+  },
+  "node.s3DeleteObject.displayName": {
+    "en": "814c6c0dfce6",
+    "by": "machine"
+  },
+  "node.s3DeleteObject.category": {
+    "en": "b977b950c1ae",
+    "by": "machine"
+  },
+  "node.s3DeleteObject.description": {
+    "en": "226d7667fbe3",
+    "by": "machine"
+  },
+  "node.s3GetObject.displayName": {
+    "en": "1ebc51b851bb",
+    "by": "machine"
+  },
+  "node.s3GetObject.category": {
+    "en": "b977b950c1ae",
+    "by": "machine"
+  },
+  "node.s3GetObject.description": {
+    "en": "b7fc268e3284",
+    "by": "machine"
+  },
+  "node.s3ListBuckets.displayName": {
+    "en": "fa9d0bc3164b",
+    "by": "machine"
+  },
+  "node.s3ListBuckets.category": {
+    "en": "b977b950c1ae",
+    "by": "machine"
+  },
+  "node.s3ListBuckets.description": {
+    "en": "493c4e570e1b",
+    "by": "machine"
+  },
+  "node.s3ListObjects.displayName": {
+    "en": "821376b73a6e",
+    "by": "machine"
+  },
+  "node.s3ListObjects.category": {
+    "en": "b977b950c1ae",
+    "by": "machine"
+  },
+  "node.s3ListObjects.description": {
+    "en": "fffc80b7a25a",
+    "by": "machine"
+  },
+  "node.s3PutObject.displayName": {
+    "en": "e3f9636ca51c",
+    "by": "machine"
+  },
+  "node.s3PutObject.category": {
+    "en": "b977b950c1ae",
+    "by": "machine"
+  },
+  "node.s3PutObject.description": {
+    "en": "203afd9ea658",
+    "by": "machine"
+  },
+  "secret.secrets.displayName": {
+    "en": "dcd846737147",
+    "by": "machine"
+  },
+  "secret.secrets.description": {
+    "en": "e6bd5f9e49ef",
+    "by": "machine"
+  }
+}

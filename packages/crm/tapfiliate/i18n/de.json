@@ -1,0 +1,52 @@
+{
+  "function": {
+    "affiliateCreate": {
+      "description": "Affiliate erstellen"
+    },
+    "affiliateDelete": {
+      "description": "Affiliate löschen"
+    },
+    "affiliateGet": {
+      "description": "Affiliate abrufen"
+    },
+    "affiliateGetAll": {
+      "description": "Affiliates auflisten"
+    },
+    "affiliateMetadataAdd": {
+      "description": "Affiliate-Metadaten hinzufügen"
+    },
+    "affiliateMetadataRemove": {
+      "description": "Affiliate-Metadaten entfernen"
+    },
+    "affiliateMetadataUpdate": {
+      "description": "Affiliate-Metadaten aktualisieren"
+    },
+    "programAffiliateAdd": {
+      "description": "Affiliate zu einem Programm hinzufügen"
+    },
+    "programAffiliateApprove": {
+      "description": "Affiliate für ein Programm genehmigen"
+    },
+    "programAffiliateDisapprove": {
+      "description": "Affiliate für ein Programm ablehnen"
+    },
+    "programAffiliateGet": {
+      "description": "Affiliate in einem Programm abrufen"
+    },
+    "programAffiliateGetAll": {
+      "description": "Affiliates in einem Programm auflisten"
+    }
+  },
+  "variable": {
+    "TAPFILIATE_BASE_URL": {
+      "displayName": "Tapfiliate-Basis-URL",
+      "description": "Die Basis-URL der Tapfiliate-API."
+    }
+  },
+  "credential": {
+    "tapfiliate": {
+      "displayName": "Tapfiliate",
+      "description": "Nutzt die Tapfiliate-Affiliate-Marketing-API"
+    }
+  }
+}

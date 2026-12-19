@@ -1,0 +1,146 @@
+{
+  "function": {
+    "attachmentCreate": {
+      "description": "Anhang erstellen"
+    },
+    "attachmentDelete": {
+      "description": "Anhang löschen"
+    },
+    "attachmentGet": {
+      "description": "Anhang abrufen"
+    },
+    "attachmentGetAll": {
+      "description": "Mehrere Anhänge abrufen"
+    },
+    "boardCreate": {
+      "description": "Board erstellen"
+    },
+    "boardDelete": {
+      "description": "Board löschen"
+    },
+    "boardGet": {
+      "description": "Board abrufen"
+    },
+    "boardMemberAdd": {
+      "description": "Board-Mitglied hinzufügen"
+    },
+    "boardMemberGetAll": {
+      "description": "Mehrere Board-Mitglieder abrufen"
+    },
+    "boardMemberInvite": {
+      "description": "Board-Mitglied einladen"
+    },
+    "boardMemberRemove": {
+      "description": "Board-Mitglied entfernen"
+    },
+    "boardUpdate": {
+      "description": "Board aktualisieren"
+    },
+    "cardCommentCreate": {
+      "description": "Kartenkommentar erstellen"
+    },
+    "cardCommentDelete": {
+      "description": "Kartenkommentar löschen"
+    },
+    "cardCommentUpdate": {
+      "description": "Kartenkommentar aktualisieren"
+    },
+    "cardCreate": {
+      "description": "Karte erstellen"
+    },
+    "cardDelete": {
+      "description": "Karte löschen"
+    },
+    "cardGet": {
+      "description": "Karte abrufen"
+    },
+    "cardUpdate": {
+      "description": "Karte aktualisieren"
+    },
+    "checklistCompletedCheckItems": {
+      "description": "Erledigte Checklistenpunkte abrufen"
+    },
+    "checklistCreate": {
+      "description": "Checkliste erstellen"
+    },
+    "checklistCreateCheckItem": {
+      "description": "Checklistenpunkt erstellen"
+    },
+    "checklistDelete": {
+      "description": "Checkliste löschen"
+    },
+    "checklistDeleteCheckItem": {
+      "description": "Checklistenpunkt löschen"
+    },
+    "checklistGet": {
+      "description": "Checkliste abrufen"
+    },
+    "checklistGetAll": {
+      "description": "Mehrere Checklisten abrufen"
+    },
+    "checklistGetCheckItem": {
+      "description": "Checklistenpunkte abrufen"
+    },
+    "checklistUpdateCheckItem": {
+      "description": "Checklistenpunkt aktualisieren"
+    },
+    "labelAddLabel": {
+      "description": "Label zu einer Karte hinzufügen"
+    },
+    "labelCreate": {
+      "description": "Label erstellen"
+    },
+    "labelDelete": {
+      "description": "Label löschen"
+    },
+    "labelGet": {
+      "description": "Label abrufen"
+    },
+    "labelGetAll": {
+      "description": "Mehrere Labels abrufen"
+    },
+    "labelRemoveLabel": {
+      "description": "Label von einer Karte entfernen"
+    },
+    "labelUpdate": {
+      "description": "Label aktualisieren"
+    },
+    "listArchive": {
+      "description": "Liste archivieren oder wiederherstellen"
+    },
+    "listCreate": {
+      "description": "Liste erstellen"
+    },
+    "listGet": {
+      "description": "Liste abrufen"
+    },
+    "listGetAll": {
+      "description": "Mehrere Listen abrufen"
+    },
+    "listGetCards": {
+      "description": "Alle Karten einer Liste abrufen"
+    },
+    "listUpdate": {
+      "description": "Liste aktualisieren"
+    },
+    "trelloWebhookReceive": {
+      "description": "Liest einen Trello-Webhook in Trigger-Ereignisse ein"
+    }
+  },
+  "variable": {
+    "TRELLO_BASE_URL": {
+      "displayName": "Trello-Basis-URL",
+      "description": "Die Basis-URL der Trello-API."
+    }
+  },
+  "credential": {
+    "trello": {
+      "displayName": "Trello",
+      "description": "Trello-Boards, -Karten, -Listen und mehr erstellen, ändern und löschen"
+    },
+    "trelloWebhookSecret": {
+      "displayName": "Trello Webhook-Secret",
+      "description": "Das OAuth-Secret der App, mit dem Trello Webhooks signiert"
+    }
+  }
+}

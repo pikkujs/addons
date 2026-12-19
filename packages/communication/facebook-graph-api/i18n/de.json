@@ -1,0 +1,25 @@
+{
+  "function": {
+    "graphDelete": {
+      "description": "Einen Graph-API-Knoten oder eine Kante löschen"
+    },
+    "graphGet": {
+      "description": "Einen Graph-API-Knoten oder eine Kante lesen"
+    },
+    "graphPost": {
+      "description": "Einen Graph-API-Knoten oder eine Kante erstellen oder dorthin veröffentlichen"
+    }
+  },
+  "variable": {
+    "FACEBOOK_GRAPH_API_BASE_URL": {
+      "displayName": "Facebook-Graph-API-Basis-URL",
+      "description": "Die Basis-URL der Facebook Graph API."
+    }
+  },
+  "credential": {
+    "facebookGraphApi": {
+      "displayName": "Facebook Graph API",
+      "description": "Über die Graph API mit Facebook interagieren"
+    }
+  }
+}

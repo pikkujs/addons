@@ -1,0 +1,28 @@
+{
+  "function": {
+    "analyzerExecute": {
+      "description": "Führt einen Analyzer auf einem Observable aus"
+    },
+    "jobGet": {
+      "description": "Ruft die Details eines Jobs ab"
+    },
+    "jobReport": {
+      "description": "Ruft Details und Bericht eines Jobs ab"
+    },
+    "responderExecute": {
+      "description": "Führt einen Responder auf einer Entität aus"
+    }
+  },
+  "variable": {
+    "CORTEX_BASE_URL": {
+      "displayName": "Cortex-Basis-URL",
+      "description": "Die Basis-URL der Cortex-API."
+    }
+  },
+  "credential": {
+    "cortex": {
+      "displayName": "Cortex",
+      "description": "Cortex-Analyzer und -Responder auf Observables und Entitäten ausführen"
+    }
+  }
+}

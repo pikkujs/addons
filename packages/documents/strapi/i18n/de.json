@@ -1,0 +1,38 @@
+{
+  "function": {
+    "entryCreate": {
+      "description": "Eintrag erstellen"
+    },
+    "entryDelete": {
+      "description": "Eintrag löschen"
+    },
+    "entryGet": {
+      "description": "Eintrag abrufen"
+    },
+    "entryGetAll": {
+      "description": "Mehrere Einträge abrufen"
+    },
+    "entryUpdate": {
+      "description": "Eintrag aktualisieren"
+    },
+    "strapiWebhookReceive": {
+      "description": "Liest einen Strapi-Webhook in Trigger-Ereignisse ein"
+    }
+  },
+  "variable": {
+    "STRAPI_BASE_URL": {
+      "displayName": "Strapi-Basis-URL",
+      "description": "Die Basis-URL der Strapi-API."
+    }
+  },
+  "credential": {
+    "strapi": {
+      "displayName": "Strapi",
+      "description": "Nutzt die Strapi-Headless-CMS-API"
+    },
+    "strapiWebhookSecret": {
+      "displayName": "Strapi Webhook-Secret",
+      "description": "Der Wert des am Strapi-Webhook gesetzten Authorization-Headers"
+    }
+  }
+}

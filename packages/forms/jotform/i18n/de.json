@@ -1,0 +1,53 @@
+{
+  "function": {
+    "formsGet": {
+      "description": "Details eines bestimmten Formulars abrufen"
+    },
+    "formsList": {
+      "description": "Alle Formulare des Benutzers auflisten"
+    },
+    "submissionsGet": {
+      "description": "Details einer bestimmten Einsendung abrufen"
+    },
+    "submissionsList": {
+      "description": "Einsendungen eines Formulars auflisten"
+    },
+    "jotformWebhookReceive": {
+      "description": "Liest einen Jotform-Webhook in Trigger-Ereignisse ein"
+    }
+  },
+  "node": {
+    "formsGet": {
+      "displayName": "Formular abrufen",
+      "category": "Formulare",
+      "description": "Details eines bestimmten Formulars abrufen"
+    },
+    "formsList": {
+      "displayName": "Formulare auflisten",
+      "category": "Formulare",
+      "description": "Alle Formulare des Benutzers auflisten"
+    },
+    "submissionsGet": {
+      "displayName": "Einsendung abrufen",
+      "category": "Formulare",
+      "description": "Details einer bestimmten Einsendung abrufen"
+    },
+    "submissionsList": {
+      "displayName": "Einsendungen auflisten",
+      "category": "Formulare",
+      "description": "Einsendungen eines Formulars auflisten"
+    }
+  },
+  "secret": {
+    "jotform": {
+      "displayName": "JotForm-API",
+      "description": "Online-Formulare"
+    }
+  },
+  "credential": {
+    "jotformWebhookSecret": {
+      "displayName": "Jotform Webhook-Secret",
+      "description": "Ein frei gewähltes Token, das der Webhook-URL als ?token= angehängt wird"
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "function": {
+    "eventTrack": {
+      "description": "Ereignis tracken"
+    },
+    "userAddTags": {
+      "description": "Tags zu Benutzer hinzufügen"
+    },
+    "userAlias": {
+      "description": "Benutzer-Alias"
+    },
+    "userCreate": {
+      "description": "Benutzer erstellen"
+    },
+    "userDelete": {
+      "description": "Benutzer löschen"
+    },
+    "userResubscribe": {
+      "description": "Benutzer erneut abonnieren"
+    },
+    "userUnsubscribe": {
+      "description": "Benutzer abmelden"
+    }
+  },
+  "variable": {
+    "VERO_BASE_URL": {
+      "displayName": "Vero-Basis-URL",
+      "description": "Die Basis-URL der Vero-API."
+    }
+  },
+  "credential": {
+    "vero": {
+      "displayName": "Vero",
+      "description": "Vero-Addon"
+    }
+  }
+}

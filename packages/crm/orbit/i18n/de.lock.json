@@ -1,0 +1,74 @@
+{
+  "function.activityCreate.description": {
+    "en": "2fa441c02573",
+    "by": "machine"
+  },
+  "function.activityGetAll.description": {
+    "en": "a02622f6cc4b",
+    "by": "machine"
+  },
+  "function.memberDelete.description": {
+    "en": "30de0a001edb",
+    "by": "machine"
+  },
+  "function.memberGet.description": {
+    "en": "f68c30934517",
+    "by": "machine"
+  },
+  "function.memberGetAll.description": {
+    "en": "c02ad838077a",
+    "by": "machine"
+  },
+  "function.memberLookup.description": {
+    "en": "d3b5ac4bd327",
+    "by": "machine"
+  },
+  "function.memberUpdate.description": {
+    "en": "4fc4d3c62195",
+    "by": "machine"
+  },
+  "function.memberUpsert.description": {
+    "en": "af6e3eddcff4",
+    "by": "machine"
+  },
+  "function.noteCreate.description": {
+    "en": "28ef081ffc76",
+    "by": "machine"
+  },
+  "function.noteGetAll.description": {
+    "en": "dc25f0ca6c94",
+    "by": "machine"
+  },
+  "function.noteUpdate.description": {
+    "en": "5c91c38f1329",
+    "by": "machine"
+  },
+  "function.postCreate.description": {
+    "en": "2530702b87b0",
+    "by": "machine"
+  },
+  "function.postDelete.description": {
+    "en": "556db278c31d",
+    "by": "machine"
+  },
+  "function.postGetAll.description": {
+    "en": "09a86c06ad15",
+    "by": "machine"
+  },
+  "variable.ORBIT_BASE_URL.displayName": {
+    "en": "777b75fbdecf",
+    "by": "machine"
+  },
+  "variable.ORBIT_BASE_URL.description": {
+    "en": "855b27c8f24d",
+    "by": "machine"
+  },
+  "credential.orbit.displayName": {
+    "en": "29ac7e56b3b4",
+    "by": "machine"
+  },
+  "credential.orbit.description": {
+    "en": "35f87e54dbee",
+    "by": "machine"
+  }
+}

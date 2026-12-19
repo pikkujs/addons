@@ -1,0 +1,25 @@
+{
+  "function": {
+    "urlExpand": {
+      "description": "URL erweitern"
+    },
+    "urlShorten": {
+      "description": "URL kürzen"
+    },
+    "urlStats": {
+      "description": "URL-Statistiken"
+    }
+  },
+  "variable": {
+    "YOURLS_BASE_URL": {
+      "displayName": "Yourls-Basis-URL",
+      "description": "Die Basis-URL der Yourls-API."
+    }
+  },
+  "credential": {
+    "yourls": {
+      "displayName": "Yourls",
+      "description": "Yourls-Addon"
+    }
+  }
+}

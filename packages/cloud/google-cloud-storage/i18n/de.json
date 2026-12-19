@@ -1,0 +1,112 @@
+{
+  "function": {
+    "bucketCreate": {
+      "description": "Erstellt einen neuen Google-Cloud-Storage-Bucket"
+    },
+    "bucketDelete": {
+      "description": "Löscht einen leeren Google-Cloud-Storage-Bucket"
+    },
+    "bucketGet": {
+      "description": "Ruft die Metadaten eines Google-Cloud-Storage-Buckets ab"
+    },
+    "bucketList": {
+      "description": "Listet die Google-Cloud-Storage-Buckets des Projekts auf"
+    },
+    "bucketUpdate": {
+      "description": "Aktualisiert die Metadaten eines Google-Cloud-Storage-Buckets"
+    },
+    "objectDelete": {
+      "description": "Löscht ein Objekt aus einem Google-Cloud-Storage-Bucket"
+    },
+    "objectDownload": {
+      "description": "Lädt ein Objekt aus Google Cloud Storage als Base64 herunter"
+    },
+    "objectGet": {
+      "description": "Ruft die Metadaten eines Objekts in Google Cloud Storage ab"
+    },
+    "objectList": {
+      "description": "Listet die Objekte in einem Google-Cloud-Storage-Bucket auf"
+    },
+    "objectUpdateMetadata": {
+      "description": "Aktualisiert benutzerdefinierte Metadaten eines Google-Cloud-Storage-Objekts"
+    },
+    "objectUpload": {
+      "description": "Lädt ein Objekt in einen Google-Cloud-Storage-Bucket hoch"
+    }
+  },
+  "node": {
+    "bucketCreate": {
+      "displayName": "Bucket erstellen",
+      "category": "Buckets",
+      "description": "Erstellt einen neuen Google-Cloud-Storage-Bucket"
+    },
+    "bucketDelete": {
+      "displayName": "Bucket löschen",
+      "category": "Buckets",
+      "description": "Löscht einen leeren Google-Cloud-Storage-Bucket"
+    },
+    "bucketGet": {
+      "displayName": "Bucket abrufen",
+      "category": "Buckets",
+      "description": "Ruft die Metadaten eines Google-Cloud-Storage-Buckets ab"
+    },
+    "bucketList": {
+      "displayName": "Buckets auflisten",
+      "category": "Buckets",
+      "description": "Listet die Google-Cloud-Storage-Buckets des Projekts auf"
+    },
+    "bucketUpdate": {
+      "displayName": "Bucket aktualisieren",
+      "category": "Buckets",
+      "description": "Aktualisiert die Metadaten eines Google-Cloud-Storage-Buckets"
+    },
+    "objectDelete": {
+      "displayName": "Objekt löschen",
+      "category": "Objekte",
+      "description": "Löscht ein Objekt aus einem Google-Cloud-Storage-Bucket"
+    },
+    "objectDownload": {
+      "displayName": "Objekt herunterladen",
+      "category": "Objekte",
+      "description": "Lädt ein Objekt aus Google Cloud Storage als Base64 herunter"
+    },
+    "objectGet": {
+      "displayName": "Objekt abrufen",
+      "category": "Objekte",
+      "description": "Ruft die Metadaten eines Objekts in Google Cloud Storage ab"
+    },
+    "objectList": {
+      "displayName": "Objekte auflisten",
+      "category": "Objekte",
+      "description": "Listet die Objekte in einem Google-Cloud-Storage-Bucket auf"
+    },
+    "objectUpdateMetadata": {
+      "displayName": "Objekt-Metadaten aktualisieren",
+      "category": "Objekte",
+      "description": "Aktualisiert benutzerdefinierte Metadaten eines Google-Cloud-Storage-Objekts"
+    },
+    "objectUpload": {
+      "displayName": "Objekt hochladen",
+      "category": "Objekte",
+      "description": "Lädt ein Objekt in einen Google-Cloud-Storage-Bucket hoch"
+    }
+  },
+  "secret": {
+    "googleCloudStorageOAuthApp": {
+      "displayName": "Google Cloud Storage OAuth-App",
+      "description": "OAuth2-App-Client-ID und -Secret für Google Cloud Storage."
+    }
+  },
+  "variable": {
+    "googleCloudStorage_projectId": {
+      "displayName": "Google-Cloud-Projekt-ID",
+      "description": "Die Google-Cloud-Projekt-ID für Cloud-Storage-Vorgänge"
+    }
+  },
+  "credential": {
+    "googleCloudStorageOAuth": {
+      "displayName": "Google Cloud Storage",
+      "description": "Google-OAuth2-Zugangsdaten für den Zugriff auf die Cloud Storage API"
+    }
+  }
+}

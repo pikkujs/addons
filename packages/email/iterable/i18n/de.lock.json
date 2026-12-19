@@ -1,0 +1,42 @@
+{
+  "function.eventTrack.description": {
+    "en": "e9c854fd4007",
+    "by": "machine"
+  },
+  "function.userDelete.description": {
+    "en": "5e6be303340a",
+    "by": "machine"
+  },
+  "function.userGet.description": {
+    "en": "ea8b685943ce",
+    "by": "machine"
+  },
+  "function.userListAdd.description": {
+    "en": "f89897371c48",
+    "by": "machine"
+  },
+  "function.userListRemove.description": {
+    "en": "95a8a95e1735",
+    "by": "machine"
+  },
+  "function.userUpsert.description": {
+    "en": "613afd810ff7",
+    "by": "machine"
+  },
+  "variable.ITERABLE_BASE_URL.displayName": {
+    "en": "e04617da1c0c",
+    "by": "machine"
+  },
+  "variable.ITERABLE_BASE_URL.description": {
+    "en": "5a39bdbc0afb",
+    "by": "machine"
+  },
+  "credential.iterable.displayName": {
+    "en": "ff787b502b1f",
+    "by": "machine"
+  },
+  "credential.iterable.description": {
+    "en": "c36cbd5829ff",
+    "by": "machine"
+  }
+}

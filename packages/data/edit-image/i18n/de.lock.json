@@ -1,0 +1,130 @@
+{
+  "function.imageBlur.description": {
+    "en": "2555e0d69cfa",
+    "by": "machine"
+  },
+  "function.imageComposite.description": {
+    "en": "82b2951b5944",
+    "by": "machine"
+  },
+  "function.imageConvert.description": {
+    "en": "a571a5c9c0a5",
+    "by": "machine"
+  },
+  "function.imageCrop.description": {
+    "en": "3919b5149db5",
+    "by": "machine"
+  },
+  "function.imageFlip.description": {
+    "en": "ae7a8641794e",
+    "by": "machine"
+  },
+  "function.imageMetadata.description": {
+    "en": "b77f398f90f3",
+    "by": "machine"
+  },
+  "function.imageResize.description": {
+    "en": "5a38585a5752",
+    "by": "machine"
+  },
+  "function.imageRotate.description": {
+    "en": "147e64d77273",
+    "by": "machine"
+  },
+  "node.imageBlur.displayName": {
+    "en": "fba031c21322",
+    "by": "machine"
+  },
+  "node.imageBlur.category": {
+    "en": "1aa4cb0bcca7",
+    "by": "machine"
+  },
+  "node.imageBlur.description": {
+    "en": "2555e0d69cfa",
+    "by": "machine"
+  },
+  "node.imageComposite.displayName": {
+    "en": "062f15ef3a0d",
+    "by": "machine"
+  },
+  "node.imageComposite.category": {
+    "en": "1aa4cb0bcca7",
+    "by": "machine"
+  },
+  "node.imageComposite.description": {
+    "en": "82b2951b5944",
+    "by": "machine"
+  },
+  "node.imageConvert.displayName": {
+    "en": "6ccca094d767",
+    "by": "machine"
+  },
+  "node.imageConvert.category": {
+    "en": "1aa4cb0bcca7",
+    "by": "machine"
+  },
+  "node.imageConvert.description": {
+    "en": "a571a5c9c0a5",
+    "by": "machine"
+  },
+  "node.imageCrop.displayName": {
+    "en": "fb3dabcf0d02",
+    "by": "machine"
+  },
+  "node.imageCrop.category": {
+    "en": "1aa4cb0bcca7",
+    "by": "machine"
+  },
+  "node.imageCrop.description": {
+    "en": "3919b5149db5",
+    "by": "machine"
+  },
+  "node.imageFlip.displayName": {
+    "en": "485c6908a8ae",
+    "by": "machine"
+  },
+  "node.imageFlip.category": {
+    "en": "1aa4cb0bcca7",
+    "by": "machine"
+  },
+  "node.imageFlip.description": {
+    "en": "ae7a8641794e",
+    "by": "machine"
+  },
+  "node.imageMetadata.displayName": {
+    "en": "b45c9c79a427",
+    "by": "machine"
+  },
+  "node.imageMetadata.category": {
+    "en": "1aa4cb0bcca7",
+    "by": "machine"
+  },
+  "node.imageMetadata.description": {
+    "en": "b77f398f90f3",
+    "by": "machine"
+  },
+  "node.imageResize.displayName": {
+    "en": "6cc5dc48975b",
+    "by": "machine"
+  },
+  "node.imageResize.category": {
+    "en": "1aa4cb0bcca7",
+    "by": "machine"
+  },
+  "node.imageResize.description": {
+    "en": "5a38585a5752",
+    "by": "machine"
+  },
+  "node.imageRotate.displayName": {
+    "en": "a1c3ec74d71f",
+    "by": "machine"
+  },
+  "node.imageRotate.category": {
+    "en": "1aa4cb0bcca7",
+    "by": "machine"
+  },
+  "node.imageRotate.description": {
+    "en": "147e64d77273",
+    "by": "machine"
+  }
+}

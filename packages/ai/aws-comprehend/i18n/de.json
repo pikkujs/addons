@@ -1,0 +1,25 @@
+{
+  "function": {
+    "detectDominantLanguage": {
+      "description": "Erkennt die dominante Sprache eines Textes"
+    },
+    "detectEntities": {
+      "description": "Erkennt benannte Entitäten in einem Text"
+    },
+    "detectSentiment": {
+      "description": "Analysiert die Stimmung eines Textes"
+    }
+  },
+  "variable": {
+    "AWS_COMPREHEND_BASE_URL": {
+      "displayName": "AWS-Comprehend-Basis-URL",
+      "description": "Die Basis-URL der AWS-Comprehend-API."
+    }
+  },
+  "credential": {
+    "awsComprehend": {
+      "displayName": "AWS Comprehend",
+      "description": "Amazon-Comprehend-Textanalyse für Pikku"
+    }
+  }
+}

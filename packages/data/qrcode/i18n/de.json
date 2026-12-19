@@ -1,0 +1,30 @@
+{
+  "function": {
+    "qrCodeGenerate": {
+      "description": "Erzeugt aus Text oder einer URL ein QR-Code-Bild"
+    },
+    "qrCodeRead": {
+      "description": "Liest und dekodiert einen QR-Code aus einem Bild"
+    },
+    "qrCodeToDataUrl": {
+      "description": "Erzeugt einen QR-Code als Base64-Daten-URL zur Einbettung in HTML"
+    }
+  },
+  "node": {
+    "qrCodeGenerate": {
+      "displayName": "QR-Code generieren",
+      "category": "Daten",
+      "description": "Erzeugt aus Text oder einer URL ein QR-Code-Bild"
+    },
+    "qrCodeRead": {
+      "displayName": "QR-Code lesen",
+      "category": "Daten",
+      "description": "Liest und dekodiert einen QR-Code aus einem Bild"
+    },
+    "qrCodeToDataUrl": {
+      "displayName": "QR-Code als Daten-URL",
+      "category": "Daten",
+      "description": "Erzeugt einen QR-Code als Base64-Daten-URL zur Einbettung in HTML"
+    }
+  }
+}

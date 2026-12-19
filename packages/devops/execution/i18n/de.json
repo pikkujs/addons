@@ -1,0 +1,22 @@
+{
+  "function": {
+    "execute": {
+      "description": "Führt einen Shell-Befehl aus und erfasst stdout, stderr und den Exit-Code"
+    },
+    "spawnCommand": {
+      "description": "Startet ein Programm mit einem Argument-Array (ohne Shell) und erfasst stdout, stderr und den Exit-Code"
+    }
+  },
+  "node": {
+    "execute": {
+      "displayName": "Befehl ausführen",
+      "category": "DevOps",
+      "description": "Führt einen Shell-Befehl aus und erfasst stdout, stderr und den Exit-Code"
+    },
+    "spawnCommand": {
+      "displayName": "Prozess starten",
+      "category": "DevOps",
+      "description": "Startet ein Programm mit einem Argument-Array (ohne Shell) und erfasst stdout, stderr und den Exit-Code"
+    }
+  }
+}

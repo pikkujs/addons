@@ -1,0 +1,70 @@
+{
+  "function.activityCreate.description": {
+    "en": "49ba1b16a961",
+    "by": "machine"
+  },
+  "function.activityGet.description": {
+    "en": "7e65fd06ab6c",
+    "by": "machine"
+  },
+  "function.activityGetAll.description": {
+    "en": "a02622f6cc4b",
+    "by": "machine"
+  },
+  "function.activityGetComments.description": {
+    "en": "d74423409623",
+    "by": "machine"
+  },
+  "function.activityGetKudos.description": {
+    "en": "835b45e9a674",
+    "by": "machine"
+  },
+  "function.activityGetLaps.description": {
+    "en": "d367e2da6bea",
+    "by": "machine"
+  },
+  "function.activityGetZones.description": {
+    "en": "904d902daf5d",
+    "by": "machine"
+  },
+  "function.activityUpdate.description": {
+    "en": "45b8eb998b92",
+    "by": "machine"
+  },
+  "function.stravaWebhookReceive.description": {
+    "en": "fd891d15ef30",
+    "by": "machine"
+  },
+  "secret.stravaApp.displayName": {
+    "en": "98a571eaf133",
+    "by": "machine"
+  },
+  "secret.stravaApp.description": {
+    "en": "ab83c420bd25",
+    "by": "machine"
+  },
+  "variable.STRAVA_BASE_URL.displayName": {
+    "en": "d87a339c1354",
+    "by": "machine"
+  },
+  "variable.STRAVA_BASE_URL.description": {
+    "en": "38a6a8ef79b6",
+    "by": "machine"
+  },
+  "credential.stravaWebhookSecret.displayName": {
+    "en": "450af76cbdc1",
+    "by": "machine"
+  },
+  "credential.stravaWebhookSecret.description": {
+    "en": "b4106c21d848",
+    "by": "machine"
+  },
+  "credential.strava.displayName": {
+    "en": "e9aa6f761190",
+    "by": "machine"
+  },
+  "credential.strava.description": {
+    "en": "0bd185867c27",
+    "by": "machine"
+  }
+}

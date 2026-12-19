@@ -1,0 +1,61 @@
+{
+  "function": {
+    "postCommentCreate": {
+      "description": "Kommentar zu einem Beitrag erstellen"
+    },
+    "postCommentDelete": {
+      "description": "Kommentar löschen"
+    },
+    "postCommentGetAll": {
+      "description": "Alle Kommentare eines Beitrags abrufen"
+    },
+    "postCommentReply": {
+      "description": "Auf einen Kommentar antworten"
+    },
+    "postCreate": {
+      "description": "Beitrag erstellen"
+    },
+    "postDelete": {
+      "description": "Beitrag löschen"
+    },
+    "postGet": {
+      "description": "Beitrag abrufen"
+    },
+    "postGetAll": {
+      "description": "Alle Beiträge in einem Subreddit abrufen"
+    },
+    "postSearch": {
+      "description": "Beiträge suchen"
+    },
+    "profileGet": {
+      "description": "Profil des authentifizierten Benutzers abrufen"
+    },
+    "subredditGet": {
+      "description": "Informationen zu einem Subreddit abrufen"
+    },
+    "subredditGetAll": {
+      "description": "Alle Subreddits abrufen"
+    },
+    "userGet": {
+      "description": "Informationen zu einem Benutzer abrufen"
+    }
+  },
+  "secret": {
+    "redditApp": {
+      "displayName": "Reddit OAuth-App",
+      "description": "OAuth2-App-Client-ID und -Secret für Reddit."
+    }
+  },
+  "variable": {
+    "REDDIT_BASE_URL": {
+      "displayName": "Reddit-Basis-URL",
+      "description": "Die Basis-URL der Reddit-API."
+    }
+  },
+  "credential": {
+    "reddit": {
+      "displayName": "Reddit",
+      "description": "Nutzt die Reddit-API"
+    }
+  }
+}

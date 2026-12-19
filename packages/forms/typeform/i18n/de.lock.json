@@ -1,0 +1,54 @@
+{
+  "function.formsList.description": {
+    "en": "911ab36f8b96",
+    "by": "machine"
+  },
+  "function.responsesList.description": {
+    "en": "eada7fdbbd7d",
+    "by": "machine"
+  },
+  "function.typeformWebhookReceive.description": {
+    "en": "07735245a4db",
+    "by": "machine"
+  },
+  "node.formsList.displayName": {
+    "en": "5111073810b1",
+    "by": "machine"
+  },
+  "node.formsList.category": {
+    "en": "858451263b1b",
+    "by": "machine"
+  },
+  "node.formsList.description": {
+    "en": "911ab36f8b96",
+    "by": "machine"
+  },
+  "node.responsesList.displayName": {
+    "en": "058b2dae1680",
+    "by": "machine"
+  },
+  "node.responsesList.category": {
+    "en": "858451263b1b",
+    "by": "machine"
+  },
+  "node.responsesList.description": {
+    "en": "eada7fdbbd7d",
+    "by": "machine"
+  },
+  "secret.typeform.displayName": {
+    "en": "7e9ea378580f",
+    "by": "machine"
+  },
+  "secret.typeform.description": {
+    "en": "f6d5a7a14877",
+    "by": "machine"
+  },
+  "credential.typeformWebhookSecret.displayName": {
+    "en": "a1c398264aa6",
+    "by": "machine"
+  },
+  "credential.typeformWebhookSecret.description": {
+    "en": "785f47d5f15b",
+    "by": "machine"
+  }
+}

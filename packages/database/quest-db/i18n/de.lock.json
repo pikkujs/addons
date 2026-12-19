@@ -1,0 +1,26 @@
+{
+  "function.executeQuery.description": {
+    "en": "3c2445c4b77d",
+    "by": "machine"
+  },
+  "function.insert.description": {
+    "en": "8aa318eb7eaa",
+    "by": "machine"
+  },
+  "variable.QUEST_DB_BASE_URL.displayName": {
+    "en": "6c772dc683db",
+    "by": "machine"
+  },
+  "variable.QUEST_DB_BASE_URL.description": {
+    "en": "d419242bc7da",
+    "by": "machine"
+  },
+  "credential.questDb.displayName": {
+    "en": "996140e50c05",
+    "by": "machine"
+  },
+  "credential.questDb.description": {
+    "en": "5d9b3f91d525",
+    "by": "machine"
+  }
+}

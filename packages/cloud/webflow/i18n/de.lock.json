@@ -1,0 +1,50 @@
+{
+  "function.itemCreate.description": {
+    "en": "a7d69aa8559f",
+    "by": "machine"
+  },
+  "function.itemDelete.description": {
+    "en": "5dee6c421ee7",
+    "by": "machine"
+  },
+  "function.itemGet.description": {
+    "en": "9b5d9fa10ef4",
+    "by": "machine"
+  },
+  "function.itemGetAll.description": {
+    "en": "6447423bcfe9",
+    "by": "machine"
+  },
+  "function.itemUpdate.description": {
+    "en": "6ccb6a55dc02",
+    "by": "machine"
+  },
+  "function.webflowWebhookReceive.description": {
+    "en": "1a499f80622c",
+    "by": "machine"
+  },
+  "variable.WEBFLOW_BASE_URL.displayName": {
+    "en": "e4a94760e82c",
+    "by": "machine"
+  },
+  "variable.WEBFLOW_BASE_URL.description": {
+    "en": "2df04f582d3b",
+    "by": "machine"
+  },
+  "credential.webflow.displayName": {
+    "en": "e4459b69f687",
+    "by": "machine"
+  },
+  "credential.webflow.description": {
+    "en": "5bcc8ac9de6c",
+    "by": "machine"
+  },
+  "credential.webflowWebhookSecret.displayName": {
+    "en": "78332c0996c6",
+    "by": "machine"
+  },
+  "credential.webflowWebhookSecret.description": {
+    "en": "0e44f03ebf16",
+    "by": "machine"
+  }
+}

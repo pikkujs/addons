@@ -1,0 +1,54 @@
+{
+  "function.groupCreate.description": {
+    "en": "e3c4877576de",
+    "by": "machine"
+  },
+  "function.groupGetAll.description": {
+    "en": "46253657bfc6",
+    "by": "machine"
+  },
+  "function.subscriberCreate.description": {
+    "en": "d1026bd92f5b",
+    "by": "machine"
+  },
+  "function.subscriberGet.description": {
+    "en": "914eda0ef213",
+    "by": "machine"
+  },
+  "function.subscriberGetAll.description": {
+    "en": "0bc7ca9a4f09",
+    "by": "machine"
+  },
+  "function.subscriberUpdate.description": {
+    "en": "24b69c69b56f",
+    "by": "machine"
+  },
+  "function.mailerLiteWebhookReceive.description": {
+    "en": "9c7ce6eb4da6",
+    "by": "machine"
+  },
+  "variable.MAILER_LITE_BASE_URL.displayName": {
+    "en": "5229881e1fe3",
+    "by": "machine"
+  },
+  "variable.MAILER_LITE_BASE_URL.description": {
+    "en": "26dda0a21025",
+    "by": "machine"
+  },
+  "credential.mailerLite.displayName": {
+    "en": "1147c579dad4",
+    "by": "machine"
+  },
+  "credential.mailerLite.description": {
+    "en": "fefc9502b5ed",
+    "by": "machine"
+  },
+  "credential.mailerLiteWebhookSecret.displayName": {
+    "en": "c0945c4064f4",
+    "by": "machine"
+  },
+  "credential.mailerLiteWebhookSecret.description": {
+    "en": "4b3afb533b66",
+    "by": "machine"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "function.contactCreate.description": {
+    "en": "62e232a4d27c",
+    "by": "machine"
+  },
+  "function.contactDelete.description": {
+    "en": "65535b338e5a",
+    "by": "machine"
+  },
+  "function.contactGet.description": {
+    "en": "bf94805d75cc",
+    "by": "machine"
+  },
+  "function.contactGetAll.description": {
+    "en": "db97ec2f3e99",
+    "by": "machine"
+  },
+  "function.contactUpdate.description": {
+    "en": "a95aadc893f3",
+    "by": "machine"
+  },
+  "function.ticketCreate.description": {
+    "en": "7b7dd2897a8b",
+    "by": "machine"
+  },
+  "function.ticketDelete.description": {
+    "en": "c72a3cd8e734",
+    "by": "machine"
+  },
+  "function.ticketGet.description": {
+    "en": "d68d51116b2e",
+    "by": "machine"
+  },
+  "function.ticketGetAll.description": {
+    "en": "52ad5c647997",
+    "by": "machine"
+  },
+  "function.ticketUpdate.description": {
+    "en": "bc797227fe49",
+    "by": "machine"
+  },
+  "function.freshdeskWebhookReceive.description": {
+    "en": "b39ee6d2f836",
+    "by": "machine"
+  },
+  "variable.FRESHDESK_BASE_URL.displayName": {
+    "en": "4d3f85c7462c",
+    "by": "machine"
+  },
+  "variable.FRESHDESK_BASE_URL.description": {
+    "en": "1f073f6eb9af",
+    "by": "machine"
+  },
+  "credential.freshdesk.displayName": {
+    "en": "04d50da529f4",
+    "by": "machine"
+  },
+  "credential.freshdesk.description": {
+    "en": "cc33890dbe19",
+    "by": "machine"
+  },
+  "credential.freshdeskWebhookSecret.displayName": {
+    "en": "36f46ff0beff",
+    "by": "machine"
+  },
+  "credential.freshdeskWebhookSecret.description": {
+    "en": "28309117f6d5",
+    "by": "machine"
+  }
+}

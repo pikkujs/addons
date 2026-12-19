@@ -1,0 +1,54 @@
+{
+  "function.campaignAddContact.description": {
+    "en": "47d864f919ea",
+    "by": "machine"
+  },
+  "function.campaignCreate.description": {
+    "en": "ec2ea1fd6658",
+    "by": "machine"
+  },
+  "function.campaignDuplicate.description": {
+    "en": "c7a764226737",
+    "by": "machine"
+  },
+  "function.campaignGet.description": {
+    "en": "915cd6267b98",
+    "by": "machine"
+  },
+  "function.campaignGetAll.description": {
+    "en": "cc9a44c86796",
+    "by": "machine"
+  },
+  "function.campaignPause.description": {
+    "en": "8823877d4790",
+    "by": "machine"
+  },
+  "function.campaignStart.description": {
+    "en": "21ad970829f9",
+    "by": "machine"
+  },
+  "function.contactListAdd.description": {
+    "en": "61a01945af41",
+    "by": "machine"
+  },
+  "function.contactListGetAll.description": {
+    "en": "b3259096b1af",
+    "by": "machine"
+  },
+  "variable.EMELIA_BASE_URL.displayName": {
+    "en": "25734d381f1f",
+    "by": "machine"
+  },
+  "variable.EMELIA_BASE_URL.description": {
+    "en": "db23e6229bf7",
+    "by": "machine"
+  },
+  "credential.emelia.displayName": {
+    "en": "6cfa20ee2567",
+    "by": "machine"
+  },
+  "credential.emelia.description": {
+    "en": "3980cfc62710",
+    "by": "machine"
+  }
+}

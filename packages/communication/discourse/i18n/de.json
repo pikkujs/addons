@@ -1,0 +1,64 @@
+{
+  "function": {
+    "categoryCreate": {
+      "description": "Kategorie erstellen"
+    },
+    "categoryGetAll": {
+      "description": "Alle Kategorien abrufen"
+    },
+    "categoryUpdate": {
+      "description": "Kategorie aktualisieren"
+    },
+    "groupCreate": {
+      "description": "Gruppe erstellen"
+    },
+    "groupGet": {
+      "description": "Gruppe anhand des Namens abrufen"
+    },
+    "groupGetAll": {
+      "description": "Alle Gruppen abrufen"
+    },
+    "groupUpdate": {
+      "description": "Gruppe aktualisieren"
+    },
+    "postCreate": {
+      "description": "Beitrag erstellen"
+    },
+    "postGet": {
+      "description": "Beitrag abrufen"
+    },
+    "postGetAll": {
+      "description": "Alle Beiträge abrufen"
+    },
+    "postUpdate": {
+      "description": "Beitrag aktualisieren"
+    },
+    "userCreate": {
+      "description": "Benutzer erstellen"
+    },
+    "userGet": {
+      "description": "Benutzer anhand des Benutzernamens abrufen"
+    },
+    "userGetAll": {
+      "description": "Alle Benutzer abrufen"
+    },
+    "userGroupAdd": {
+      "description": "Benutzer zu einer Gruppe hinzufügen"
+    },
+    "userGroupRemove": {
+      "description": "Benutzer aus einer Gruppe entfernen"
+    }
+  },
+  "variable": {
+    "DISCOURSE_BASE_URL": {
+      "displayName": "Discourse-Basis-URL",
+      "description": "Die Basis-URL der Discourse-API."
+    }
+  },
+  "credential": {
+    "discourse": {
+      "displayName": "Discourse",
+      "description": "Nutzt die Discourse-Forum-API"
+    }
+  }
+}

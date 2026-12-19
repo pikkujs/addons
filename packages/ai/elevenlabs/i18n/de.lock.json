@@ -1,0 +1,54 @@
+{
+  "function.transcribe.description": {
+    "en": "1d4277f3831b",
+    "by": "machine"
+  },
+  "function.synthesize.description": {
+    "en": "1d8318eb9a51",
+    "by": "machine"
+  },
+  "function.elevenlabsWebhookReceive.description": {
+    "en": "a364466d9803",
+    "by": "machine"
+  },
+  "node.transcribe.displayName": {
+    "en": "a723c84c3ab0",
+    "by": "machine"
+  },
+  "node.transcribe.category": {
+    "en": "3565fcc6c17d",
+    "by": "machine"
+  },
+  "node.transcribe.description": {
+    "en": "1d4277f3831b",
+    "by": "machine"
+  },
+  "node.synthesize.displayName": {
+    "en": "038a6730752b",
+    "by": "machine"
+  },
+  "node.synthesize.category": {
+    "en": "3565fcc6c17d",
+    "by": "machine"
+  },
+  "node.synthesize.description": {
+    "en": "1d8318eb9a51",
+    "by": "machine"
+  },
+  "secret.api_key.displayName": {
+    "en": "d4275d91cc0b",
+    "by": "machine"
+  },
+  "secret.api_key.description": {
+    "en": "47a19b7373ae",
+    "by": "machine"
+  },
+  "credential.elevenlabsWebhookSecret.displayName": {
+    "en": "6ddead641e42",
+    "by": "machine"
+  },
+  "credential.elevenlabsWebhookSecret.description": {
+    "en": "e632fb74f24e",
+    "by": "machine"
+  }
+}

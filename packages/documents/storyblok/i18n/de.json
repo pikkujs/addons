@@ -1,0 +1,38 @@
+{
+  "function": {
+    "storyDelete": {
+      "description": "Story löschen"
+    },
+    "storyGet": {
+      "description": "Story abrufen"
+    },
+    "storyGetAll": {
+      "description": "Mehrere Stories abrufen"
+    },
+    "storyPublish": {
+      "description": "Story veröffentlichen"
+    },
+    "storyUnpublish": {
+      "description": "Veröffentlichung einer Story aufheben"
+    },
+    "storyblokWebhookReceive": {
+      "description": "Liest einen Storyblok-Webhook in Trigger-Ereignisse ein"
+    }
+  },
+  "variable": {
+    "STORYBLOK_BASE_URL": {
+      "displayName": "Storyblok-Basis-URL",
+      "description": "Die Basis-URL der Storyblok-API."
+    }
+  },
+  "credential": {
+    "storyblok": {
+      "displayName": "Storyblok",
+      "description": "Nutzt die Management-API des Storyblok-Headless-CMS"
+    },
+    "storyblokWebhookSecret": {
+      "displayName": "Storyblok Webhook-Secret",
+      "description": "Das Secret des Webhooks"
+    }
+  }
+}

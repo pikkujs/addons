@@ -1,0 +1,162 @@
+{
+  "function.billCreate.description": {
+    "en": "610c5ee06a88",
+    "by": "machine"
+  },
+  "function.billGet.description": {
+    "en": "57a9e1967b44",
+    "by": "machine"
+  },
+  "function.billGetAll.description": {
+    "en": "52c700754508",
+    "by": "machine"
+  },
+  "function.billUpdate.description": {
+    "en": "0b5381886417",
+    "by": "machine"
+  },
+  "function.customerCreate.description": {
+    "en": "b49c8f11ff30",
+    "by": "machine"
+  },
+  "function.customerGet.description": {
+    "en": "2817f83821a2",
+    "by": "machine"
+  },
+  "function.customerGetAll.description": {
+    "en": "b62a9c2f58ca",
+    "by": "machine"
+  },
+  "function.customerUpdate.description": {
+    "en": "388f2f6508df",
+    "by": "machine"
+  },
+  "function.employeeCreate.description": {
+    "en": "410b0c118c12",
+    "by": "machine"
+  },
+  "function.employeeGet.description": {
+    "en": "cddca4e87f1c",
+    "by": "machine"
+  },
+  "function.employeeGetAll.description": {
+    "en": "0fd3b9382cab",
+    "by": "machine"
+  },
+  "function.employeeUpdate.description": {
+    "en": "e9e08a17d0d6",
+    "by": "machine"
+  },
+  "function.estimateCreate.description": {
+    "en": "341eb7ec3296",
+    "by": "machine"
+  },
+  "function.estimateGet.description": {
+    "en": "23aa66f427de",
+    "by": "machine"
+  },
+  "function.estimateGetAll.description": {
+    "en": "e576d246b92a",
+    "by": "machine"
+  },
+  "function.estimateUpdate.description": {
+    "en": "832940389f6d",
+    "by": "machine"
+  },
+  "function.invoiceCreate.description": {
+    "en": "0cbcb15858f4",
+    "by": "machine"
+  },
+  "function.invoiceGet.description": {
+    "en": "c96e77a71604",
+    "by": "machine"
+  },
+  "function.invoiceGetAll.description": {
+    "en": "38e5b661869e",
+    "by": "machine"
+  },
+  "function.invoiceUpdate.description": {
+    "en": "3398076fc3cc",
+    "by": "machine"
+  },
+  "function.itemGet.description": {
+    "en": "6c4440d0becd",
+    "by": "machine"
+  },
+  "function.itemGetAll.description": {
+    "en": "5af1322b93ac",
+    "by": "machine"
+  },
+  "function.paymentCreate.description": {
+    "en": "89302d4701ea",
+    "by": "machine"
+  },
+  "function.paymentGet.description": {
+    "en": "25b2d1954c46",
+    "by": "machine"
+  },
+  "function.paymentGetAll.description": {
+    "en": "fb60436a3a78",
+    "by": "machine"
+  },
+  "function.paymentUpdate.description": {
+    "en": "8bf670ed58a9",
+    "by": "machine"
+  },
+  "function.transactionGetReport.description": {
+    "en": "9b65a9cd47b1",
+    "by": "machine"
+  },
+  "function.vendorCreate.description": {
+    "en": "da4cd60b451c",
+    "by": "machine"
+  },
+  "function.vendorGet.description": {
+    "en": "fa81b9e7421a",
+    "by": "machine"
+  },
+  "function.vendorGetAll.description": {
+    "en": "b6cacb191609",
+    "by": "machine"
+  },
+  "function.vendorUpdate.description": {
+    "en": "eb376ed08c37",
+    "by": "machine"
+  },
+  "function.quickbooksWebhookReceive.description": {
+    "en": "e69a68b8fc3f",
+    "by": "machine"
+  },
+  "secret.quickbooksApp.displayName": {
+    "en": "e7a991d9b859",
+    "by": "machine"
+  },
+  "secret.quickbooksApp.description": {
+    "en": "5964fca0b76d",
+    "by": "machine"
+  },
+  "variable.QUICKBOOKS_BASE_URL.displayName": {
+    "en": "f8307affdaae",
+    "by": "machine"
+  },
+  "variable.QUICKBOOKS_BASE_URL.description": {
+    "en": "06e29ae834ca",
+    "by": "machine"
+  },
+  "credential.quickbooks.displayName": {
+    "en": "ab75d4214843",
+    "by": "machine"
+  },
+  "credential.quickbooks.description": {
+    "en": "9d46c0dd8ee2",
+    "by": "machine"
+  },
+  "credential.quickbooksWebhookSecret.displayName": {
+    "en": "a358da79dcf2",
+    "by": "machine"
+  },
+  "credential.quickbooksWebhookSecret.description": {
+    "en": "62436581cf10",
+    "by": "machine"
+  }
+}

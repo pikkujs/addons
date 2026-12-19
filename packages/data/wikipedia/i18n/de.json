@@ -1,0 +1,30 @@
+{
+  "function": {
+    "getPage": {
+      "description": "Ruft den vollständigen Klartextinhalt eines Wikipedia-Artikels anhand seines exakten Titels ab"
+    },
+    "search": {
+      "description": "Durchsucht Wikipedia und gibt passende Seitentitel mit Klartext-Snippets zurück"
+    },
+    "summary": {
+      "description": "Ruft die Klartext-Zusammenfassung eines Wikipedia-Artikels anhand seines exakten Titels ab"
+    }
+  },
+  "node": {
+    "getPage": {
+      "displayName": "Wikipedia-Seite",
+      "category": "Wissen",
+      "description": "Ruft den vollständigen Klartextinhalt eines Wikipedia-Artikels anhand seines exakten Titels ab"
+    },
+    "search": {
+      "displayName": "Wikipedia durchsuchen",
+      "category": "Suche",
+      "description": "Durchsucht Wikipedia und gibt passende Seitentitel mit Klartext-Snippets zurück"
+    },
+    "summary": {
+      "displayName": "Wikipedia-Zusammenfassung",
+      "category": "Wissen",
+      "description": "Ruft die Klartext-Zusammenfassung eines Wikipedia-Artikels anhand seines exakten Titels ab"
+    }
+  }
+}

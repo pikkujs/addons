@@ -1,0 +1,26 @@
+{
+  "function.currentWeather.description": {
+    "en": "e7f36c850b9c",
+    "by": "machine"
+  },
+  "function.fiveDayForecast.description": {
+    "en": "dd74ff2090d3",
+    "by": "machine"
+  },
+  "variable.OPEN_WEATHER_MAP_BASE_URL.displayName": {
+    "en": "650e1c6c6191",
+    "by": "machine"
+  },
+  "variable.OPEN_WEATHER_MAP_BASE_URL.description": {
+    "en": "2dcc21df812f",
+    "by": "machine"
+  },
+  "credential.openWeatherMap.displayName": {
+    "en": "86d259e9794f",
+    "by": "machine"
+  },
+  "credential.openWeatherMap.description": {
+    "en": "360571f48bb3",
+    "by": "machine"
+  }
+}

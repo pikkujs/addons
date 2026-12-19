@@ -1,0 +1,78 @@
+{
+  "function.asteroidNeoBrowseGetAll.description": {
+    "en": "7c151e7e6d43",
+    "by": "machine"
+  },
+  "function.asteroidNeoFeedGet.description": {
+    "en": "6113ad379a59",
+    "by": "machine"
+  },
+  "function.asteroidNeoLookupGet.description": {
+    "en": "eedd85ad967a",
+    "by": "machine"
+  },
+  "function.astronomyPictureOfTheDayGet.description": {
+    "en": "d82c97e66c5a",
+    "by": "machine"
+  },
+  "function.donkiCoronalMassEjectionGet.description": {
+    "en": "6bd74eb44453",
+    "by": "machine"
+  },
+  "function.donkiHighSpeedStreamGet.description": {
+    "en": "692a17c72b83",
+    "by": "machine"
+  },
+  "function.donkiInterplanetaryShockGet.description": {
+    "en": "d0e43aea3f7b",
+    "by": "machine"
+  },
+  "function.donkiMagnetopauseCrossingGet.description": {
+    "en": "4eada6dd742d",
+    "by": "machine"
+  },
+  "function.donkiNotificationsGet.description": {
+    "en": "3e3229af4399",
+    "by": "machine"
+  },
+  "function.donkiRadiationBeltEnhancementGet.description": {
+    "en": "c29e4d40ad9d",
+    "by": "machine"
+  },
+  "function.donkiSolarEnergeticParticleGet.description": {
+    "en": "0a7d52cc2bab",
+    "by": "machine"
+  },
+  "function.donkiSolarFlareGet.description": {
+    "en": "64acfc0ecb67",
+    "by": "machine"
+  },
+  "function.donkiWsaEnlilSimulationGet.description": {
+    "en": "b7eeebafe8d8",
+    "by": "machine"
+  },
+  "function.earthAssetsGet.description": {
+    "en": "2949769eeab0",
+    "by": "machine"
+  },
+  "function.earthImageryGet.description": {
+    "en": "ea2c1fecde06",
+    "by": "machine"
+  },
+  "variable.NASA_BASE_URL.displayName": {
+    "en": "c711b3796875",
+    "by": "machine"
+  },
+  "variable.NASA_BASE_URL.description": {
+    "en": "43a27e1a7b00",
+    "by": "machine"
+  },
+  "credential.nasa.displayName": {
+    "en": "06552eff6885",
+    "by": "machine"
+  },
+  "credential.nasa.description": {
+    "en": "9dff48fac54d",
+    "by": "machine"
+  }
+}

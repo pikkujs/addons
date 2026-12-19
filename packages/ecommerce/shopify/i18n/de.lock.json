@@ -1,0 +1,306 @@
+{
+  "function.createCustomer.description": {
+    "en": "ef69805aa2e2",
+    "by": "machine"
+  },
+  "function.deleteCustomer.description": {
+    "en": "ba88910b3535",
+    "by": "machine"
+  },
+  "function.getCustomer.description": {
+    "en": "ba1a7e82f71f",
+    "by": "machine"
+  },
+  "function.listCustomers.description": {
+    "en": "6eb0be29de78",
+    "by": "machine"
+  },
+  "function.updateCustomer.description": {
+    "en": "9e0afd3143ef",
+    "by": "machine"
+  },
+  "function.adjustInventory.description": {
+    "en": "22bc920dca92",
+    "by": "machine"
+  },
+  "function.cancelOrder.description": {
+    "en": "88ac4e5e4a86",
+    "by": "machine"
+  },
+  "function.createOrder.description": {
+    "en": "e57424924128",
+    "by": "machine"
+  },
+  "function.deleteOrder.description": {
+    "en": "7dcc867336f4",
+    "by": "machine"
+  },
+  "function.getOrder.description": {
+    "en": "5f325f3fc943",
+    "by": "machine"
+  },
+  "function.listOrders.description": {
+    "en": "e7ce918f8337",
+    "by": "machine"
+  },
+  "function.updateOrder.description": {
+    "en": "9b253db16f62",
+    "by": "machine"
+  },
+  "function.createProduct.description": {
+    "en": "f025017fe8a3",
+    "by": "machine"
+  },
+  "function.deleteProduct.description": {
+    "en": "4f7f7e9b5ed0",
+    "by": "machine"
+  },
+  "function.getProduct.description": {
+    "en": "c87f97ee6104",
+    "by": "machine"
+  },
+  "function.listProducts.description": {
+    "en": "a3287668de3a",
+    "by": "machine"
+  },
+  "function.updateProduct.description": {
+    "en": "1e0412d744f9",
+    "by": "machine"
+  },
+  "function.shopifyWebhookCheck.description": {
+    "en": "92405d56b135",
+    "by": "machine"
+  },
+  "function.shopifyWebhookSetup.description": {
+    "en": "a5b821ec74d6",
+    "by": "machine"
+  },
+  "function.shopifyWebhookTeardown.description": {
+    "en": "878ca5056f4d",
+    "by": "machine"
+  },
+  "function.shopifyWebhookReceive.description": {
+    "en": "ee7aea6bc4c4",
+    "by": "machine"
+  },
+  "node.createCustomer.displayName": {
+    "en": "c4165cec4a6f",
+    "by": "machine"
+  },
+  "node.createCustomer.category": {
+    "en": "a8e5b746c030",
+    "by": "machine"
+  },
+  "node.createCustomer.description": {
+    "en": "ef69805aa2e2",
+    "by": "machine"
+  },
+  "node.deleteCustomer.displayName": {
+    "en": "efce1639ef8e",
+    "by": "machine"
+  },
+  "node.deleteCustomer.category": {
+    "en": "a8e5b746c030",
+    "by": "machine"
+  },
+  "node.deleteCustomer.description": {
+    "en": "ba88910b3535",
+    "by": "machine"
+  },
+  "node.getCustomer.displayName": {
+    "en": "07c0013d3d71",
+    "by": "machine"
+  },
+  "node.getCustomer.category": {
+    "en": "a8e5b746c030",
+    "by": "machine"
+  },
+  "node.getCustomer.description": {
+    "en": "ba1a7e82f71f",
+    "by": "machine"
+  },
+  "node.listCustomers.displayName": {
+    "en": "d136fe106408",
+    "by": "machine"
+  },
+  "node.listCustomers.category": {
+    "en": "a8e5b746c030",
+    "by": "machine"
+  },
+  "node.listCustomers.description": {
+    "en": "6eb0be29de78",
+    "by": "machine"
+  },
+  "node.updateCustomer.displayName": {
+    "en": "691e6aa99cca",
+    "by": "machine"
+  },
+  "node.updateCustomer.category": {
+    "en": "a8e5b746c030",
+    "by": "machine"
+  },
+  "node.updateCustomer.description": {
+    "en": "9e0afd3143ef",
+    "by": "machine"
+  },
+  "node.adjustInventory.displayName": {
+    "en": "c28606d842d5",
+    "by": "machine"
+  },
+  "node.adjustInventory.category": {
+    "en": "a8e5b746c030",
+    "by": "machine"
+  },
+  "node.adjustInventory.description": {
+    "en": "22bc920dca92",
+    "by": "machine"
+  },
+  "node.cancelOrder.displayName": {
+    "en": "205f0163b0d7",
+    "by": "machine"
+  },
+  "node.cancelOrder.category": {
+    "en": "a8e5b746c030",
+    "by": "machine"
+  },
+  "node.cancelOrder.description": {
+    "en": "88ac4e5e4a86",
+    "by": "machine"
+  },
+  "node.createOrder.displayName": {
+    "en": "55c2f975beb8",
+    "by": "machine"
+  },
+  "node.createOrder.category": {
+    "en": "a8e5b746c030",
+    "by": "machine"
+  },
+  "node.createOrder.description": {
+    "en": "e57424924128",
+    "by": "machine"
+  },
+  "node.deleteOrder.displayName": {
+    "en": "76c4aed6b596",
+    "by": "machine"
+  },
+  "node.deleteOrder.category": {
+    "en": "a8e5b746c030",
+    "by": "machine"
+  },
+  "node.deleteOrder.description": {
+    "en": "7dcc867336f4",
+    "by": "machine"
+  },
+  "node.getOrder.displayName": {
+    "en": "59fa92f35f62",
+    "by": "machine"
+  },
+  "node.getOrder.category": {
+    "en": "a8e5b746c030",
+    "by": "machine"
+  },
+  "node.getOrder.description": {
+    "en": "5f325f3fc943",
+    "by": "machine"
+  },
+  "node.listOrders.displayName": {
+    "en": "e57260f73a1d",
+    "by": "machine"
+  },
+  "node.listOrders.category": {
+    "en": "a8e5b746c030",
+    "by": "machine"
+  },
+  "node.listOrders.description": {
+    "en": "e7ce918f8337",
+    "by": "machine"
+  },
+  "node.updateOrder.displayName": {
+    "en": "7f40774a89fb",
+    "by": "machine"
+  },
+  "node.updateOrder.category": {
+    "en": "a8e5b746c030",
+    "by": "machine"
+  },
+  "node.updateOrder.description": {
+    "en": "9b253db16f62",
+    "by": "machine"
+  },
+  "node.createProduct.displayName": {
+    "en": "7439b76544aa",
+    "by": "machine"
+  },
+  "node.createProduct.category": {
+    "en": "a8e5b746c030",
+    "by": "machine"
+  },
+  "node.createProduct.description": {
+    "en": "f025017fe8a3",
+    "by": "machine"
+  },
+  "node.deleteProduct.displayName": {
+    "en": "08ea679828fc",
+    "by": "machine"
+  },
+  "node.deleteProduct.category": {
+    "en": "a8e5b746c030",
+    "by": "machine"
+  },
+  "node.deleteProduct.description": {
+    "en": "4f7f7e9b5ed0",
+    "by": "machine"
+  },
+  "node.getProduct.displayName": {
+    "en": "d6f4b1992e54",
+    "by": "machine"
+  },
+  "node.getProduct.category": {
+    "en": "a8e5b746c030",
+    "by": "machine"
+  },
+  "node.getProduct.description": {
+    "en": "c87f97ee6104",
+    "by": "machine"
+  },
+  "node.listProducts.displayName": {
+    "en": "e61a38fa2959",
+    "by": "machine"
+  },
+  "node.listProducts.category": {
+    "en": "a8e5b746c030",
+    "by": "machine"
+  },
+  "node.listProducts.description": {
+    "en": "a3287668de3a",
+    "by": "machine"
+  },
+  "node.updateProduct.displayName": {
+    "en": "5cafd671f471",
+    "by": "machine"
+  },
+  "node.updateProduct.category": {
+    "en": "a8e5b746c030",
+    "by": "machine"
+  },
+  "node.updateProduct.description": {
+    "en": "1e0412d744f9",
+    "by": "machine"
+  },
+  "secret.shopify.displayName": {
+    "en": "f3cfa096d5bb",
+    "by": "machine"
+  },
+  "secret.shopify.description": {
+    "en": "5a6e66c39d46",
+    "by": "machine"
+  },
+  "credential.shopifyWebhookSecret.displayName": {
+    "en": "5435f10ded8c",
+    "by": "machine"
+  },
+  "credential.shopifyWebhookSecret.description": {
+    "en": "16821af9713f",
+    "by": "machine"
+  }
+}

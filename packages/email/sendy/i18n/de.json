@@ -1,0 +1,34 @@
+{
+  "function": {
+    "campaignCreate": {
+      "description": "Kampagne erstellen"
+    },
+    "subscriberAdd": {
+      "description": "Abonnent zu einer Liste hinzufügen"
+    },
+    "subscriberCount": {
+      "description": "Abonnenten in einer Liste zählen"
+    },
+    "subscriberDelete": {
+      "description": "Abonnent aus einer Liste löschen"
+    },
+    "subscriberRemove": {
+      "description": "Benutzer von einer Liste abmelden"
+    },
+    "subscriberStatus": {
+      "description": "Status eines Abonnenten abrufen"
+    }
+  },
+  "variable": {
+    "SENDY_BASE_URL": {
+      "displayName": "Sendy-Basis-URL",
+      "description": "Die Basis-URL der Sendy-API."
+    }
+  },
+  "credential": {
+    "sendy": {
+      "displayName": "Sendy",
+      "description": "Nutzt die Sendy-E-Mail-Newsletter-API"
+    }
+  }
+}

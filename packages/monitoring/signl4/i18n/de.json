@@ -1,0 +1,22 @@
+{
+  "function": {
+    "alertResolve": {
+      "description": "Alert auflösen"
+    },
+    "alertSend": {
+      "description": "Alert senden"
+    }
+  },
+  "variable": {
+    "SIGNL4_BASE_URL": {
+      "displayName": "SIGNL4-Basis-URL",
+      "description": "Die Basis-URL der SIGNL4-API."
+    }
+  },
+  "credential": {
+    "signl4": {
+      "displayName": "SIGNL4",
+      "description": "SIGNL4-Alerts senden und auflösen"
+    }
+  }
+}

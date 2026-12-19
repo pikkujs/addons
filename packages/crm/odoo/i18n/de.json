@@ -1,0 +1,91 @@
+{
+  "function": {
+    "activityCreate": {
+      "description": "Aktivität erstellen"
+    },
+    "activityDelete": {
+      "description": "Aktivität löschen"
+    },
+    "activityGet": {
+      "description": "Aktivität abrufen"
+    },
+    "activityGetAll": {
+      "description": "Alle Aktivitäten abrufen"
+    },
+    "activityUpdate": {
+      "description": "Aktivität aktualisieren"
+    },
+    "contactCreate": {
+      "description": "Kontakt erstellen"
+    },
+    "contactDelete": {
+      "description": "Kontakt löschen"
+    },
+    "contactGet": {
+      "description": "Kontakt abrufen"
+    },
+    "contactGetAll": {
+      "description": "Alle Kontakte abrufen"
+    },
+    "contactUpdate": {
+      "description": "Kontakt aktualisieren"
+    },
+    "customCreate": {
+      "description": "Benutzerdefiniertes Objekt erstellen"
+    },
+    "customDelete": {
+      "description": "Benutzerdefiniertes Objekt löschen"
+    },
+    "customGet": {
+      "description": "Benutzerdefiniertes Objekt abrufen"
+    },
+    "customGetAll": {
+      "description": "Alle benutzerdefinierten Objekte abrufen"
+    },
+    "customUpdate": {
+      "description": "Benutzerdefiniertes Objekt aktualisieren"
+    },
+    "noteCreate": {
+      "description": "Notiz erstellen"
+    },
+    "noteDelete": {
+      "description": "Notiz löschen"
+    },
+    "noteGet": {
+      "description": "Notiz abrufen"
+    },
+    "noteGetAll": {
+      "description": "Alle Notizen abrufen"
+    },
+    "noteUpdate": {
+      "description": "Notiz aktualisieren"
+    },
+    "opportunityCreate": {
+      "description": "Opportunity erstellen"
+    },
+    "opportunityDelete": {
+      "description": "Opportunity löschen"
+    },
+    "opportunityGet": {
+      "description": "Opportunity abrufen"
+    },
+    "opportunityGetAll": {
+      "description": "Alle Opportunities abrufen"
+    },
+    "opportunityUpdate": {
+      "description": "Opportunity aktualisieren"
+    }
+  },
+  "variable": {
+    "ODOO_BASE_URL": {
+      "displayName": "Odoo-Basis-URL",
+      "description": "Die Basis-URL der Odoo-API."
+    }
+  },
+  "credential": {
+    "odoo": {
+      "displayName": "Odoo",
+      "description": "Odoo ERP über JSON-RPC"
+    }
+  }
+}

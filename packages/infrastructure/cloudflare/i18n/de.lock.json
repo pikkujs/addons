@@ -1,0 +1,90 @@
+{
+  "function.dnsRecordsCreate.description": {
+    "en": "13a23256dc3b",
+    "by": "machine"
+  },
+  "function.dnsRecordsDelete.description": {
+    "en": "770336792ae3",
+    "by": "machine"
+  },
+  "function.dnsRecordsList.description": {
+    "en": "ffea70ea3e8e",
+    "by": "machine"
+  },
+  "function.zonesGet.description": {
+    "en": "ae30f55e9f96",
+    "by": "machine"
+  },
+  "function.zonesList.description": {
+    "en": "73553b691d3f",
+    "by": "machine"
+  },
+  "node.dnsRecordsCreate.displayName": {
+    "en": "056fef42add0",
+    "by": "machine"
+  },
+  "node.dnsRecordsCreate.category": {
+    "en": "020965a2f08f",
+    "by": "machine"
+  },
+  "node.dnsRecordsCreate.description": {
+    "en": "13a23256dc3b",
+    "by": "machine"
+  },
+  "node.dnsRecordsDelete.displayName": {
+    "en": "3f99b4e39970",
+    "by": "machine"
+  },
+  "node.dnsRecordsDelete.category": {
+    "en": "020965a2f08f",
+    "by": "machine"
+  },
+  "node.dnsRecordsDelete.description": {
+    "en": "770336792ae3",
+    "by": "machine"
+  },
+  "node.dnsRecordsList.displayName": {
+    "en": "51ed0ec74d25",
+    "by": "machine"
+  },
+  "node.dnsRecordsList.category": {
+    "en": "020965a2f08f",
+    "by": "machine"
+  },
+  "node.dnsRecordsList.description": {
+    "en": "ffea70ea3e8e",
+    "by": "machine"
+  },
+  "node.zonesGet.displayName": {
+    "en": "4d3f8587f600",
+    "by": "machine"
+  },
+  "node.zonesGet.category": {
+    "en": "a53aa373c5e2",
+    "by": "machine"
+  },
+  "node.zonesGet.description": {
+    "en": "ae30f55e9f96",
+    "by": "machine"
+  },
+  "node.zonesList.displayName": {
+    "en": "3e5af6785d7c",
+    "by": "machine"
+  },
+  "node.zonesList.category": {
+    "en": "a53aa373c5e2",
+    "by": "machine"
+  },
+  "node.zonesList.description": {
+    "en": "73553b691d3f",
+    "by": "machine"
+  },
+  "secret.cloudflare.displayName": {
+    "en": "3997736adfdf",
+    "by": "machine"
+  },
+  "secret.cloudflare.description": {
+    "en": "ac5a3daf4da9",
+    "by": "machine"
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "function.companyCreate.description": {
+    "en": "4d7679556859",
+    "by": "machine"
+  },
+  "function.companyGetAll.description": {
+    "en": "1a9fe3f43a5f",
+    "by": "machine"
+  },
+  "function.contactDelete.description": {
+    "en": "981f5a05a032",
+    "by": "machine"
+  },
+  "function.contactGet.description": {
+    "en": "2f70f9c1edf7",
+    "by": "machine"
+  },
+  "function.contactGetAll.description": {
+    "en": "148a5b963acf",
+    "by": "machine"
+  },
+  "function.contactTagCreate.description": {
+    "en": "caab02645a80",
+    "by": "machine"
+  },
+  "function.contactTagDelete.description": {
+    "en": "0cc42309aa6d",
+    "by": "machine"
+  },
+  "function.contactTagGetAll.description": {
+    "en": "999f014ec3ab",
+    "by": "machine"
+  },
+  "function.contactUpsert.description": {
+    "en": "dd6219ddf9e6",
+    "by": "machine"
+  },
+  "function.emailCreateRecord.description": {
+    "en": "154981c796e5",
+    "by": "machine"
+  },
+  "function.emailDeleteRecord.description": {
+    "en": "b8da268563eb",
+    "by": "machine"
+  },
+  "function.emailGetAll.description": {
+    "en": "df9cbc1af797",
+    "by": "machine"
+  },
+  "function.emailSend.description": {
+    "en": "27ae627d4eaf",
+    "by": "machine"
+  },
+  "function.fileDelete.description": {
+    "en": "53d0a1b27aa9",
+    "by": "machine"
+  },
+  "function.fileGetAll.description": {
+    "en": "e700817c9d5e",
+    "by": "machine"
+  },
+  "function.fileUpload.description": {
+    "en": "e44f3a85acf5",
+    "by": "machine"
+  },
+  "function.noteCreate.description": {
+    "en": "28ef081ffc76",
+    "by": "machine"
+  },
+  "function.noteDelete.description": {
+    "en": "70376ae07a5b",
+    "by": "machine"
+  },
+  "function.noteGet.description": {
+    "en": "d06034492470",
+    "by": "machine"
+  },
+  "function.noteGetAll.description": {
+    "en": "2d942e67f304",
+    "by": "machine"
+  },
+  "function.noteUpdate.description": {
+    "en": "5c91c38f1329",
+    "by": "machine"
+  },
+  "function.orderCreate.description": {
+    "en": "18adf271f884",
+    "by": "machine"
+  },
+  "function.orderDelete.description": {
+    "en": "7dcc867336f4",
+    "by": "machine"
+  },
+  "function.orderGet.description": {
+    "en": "5acd8306fff0",
+    "by": "machine"
+  },
+  "function.orderGetAll.description": {
+    "en": "31395fa087ce",
+    "by": "machine"
+  },
+  "function.productCreate.description": {
+    "en": "f72213da3268",
+    "by": "machine"
+  },
+  "function.productDelete.description": {
+    "en": "4f7f7e9b5ed0",
+    "by": "machine"
+  },
+  "function.productGet.description": {
+    "en": "e44e1c3e5c4d",
+    "by": "machine"
+  },
+  "function.productGetAll.description": {
+    "en": "5881a7dfdada",
+    "by": "machine"
+  },
+  "secret.keapApp.displayName": {
+    "en": "a8b571d65328",
+    "by": "machine"
+  },
+  "secret.keapApp.description": {
+    "en": "75585bf29c59",
+    "by": "machine"
+  },
+  "variable.KEAP_BASE_URL.displayName": {
+    "en": "57beeef3d550",
+    "by": "machine"
+  },
+  "variable.KEAP_BASE_URL.description": {
+    "en": "3d1243f000b5",
+    "by": "machine"
+  },
+  "credential.keap.displayName": {
+    "en": "f6ab39b15f72",
+    "by": "machine"
+  },
+  "credential.keap.description": {
+    "en": "b81f47027dde",
+    "by": "machine"
+  }
+}

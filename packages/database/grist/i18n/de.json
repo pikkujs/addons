@@ -1,0 +1,28 @@
+{
+  "function": {
+    "_delete": {
+      "description": "Zeilen aus einer Tabelle löschen"
+    },
+    "create": {
+      "description": "Zeilen in einer Tabelle erstellen"
+    },
+    "getAll": {
+      "description": "Mehrere Zeilen aus einer Tabelle abrufen"
+    },
+    "update": {
+      "description": "Zeilen in einer Tabelle aktualisieren"
+    }
+  },
+  "variable": {
+    "GRIST_BASE_URL": {
+      "displayName": "Grist-Basis-URL",
+      "description": "Die Basis-URL der Grist-API."
+    }
+  },
+  "credential": {
+    "grist": {
+      "displayName": "Grist",
+      "description": "Grist-Integration für Pikku"
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "function": {
+    "s3CopyObject": {
+      "description": "Kopiert ein Objekt innerhalb von S3-Buckets oder zwischen ihnen"
+    },
+    "s3CreateBucket": {
+      "description": "Erstellt einen S3-Bucket"
+    },
+    "s3DeleteBucket": {
+      "description": "Löscht einen S3-Bucket"
+    },
+    "s3DeleteObject": {
+      "description": "Löscht ein Objekt aus S3"
+    },
+    "s3GetObject": {
+      "description": "Lädt ein Objekt aus S3 herunter"
+    },
+    "s3ListBuckets": {
+      "description": "Listet alle S3-Buckets auf"
+    },
+    "s3ListObjects": {
+      "description": "Listet die Objekte in einem S3-Bucket auf"
+    },
+    "s3PutObject": {
+      "description": "Lädt ein Objekt nach S3 hoch"
+    }
+  },
+  "node": {
+    "s3CopyObject": {
+      "displayName": "S3: Objekt kopieren",
+      "category": "Cloud",
+      "description": "Kopiert ein Objekt innerhalb von S3-Buckets oder zwischen ihnen"
+    },
+    "s3CreateBucket": {
+      "displayName": "S3: Bucket erstellen",
+      "category": "Cloud",
+      "description": "Erstellt einen S3-Bucket"
+    },
+    "s3DeleteBucket": {
+      "displayName": "S3: Bucket löschen",
+      "category": "Cloud",
+      "description": "Löscht einen S3-Bucket"
+    },
+    "s3DeleteObject": {
+      "displayName": "S3: Objekt löschen",
+      "category": "Cloud",
+      "description": "Löscht ein Objekt aus S3"
+    },
+    "s3GetObject": {
+      "displayName": "S3: Objekt abrufen",
+      "category": "Cloud",
+      "description": "Lädt ein Objekt aus S3 herunter"
+    },
+    "s3ListBuckets": {
+      "displayName": "S3: Buckets auflisten",
+      "category": "Cloud",
+      "description": "Listet alle S3-Buckets auf"
+    },
+    "s3ListObjects": {
+      "displayName": "S3: Objekte auflisten",
+      "category": "Cloud",
+      "description": "Listet die Objekte in einem S3-Bucket auf"
+    },
+    "s3PutObject": {
+      "displayName": "S3: Objekt ablegen",
+      "category": "Cloud",
+      "description": "Lädt ein Objekt nach S3 hoch"
+    }
+  },
+  "secret": {
+    "secrets": {
+      "displayName": "S3-Zugangsdaten",
+      "description": "Zugangsdaten für S3-kompatiblen Objektspeicher"
+    }
+  }
+}

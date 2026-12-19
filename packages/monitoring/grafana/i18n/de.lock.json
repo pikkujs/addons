@@ -1,0 +1,58 @@
+{
+  "function.alertsList.description": {
+    "en": "a1a584ebd231",
+    "by": "machine"
+  },
+  "function.dashboardsGet.description": {
+    "en": "d82d7a465a9b",
+    "by": "machine"
+  },
+  "function.dashboardsList.description": {
+    "en": "a0b3ea210fa8",
+    "by": "machine"
+  },
+  "node.alertsList.displayName": {
+    "en": "81d42f9158fc",
+    "by": "machine"
+  },
+  "node.alertsList.category": {
+    "en": "f62e9267d196",
+    "by": "machine"
+  },
+  "node.alertsList.description": {
+    "en": "a1a584ebd231",
+    "by": "machine"
+  },
+  "node.dashboardsGet.displayName": {
+    "en": "6beacbd4a64f",
+    "by": "machine"
+  },
+  "node.dashboardsGet.category": {
+    "en": "a53bcafb67d9",
+    "by": "machine"
+  },
+  "node.dashboardsGet.description": {
+    "en": "d82d7a465a9b",
+    "by": "machine"
+  },
+  "node.dashboardsList.displayName": {
+    "en": "65cdc964ab7f",
+    "by": "machine"
+  },
+  "node.dashboardsList.category": {
+    "en": "a53bcafb67d9",
+    "by": "machine"
+  },
+  "node.dashboardsList.description": {
+    "en": "a0b3ea210fa8",
+    "by": "machine"
+  },
+  "secret.grafana.displayName": {
+    "en": "abbd95d55110",
+    "by": "machine"
+  },
+  "secret.grafana.description": {
+    "en": "88dbcb681924",
+    "by": "machine"
+  }
+}

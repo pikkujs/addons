@@ -1,0 +1,40 @@
+{
+  "function": {
+    "certificateDelete": {
+      "description": "Zertifikate löschen"
+    },
+    "certificateDownload": {
+      "description": "Zertifikat herunterladen"
+    },
+    "certificateGet": {
+      "description": "Zertifikat anhand der ID abrufen"
+    },
+    "certificateGetMany": {
+      "description": "Mehrere Zertifikate abrufen"
+    },
+    "certificateRenew": {
+      "description": "Zertifikat erneuern"
+    },
+    "certificateRequestCreate": {
+      "description": "Zertifikatsanforderung erstellen"
+    },
+    "certificateRequestGet": {
+      "description": "Zertifikatsanforderung anhand der ID abrufen"
+    },
+    "certificateRequestGetMany": {
+      "description": "Mehrere Zertifikatsanforderungen abrufen"
+    }
+  },
+  "variable": {
+    "VENAFI_TLS_PROTECT_CLOUD_BASE_URL": {
+      "displayName": "Venafi-TLS-Protect-Cloud-Basis-URL",
+      "description": "Die Basis-URL der Venafi-TLS-Protect-Cloud-API."
+    }
+  },
+  "credential": {
+    "venafiTlsProtectCloud": {
+      "displayName": "Venafi TLS Protect Cloud",
+      "description": "Nutzt die Venafi-TLS-Protect-Cloud-API"
+    }
+  }
+}

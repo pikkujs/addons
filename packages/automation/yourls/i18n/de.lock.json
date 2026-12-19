@@ -1,0 +1,30 @@
+{
+  "function.urlExpand.description": {
+    "en": "55f9564a8f6b",
+    "by": "machine"
+  },
+  "function.urlShorten.description": {
+    "en": "8850cbd5e39a",
+    "by": "machine"
+  },
+  "function.urlStats.description": {
+    "en": "2291220629fc",
+    "by": "machine"
+  },
+  "variable.YOURLS_BASE_URL.displayName": {
+    "en": "ad639d32c6fe",
+    "by": "machine"
+  },
+  "variable.YOURLS_BASE_URL.description": {
+    "en": "b5e514b91266",
+    "by": "machine"
+  },
+  "credential.yourls.displayName": {
+    "en": "1f61c3f3ac01",
+    "by": "machine"
+  },
+  "credential.yourls.description": {
+    "en": "47a95fffbb6a",
+    "by": "machine"
+  }
+}

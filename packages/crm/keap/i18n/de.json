@@ -1,0 +1,109 @@
+{
+  "function": {
+    "companyCreate": {
+      "description": "Unternehmen erstellen"
+    },
+    "companyGetAll": {
+      "description": "Unternehmen auflisten"
+    },
+    "contactDelete": {
+      "description": "Kontakt löschen"
+    },
+    "contactGet": {
+      "description": "Kontakt abrufen"
+    },
+    "contactGetAll": {
+      "description": "Kontakte auflisten"
+    },
+    "contactTagCreate": {
+      "description": "Tags auf einen Kontakt anwenden"
+    },
+    "contactTagDelete": {
+      "description": "Tags von einem Kontakt entfernen"
+    },
+    "contactTagGetAll": {
+      "description": "Auf einen Kontakt angewendete Tags auflisten"
+    },
+    "contactUpsert": {
+      "description": "Kontakt erstellen oder aktualisieren"
+    },
+    "emailCreateRecord": {
+      "description": "E-Mail-Datensatz erstellen"
+    },
+    "emailDeleteRecord": {
+      "description": "E-Mail-Datensatz löschen"
+    },
+    "emailGetAll": {
+      "description": "E-Mails auflisten"
+    },
+    "emailSend": {
+      "description": "E-Mail senden"
+    },
+    "fileDelete": {
+      "description": "Datei löschen"
+    },
+    "fileGetAll": {
+      "description": "Dateien auflisten"
+    },
+    "fileUpload": {
+      "description": "Datei hochladen"
+    },
+    "noteCreate": {
+      "description": "Notiz erstellen"
+    },
+    "noteDelete": {
+      "description": "Notiz löschen"
+    },
+    "noteGet": {
+      "description": "Notiz abrufen"
+    },
+    "noteGetAll": {
+      "description": "Notizen auflisten"
+    },
+    "noteUpdate": {
+      "description": "Notiz aktualisieren"
+    },
+    "orderCreate": {
+      "description": "Bestellung erstellen"
+    },
+    "orderDelete": {
+      "description": "Bestellung löschen"
+    },
+    "orderGet": {
+      "description": "Bestellung abrufen"
+    },
+    "orderGetAll": {
+      "description": "Bestellungen auflisten"
+    },
+    "productCreate": {
+      "description": "Produkt erstellen"
+    },
+    "productDelete": {
+      "description": "Produkt löschen"
+    },
+    "productGet": {
+      "description": "Produkt abrufen"
+    },
+    "productGetAll": {
+      "description": "Produkte auflisten"
+    }
+  },
+  "secret": {
+    "keapApp": {
+      "displayName": "Keap OAuth-App",
+      "description": "OAuth2-App-Client-ID und -Secret für Keap."
+    }
+  },
+  "variable": {
+    "KEAP_BASE_URL": {
+      "displayName": "Keap-Basis-URL",
+      "description": "Die Basis-URL der Keap-API."
+    }
+  },
+  "credential": {
+    "keap": {
+      "displayName": "Keap",
+      "description": "Nutzt die Keap-CRM-API (Infusionsoft)"
+    }
+  }
+}

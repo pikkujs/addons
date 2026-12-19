@@ -1,0 +1,22 @@
+{
+  "function": {
+    "contactEnrich": {
+      "description": "B2B-E-Mail-Adressen finden und Kontakte anreichern"
+    },
+    "contactFetchRequest": {
+      "description": "Ruft das Ergebnis einer Anreicherungsanfrage ab"
+    }
+  },
+  "variable": {
+    "DROPCONTACT_BASE_URL": {
+      "displayName": "Dropcontact-Basis-URL",
+      "description": "Die Basis-URL der Dropcontact-API."
+    }
+  },
+  "credential": {
+    "dropcontact": {
+      "displayName": "Dropcontact",
+      "description": "B2B-E-Mail-Adressen finden und Kontakte anreichern"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "function": {
+    "contactCreate": {
+      "description": "Kontakt erstellen"
+    },
+    "contactGet": {
+      "description": "Kontakt abrufen"
+    },
+    "contactGetAll": {
+      "description": "Mehrere Kontakte abrufen"
+    },
+    "contactUpdate": {
+      "description": "Kontakt aktualisieren"
+    }
+  },
+  "variable": {
+    "EGOI_BASE_URL": {
+      "displayName": "E-goi-Basis-URL",
+      "description": "Die Basis-URL der E-goi-API."
+    }
+  },
+  "credential": {
+    "egoi": {
+      "displayName": "E-goi",
+      "description": "Nutzt die E-goi-Marketing-API (Kontakte)"
+    }
+  }
+}

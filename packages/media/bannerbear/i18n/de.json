@@ -1,0 +1,28 @@
+{
+  "function": {
+    "imageCreate": {
+      "description": "Bild erstellen"
+    },
+    "imageGet": {
+      "description": "Bestimmtes Bild abrufen"
+    },
+    "templateGet": {
+      "description": "Bestimmte Vorlage abrufen"
+    },
+    "templateGetAll": {
+      "description": "Vorlagen auflisten"
+    }
+  },
+  "variable": {
+    "BANNERBEAR_BASE_URL": {
+      "displayName": "Bannerbear-Basis-URL",
+      "description": "Die Basis-URL der Bannerbear-API."
+    }
+  },
+  "credential": {
+    "bannerbear": {
+      "displayName": "Bannerbear",
+      "description": "Bilder aus Vorlagen mit der Bannerbear-API generieren"
+    }
+  }
+}

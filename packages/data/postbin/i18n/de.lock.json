@@ -1,0 +1,42 @@
+{
+  "function.binCreate.description": {
+    "en": "53a43da67e4d",
+    "by": "machine"
+  },
+  "function.binDelete.description": {
+    "en": "8696b06b5d61",
+    "by": "machine"
+  },
+  "function.binGet.description": {
+    "en": "a8fee942e90b",
+    "by": "machine"
+  },
+  "function.requestGet.description": {
+    "en": "b54d1acdf924",
+    "by": "machine"
+  },
+  "function.requestSend.description": {
+    "en": "709eec73c23e",
+    "by": "machine"
+  },
+  "function.requestShift.description": {
+    "en": "67d118967cad",
+    "by": "machine"
+  },
+  "variable.POSTBIN_BASE_URL.displayName": {
+    "en": "1ddd557419c5",
+    "by": "machine"
+  },
+  "variable.POSTBIN_BASE_URL.description": {
+    "en": "d1da75245fd2",
+    "by": "machine"
+  },
+  "credential.postbin.displayName": {
+    "en": "5939983a4cc5",
+    "by": "machine"
+  },
+  "credential.postbin.description": {
+    "en": "a8595fe9d10c",
+    "by": "machine"
+  }
+}

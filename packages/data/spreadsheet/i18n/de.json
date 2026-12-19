@@ -1,0 +1,38 @@
+{
+  "function": {
+    "csvToJson": {
+      "description": "Parst eine CSV-Zeichenfolge in JSON-Zeilen"
+    },
+    "jsonToCsv": {
+      "description": "Konvertiert JSON-Zeilen in eine CSV-Zeichenfolge"
+    },
+    "jsonToXlsx": {
+      "description": "Konvertiert JSON-Zeilen in eine Tabellendatei (XLSX, CSV, ODS, HTML)"
+    },
+    "xlsxToJson": {
+      "description": "Parst eine Tabellendatei (XLSX, XLS, ODS, CSV) in JSON-Zeilen"
+    }
+  },
+  "node": {
+    "csvToJson": {
+      "displayName": "CSV zu JSON",
+      "category": "CSV",
+      "description": "Parst eine CSV-Zeichenfolge in JSON-Zeilen"
+    },
+    "jsonToCsv": {
+      "displayName": "JSON zu CSV",
+      "category": "CSV",
+      "description": "Konvertiert JSON-Zeilen in eine CSV-Zeichenfolge"
+    },
+    "jsonToXlsx": {
+      "displayName": "JSON zu XLSX",
+      "category": "XLSX",
+      "description": "Konvertiert JSON-Zeilen in eine Tabellendatei (XLSX, CSV, ODS, HTML)"
+    },
+    "xlsxToJson": {
+      "displayName": "XLSX zu JSON",
+      "category": "XLSX",
+      "description": "Parst eine Tabellendatei (XLSX, XLS, ODS, CSV) in JSON-Zeilen"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "function.profileCreate.description": {
+    "en": "6d7beeefb57a",
+    "by": "machine"
+  },
+  "function.profileGet.description": {
+    "en": "28bb470f67bf",
+    "by": "machine"
+  },
+  "function.profileUpdate.description": {
+    "en": "2fc33b84b235",
+    "by": "machine"
+  },
+  "variable.HUMANTIC_AI_BASE_URL.displayName": {
+    "en": "eb45fbd6dfb6",
+    "by": "machine"
+  },
+  "variable.HUMANTIC_AI_BASE_URL.description": {
+    "en": "af88530bfa7e",
+    "by": "machine"
+  },
+  "credential.humanticAi.displayName": {
+    "en": "7860c8711264",
+    "by": "machine"
+  },
+  "credential.humanticAi.description": {
+    "en": "83dcfec9b815",
+    "by": "machine"
+  }
+}

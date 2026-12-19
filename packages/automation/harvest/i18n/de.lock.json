@@ -1,0 +1,230 @@
+{
+  "function.clientCreate.description": {
+    "en": "cdc0e1f98b83",
+    "by": "machine"
+  },
+  "function.clientDelete.description": {
+    "en": "984310a27c76",
+    "by": "machine"
+  },
+  "function.clientGet.description": {
+    "en": "fd852c01c67a",
+    "by": "machine"
+  },
+  "function.clientGetAll.description": {
+    "en": "949ee0195d25",
+    "by": "machine"
+  },
+  "function.clientUpdate.description": {
+    "en": "fb41dcc7594f",
+    "by": "machine"
+  },
+  "function.companyGet.description": {
+    "en": "59b44b655d89",
+    "by": "machine"
+  },
+  "function.contactCreate.description": {
+    "en": "1b7ae5679c91",
+    "by": "machine"
+  },
+  "function.contactDelete.description": {
+    "en": "be87875e10e2",
+    "by": "machine"
+  },
+  "function.contactGet.description": {
+    "en": "53f4bf612a72",
+    "by": "machine"
+  },
+  "function.contactGetAll.description": {
+    "en": "d2e5eade0663",
+    "by": "machine"
+  },
+  "function.contactUpdate.description": {
+    "en": "ebce74ae5aed",
+    "by": "machine"
+  },
+  "function.estimateCreate.description": {
+    "en": "341eb7ec3296",
+    "by": "machine"
+  },
+  "function.estimateDelete.description": {
+    "en": "0d8287a02933",
+    "by": "machine"
+  },
+  "function.estimateGet.description": {
+    "en": "23aa66f427de",
+    "by": "machine"
+  },
+  "function.estimateGetAll.description": {
+    "en": "e576d246b92a",
+    "by": "machine"
+  },
+  "function.estimateUpdate.description": {
+    "en": "832940389f6d",
+    "by": "machine"
+  },
+  "function.expenseCreate.description": {
+    "en": "dcf3698db80f",
+    "by": "machine"
+  },
+  "function.expenseDelete.description": {
+    "en": "a151369d606b",
+    "by": "machine"
+  },
+  "function.expenseGet.description": {
+    "en": "77771bccb4cc",
+    "by": "machine"
+  },
+  "function.expenseGetAll.description": {
+    "en": "3fe0ecaab547",
+    "by": "machine"
+  },
+  "function.expenseUpdate.description": {
+    "en": "2ff2c4718bf9",
+    "by": "machine"
+  },
+  "function.invoiceCreate.description": {
+    "en": "0cbcb15858f4",
+    "by": "machine"
+  },
+  "function.invoiceDelete.description": {
+    "en": "d5bc2806d43d",
+    "by": "machine"
+  },
+  "function.invoiceGet.description": {
+    "en": "c96e77a71604",
+    "by": "machine"
+  },
+  "function.invoiceGetAll.description": {
+    "en": "38e5b661869e",
+    "by": "machine"
+  },
+  "function.invoiceUpdate.description": {
+    "en": "3398076fc3cc",
+    "by": "machine"
+  },
+  "function.projectCreate.description": {
+    "en": "1fe259cd9e7b",
+    "by": "machine"
+  },
+  "function.projectDelete.description": {
+    "en": "ba2bd130f598",
+    "by": "machine"
+  },
+  "function.projectGet.description": {
+    "en": "b1c1bf05c333",
+    "by": "machine"
+  },
+  "function.projectGetAll.description": {
+    "en": "e820dca41763",
+    "by": "machine"
+  },
+  "function.projectUpdate.description": {
+    "en": "449ee32752ba",
+    "by": "machine"
+  },
+  "function.taskCreate.description": {
+    "en": "2ee64b0d5601",
+    "by": "machine"
+  },
+  "function.taskDelete.description": {
+    "en": "340ffed6afd2",
+    "by": "machine"
+  },
+  "function.taskGet.description": {
+    "en": "62433755e57b",
+    "by": "machine"
+  },
+  "function.taskGetAll.description": {
+    "en": "a100a2698232",
+    "by": "machine"
+  },
+  "function.taskUpdate.description": {
+    "en": "e99982c9c3b6",
+    "by": "machine"
+  },
+  "function.timeEntryCreateByDuration.description": {
+    "en": "895cf84f2fa2",
+    "by": "machine"
+  },
+  "function.timeEntryCreateByStartEnd.description": {
+    "en": "16c429fa49d6",
+    "by": "machine"
+  },
+  "function.timeEntryDelete.description": {
+    "en": "b09231ab90c6",
+    "by": "machine"
+  },
+  "function.timeEntryDeleteExternal.description": {
+    "en": "0104fd8e1fcd",
+    "by": "machine"
+  },
+  "function.timeEntryGet.description": {
+    "en": "ff58146b680d",
+    "by": "machine"
+  },
+  "function.timeEntryGetAll.description": {
+    "en": "f2284b23f5f2",
+    "by": "machine"
+  },
+  "function.timeEntryRestartTime.description": {
+    "en": "58abdf6d56e1",
+    "by": "machine"
+  },
+  "function.timeEntryStopTime.description": {
+    "en": "8ea3a7cb4aca",
+    "by": "machine"
+  },
+  "function.timeEntryUpdate.description": {
+    "en": "8918f59bb87f",
+    "by": "machine"
+  },
+  "function.userCreate.description": {
+    "en": "f163a3fea4cc",
+    "by": "machine"
+  },
+  "function.userDelete.description": {
+    "en": "6fd6f9594348",
+    "by": "machine"
+  },
+  "function.userGet.description": {
+    "en": "ae023302efe3",
+    "by": "machine"
+  },
+  "function.userGetAll.description": {
+    "en": "42793d15a477",
+    "by": "machine"
+  },
+  "function.userMe.description": {
+    "en": "9b95eecaaa2b",
+    "by": "machine"
+  },
+  "function.userUpdate.description": {
+    "en": "32264ac3ce3c",
+    "by": "machine"
+  },
+  "secret.harvestApp.displayName": {
+    "en": "141ca2fa64c7",
+    "by": "machine"
+  },
+  "secret.harvestApp.description": {
+    "en": "24e773dabec8",
+    "by": "machine"
+  },
+  "variable.HARVEST_BASE_URL.displayName": {
+    "en": "5be18310fe16",
+    "by": "machine"
+  },
+  "variable.HARVEST_BASE_URL.description": {
+    "en": "35a0ecbc16ee",
+    "by": "machine"
+  },
+  "credential.harvest.displayName": {
+    "en": "c91ab8b61d37",
+    "by": "machine"
+  },
+  "credential.harvest.description": {
+    "en": "7fa15f5d71d2",
+    "by": "machine"
+  }
+}

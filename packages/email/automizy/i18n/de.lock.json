@@ -1,0 +1,58 @@
+{
+  "function.contactCreate.description": {
+    "en": "82e1b47d44d8",
+    "by": "machine"
+  },
+  "function.contactDelete.description": {
+    "en": "981f5a05a032",
+    "by": "machine"
+  },
+  "function.contactGet.description": {
+    "en": "2f70f9c1edf7",
+    "by": "machine"
+  },
+  "function.contactGetAll.description": {
+    "en": "8952c50b3305",
+    "by": "machine"
+  },
+  "function.contactUpdate.description": {
+    "en": "c5de589f98b4",
+    "by": "machine"
+  },
+  "function.listCreate.description": {
+    "en": "8655268cfab7",
+    "by": "machine"
+  },
+  "function.listDelete.description": {
+    "en": "c64523ed4bed",
+    "by": "machine"
+  },
+  "function.listGet.description": {
+    "en": "e64656622430",
+    "by": "machine"
+  },
+  "function.listGetAll.description": {
+    "en": "209796a27ce9",
+    "by": "machine"
+  },
+  "function.listUpdate.description": {
+    "en": "84a18060ddce",
+    "by": "machine"
+  },
+  "variable.AUTOMIZY_BASE_URL.displayName": {
+    "en": "b140fc560c38",
+    "by": "machine"
+  },
+  "variable.AUTOMIZY_BASE_URL.description": {
+    "en": "b475e213f874",
+    "by": "machine"
+  },
+  "credential.automizy.displayName": {
+    "en": "88e6d1e95c17",
+    "by": "machine"
+  },
+  "credential.automizy.description": {
+    "en": "031e423a002a",
+    "by": "machine"
+  }
+}

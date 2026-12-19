@@ -1,0 +1,67 @@
+{
+  "function": {
+    "linkedResourceCreate": {
+      "description": "Verknüpfte Ressource erstellen"
+    },
+    "linkedResourceDelete": {
+      "description": "Verknüpfte Ressource löschen"
+    },
+    "linkedResourceGet": {
+      "description": "Verknüpfte Ressource abrufen"
+    },
+    "linkedResourceGetAll": {
+      "description": "Verknüpfte Ressourcen auflisten"
+    },
+    "linkedResourceUpdate": {
+      "description": "Verknüpfte Ressource aktualisieren"
+    },
+    "listCreate": {
+      "description": "Aufgabenliste erstellen"
+    },
+    "listDelete": {
+      "description": "Aufgabenliste löschen"
+    },
+    "listGet": {
+      "description": "Aufgabenliste abrufen"
+    },
+    "listGetAll": {
+      "description": "Aufgabenlisten auflisten"
+    },
+    "listUpdate": {
+      "description": "Aufgabenliste aktualisieren"
+    },
+    "taskCreate": {
+      "description": "Aufgabe erstellen"
+    },
+    "taskDelete": {
+      "description": "Aufgabe löschen"
+    },
+    "taskGet": {
+      "description": "Aufgabe abrufen"
+    },
+    "taskGetAll": {
+      "description": "Aufgaben auflisten"
+    },
+    "taskUpdate": {
+      "description": "Aufgabe aktualisieren"
+    }
+  },
+  "secret": {
+    "microsoftToDoApp": {
+      "displayName": "Microsoft To Do OAuth-App",
+      "description": "OAuth2-App-Client-ID und -Secret für Microsoft To Do."
+    }
+  },
+  "variable": {
+    "MICROSOFT_TO_DO_BASE_URL": {
+      "displayName": "Microsoft-To-Do-Basis-URL",
+      "description": "Die Basis-URL der Microsoft-To-Do-API."
+    }
+  },
+  "credential": {
+    "microsoftToDo": {
+      "displayName": "Microsoft To Do",
+      "description": "Nutzt die Microsoft-To-Do-API (Aufgaben, Listen, verknüpfte Ressourcen)."
+    }
+  }
+}

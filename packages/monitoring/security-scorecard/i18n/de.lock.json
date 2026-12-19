@@ -1,0 +1,94 @@
+{
+  "function.companyGetFactor.description": {
+    "en": "c52ec35bb6eb",
+    "by": "machine"
+  },
+  "function.companyGetFactorHistorical.description": {
+    "en": "30511d3fe6e7",
+    "by": "machine"
+  },
+  "function.companyGetHistoricalScore.description": {
+    "en": "a8359916530b",
+    "by": "machine"
+  },
+  "function.companyGetScorePlan.description": {
+    "en": "0a77be34addb",
+    "by": "machine"
+  },
+  "function.companyGetScorecard.description": {
+    "en": "091c8a658187",
+    "by": "machine"
+  },
+  "function.industryGetFactor.description": {
+    "en": "756b7a582072",
+    "by": "machine"
+  },
+  "function.industryGetFactorHistorical.description": {
+    "en": "f1424aa3810e",
+    "by": "machine"
+  },
+  "function.industryGetScore.description": {
+    "en": "d8761355ce35",
+    "by": "machine"
+  },
+  "function.inviteCreate.description": {
+    "en": "1495a0b48d52",
+    "by": "machine"
+  },
+  "function.portfolioCompanyAdd.description": {
+    "en": "a0c8104e1143",
+    "by": "machine"
+  },
+  "function.portfolioCompanyGetAll.description": {
+    "en": "ca7cbe214ec1",
+    "by": "machine"
+  },
+  "function.portfolioCompanyRemove.description": {
+    "en": "aec68250adab",
+    "by": "machine"
+  },
+  "function.portfolioCreate.description": {
+    "en": "2283fad67e39",
+    "by": "machine"
+  },
+  "function.portfolioDelete.description": {
+    "en": "3002221b67d1",
+    "by": "machine"
+  },
+  "function.portfolioGetAll.description": {
+    "en": "5e0875e92204",
+    "by": "machine"
+  },
+  "function.portfolioUpdate.description": {
+    "en": "340105955272",
+    "by": "machine"
+  },
+  "function.reportDownload.description": {
+    "en": "ed0583376bc9",
+    "by": "machine"
+  },
+  "function.reportGenerate.description": {
+    "en": "58f461fb0183",
+    "by": "machine"
+  },
+  "function.reportGetAll.description": {
+    "en": "029703a03e17",
+    "by": "machine"
+  },
+  "variable.SECURITY_SCORECARD_BASE_URL.displayName": {
+    "en": "65627d41c360",
+    "by": "machine"
+  },
+  "variable.SECURITY_SCORECARD_BASE_URL.description": {
+    "en": "83894f04881a",
+    "by": "machine"
+  },
+  "credential.securityScorecard.displayName": {
+    "en": "8bb346ee561d",
+    "by": "machine"
+  },
+  "credential.securityScorecard.description": {
+    "en": "40c5305a0a21",
+    "by": "machine"
+  }
+}

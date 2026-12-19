@@ -1,0 +1,77 @@
+{
+  "function": {
+    "boardArchive": {
+      "description": "Board archivieren"
+    },
+    "boardColumnCreate": {
+      "description": "Board-Spalte erstellen"
+    },
+    "boardColumnGetAll": {
+      "description": "Mehrere Board-Spalten abrufen"
+    },
+    "boardCreate": {
+      "description": "Board erstellen"
+    },
+    "boardGet": {
+      "description": "Board abrufen"
+    },
+    "boardGetAll": {
+      "description": "Mehrere Boards abrufen"
+    },
+    "boardGroupCreate": {
+      "description": "Board-Gruppe erstellen"
+    },
+    "boardGroupDelete": {
+      "description": "Board-Gruppe löschen"
+    },
+    "boardGroupGetAll": {
+      "description": "Mehrere Board-Gruppen abrufen"
+    },
+    "boardItemAddUpdate": {
+      "description": "Update zu einem Element hinzufügen"
+    },
+    "boardItemChangeColumnValue": {
+      "description": "Spaltenwert eines Elements ändern"
+    },
+    "boardItemChangeMultipleColumnValues": {
+      "description": "Mehrere Spaltenwerte eines Elements ändern"
+    },
+    "boardItemCreate": {
+      "description": "Element erstellen"
+    },
+    "boardItemDelete": {
+      "description": "Element löschen"
+    },
+    "boardItemGet": {
+      "description": "Element abrufen"
+    },
+    "boardItemGetAll": {
+      "description": "Mehrere Elemente abrufen"
+    },
+    "boardItemGetByColumnValue": {
+      "description": "Elemente nach Spaltenwert abrufen"
+    },
+    "boardItemMove": {
+      "description": "Element in eine Gruppe verschieben"
+    },
+    "mondayComWebhookReceive": {
+      "description": "Liest einen monday.com-Webhook in Trigger-Ereignisse ein"
+    }
+  },
+  "variable": {
+    "MONDAY_COM_BASE_URL": {
+      "displayName": "Monday.com-Basis-URL",
+      "description": "Die Basis-URL der Monday.com-API."
+    }
+  },
+  "credential": {
+    "mondayCom": {
+      "displayName": "Monday.com",
+      "description": "Nutzt die Monday.com-GraphQL-API"
+    },
+    "mondayComWebhookSecret": {
+      "displayName": "monday.com Webhook-Secret",
+      "description": "Ein frei gewähltes Token, das der Webhook-URL als ?token= angehängt wird"
+    }
+  }
+}

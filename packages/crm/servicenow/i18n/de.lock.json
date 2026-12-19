@@ -1,0 +1,118 @@
+{
+  "function.attachmentDelete.description": {
+    "en": "1a282e243d16",
+    "by": "machine"
+  },
+  "function.attachmentGet.description": {
+    "en": "eb2b947530f8",
+    "by": "machine"
+  },
+  "function.attachmentGetAll.description": {
+    "en": "fd67ee93f56b",
+    "by": "machine"
+  },
+  "function.attachmentUpload.description": {
+    "en": "955443494ec4",
+    "by": "machine"
+  },
+  "function.businessServiceGetAll.description": {
+    "en": "c5c2f408023c",
+    "by": "machine"
+  },
+  "function.configurationItemGetAll.description": {
+    "en": "e9d1ebca21fb",
+    "by": "machine"
+  },
+  "function.departmentGetAll.description": {
+    "en": "ef871aa0b1c4",
+    "by": "machine"
+  },
+  "function.dictionaryGetAll.description": {
+    "en": "e50b9d4ff7e6",
+    "by": "machine"
+  },
+  "function.incidentCreate.description": {
+    "en": "eeb6aa382079",
+    "by": "machine"
+  },
+  "function.incidentDelete.description": {
+    "en": "8bd9ad3c0678",
+    "by": "machine"
+  },
+  "function.incidentGet.description": {
+    "en": "adba9008a927",
+    "by": "machine"
+  },
+  "function.incidentGetAll.description": {
+    "en": "541dfab39c1c",
+    "by": "machine"
+  },
+  "function.incidentUpdate.description": {
+    "en": "eb88b339e880",
+    "by": "machine"
+  },
+  "function.tableRecordCreate.description": {
+    "en": "3a41b5c16715",
+    "by": "machine"
+  },
+  "function.tableRecordDelete.description": {
+    "en": "48344b6074b1",
+    "by": "machine"
+  },
+  "function.tableRecordGet.description": {
+    "en": "64f3b40e93af",
+    "by": "machine"
+  },
+  "function.tableRecordGetAll.description": {
+    "en": "3cbd18a5920d",
+    "by": "machine"
+  },
+  "function.tableRecordUpdate.description": {
+    "en": "7b1012cd65b0",
+    "by": "machine"
+  },
+  "function.userCreate.description": {
+    "en": "f69e90ff4735",
+    "by": "machine"
+  },
+  "function.userDelete.description": {
+    "en": "a8467e359283",
+    "by": "machine"
+  },
+  "function.userGet.description": {
+    "en": "7503ffcbf8a5",
+    "by": "machine"
+  },
+  "function.userGetAll.description": {
+    "en": "a0339ca60dc9",
+    "by": "machine"
+  },
+  "function.userGroupGetAll.description": {
+    "en": "19f46a9865eb",
+    "by": "machine"
+  },
+  "function.userRoleGetAll.description": {
+    "en": "2225bb0690e0",
+    "by": "machine"
+  },
+  "function.userUpdate.description": {
+    "en": "8fb997acb7af",
+    "by": "machine"
+  },
+  "variable.SERVICENOW_BASE_URL.displayName": {
+    "en": "8e70ae47a334",
+    "by": "machine"
+  },
+  "variable.SERVICENOW_BASE_URL.description": {
+    "en": "3f01c3ea4224",
+    "by": "machine"
+  },
+  "credential.servicenow.displayName": {
+    "en": "a11413b0a4a3",
+    "by": "machine"
+  },
+  "credential.servicenow.description": {
+    "en": "093662a9ca5e",
+    "by": "machine"
+  }
+}

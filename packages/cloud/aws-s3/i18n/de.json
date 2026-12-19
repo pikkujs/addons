@@ -1,0 +1,52 @@
+{
+  "function": {
+    "bucketCreate": {
+      "description": "Bucket erstellen"
+    },
+    "bucketDelete": {
+      "description": "Bucket löschen"
+    },
+    "bucketGetAll": {
+      "description": "Alle Buckets auflisten"
+    },
+    "bucketSearch": {
+      "description": "In einem Bucket suchen"
+    },
+    "fileCopy": {
+      "description": "Datei kopieren"
+    },
+    "fileDelete": {
+      "description": "Datei löschen"
+    },
+    "fileDownload": {
+      "description": "Datei herunterladen"
+    },
+    "fileGetAll": {
+      "description": "Dateien in einem Bucket auflisten"
+    },
+    "fileUpload": {
+      "description": "Datei hochladen"
+    },
+    "folderCreate": {
+      "description": "Ordner erstellen"
+    },
+    "folderDelete": {
+      "description": "Ordner löschen"
+    },
+    "folderGetAll": {
+      "description": "Ordner in einem Bucket auflisten"
+    }
+  },
+  "variable": {
+    "AWS_S3_BASE_URL": {
+      "displayName": "AWS-S3-Basis-URL",
+      "description": "Die Basis-URL der AWS-S3-API."
+    }
+  },
+  "credential": {
+    "awsS3": {
+      "displayName": "AWS S3",
+      "description": "Objekte in AWS S3 speichern und abrufen"
+    }
+  }
+}

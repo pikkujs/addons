@@ -1,0 +1,22 @@
+{
+  "function.sendMessage.description": {
+    "en": "e6fe8babd740",
+    "by": "machine"
+  },
+  "variable.MQTT_BASE_URL.displayName": {
+    "en": "a4966ac1f675",
+    "by": "machine"
+  },
+  "variable.MQTT_BASE_URL.description": {
+    "en": "72d9f9028b0c",
+    "by": "machine"
+  },
+  "credential.mqtt.displayName": {
+    "en": "51b197a50837",
+    "by": "machine"
+  },
+  "credential.mqtt.description": {
+    "en": "4800445bc7d4",
+    "by": "machine"
+  }
+}

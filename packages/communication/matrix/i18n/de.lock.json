@@ -1,0 +1,62 @@
+{
+  "function.accountWhoami.description": {
+    "en": "ec0a6ef3b5d4",
+    "by": "machine"
+  },
+  "function.eventGet.description": {
+    "en": "95168cec1cf7",
+    "by": "machine"
+  },
+  "function.mediaUpload.description": {
+    "en": "3ea5f2ab3244",
+    "by": "machine"
+  },
+  "function.messageGetAll.description": {
+    "en": "30a18ec402c9",
+    "by": "machine"
+  },
+  "function.messageSend.description": {
+    "en": "513470841813",
+    "by": "machine"
+  },
+  "function.roomCreate.description": {
+    "en": "f0dfed786e6d",
+    "by": "machine"
+  },
+  "function.roomInvite.description": {
+    "en": "9e3325e0c1c3",
+    "by": "machine"
+  },
+  "function.roomJoin.description": {
+    "en": "652d293b970e",
+    "by": "machine"
+  },
+  "function.roomKick.description": {
+    "en": "e9990ec53e66",
+    "by": "machine"
+  },
+  "function.roomLeave.description": {
+    "en": "780d5f162d56",
+    "by": "machine"
+  },
+  "function.roomMemberGetAll.description": {
+    "en": "ec13b50faa3b",
+    "by": "machine"
+  },
+  "variable.MATRIX_BASE_URL.displayName": {
+    "en": "ec2c930c9ab2",
+    "by": "machine"
+  },
+  "variable.MATRIX_BASE_URL.description": {
+    "en": "69d2b47ddb40",
+    "by": "machine"
+  },
+  "credential.matrix.displayName": {
+    "en": "76a2171c057b",
+    "by": "machine"
+  },
+  "credential.matrix.description": {
+    "en": "3fa43813d460",
+    "by": "machine"
+  }
+}

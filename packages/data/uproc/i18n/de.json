@@ -1,0 +1,19 @@
+{
+  "function": {
+    "perform": {
+      "description": "Führt einen uProc-Prozessor (Tool) aus. Setzen Sie processor auf den Tool-Schlüssel und übergeben Sie dessen Parameter in params."
+    }
+  },
+  "variable": {
+    "UPROC_BASE_URL": {
+      "displayName": "uProc-Basis-URL",
+      "description": "Die Basis-URL der uProc-API."
+    }
+  },
+  "credential": {
+    "uproc": {
+      "displayName": "uProc",
+      "description": "uProc-Daten-Tools-API (Anreicherung und Validierung von E-Mail-, Telefon-, Adress- und Unternehmensdaten)"
+    }
+  }
+}

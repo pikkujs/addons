@@ -1,0 +1,58 @@
+{
+  "function.meetingCreate.description": {
+    "en": "5f65ccb041ea",
+    "by": "machine"
+  },
+  "function.meetingDelete.description": {
+    "en": "823312579bec",
+    "by": "machine"
+  },
+  "function.meetingGet.description": {
+    "en": "93aa206b1151",
+    "by": "machine"
+  },
+  "function.meetingGetAll.description": {
+    "en": "9ca790d3d369",
+    "by": "machine"
+  },
+  "function.meetingUpdate.description": {
+    "en": "6fd3456f31be",
+    "by": "machine"
+  },
+  "function.zoomWebhookReceive.description": {
+    "en": "acd7c2dc90db",
+    "by": "machine"
+  },
+  "secret.zoomApp.displayName": {
+    "en": "f0addeb7181b",
+    "by": "machine"
+  },
+  "secret.zoomApp.description": {
+    "en": "b56b0affbef0",
+    "by": "machine"
+  },
+  "variable.ZOOM_BASE_URL.displayName": {
+    "en": "5f7b8d3a78e7",
+    "by": "machine"
+  },
+  "variable.ZOOM_BASE_URL.description": {
+    "en": "4324d796bf17",
+    "by": "machine"
+  },
+  "credential.zoom.displayName": {
+    "en": "509c517ede79",
+    "by": "machine"
+  },
+  "credential.zoom.description": {
+    "en": "35580f7a194f",
+    "by": "machine"
+  },
+  "credential.zoomWebhookSecret.displayName": {
+    "en": "629a76a6307d",
+    "by": "machine"
+  },
+  "credential.zoomWebhookSecret.description": {
+    "en": "2365852bc4a1",
+    "by": "machine"
+  }
+}

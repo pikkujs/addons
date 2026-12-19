@@ -1,0 +1,30 @@
+{
+  "function": {
+    "hnGetItem": {
+      "description": "Ruft ein Hacker-News-Element ab (Story, Kommentar, Job, Umfrage)"
+    },
+    "hnGetUser": {
+      "description": "Ruft ein Hacker-News-Benutzerprofil ab"
+    },
+    "hnGetStories": {
+      "description": "Ruft Hacker-News-Story-IDs ab (top, new, best, ask, show, job)"
+    }
+  },
+  "node": {
+    "hnGetItem": {
+      "displayName": "HN-Element abrufen",
+      "category": "Daten",
+      "description": "Ruft ein Hacker-News-Element ab (Story, Kommentar, Job, Umfrage)"
+    },
+    "hnGetUser": {
+      "displayName": "HN-Benutzer abrufen",
+      "category": "Daten",
+      "description": "Ruft ein Hacker-News-Benutzerprofil ab"
+    },
+    "hnGetStories": {
+      "displayName": "HN-Stories abrufen",
+      "category": "Daten",
+      "description": "Ruft Hacker-News-Story-IDs ab (top, new, best, ask, show, job)"
+    }
+  }
+}

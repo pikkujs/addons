@@ -1,0 +1,772 @@
+{
+  "function": {
+    "createActionsDialogsOpen": {
+      "description": "Öffnet einen interaktiven Dialog mit einer Trigger-ID, die von einem Slash-Befehl oder einer anderen Aktions-Payload bereitgestellt wird. Weitere Informationen zu interaktiven Dialogen finden Sie unter https://docs.mattermost.com/developer/interactive-dialogs.html.\n__Minimale Serverversion: 5.6__"
+    },
+    "createActionsDialogsSubmit": {
+      "description": "Endpunkt, den die Mattermost-Clients zum Absenden eines Dialogs verwenden. Weitere Informationen zu interaktiven Dialogen finden Sie unter https://docs.mattermost.com/developer/interactive-dialogs.html.\n__Minimale Serverversion: 5.6__"
+    },
+    "createBots": {
+      "description": "Erstellt ein neues Bot-Konto im System. Der Benutzername ist erforderlich.\n##### Berechtigungen\nErfordert die Berechtigung `create_bot`.\n__Minimale Serverversion__: 5.10"
+    },
+    "createBotsAssign": {
+      "description": "Weist einen Bot einem angegebenen Benutzer zu.\n##### Berechtigungen\nErfordert die Berechtigung `manage_bots`. \n__Minimale Serverversion__: 5.10"
+    },
+    "createBotsDisable": {
+      "description": "Deaktiviert einen Bot.\n##### Berechtigungen\nErfordert die Berechtigung `manage_bots`. \n__Minimale Serverversion__: 5.10"
+    },
+    "createBotsEnable": {
+      "description": "Aktiviert einen Bot.\n##### Berechtigungen\nErfordert die Berechtigung `manage_bots`. \n__Minimale Serverversion__: 5.10"
+    },
+    "createBotsIcon": {
+      "description": "Legt das LHS-Symbolbild eines Bots anhand des Zeichenfolgenparameters bot_user_id fest. Das Symbolbild muss im SVG-Format vorliegen, alle anderen Formate werden abgelehnt.\n##### Berechtigungen\nErfordert die Berechtigung `manage_bots`.\n__Minimale Serverversion__: 5.14"
+    },
+    "createBrandImage": {
+      "description": "Lädt ein Markenbild hoch.\n##### Berechtigungen\nErfordert die Berechtigung `manage_system`."
+    },
+    "createCachesInvalidate": {
+      "description": "Leert alle In-Memory-Caches des Mattermost-Servers. Das kann die Performance vorübergehend beeinträchtigen, während die Caches neu befüllt werden.\n##### Berechtigungen\nErfordert die Berechtigung `manage_system`."
+    },
+    "createChannels": {
+      "description": "Erstellt einen neuen Channel.\n##### Berechtigungen\nZum Erstellen eines öffentlichen Channels ist die Berechtigung `create_public_channel` erforderlich. Zum Erstellen eines privaten Channels ist die Berechtigung `create_private_channel` erforderlich."
+    },
+    "createChannelsConvert": {
+      "description": "Wandelt den Channel mit der angegebenen Channel-ID in einen privaten Channel um.\n\n__Minimale Serverversion__: 4.10\n\n##### Berechtigungen\nBerechtigung `manage_team` für das Team des Channels."
+    },
+    "createChannelsDirect": {
+      "description": "Erstellt einen neuen Direktnachrichten-Channel zwischen zwei Benutzern.\n##### Berechtigungen\nSie müssen einer der beiden Benutzer sein und die Berechtigung `create_direct_channel` besitzen. Mit der Berechtigung `manage_system` entfallen die vorherigen Anforderungen."
+    },
+    "createChannelsGroup": {
+      "description": "Erstellt einen neuen Gruppennachrichten-Channel für eine Gruppe von Benutzern. Ist die ID des angemeldeten Benutzers nicht in der Liste enthalten, wird sie am Ende angehängt.\n##### Berechtigungen\nErfordert die Berechtigung `create_group_channel`."
+    },
+    "createChannelsMembers": {
+      "description": "Fügt einen Benutzer einem Channel hinzu, indem ein Channel-Mitgliedsobjekt erstellt wird."
+    },
+    "createChannelsMembersIds": {
+      "description": "Ruft eine Liste von Channel-Mitgliedern anhand der angegebenen Benutzer-IDs ab.\n##### Berechtigungen\nErfordert die Berechtigung `read_channel`."
+    },
+    "createChannelsMembersView": {
+      "description": "Führt alle Aktionen aus, die zum Anzeigen eines Channels gehören. Dazu zählen das Markieren von Channels als gelesen, das Löschen von Push-Benachrichtigungen und das Aktualisieren des aktiven Channels.\n##### Berechtigungen\nSie müssen als Benutzer angemeldet sein oder die Berechtigung `edit_other_users` besitzen.\n\n__Die Antwort enthält `last_viewed_at_times` nur ab Mattermost-Server 4.3.__"
+    },
+    "createChannelsRestore": {
+      "description": "Stellt den Channel mit der angegebenen Channel-ID wieder her.\n\n__Minimale Serverversion__: 3.10\n\n##### Berechtigungen\nBerechtigung `manage_team` für das Team des Channels."
+    },
+    "createCommands": {
+      "description": "Erstellt einen Befehl für ein Team.\n##### Berechtigungen\n`manage_slash_commands` für das Team, zu dem der Befehl gehört."
+    },
+    "createCommandsExecute": {
+      "description": "Führt einen Befehl in einem Team aus.\n##### Berechtigungen\nErfordert die Berechtigung `use_slash_commands` für das Team, zu dem der Befehl gehört."
+    },
+    "createComplianceReports": {
+      "description": "Erstellt und speichert einen Compliance-Bericht.\n##### Berechtigungen\nErfordert die Berechtigung `manage_system`."
+    },
+    "createConfigReload": {
+      "description": "Lädt die Konfigurationsdatei neu, um darin vorgenommene Änderungen zu übernehmen.\n##### Berechtigungen\nErfordert die Berechtigung `manage_system`."
+    },
+    "createDatabaseRecycle": {
+      "description": "Recycelt Datenbankverbindungen, indem alle Verbindungen zu den Master- und Read-Replica-Datenbanken geschlossen und neu aufgebaut werden.\n##### Berechtigungen\nErfordert die Berechtigung `manage_system`."
+    },
+    "createElasticsearchPurgeIndexes": {
+      "description": "Löscht alle Elasticsearch-Indizes und deren Inhalte. Nach dem Aufruf dieses Endpunkts muss ein neuer Elasticsearch-Indexierungsjob eingeplant werden, um die Indizes erneut zu befüllen.\n__Minimale Serverversion__: 4.1\n##### Berechtigungen\nErfordert die Berechtigung `manage_system`."
+    },
+    "createElasticsearchTest": {
+      "description": "Testet die aktuelle Elasticsearch-Konfiguration, um zu prüfen, ob der Elasticsearch-Server erfolgreich erreicht werden kann.\nOptional können Sie im Request-Body eine zu testende Konfiguration angeben. Ist im Request-Body keine gültige Konfiguration vorhanden, wird die aktuelle Serverkonfiguration getestet.\n\n__Minimale Serverversion__: 4.1\n##### Berechtigungen\nErfordert die Berechtigung `manage_system`."
+    },
+    "createEmailTest": {
+      "description": "Sendet eine Test-E-Mail, um zu prüfen, ob Ihre E-Mail-Einstellungen korrekt konfiguriert sind. Optional können Sie im Request-Body eine zu testende Konfiguration angeben. Ist im Request-Body keine gültige Konfiguration vorhanden, wird die aktuelle Serverkonfiguration getestet.\n##### Berechtigungen\nErfordert die Berechtigung `manage_system`."
+    },
+    "createEmoji": {
+      "description": "Erstellt ein benutzerdefiniertes Emoji für das Team.\n##### Berechtigungen\nSie müssen authentifiziert sein."
+    },
+    "createEmojiSearch": {
+      "description": "Sucht benutzerdefinierte Emojis nach Namen anhand der im Request-Body angegebenen Suchkriterien. Es werden maximal 200 Ergebnisse zurückgegeben.\n##### Berechtigungen\nSie müssen authentifiziert sein.\n\n__Minimale Serverversion__: 4.7"
+    },
+    "createFileS3Test": {
+      "description": "Sendet einen Test, um zu prüfen, ob eine Verbindung zu AWS S3 hergestellt werden kann. Optional können Sie im Request-Body eine zu testende Konfiguration angeben. Ist im Request-Body keine gültige Konfiguration vorhanden, wird die aktuelle Serverkonfiguration getestet.\n##### Berechtigungen\nErfordert die Berechtigung `manage_system`.\n__Minimale Serverversion__: 4.8"
+    },
+    "createFiles": {
+      "description": "Lädt eine Datei hoch, die später an einen Beitrag angehängt werden kann.\n\nDiese Anfrage kann entweder eine multipart/form-data-Anfrage mit channel_id, files und optionalen client_ids in den FormData sein, oder eine Anfrage, bei der channel_id und filename als Query-Parameter angegeben werden und der Inhalt einer einzelnen Datei im Body der Anfrage steht.\n\nServerversionen bis einschließlich 4.7 unterstützen nur multipart/form-data-Anfragen.\nServerversionen ab 4.8 unterstützen beide Anfragetypen.\n\n##### Berechtigungen\nErfordert die Berechtigung `upload_file`."
+    },
+    "createGroupSearch": {
+      "description": "Ruft eine Liste von Gruppen-Channels eines Benutzers ab, deren Mitglieder-Benutzernamen zum Suchbegriff passen.\n\n__Minimale Serverversion__: 5.14"
+    },
+    "createHooksIncoming": {
+      "description": "Erstellt einen eingehenden Webhook für einen Channel.\n##### Berechtigungen\n`manage_webhooks` für den Channel, zu dem der Webhook gehört."
+    },
+    "createHooksOutgoing": {
+      "description": "Erstellt einen ausgehenden Webhook für ein Team.\n##### Berechtigungen\n`manage_webhooks` für das Team, zu dem der Webhook gehört."
+    },
+    "createHooksOutgoingRegenToken": {
+      "description": "Generiert das Token des ausgehenden Webhooks neu.\n##### Berechtigungen\n`manage_webhooks` für das System, `manage_webhooks` für das jeweilige Team oder `manage_webhooks` für den Channel."
+    },
+    "createJobs": {
+      "description": "Erstellt einen neuen Job.\n__Minimale Serverversion: 4.1__\n##### Berechtigungen\nErfordert die Berechtigung `manage_jobs`."
+    },
+    "createJobsCancel": {
+      "description": "Bricht einen Job ab.\n__Minimale Serverversion: 4.1__\n##### Berechtigungen\nErfordert die Berechtigung `manage_jobs`."
+    },
+    "createLdapSync": {
+      "description": "Synchronisiert Änderungen an Benutzerattributen auf dem konfigurierten AD/LDAP-Server mit Mattermost.\n##### Berechtigungen\nErfordert die Berechtigung `manage_system`."
+    },
+    "createLdapTest": {
+      "description": "Testet die aktuelle AD/LDAP-Konfiguration, um zu prüfen, ob der AD/LDAP-Server erfolgreich erreicht werden kann.\n##### Berechtigungen\nErfordert die Berechtigung `manage_system`."
+    },
+    "createLicense": {
+      "description": "Lädt eine Lizenz hoch, um Enterprise-Funktionen zu aktivieren.\n\n__Minimale Serverversion__: 4.0\n\n##### Berechtigungen\nErfordert die Berechtigung `manage_system`."
+    },
+    "createLogs": {
+      "description": "Fügt den Serverprotokollen Logmeldungen hinzu.\n##### Berechtigungen\nBenutzer mit der Berechtigung `manage_system` können ERROR- oder DEBUG-Meldungen protokollieren.\nAngemeldete Benutzer können ERROR- oder DEBUG-Meldungen protokollieren, wenn `ServiceSettings.EnableDeveloper` auf `true` steht, bzw. nur DEBUG-Meldungen, wenn es auf `false` steht.\nNicht angemeldete Benutzer können ERROR- oder DEBUG-Meldungen protokollieren, wenn `ServiceSettings.EnableDeveloper` auf `true` steht, und gar nichts, wenn es auf `false` steht."
+    },
+    "createOauthApps": {
+      "description": "Registriert eine OAuth-2.0-Client-Anwendung bei Mattermost als Service Provider.\n##### Berechtigungen\nErfordert die Berechtigung `manage_oauth`."
+    },
+    "createOauthAppsRegenSecret": {
+      "description": "Generiert das Client-Secret einer bei Mattermost registrierten OAuth-2.0-Client-Anwendung neu.\n##### Berechtigungen\nAls Ersteller der App ist die Berechtigung `mange_oauth` erforderlich, andernfalls die Berechtigung `manage_system_wide_oauth`."
+    },
+    "createOpengraph": {
+      "description": "Ruft Open-Graph-Metadaten für eine bestimmte URL ab. Über das Open-Graph-Protokoll erhalten Sie allgemeine Metadaten zu einer URL, die zum Erstellen von Linkvorschauen verwendet werden.\n\n__Minimale Serverversion__: 3.10\n\n##### Berechtigungen\nKeine Berechtigung erforderlich, Sie müssen aber angemeldet sein."
+    },
+    "createPlugins": {
+      "description": "Lädt ein als .tar.gz-Datei komprimiertes Plugin hoch. Plugins und Plugin-Uploads müssen in den Konfigurationseinstellungen des Servers aktiviert sein.\n\n##### Berechtigungen\nErfordert die Berechtigung `manage_system`.\n\n__Minimale Serverversion__: 4.4"
+    },
+    "createPluginsDisable": {
+      "description": "Deaktiviert ein zuvor aktiviertes Plugin. Plugins müssen in den Konfigurationseinstellungen des Servers aktiviert sein.\n\n##### Berechtigungen\nErfordert die Berechtigung `manage_system`.\n\n__Minimale Serverversion__: 4.4"
+    },
+    "createPluginsEnable": {
+      "description": "Aktiviert ein zuvor hochgeladenes Plugin. Plugins müssen in den Konfigurationseinstellungen des Servers aktiviert sein.\n\n##### Berechtigungen\nErfordert die Berechtigung `manage_system`.\n\n__Minimale Serverversion__: 4.4"
+    },
+    "createPosts": {
+      "description": "Erstellt einen neuen Beitrag in einem Channel. Um den Beitrag als Kommentar zu einem anderen Beitrag zu erstellen, geben Sie `root_id` an.\n##### Berechtigungen\nErfordert die Berechtigung `create_post` für den Channel, in dem der Beitrag erstellt wird."
+    },
+    "createPostsAction": {
+      "description": "Führt eine Beitragsaktion aus, über die Benutzer mit Integrationen interagieren können.\n##### Berechtigungen\nSie müssen authentifiziert sein und die Berechtigung `read_channel` für den Channel des Beitrags besitzen."
+    },
+    "createPostsEphemeral": {
+      "description": "Erstellt einen neuen flüchtigen Beitrag in einem Channel.\n##### Berechtigungen\nErfordert die Berechtigung `create_post_ephemeral` (derzeit nur für Systemadministratoren)"
+    },
+    "createPostsIdsReactions": {
+      "description": "Ruft eine Liste der Reaktionen aller Benutzer auf einen bestimmten Beitrag ab.\n##### Berechtigungen\nErfordert die Berechtigung `read_channel` für den Channel des Beitrags.\n\n__Minimale Serverversion__: 5.8"
+    },
+    "createPostsPin": {
+      "description": "Pinnt einen Beitrag anhand der angegebenen Beitrags-ID in dem Channel an, in dem er sich befindet.\n##### Berechtigungen\nSie müssen authentifiziert sein und die Berechtigung `read_channel` für den Channel des Beitrags besitzen."
+    },
+    "createPostsUnpin": {
+      "description": "Löst die Anheftung eines Beitrags anhand der angegebenen Beitrags-ID in dem Channel, in dem er sich befindet.\n##### Berechtigungen\nSie müssen authentifiziert sein und die Berechtigung `read_channel` für den Channel des Beitrags besitzen."
+    },
+    "createReactions": {
+      "description": "Erstellt eine Reaktion.\n##### Berechtigungen\nErfordert die Berechtigung `read_channel` für den Channel des Beitrags."
+    },
+    "createRolesNames": {
+      "description": "Ruft eine Liste von Rollen anhand ihrer Namen ab.\n\n##### Berechtigungen\nErfordert eine aktive Sitzung, aber keine weiteren Berechtigungen.\n\n__Minimale Serverversion__: 4.9"
+    },
+    "createSamlCertificateIdp": {
+      "description": "Lädt das IDP-Zertifikat hoch, das mit Ihrer SAML-Konfiguration verwendet werden soll. Der Server wählt einen fest codierten Dateinamen für die Einstellung IdpCertificateFile in Ihrer `config.json`.\n##### Berechtigungen\nErfordert die Berechtigung `manage_system`."
+    },
+    "createSamlCertificatePrivate": {
+      "description": "Lädt den privaten Schlüssel hoch, der für die Verschlüsselung mit Ihrer SAML-Konfiguration verwendet werden soll. Der Server wählt einen fest codierten Dateinamen für die Einstellung PrivateKeyFile in Ihrer `config.json`.\n##### Berechtigungen\nErfordert die Berechtigung `manage_system`."
+    },
+    "createSamlCertificatePublic": {
+      "description": "Lädt das öffentliche Zertifikat hoch, das für die Verschlüsselung mit Ihrer SAML-Konfiguration verwendet werden soll. Der Server wählt einen fest codierten Dateinamen für die Einstellung PublicCertificateFile in Ihrer `config.json`.\n##### Berechtigungen\nErfordert die Berechtigung `manage_system`."
+    },
+    "createSchemes": {
+      "description": "Erstellt ein neues Schema.\n\n##### Berechtigungen\nErfordert die Berechtigung `manage_system`.\n\n__Minimale Serverversion__: 5.0"
+    },
+    "createTeams": {
+      "description": "Erstellt ein neues Team im System.\n##### Berechtigungen\nSie müssen authentifiziert sein und die Berechtigung `create_team` besitzen."
+    },
+    "createTeamsChannelsIds": {
+      "description": "Ruft eine Liste der öffentlichen Channels eines Teams anhand der ID ab.\n##### Berechtigungen\n`view_team` für das Team, zu dem die Channels gehören."
+    },
+    "createTeamsChannelsSearch": {
+      "description": "Durchsucht die öffentlichen Channels eines Teams anhand des im Request-Body angegebenen Suchbegriffs.\n##### Berechtigungen\nErfordert die Berechtigung `list_team_channels`."
+    },
+    "createTeamsImage": {
+      "description": "Legt das Team-Symbol für das Team fest.\n\n__Minimale Serverversion__: 4.9\n\n##### Berechtigungen\nSie müssen authentifiziert sein und die Berechtigung `manage_team` besitzen."
+    },
+    "createTeamsImport": {
+      "description": "Importiert ein Team in ein bestehendes Team. Importiert Benutzer, Channels, Beiträge und Hooks.\n##### Berechtigungen\nErfordert die Berechtigung `permission_import_team`."
+    },
+    "createTeamsInviteEmail": {
+      "description": "Lädt Benutzer anhand ihrer E-Mail-Adresse in das bestehende Team ein.\n##### Berechtigungen\nErfordert die Berechtigung `invite_to_team` für das Team."
+    },
+    "createTeamsMembers": {
+      "description": "Fügt einen Benutzer anhand der user_id zum Team hinzu.\n##### Berechtigungen\nSie müssen authentifiziert sein, und das Team muss offen für eigenes Beitreten sein. Zum Hinzufügen eines anderen Benutzers muss der authentifizierte Benutzer die Berechtigung `add_user_to_team` besitzen."
+    },
+    "createTeamsMembersBatch": {
+      "description": "Fügt mehrere Benutzer anhand der user_id zum Team hinzu.\n##### Berechtigungen\nSie müssen authentifiziert sein. Der authentifizierte Benutzer muss die Berechtigung `add_user_to_team` besitzen."
+    },
+    "createTeamsMembersIds": {
+      "description": "Ruft eine Liste von Teammitgliedern anhand eines Arrays von Benutzer-IDs ab.\n##### Berechtigungen\nErfordert die Berechtigung `view_team` für das Team."
+    },
+    "createTeamsMembersInvite": {
+      "description": "Fügt einen Benutzer einem Team hinzu, entweder über eine Einladungs-ID oder ein Hash/Daten-Paar aus einem E-Mail-Einladungslink.\n##### Berechtigungen\nSie müssen authentifiziert sein."
+    },
+    "createTeamsPostsSearch": {
+      "description": "Durchsucht Beiträge im Team anhand der angegebenen Suchbegriffe.\n##### Berechtigungen\nSie müssen authentifiziert sein und die Berechtigung `view_team` besitzen."
+    },
+    "createTeamsRegenerateInviteId": {
+      "description": "Generiert die in den Einladungslinks eines Teams verwendete Einladungs-ID neu.\n##### Berechtigungen\nSie müssen authentifiziert sein und die Berechtigung `manage_team` besitzen."
+    },
+    "createTeamsSearch": {
+      "description": "Durchsucht Teams anhand des im Request-Body angegebenen Suchbegriffs.\n##### Berechtigungen\nAngemeldete Benutzer sehen nur offene Teams\nAngemeldete Benutzer mit der Berechtigung „manage_system“ sehen alle Teams"
+    },
+    "createUsers": {
+      "description": "Erstellt einen neuen Benutzer im System. Für die Anmeldung per E-Mail ist ein Passwort erforderlich. Bei anderen Authentifizierungsarten wie LDAP oder SAML sind die Felder auth_data und auth_service erforderlich.\n##### Berechtigungen\nKeine Berechtigung erforderlich, die Benutzererstellung kann jedoch über die Serverkonfiguration gesteuert werden."
+    },
+    "createUsersEmailVerify": {
+      "description": "Verifiziert die E-Mail-Adresse, mit der sich ein Benutzer registriert hat.\n##### Berechtigungen\nKeine Berechtigungen erforderlich."
+    },
+    "createUsersEmailVerifySend": {
+      "description": "Sendet eine E-Mail mit einem Verifizierungslink an einen Benutzer, dessen E-Mail-Adresse mit der im Request-Body übereinstimmt. Dieser Endpunkt gibt auch dann Erfolg zurück, wenn die E-Mail-Adresse keinem Benutzer im System entspricht.\n##### Berechtigungen\nKeine Berechtigungen erforderlich."
+    },
+    "createUsersGroupChannels": {
+      "description": "Ruft ein Objekt ab, das pro Gruppen-Channel-ID aus der Abfrage einen Schlüssel enthält, dessen Wert eine Liste der Benutzer ist, die Mitglied dieses Gruppen-Channels sind.\n\nDer Benutzer muss Mitglied der Gruppen-IDs in der Abfrage sein, andernfalls werden sie in der Antwort ausgelassen.\n##### Berechtigungen\nErfordert eine aktive Sitzung, aber keine weiteren Berechtigungen.\n\n__Minimale Serverversion__: 5.14"
+    },
+    "createUsersIds": {
+      "description": "Ruft eine Liste von Benutzern anhand einer angegebenen Liste von Benutzer-IDs ab.\n##### Berechtigungen\nErfordert eine aktive Sitzung, aber keine weiteren Berechtigungen."
+    },
+    "createUsersImage": {
+      "description": "Legt das Profilbild eines Benutzers anhand des Zeichenfolgenparameters user_id fest.\n##### Berechtigungen\nSie müssen als der zu aktualisierende Benutzer angemeldet sein oder die Berechtigung `edit_other_users` besitzen."
+    },
+    "createUsersLoginSwitch": {
+      "description": "Wechselt die Anmeldemethode eines Benutzers von E-Mail zu OAuth2/SAML/LDAP oder zurück zu E-Mail. Beim Wechsel zu OAuth2/SAML ist der Kontowechsel erst abgeschlossen, wenn der Benutzer dem zurückgegebenen Link folgt und alle Schritte beim OAuth2/SAML-Dienstanbieter durchführt.\n\nFür den Wechsel von E-Mail zu OAuth2/SAML geben Sie `current_service`, `new_service`, `email` und `password` an.\n\nFür den Wechsel von OAuth2/SAML zu E-Mail geben Sie `current_service`, `new_service`, `email` und `new_password` an.\n\nFür den Wechsel von E-Mail zu LDAP/AD geben Sie `current_service`, `new_service`, `email`, `password`, `ldap_ip` und `new_password` an (dies ist das LDAP-Passwort des Benutzers).\n\nFür den Wechsel von LDAP/AD zu E-Mail geben Sie `current_service`, `new_service`, `ldap_ip`, `password` (das LDAP-Passwort des Benutzers), `email` und `new_password` an.\n\nGeben Sie zusätzlich `mfa_code` an, wenn Sie ein Konto auf LDAP/AD oder E-Mail wechseln möchten, für das MFA aktiviert ist.\n\n##### Berechtigungen\nKeine aktuelle Authentifizierung erforderlich, außer beim Wechsel von OAuth2/SAML zu E-Mail."
+    },
+    "createUsersMfa": {
+      "description": "Prüft anhand einer Login-ID, ob für das Konto eines Benutzers Multi-Faktor-Authentifizierung aktiv ist. Wird verwendet, um festzustellen, ob bei der Anmeldung ein MFA-Code angegeben werden muss.\n##### Berechtigungen\nKeine Berechtigung erforderlich."
+    },
+    "createUsersMfaGenerate": {
+      "description": "Generiert ein Multi-Faktor-Authentifizierungs-Secret für einen Benutzer und gibt es als Zeichenfolge sowie als Base64-codiertes QR-Code-Bild zurück.\n##### Berechtigungen\nSie müssen als der Benutzer angemeldet sein oder die Berechtigung `edit_other_users` besitzen."
+    },
+    "createUsersPasswordReset": {
+      "description": "Aktualisiert das Passwort eines Benutzers mit einem einmalig verwendbaren, zeitlich begrenzten Wiederherstellungscode, der an das Konto des Benutzers gebunden ist. Funktioniert nur bei Benutzern ohne SSO.\n##### Berechtigungen\nKeine Berechtigungen erforderlich."
+    },
+    "createUsersPasswordResetSend": {
+      "description": "Sendet eine E-Mail mit einem Link zum Zurücksetzen des Passworts des Benutzers. Der Link enthält einen einmalig verwendbaren, zeitlich begrenzten Wiederherstellungscode, der an das Konto des Benutzers gebunden ist. Funktioniert nur bei Benutzern ohne SSO.\n##### Berechtigungen\nKeine Berechtigungen erforderlich."
+    },
+    "createUsersPreferencesDelete": {
+      "description": "Löscht eine Liste der Einstellungen des Benutzers.\n##### Berechtigungen\nSie müssen als der zu aktualisierende Benutzer angemeldet sein oder die Berechtigung `edit_other_users` besitzen."
+    },
+    "createUsersSearch": {
+      "description": "Ruft eine Liste von Benutzern anhand der im Request-Body angegebenen Suchkriterien ab. Gesucht wird in der Regel nach Benutzername, vollständigem Namen, Spitznamen und E-Mail-Adresse, sofern der Server nicht anders konfiguriert ist.\n##### Berechtigungen\nErfordert eine aktive Sitzung sowie die Berechtigungen `read_channel` und/oder `view_team` für alle im Request-Body angegebenen Channels oder Teams."
+    },
+    "createUsersSessionsRevoke": {
+      "description": "Widerruft eine Benutzersitzung anhand der angegebenen Benutzer-ID und Sitzungs-ID.\n##### Berechtigungen\nSie müssen als der zu aktualisierende Benutzer angemeldet sein oder die Berechtigung `edit_other_users` besitzen."
+    },
+    "createUsersSessionsRevokeAll": {
+      "description": "Widerruft alle Benutzersitzungen anhand der angegebenen Benutzer-ID und Sitzungs-ID.\n##### Berechtigungen\nSie müssen als der zu aktualisierende Benutzer angemeldet sein oder die Berechtigung `edit_other_users` besitzen.\n__Minimale Serverversion__: 4.4"
+    },
+    "createUsersStatusIds": {
+      "description": "Ruft eine Liste von Benutzerstatus anhand von IDs vom Server ab.\n##### Berechtigungen\nSie müssen authentifiziert sein."
+    },
+    "createUsersTermsOfService": {
+      "description": "Erfasst die Aktion eines Benutzers, wenn er benutzerdefinierte Nutzungsbedingungen akzeptiert oder ablehnt. Die Aktion wird in der Audit-Tabelle protokolliert.\nAktualisiert die ID der zuletzt akzeptierten Nutzungsbedingungen des Benutzers, falls er sie akzeptiert hat.\n\n__Minimale Serverversion__: 5.4\n##### Berechtigungen\nSie müssen als der Benutzer angemeldet sein, für den die Aktion ausgeführt wird."
+    },
+    "createUsersTokens": {
+      "description": "Generiert ein Benutzerzugriffstoken, mit dem die Authentifizierung bei der Mattermost-REST-API möglich ist.\n\n__Minimale Serverversion__: 4.1\n\n##### Berechtigungen\nErfordert die Berechtigung `create_user_access_token`. Bei Anfragen für andere Benutzer ist zusätzlich die Berechtigung `edit_other_users` erforderlich."
+    },
+    "createUsersTokensDisable": {
+      "description": "Deaktiviert ein persönliches Zugriffstoken und löscht alle Sitzungen, die das Token verwenden. Das Token kann mit `/users/tokens/enable` wieder aktiviert werden.\n\n__Minimale Serverversion__: 4.4\n\n##### Berechtigungen\nErfordert die Berechtigung `revoke_user_access_token`. Bei Anfragen für andere Benutzer ist zusätzlich die Berechtigung `edit_other_users` erforderlich."
+    },
+    "createUsersTokensEnable": {
+      "description": "Aktiviert ein deaktiviertes persönliches Zugriffstoken erneut.\n\n__Minimale Serverversion__: 4.4\n\n##### Berechtigungen\nErfordert die Berechtigung `create_user_access_token`. Bei Anfragen für andere Benutzer ist zusätzlich die Berechtigung `edit_other_users` erforderlich."
+    },
+    "createUsersTokensRevoke": {
+      "description": "Widerruft ein Benutzerzugriffstoken und löscht alle Sitzungen, die das Token verwenden.\n\n__Minimale Serverversion__: 4.1\n\n##### Berechtigungen\nErfordert die Berechtigung `revoke_user_access_token`. Bei Anfragen für andere Benutzer ist zusätzlich die Berechtigung `edit_other_users` erforderlich."
+    },
+    "createUsersTokensSearch": {
+      "description": "Ruft eine Liste von Tokens anhand der im Request-Body angegebenen Suchkriterien ab. Gesucht wird nach Token-ID, Benutzer-ID und Benutzername.\n\n__Minimale Serverversion__: 4.7\n\n##### Berechtigungen\nErfordert die Berechtigung `manage_system`."
+    },
+    "createUsersUsernames": {
+      "description": "Ruft eine Liste von Benutzern anhand einer angegebenen Liste von Benutzernamen ab.\n##### Berechtigungen\nErfordert eine aktive Sitzung, aber keine weiteren Berechtigungen."
+    },
+    "deleteBotsIcon": {
+      "description": "Löscht das LHS-Symbolbild eines Bots anhand des Zeichenfolgenparameters bot_user_id.\n##### Berechtigungen\nErfordert die Berechtigung `manage_bots`.\n__Minimale Serverversion__: 5.14"
+    },
+    "deleteBrandImage": {
+      "description": "Löscht das zuvor hochgeladene Markenbild. Gibt 404 zurück, wenn kein Markenbild hochgeladen wurde.\n##### Berechtigungen\nErfordert die Berechtigung `manage_system`.\n__Minimale Serverversion: 5.6__"
+    },
+    "deleteChannel": {
+      "description": "Löscht einen Channel per Soft Delete, indem er in der Datenbank als gelöscht markiert wird. Per Soft Delete gelöschte Channels sind in der Benutzeroberfläche nicht zugänglich. Direktnachrichten- und Gruppennachrichten-Channels können nicht gelöscht werden.\n##### Berechtigungen\nBerechtigung `delete_public_channel`, wenn der Channel öffentlich ist,\nBerechtigung `delete_private_channel`, wenn der Channel privat ist,\noder die Berechtigung `manage_system`."
+    },
+    "deleteChannelsMember": {
+      "description": "Löscht ein Channel-Mitglied und entfernt es damit aus einem Channel.\n\nAb Serverversion 5.3 können Channel-Mitglieder nur aus öffentlichen oder privaten Channels gelöscht werden.\n##### Berechtigungen\nBerechtigung `manage_public_channel_members`, wenn der Channel öffentlich ist.\nBerechtigung `manage_private_channel_members`, wenn der Channel privat ist."
+    },
+    "deleteCommand": {
+      "description": "Löscht einen Befehl anhand der Befehls-ID.\n##### Berechtigungen\nErfordert die Berechtigung `manage_slash_commands` für das Team, zu dem der Befehl gehört."
+    },
+    "deleteEmoji": {
+      "description": "Löscht ein benutzerdefiniertes Emoji.\n##### Berechtigungen\nErfordert die Berechtigung `manage_team` oder `manage_system` oder dass Sie der Benutzer sind, der das Emoji erstellt hat."
+    },
+    "deleteHooksOutgoing": {
+      "description": "Löscht einen ausgehenden Webhook anhand der Hook-ID.\n##### Berechtigungen\n`manage_webhooks` für das System, `manage_webhooks` für das jeweilige Team oder `manage_webhooks` für den Channel."
+    },
+    "deleteLicense": {
+      "description": "Entfernt die Lizenzdatei vom Server. Dadurch werden alle Enterprise-Funktionen deaktiviert.\n\n__Minimale Serverversion__: 4.0\n\n##### Berechtigungen\nErfordert die Berechtigung `manage_system`."
+    },
+    "deleteOauthApp": {
+      "description": "Löscht eine OAuth-2.0-Client-Anwendung und hebt ihre Registrierung auf \n##### Berechtigungen\nAls Ersteller der App ist die Berechtigung `mange_oauth` erforderlich, andernfalls die Berechtigung `manage_system_wide_oauth`."
+    },
+    "deletePlugin": {
+      "description": "Entfernt das Plugin mit der angegebenen ID vom Server. Alle Plugin-Dateien werden gelöscht. Plugins müssen in den Konfigurationseinstellungen des Servers aktiviert sein.\n\n##### Berechtigungen\nErfordert die Berechtigung `manage_system`.\n\n__Minimale Serverversion__: 4.4"
+    },
+    "deletePost": {
+      "description": "Löscht einen Beitrag per Soft Delete, indem er in der Datenbank als gelöscht markiert wird. Per Soft Delete gelöschte Beiträge werden bei Beitragsabfragen nicht zurückgegeben.\n##### Berechtigungen\nSie müssen als der Benutzer angemeldet sein oder die Berechtigung `delete_others_posts` besitzen."
+    },
+    "deleteSamlCertificateIdp": {
+      "description": "Löscht das aktuelle IDP-Zertifikat, das mit Ihrer SAML-Konfiguration verwendet wird. Dadurch wird auch SAML in Ihrem System deaktiviert, da dieses Zertifikat für SAML erforderlich ist.\n##### Berechtigungen\nErfordert die Berechtigung `manage_system`."
+    },
+    "deleteSamlCertificatePrivate": {
+      "description": "Löscht den aktuellen privaten Schlüssel, der mit Ihrer SAML-Konfiguration verwendet wird. Dadurch wird auch die Verschlüsselung für SAML in Ihrem System deaktiviert, da dieser Schlüssel dafür erforderlich ist.\n##### Berechtigungen\nErfordert die Berechtigung `manage_system`."
+    },
+    "deleteSamlCertificatePublic": {
+      "description": "Löscht das aktuelle öffentliche Zertifikat, das mit Ihrer SAML-Konfiguration verwendet wird. Dadurch wird auch die Verschlüsselung für SAML in Ihrem System deaktiviert, da dieses Zertifikat dafür erforderlich ist.\n##### Berechtigungen\nErfordert die Berechtigung `manage_system`."
+    },
+    "deleteScheme": {
+      "description": "Löscht ein Schema per Soft Delete, indem es in der Datenbank als gelöscht markiert wird.\n\n##### Berechtigungen\nErfordert die Berechtigung `manage_system`.\n\n__Minimale Serverversion__: 5.0"
+    },
+    "deleteTeam": {
+      "description": "Löscht ein Team per Soft Delete, indem es in der Datenbank als gelöscht markiert wird. Per Soft Delete gelöschte Teams sind in der Benutzeroberfläche nicht zugänglich.\n\nMit dem Query-Parameter permanent kann das Team aus Compliance-Gründen endgültig gelöscht werden. Ab Serverversion 5.0 muss dafür `ServiceSettings.EnableAPITeamDeletion` in der Serverkonfiguration auf `true` gesetzt sein.\n##### Berechtigungen\nErfordert die Berechtigung `manage_team`."
+    },
+    "deleteTeamsImage": {
+      "description": "Entfernt das Team-Symbol des Teams.\n\n__Minimale Serverversion__: 4.10\n\n##### Berechtigungen\nSie müssen authentifiziert sein und die Berechtigung `manage_team` besitzen."
+    },
+    "deleteTeamsInvitesEmail": {
+      "description": "Macht aktive E-Mail-Einladungen ungültig, die vom Benutzer noch nicht angenommen wurden.\n##### Berechtigungen\nErfordert die Berechtigung `manage_system`."
+    },
+    "deleteTeamsMember": {
+      "description": "Löscht das Teammitgliedsobjekt eines Benutzers und entfernt ihn damit aus einem Team.\n##### Berechtigungen\nSie müssen als der Benutzer angemeldet sein oder die Berechtigung `remove_user_from_team` besitzen."
+    },
+    "deleteUser": {
+      "description": "Deaktiviert den Benutzer und widerruft alle seine Sitzungen, indem sein Benutzerobjekt archiviert wird.\n##### Berechtigungen\nSie müssen als der zu deaktivierende Benutzer angemeldet sein oder die Berechtigung `edit_other_users` besitzen."
+    },
+    "deleteUsersImage": {
+      "description": "Löscht das Profilbild eines Benutzers und setzt es anhand des Zeichenfolgenparameters user_id auf das Standardbild zurück.\n##### Berechtigungen\nSie müssen als der zu aktualisierende Benutzer angemeldet sein oder die Berechtigung `edit_other_users` besitzen.\n__Minimale Serverversion__: 5.5"
+    },
+    "deleteUsersPostsReaction": {
+      "description": "Löscht eine von einem Benutzer abgegebene Reaktion auf den angegebenen Beitrag.\n##### Berechtigungen\nSie müssen der Benutzer sein oder die Berechtigung `manage_system` besitzen."
+    },
+    "getBot": {
+      "description": "Ruft einen Bot anhand seiner Bot-ID ab.\n##### Berechtigungen\nErfordert die Berechtigung `read_bots` für Bots, die Sie verwalten, und die Berechtigung `read_others_bots` für Bots, die andere verwalten.\n__Minimale Serverversion__: 5.10"
+    },
+    "getChannel": {
+      "description": "Ruft einen Channel anhand der angegebenen Channel-ID ab.\n##### Berechtigungen\nBerechtigung `read_channel` für den Channel."
+    },
+    "getChannelsMember": {
+      "description": "Ruft ein Channel-Mitglied ab.\n##### Berechtigungen\nBerechtigung `read_channel` für den Channel."
+    },
+    "getComplianceReport": {
+      "description": "Ruft einen zuvor erstellten Compliance-Bericht ab.\n##### Berechtigungen\nErfordert die Berechtigung `manage_system`."
+    },
+    "getEmoji": {
+      "description": "Ruft einige Metadaten eines benutzerdefinierten Emojis ab.\n##### Berechtigungen\nSie müssen authentifiziert sein."
+    },
+    "getEmojiName": {
+      "description": "Ruft einige Metadaten eines benutzerdefinierten Emojis anhand seines Namens ab.\n##### Berechtigungen\nSie müssen authentifiziert sein.\n\n__Minimale Serverversion__: 4.7"
+    },
+    "getFile": {
+      "description": "Ruft eine zuvor hochgeladene Datei ab.\n##### Berechtigungen\nErfordert die Berechtigung `read_channel` oder dass Sie die Datei hochgeladen haben."
+    },
+    "getHooksIncoming": {
+      "description": "Ruft einen eingehenden Webhook anhand der Hook-ID ab.\n##### Berechtigungen\n`manage_webhooks` für das System, `manage_webhooks` für das jeweilige Team oder `manage_webhooks` für den Channel."
+    },
+    "getHooksOutgoing": {
+      "description": "Ruft einen ausgehenden Webhook anhand der Hook-ID ab.\n##### Berechtigungen\n`manage_webhooks` für das System, `manage_webhooks` für das jeweilige Team oder `manage_webhooks` für den Channel."
+    },
+    "getJob": {
+      "description": "Ruft einen einzelnen Job ab.\n__Minimale Serverversion: 4.1__\n##### Berechtigungen\nErfordert die Berechtigung `manage_jobs`."
+    },
+    "getJobsType": {
+      "description": "Ruft eine Seite von Jobs des angegebenen Typs ab. Mit den Query-Parametern passen Sie das Verhalten dieses Endpunkts an.\n__Minimale Serverversion: 4.1__\n##### Berechtigungen\nErfordert die Berechtigung `manage_jobs`."
+    },
+    "getOauthApp": {
+      "description": "Ruft eine bei Mattermost registrierte OAuth-2.0-Client-Anwendung ab.\n##### Berechtigungen\nAls Ersteller der App ist die Berechtigung `mange_oauth` erforderlich, andernfalls die Berechtigung `manage_system_wide_oauth`."
+    },
+    "getPost": {
+      "description": "Ruft einen einzelnen Beitrag ab.\n##### Berechtigungen\nErfordert die Berechtigung `read_channel` für den Channel des Beitrags oder, wenn der Channel öffentlich ist, die Berechtigung `read_public_channels` für das Team."
+    },
+    "getRole": {
+      "description": "Ruft eine Rolle anhand der angegebenen Rollen-ID ab.\n\n##### Berechtigungen\nErfordert eine aktive Sitzung, aber keine weiteren Berechtigungen.\n\n__Minimale Serverversion__: 4.9"
+    },
+    "getRolesName": {
+      "description": "Ruft eine Rolle anhand des angegebenen Rollennamens ab.\n\n##### Berechtigungen\nErfordert eine aktive Sitzung, aber keine weiteren Berechtigungen.\n\n__Minimale Serverversion__: 4.9"
+    },
+    "getScheme": {
+      "description": "Ruft ein Schema anhand der angegebenen Schema-ID ab.\n\n##### Berechtigungen\nErfordert die Berechtigung `manage_system`.\n\n__Minimale Serverversion__: 5.0"
+    },
+    "getTeam": {
+      "description": "Ruft ein Team im System ab.\n##### Berechtigungen\nSie müssen authentifiziert sein und die Berechtigung `view_team` besitzen."
+    },
+    "getTeamsChannelsName": {
+      "description": "Ruft einen Channel anhand der angegebenen Team-ID und des Channel-Namens ab.\n##### Berechtigungen\nBerechtigung `read_channel` für den Channel."
+    },
+    "getTeamsInvite": {
+      "description": "Ruft `name`, `display_name`, `description` und `id` eines Teams anhand der Einladungs-ID ab.\n\n__Minimale Serverversion__: 4.0\n\n##### Berechtigungen\nKeine Authentifizierung erforderlich."
+    },
+    "getTeamsMember": {
+      "description": "Ruft ein Teammitglied im System ab.\n##### Berechtigungen\nSie müssen authentifiziert sein und die Berechtigung `view_team` besitzen."
+    },
+    "getTeamsName": {
+      "description": "Ruft ein Team anhand des angegebenen Namens ab\n##### Berechtigungen\nSie müssen authentifiziert sein, der Teamtyp muss offen sein, und Sie benötigen die Berechtigung `view_team`."
+    },
+    "getTeamsNameChannelsName": {
+      "description": "Ruft einen Channel anhand des angegebenen Teamnamens und Channel-Namens ab.\n##### Berechtigungen\nBerechtigung `read_channel` für den Channel."
+    },
+    "getUser": {
+      "description": "Ruft ein Benutzerobjekt ab. Sensible Informationen werden entfernt.\n##### Berechtigungen\nErfordert eine aktive Sitzung, aber keine weiteren Berechtigungen."
+    },
+    "getUsersEmail": {
+      "description": "Ruft ein Benutzerobjekt anhand einer E-Mail-Adresse ab. Sensible Informationen werden entfernt.\n##### Berechtigungen\nErfordert eine aktive Sitzung, und die aktuelle Sitzung muss gemäß den Datenschutzeinstellungen des Servers die E-Mail-Adresse eines anderen Benutzers einsehen dürfen."
+    },
+    "getUsersPreference": {
+      "description": "Listet die gespeicherten Einstellungen des aktuellen Benutzers in der angegebenen Kategorie auf.\n##### Berechtigungen\nSie müssen als der zu aktualisierende Benutzer angemeldet sein oder die Berechtigung `edit_other_users` besitzen."
+    },
+    "getUsersPreferencesName": {
+      "description": "Ruft eine einzelne Einstellung des aktuellen Benutzers mit der angegebenen Kategorie und dem angegebenen Namen ab.\n##### Berechtigungen\nSie müssen als der zu aktualisierende Benutzer angemeldet sein oder die Berechtigung `edit_other_users` besitzen."
+    },
+    "getUsersToken": {
+      "description": "Ruft ein Benutzerzugriffstoken ab. Das eigentliche Authentifizierungstoken ist nicht enthalten.\n\n__Minimale Serverversion__: 4.1\n\n##### Berechtigungen\nErfordert die Berechtigung `read_user_access_token`. Bei Anfragen für andere Benutzer ist zusätzlich die Berechtigung `edit_other_users` erforderlich."
+    },
+    "getUsersUsername": {
+      "description": "Ruft ein Benutzerobjekt anhand eines Benutzernamens ab. Sensible Informationen werden entfernt.\n##### Berechtigungen\nErfordert eine aktive Sitzung, aber keine weiteren Berechtigungen."
+    },
+    "listAnalyticsOld": {
+      "description": "Ruft einige Analysedaten über das System ab. Dieser Endpunkt verwendet das alte Format; die Route `/analytics` ist für das neue Format reserviert, sobald es implementiert ist.\n\nDas zurückgegebene JSON ändert sich je nach Query-Parameter `name`, besteht aber immer aus Schlüssel-Wert-Paaren.\n\n__Minimale Serverversion__: 4.0\n\n##### Berechtigungen\nErfordert die Berechtigung `manage_system`."
+    },
+    "listAudits": {
+      "description": "Ruft eine Seite von Audits für alle Benutzer im System ab, ausgewählt mit den Query-Parametern `page` und `per_page`.\n##### Berechtigungen\nErfordert die Berechtigung `manage_system`."
+    },
+    "listBots": {
+      "description": "Ruft eine Seite einer Liste von Bots ab.\n##### Berechtigungen\nErfordert die Berechtigung `read_bots` für Bots, die Sie verwalten, und die Berechtigung `read_others_bots` für Bots, die andere verwalten.\n__Minimale Serverversion__: 5.10"
+    },
+    "listBotsIcon": {
+      "description": "Ruft das LHS-Symbolbild eines Bots anhand des Zeichenfolgenparameters bot_user_id ab.\n##### Berechtigungen\nSie müssen angemeldet sein.\n__Minimale Serverversion__: 5.14"
+    },
+    "listBrandImage": {
+      "description": "Ruft das zuvor hochgeladene Markenbild ab. Gibt 404 zurück, wenn kein Markenbild hochgeladen wurde.\n##### Berechtigungen\nKeine Berechtigung erforderlich."
+    },
+    "listChannelsGroups": {
+      "description": "Ruft die Liste der Gruppen ab, die einem bestimmten Channel zugeordnet sind.\n\n##### Berechtigungen\nErfordert die Berechtigung `manage_system`.\n\n__Minimale Serverversion__: 5.11"
+    },
+    "listChannelsMembers": {
+      "description": "Ruft eine Seite der Mitglieder eines Channels ab.\n##### Berechtigungen\nBerechtigung `read_channel` für den Channel."
+    },
+    "listChannelsPinned": {
+      "description": "Ruft eine Liste der angepinnten Beiträge eines Channels ab."
+    },
+    "listChannelsPosts": {
+      "description": "Ruft eine Seite von Beiträgen in einem Channel ab. Mit den Query-Parametern passen Sie das Verhalten dieses Endpunkts an. Die Parameter `since`, `before` und `after` dürfen nicht gemeinsam verwendet werden.\n##### Berechtigungen\nErfordert die Berechtigung `read_channel` für den Channel."
+    },
+    "listChannelsStats": {
+      "description": "Ruft Statistiken zu einem Channel ab.\n##### Berechtigungen\nErfordert die Berechtigung `read_channel`."
+    },
+    "listChannelsTimezones": {
+      "description": "Ruft eine Liste der Zeitzonen der Benutzer ab, die sich in diesem Channel befinden.\n\n__Minimale Serverversion__: 5.6\n\n##### Berechtigungen\nErfordert die Berechtigung `read_channel`."
+    },
+    "listClusterStatus": {
+      "description": "Ruft für jeden Knoten im Cluster eine Reihe von Informationen ab, nützlich zur Prüfung von Status und Zustand der einzelnen Knoten.\n##### Berechtigungen\nErfordert die Berechtigung `manage_system`."
+    },
+    "listCommands": {
+      "description": "Listet die Befehle eines Teams auf.\n##### Berechtigungen\n`manage_slash_commands`, wenn benutzerdefinierte Befehle aufgelistet werden sollen."
+    },
+    "listComplianceReports": {
+      "description": "Ruft eine seitenweise Liste zuvor erstellter Compliance-Berichte ab, ausgewählt mit den Query-Parametern `page` und `per_page`.\n##### Berechtigungen\nErfordert die Berechtigung `manage_system`."
+    },
+    "listComplianceReportsDownload": {
+      "description": "Lädt den vollständigen Inhalt eines Berichts als Datei herunter.\n##### Berechtigungen\nErfordert die Berechtigung `manage_system`."
+    },
+    "listConfig": {
+      "description": "Ruft die aktuelle Serverkonfiguration ab\n##### Berechtigungen\nErfordert die Berechtigung `manage_system`."
+    },
+    "listConfigClient": {
+      "description": "Ruft den vom Client benötigten Teil der Serverkonfiguration ab.\n##### Berechtigungen\nKeine Berechtigung erforderlich."
+    },
+    "listConfigEnvironment": {
+      "description": "Ruft ein JSON-Objekt ab, das die Serverkonfiguration spiegelt, wobei Felder auf true gesetzt sind, wenn die entsprechende Konfigurationseinstellung über eine Umgebungsvariable gesetzt wurde. Einstellungen, die nicht über Umgebungsvariablen gesetzt wurden, fehlen im Objekt.\n\n__Minimale Serverversion__: 4.10\n\n##### Berechtigungen\nErfordert die Berechtigung `manage_system`."
+    },
+    "listDataRetentionPolicy": {
+      "description": "Ruft die Details der aktuellen Richtlinie zur Datenaufbewahrung vom Server ab, einschließlich der zu bereinigenden Daten und der Stichtage für jeden zu bereinigenden Datentyp.\n__Minimale Serverversion__: 4.3\n##### Berechtigungen\nErfordert eine aktive Sitzung, aber keine weiteren Berechtigungen."
+    },
+    "listEmoji": {
+      "description": "Ruft eine Seite von Metadaten benutzerdefinierter Emojis im System ab. Seit Serverversion 4.7 sortieren Sie mit dem Query-Parameter `sort`.\n##### Berechtigungen\nSie müssen authentifiziert sein."
+    },
+    "listEmojiAutocomplete": {
+      "description": "Ruft eine Liste benutzerdefinierter Emojis ab, deren Namen mit dem angegebenen Namen beginnen oder ihm entsprechen. Gibt maximal 100 Ergebnisse zurück.\n##### Berechtigungen\nSie müssen authentifiziert sein.\n\n__Minimale Serverversion__: 4.7"
+    },
+    "listEmojiImage": {
+      "description": "Ruft das Bild eines benutzerdefinierten Emojis ab.\n##### Berechtigungen\nSie müssen authentifiziert sein."
+    },
+    "listFilesInfo": {
+      "description": "Ruft die Informationen einer Datei ab.\n##### Berechtigungen\nErfordert die Berechtigung `read_channel` oder dass Sie die Datei hochgeladen haben."
+    },
+    "listFilesLink": {
+      "description": "Ruft einen öffentlichen Link zu einer Datei ab, auf den ohne Anmeldung bei Mattermost zugegriffen werden kann.\n##### Berechtigungen\nErfordert die Berechtigung `read_channel` oder dass Sie die Datei hochgeladen haben."
+    },
+    "listFilesPreview": {
+      "description": "Ruft die Vorschau einer Datei ab.\n##### Berechtigungen\nErfordert die Berechtigung `read_channel` oder dass Sie die Datei hochgeladen haben."
+    },
+    "listFilesThumbnail": {
+      "description": "Ruft die Miniaturansicht einer Datei ab.\n##### Berechtigungen\nErfordert die Berechtigung `read_channel` oder dass Sie die Datei hochgeladen haben."
+    },
+    "listHooksIncoming": {
+      "description": "Ruft eine Seite einer Liste eingehender Webhooks ab. Optional lässt sich über Query-Parameter nach einem bestimmten Team filtern.\n##### Berechtigungen\n`manage_webhooks` für das System oder `manage_webhooks` für das jeweilige Team."
+    },
+    "listHooksOutgoing": {
+      "description": "Ruft eine Seite einer Liste ausgehender Webhooks ab. Optional lässt sich über Query-Parameter nach einem bestimmten Team oder Channel filtern.\n##### Berechtigungen\n`manage_webhooks` für das System oder `manage_webhooks` für das jeweilige Team bzw. den jeweiligen Channel."
+    },
+    "listJobs": {
+      "description": "Ruft eine Seite von Jobs ab. Mit den Query-Parametern passen Sie das Verhalten dieses Endpunkts an.\n__Minimale Serverversion: 4.1__\n##### Berechtigungen\nErfordert die Berechtigung `manage_jobs`."
+    },
+    "listLicenseClient": {
+      "description": "Ruft den vom Client benötigten Teil der Serverlizenz ab.\n##### Berechtigungen\nKeine Berechtigung erforderlich, mit der Berechtigung `manage_system` werden jedoch mehr Informationen zurückgegeben."
+    },
+    "listLogs": {
+      "description": "Ruft eine Seite der Serverprotokolle ab, ausgewählt mit den Query-Parametern `page` und `logs_per_page`.\n##### Berechtigungen\nErfordert die Berechtigung `manage_system`."
+    },
+    "listOauthApps": {
+      "description": "Ruft eine Seite der bei Mattermost registrierten OAuth-2.0-Client-Anwendungen ab.\n##### Berechtigungen\nMit der Berechtigung `manage_oauth` werden die vom angemeldeten Benutzer registrierten Apps zurückgegeben. Mit der Berechtigung `manage_system_wide_oauth` werden alle Apps unabhängig vom Ersteller zurückgegeben."
+    },
+    "listOauthAppsInfo": {
+      "description": "Ruft öffentliche Informationen zu einer bei Mattermost registrierten OAuth-2.0-Client-Anwendung ab. Das Client-Secret der Anwendung wird ausgeblendet.\n##### Berechtigungen\nSie müssen authentifiziert sein."
+    },
+    "listPlugins": {
+      "description": "Ruft eine Liste inaktiver und eine Liste aktiver Plugin-Manifeste ab. Plugins müssen in den Konfigurationseinstellungen des Servers aktiviert sein.\n\n##### Berechtigungen\nErfordert die Berechtigung `manage_system`.\n\n__Minimale Serverversion__: 4.4"
+    },
+    "listPluginsWebapp": {
+      "description": "Ruft eine Liste der auf dem Server installierten und aktivierten Web-App-Plugins ab.\n\n##### Berechtigungen\nKeine Berechtigungen erforderlich.\n\n__Minimale Serverversion__: 4.4"
+    },
+    "listPostsFilesInfo": {
+      "description": "Ruft eine Liste von Dateiinformationsobjekten für die an einen Beitrag angehängten Dateien ab.\n##### Berechtigungen\nErfordert die Berechtigung `read_channel` für den Channel des Beitrags."
+    },
+    "listPostsReactions": {
+      "description": "Ruft eine Liste der Reaktionen aller Benutzer auf einen bestimmten Beitrag ab.\n##### Berechtigungen\nErfordert die Berechtigung `read_channel` für den Channel des Beitrags."
+    },
+    "listPostsThread": {
+      "description": "Ruft einen Beitrag und die übrigen Beiträge desselben Threads ab.\n##### Berechtigungen\nErfordert die Berechtigung `read_channel` für den Channel des Beitrags oder, wenn der Channel öffentlich ist, die Berechtigung `read_public_channels` für das Team."
+    },
+    "listSamlCertificateStatus": {
+      "description": "Ruft den Status der hochgeladenen Zertifikate und Schlüssel ab, die von Ihrer SAML-Konfiguration verwendet werden.\n##### Berechtigungen\nErfordert die Berechtigung `manage_system`."
+    },
+    "listSamlMetadata": {
+      "description": "Ruft SAML-Metadaten vom Server ab. SAML muss ordnungsgemäß konfiguriert sein.\n##### Berechtigungen\nKeine Berechtigung erforderlich."
+    },
+    "listSchemes": {
+      "description": "Ruft eine Seite von Schemata ab. Mit den Query-Parametern passen Sie das Verhalten dieses Endpunkts an.\n\n##### Berechtigungen\nErfordert die Berechtigung `manage_system`.\n\n__Minimale Serverversion__: 5.0"
+    },
+    "listSchemesChannels": {
+      "description": "Ruft eine Seite von Channels ab, die dieses Schema verwenden. Die angegebene Schema-ID sollte zu einem Schema mit Channel-Geltungsbereich gehören.\nMit den Query-Parametern passen Sie das Verhalten dieses Endpunkts an.\n\n##### Berechtigungen\nDie Berechtigung `manage_system` ist erforderlich.\n\n__Minimale Serverversion__: 5.0"
+    },
+    "listSchemesTeams": {
+      "description": "Ruft eine Seite von Teams ab, die dieses Schema verwenden. Die angegebene Schema-ID sollte zu einem Schema mit Team-Geltungsbereich gehören.\nMit den Query-Parametern passen Sie das Verhalten dieses Endpunkts an.\n\n##### Berechtigungen\nDie Berechtigung `manage_system` ist erforderlich.\n\n__Minimale Serverversion__: 5.0"
+    },
+    "listSystemPing": {
+      "description": "Prüft anhand der Konfigurationseinstellung `GoRoutineHealthThreshold`, ob der Server läuft und fehlerfrei ist. Ist `GoRoutineHealthThreshold` gesetzt und überschreitet die Anzahl der Goroutines auf dem Server diesen Schwellenwert, gilt der Server als fehlerhaft. Ist `GoRoutineHealthThreshold` nicht gesetzt oder liegt die Anzahl der Goroutines unter dem Schwellenwert, gilt der Server als fehlerfrei.\n__Minimale Serverversion__: 3.10\n##### Berechtigungen\nSie müssen angemeldet sein."
+    },
+    "listTeams": {
+      "description": "Gibt für normale Benutzer nur offene Teams zurück. Benutzer mit der Berechtigung „manage_system“ erhalten Teams unabhängig vom Typ. Das Ergebnis basiert auf den Query-String-Parametern page und per_page.\n##### Berechtigungen\nSie müssen authentifiziert sein. Die Berechtigung „manage_system“ ist erforderlich, um alle Teams anzuzeigen."
+    },
+    "listTeamsChannels": {
+      "description": "Ruft eine Seite öffentlicher Channels eines Teams anhand der Query-String-Parameter page und per_page ab.\n##### Berechtigungen\nSie müssen authentifiziert sein und die Berechtigung `list_team_channels` besitzen."
+    },
+    "listTeamsChannelsAutocomplete": {
+      "description": "Vervollständigt öffentliche Channels eines Teams automatisch anhand des in der Anfrage-URL angegebenen Suchbegriffs.\n\n__Minimale Serverversion__: 4.7\n\n##### Berechtigungen\nErfordert die Berechtigung `list_team_channels`."
+    },
+    "listTeamsChannelsDeleted": {
+      "description": "Ruft eine Seite gelöschter Channels eines Teams anhand der Query-String-Parameter team_id, page und per_page ab.\n\n__Minimale Serverversion__: 3.10\n\n##### Berechtigungen\nSie müssen authentifiziert sein und die Berechtigung `manage_team` besitzen."
+    },
+    "listTeamsChannelsSearchAutocomplete": {
+      "description": "Vervollständigt Ihre Channels in einem Team automatisch anhand des in der Anfrage-URL angegebenen Suchbegriffs.\n\n__Minimale Serverversion__: 5.4\n\n##### Berechtigungen\nErfordert die Berechtigung `list_team_channels`."
+    },
+    "listTeamsCommandsAutocomplete": {
+      "description": "Listet die Autovervollständigungsbefehle im Team auf.\n##### Berechtigungen\n`view_team` für das Team."
+    },
+    "listTeamsGroups": {
+      "description": "Ruft die Liste der Gruppen ab, die einem bestimmten Team zugeordnet sind.\n\n##### Berechtigungen\nErfordert die Berechtigung `manage_system`.\n\n__Minimale Serverversion__: 5.11"
+    },
+    "listTeamsImage": {
+      "description": "Ruft das Team-Symbol des Teams ab.\n\n__Minimale Serverversion__: 4.9\n\n##### Berechtigungen\nDer Benutzer muss authentifiziert sein. Außerdem muss das Team offen sein oder der Benutzer die Berechtigung `view_team` besitzen."
+    },
+    "listTeamsMembers": {
+      "description": "Ruft eine Seite der Teammitgliederliste anhand der Query-String-Parameter Team-ID, page und per_page ab.\n##### Berechtigungen\nSie müssen authentifiziert sein und die Berechtigung `view_team` besitzen."
+    },
+    "listTeamsNameExists": {
+      "description": "Prüft anhand eines Teamnamens, ob das Team existiert.\n##### Berechtigungen\nSie müssen authentifiziert sein."
+    },
+    "listTeamsStats": {
+      "description": "Ruft die Statistiken eines Teams im System ab.\n##### Berechtigungen\nSie müssen authentifiziert sein und die Berechtigung `view_team` besitzen."
+    },
+    "listUsers": {
+      "description": "Ruft eine Seite einer Benutzerliste ab. Anhand der Query-String-Parameter werden Benutzer eines Teams oder Channels oder Benutzer ausgewählt, die nicht in einem bestimmten Channel sind.\n\nSeit Serverversion 4.0 ist mit dem Query-Parameter `sort` eine einfache Sortierung möglich. Die Sortierung wird derzeit nur bei der Auswahl von Benutzern eines Teams unterstützt.\n##### Berechtigungen\nErfordert eine aktive Sitzung und (falls angegeben) die Mitgliedschaft im Channel bzw. Team, aus dem ausgewählt wird."
+    },
+    "listUsersAudits": {
+      "description": "Ruft eine Liste von Audits anhand der Benutzer-GUID ab.\n##### Berechtigungen\nSie müssen als der Benutzer angemeldet sein oder die Berechtigung `edit_other_users` besitzen."
+    },
+    "listUsersAutocomplete": {
+      "description": "Ruft eine Liste von Benutzern zur automatischen Vervollständigung anhand des angegebenen Suchbegriffs ab. Mit einer Kombination aus `team_id` und `channel_id` lassen sich die Ergebnisse weiter eingrenzen.\n##### Berechtigungen\nErfordert eine aktive Sitzung sowie `view_team` und `read_channel` für alle Teams oder Channels, mit denen die Ergebnisse weiter eingegrenzt werden."
+    },
+    "listUsersChannelsPostsUnread": {
+      "description": "Ruft Beiträge rund um den letzten ungelesenen Beitrag eines Benutzers in einem Channel ab. Mit den Query-Parametern `limit_before` und `limit_after` ändern Sie die Anzahl der von diesem Endpunkt zurückgegebenen Beiträge.\n##### Berechtigungen\nSie müssen als der Benutzer angemeldet sein oder die Berechtigung `edit_other_users` besitzen und die Berechtigung `read_channel` für den Channel haben."
+    },
+    "listUsersChannelsUnread": {
+      "description": "Ruft die Gesamtzahl der ungelesenen Nachrichten und Erwähnungen eines Channels für einen Benutzer ab.\n##### Berechtigungen\nSie müssen als Benutzer angemeldet sein und die Berechtigung `read_channel` besitzen oder die Berechtigung `edit_other_usrs` haben."
+    },
+    "listUsersImage": {
+      "description": "Ruft das Profilbild eines Benutzers anhand des Zeichenfolgenparameters user_id ab.\n##### Berechtigungen\nSie müssen angemeldet sein."
+    },
+    "listUsersImageDefault": {
+      "description": "Gibt das (generierte) Standard-Profilbild eines Benutzers anhand des Zeichenfolgenparameters user_id zurück.\n##### Berechtigungen\nSie müssen angemeldet sein.\n__Minimale Serverversion__: 5.5"
+    },
+    "listUsersOauthAppsAuthorized": {
+      "description": "Ruft eine Seite von OAuth-2.0-Client-Anwendungen ab, die auf das Konto eines Benutzers zugreifen dürfen.\n##### Berechtigungen\nSie müssen als der Benutzer authentifiziert sein oder die Berechtigung `edit_other_users` besitzen."
+    },
+    "listUsersPostsFlagged": {
+      "description": "Ruft eine Seite markierter Beiträge eines Benutzers anhand der angegebenen Benutzer-ID ab. Wählt aus einem Channel, einem Team oder allen markierten Beiträgen eines Benutzers.\n##### Berechtigungen\nSie müssen der Benutzer sein oder die Berechtigung `manage_system` besitzen."
+    },
+    "listUsersPreferences": {
+      "description": "Ruft eine Liste der Einstellungen des Benutzers ab.\n##### Berechtigungen\nSie müssen als der zu aktualisierende Benutzer angemeldet sein oder die Berechtigung `edit_other_users` besitzen."
+    },
+    "listUsersSessions": {
+      "description": "Ruft eine Liste von Sitzungen anhand der Benutzer-GUID ab. Sensible Informationen werden entfernt.\n##### Berechtigungen\nSie müssen als der zu aktualisierende Benutzer angemeldet sein oder die Berechtigung `edit_other_users` besitzen."
+    },
+    "listUsersStats": {
+      "description": "Ruft die Gesamtzahl der Benutzer im System ab.\n##### Berechtigungen\nSie müssen authentifiziert sein."
+    },
+    "listUsersStatus": {
+      "description": "Ruft den Benutzerstatus anhand der ID vom Server ab.\n##### Berechtigungen\nSie müssen authentifiziert sein."
+    },
+    "listUsersTeams": {
+      "description": "Ruft eine Liste der Teams ab, in denen ein Benutzer Mitglied ist.\n##### Berechtigungen\nSie müssen als der Benutzer authentifiziert sein oder die Berechtigung `manage_system` besitzen."
+    },
+    "listUsersTeamsChannels": {
+      "description": "Ruft alle Channels eines Benutzers in einem Team ab.\n##### Berechtigungen\nSie müssen als der Benutzer angemeldet sein oder die Berechtigung `edit_other_users` besitzen, sowie die Berechtigung `view_team` für das Team."
+    },
+    "listUsersTeamsChannelsMembers": {
+      "description": "Ruft alle Channel-Mitgliedschaften eines Benutzers in einem Team ab.\n##### Berechtigungen\nSie müssen als der Benutzer angemeldet sein und die Berechtigung `view_team` für das Team besitzen. Mit der Berechtigung `manage_system` entfallen die vorherigen Anforderungen."
+    },
+    "listUsersTeamsMembers": {
+      "description": "Ruft eine Liste der Teammitgliedschaften eines Benutzers ab. Nützlich, um die IDs der Teams des Benutzers und seine Rollen in diesen Teams zu ermitteln.\n##### Berechtigungen\nSie müssen als der Benutzer angemeldet sein oder die Berechtigung `edit_other_users` besitzen."
+    },
+    "listUsersTeamsUnread": {
+      "description": "Ruft die Anzahl ungelesener Nachrichten und Erwähnungen in den Teams ab, in denen der Benutzer Mitglied ist.\n##### Berechtigungen\nSie müssen angemeldet sein."
+    },
+    "listUsersTeamsUnread2": {
+      "description": "Ruft die Anzahl ungelesener Erwähnungen und Nachrichten eines Teams für den angegebenen Benutzer ab.\n##### Berechtigungen\nSie müssen der Benutzer sein oder die Berechtigung `edit_other_users` und die Berechtigung `view_team` für das Team besitzen."
+    },
+    "listUsersTermsOfService": {
+      "description": "Wird in v6.0 als veraltet markiert\nRuft die letzte Aktion des Benutzers zu den Nutzungsbedingungen ab, sofern es sich um eine Zustimmung handelte.\n\n__Minimale Serverversion__: 5.6\n##### Berechtigungen\nSie müssen als der Benutzer angemeldet sein, für den die Aktion ausgeführt wird."
+    },
+    "listUsersTokens": {
+      "description": "Ruft eine Liste der Benutzerzugriffstokens eines Benutzers ab. Die eigentlichen Authentifizierungstokens sind nicht enthalten. Verwenden Sie Query-Parameter für die Paginierung.\n\n__Minimale Serverversion__: 4.1\n\n##### Berechtigungen\nErfordert die Berechtigung `read_user_access_token`. Bei Anfragen für andere Benutzer ist zusätzlich die Berechtigung `edit_other_users` erforderlich."
+    },
+    "listUsersTokens2": {
+      "description": "Ruft eine Seite der Benutzerzugriffstokens der Benutzer im System ab. Die eigentlichen Authentifizierungstokens sind nicht enthalten. Verwenden Sie Query-Parameter für die Paginierung.\n\n__Minimale Serverversion__: 4.7\n\n##### Berechtigungen\nErfordert die Berechtigung `manage_system`."
+    },
+    "updateBot": {
+      "description": "Aktualisiert einen Bot teilweise, indem nur die zu ändernden Felder angegeben werden. Ausgelassene Felder werden nicht aktualisiert. Die aktualisierbaren Felder sind im Request-Body definiert, alle anderen angegebenen Felder werden ignoriert.\n##### Berechtigungen\nErfordert die Berechtigung `manage_bots`. \n__Minimale Serverversion__: 5.10"
+    },
+    "updateChannel": {
+      "description": "Aktualisiert einen Channel. Die aktualisierbaren Felder sind als Parameter aufgeführt. Ausgelassene Felder werden als leer behandelt.\n##### Berechtigungen\nZum Aktualisieren eines öffentlichen Channels ist die Berechtigung `manage_public_channel_members` erforderlich. Zum Aktualisieren eines privaten Channels ist die Berechtigung `manage_private_channel_members` erforderlich."
+    },
+    "updateChannelsMembersNotifyProps": {
+      "description": "Aktualisiert die Benachrichtigungseigenschaften eines Benutzers für einen Channel. Nur die angegebenen Felder werden aktualisiert.\n##### Berechtigungen\nSie müssen als der Benutzer angemeldet sein oder die Berechtigung `edit_other_users` besitzen."
+    },
+    "updateChannelsMembersRoles": {
+      "description": "Aktualisiert die Rollen eines Benutzers für einen Channel.\n##### Berechtigungen\nErfordert die Berechtigung `manage_channel_roles` für den Channel."
+    },
+    "updateChannelsMembersSchemeRoles": {
+      "description": "Aktualisiert die Eigenschaften scheme_admin/scheme_user eines Channel-Mitglieds. Üblicherweise ist dies entweder `scheme_admin=false, scheme_user=true` für ein normales Channel-Mitglied oder `scheme_admin=true, scheme_user=true` für einen Channel-Administrator.\n__Minimale Serverversion__: 5.0\n##### Berechtigungen\nSie müssen authentifiziert sein und die Berechtigung `manage_channel_roles` besitzen."
+    },
+    "updateChannelsPatch": {
+      "description": "Aktualisiert einen Channel teilweise, indem nur die zu ändernden Felder angegeben werden. Ausgelassene Felder werden nicht aktualisiert. Die aktualisierbaren Felder sind im Request-Body definiert, alle anderen angegebenen Felder werden ignoriert.\n##### Berechtigungen\nZum Aktualisieren eines öffentlichen Channels ist die Berechtigung `manage_public_channel_members` erforderlich. Zum Aktualisieren eines privaten Channels ist die Berechtigung `manage_private_channel_members` erforderlich."
+    },
+    "updateChannelsScheme": {
+      "description": "Legt das Schema eines Channels fest, genauer gesagt den Wert scheme_id eines Channel-Datensatzes.\n\n##### Berechtigungen\nErfordert die Berechtigung `manage_system`.\n\n__Minimale Serverversion__: 4.10"
+    },
+    "updateCommand": {
+      "description": "Aktualisiert einen einzelnen Befehl anhand der Befehls-ID und der Command-Struktur.\n##### Berechtigungen\nErfordert die Berechtigung `manage_slash_commands` für das Team, zu dem der Befehl gehört."
+    },
+    "updateCommandsRegenToken": {
+      "description": "Generiert ein neues Token für den Befehl anhand der Befehls-ID.\n##### Berechtigungen\nErfordert die Berechtigung `manage_slash_commands` für das Team, zu dem der Befehl gehört."
+    },
+    "updateConfig": {
+      "description": "Übermittelt eine neue Konfiguration, die der Server verwenden soll. Ab Serverversion 4.8 kann die Einstellung `PluginSettings.EnableUploads` über diesen Endpunkt nicht mehr geändert werden.\n##### Berechtigungen\nErfordert die Berechtigung `manage_system`."
+    },
+    "updateHooksIncoming": {
+      "description": "Aktualisiert einen eingehenden Webhook anhand der Hook-ID.\n##### Berechtigungen\n`manage_webhooks` für das System, `manage_webhooks` für das jeweilige Team oder `manage_webhooks` für den Channel."
+    },
+    "updateHooksOutgoing": {
+      "description": "Aktualisiert einen ausgehenden Webhook anhand der Hook-ID.\n##### Berechtigungen\n`manage_webhooks` für das System, `manage_webhooks` für das jeweilige Team oder `manage_webhooks` für den Channel."
+    },
+    "updateOauthApp": {
+      "description": "Aktualisiert eine OAuth-2.0-Client-Anwendung anhand der OAuth-Struktur.\n##### Berechtigungen\nAls Ersteller der App ist die Berechtigung `mange_oauth` erforderlich, andernfalls die Berechtigung `manage_system_wide_oauth`."
+    },
+    "updatePost": {
+      "description": "Aktualisiert einen Beitrag. Nur die unten aufgeführten Felder sind aktualisierbar, ausgelassene Felder werden als leer behandelt.\n##### Berechtigungen\nErfordert die Berechtigung `edit_post` für den Channel des Beitrags."
+    },
+    "updatePostsPatch": {
+      "description": "Aktualisiert einen Beitrag teilweise, indem nur die zu ändernden Felder angegeben werden. Ausgelassene Felder werden nicht aktualisiert. Die aktualisierbaren Felder sind im Request-Body definiert, alle anderen angegebenen Felder werden ignoriert.\n##### Berechtigungen\nErfordert die Berechtigung `edit_post`."
+    },
+    "updateRolesPatch": {
+      "description": "Aktualisiert eine Rolle teilweise, indem nur die zu ändernden Felder angegeben werden. Ausgelassene Felder werden nicht aktualisiert. Die aktualisierbaren Felder sind im Request-Body definiert, alle anderen angegebenen Felder werden ignoriert.\n\n##### Berechtigungen\nDie Berechtigung `manage_system` ist erforderlich.\n\n__Minimale Serverversion__: 4.9"
+    },
+    "updateSchemesPatch": {
+      "description": "Aktualisiert ein Schema teilweise, indem nur die zu ändernden Felder angegeben werden. Ausgelassene Felder werden nicht aktualisiert. Die aktualisierbaren Felder sind im Request-Body definiert, alle anderen angegebenen Felder werden ignoriert.\n\n##### Berechtigungen\nDie Berechtigung `manage_system` ist erforderlich.\n\n__Minimale Serverversion__: 5.0"
+    },
+    "updateTeam": {
+      "description": "Aktualisiert ein Team anhand des Team-Objekts. Die aktualisierbaren Felder sind im Request-Body definiert, alle anderen angegebenen Felder werden ignoriert.\n##### Berechtigungen\nErfordert die Berechtigung `manage_team`."
+    },
+    "updateTeamsMembersRoles": {
+      "description": "Aktualisiert die Rollen eines Teammitglieds. Gültige Teamrollen sind „team_user“, „team_admin“ oder beide. Überschreibt alle zuvor zugewiesenen Teamrollen.\n##### Berechtigungen\nSie müssen authentifiziert sein und die Berechtigung `manage_team_roles` besitzen."
+    },
+    "updateTeamsMembersSchemeRoles": {
+      "description": "Aktualisiert die Eigenschaften scheme_admin/scheme_user eines Teammitglieds. Üblicherweise ist dies entweder `scheme_admin=false, scheme_user=true` für ein normales Teammitglied oder `scheme_admin=true, scheme_user=true` für einen Team-Administrator.\n\n__Minimale Serverversion__: 5.0\n\n##### Berechtigungen\nSie müssen authentifiziert sein und die Berechtigung `manage_team_roles` besitzen."
+    },
+    "updateTeamsPatch": {
+      "description": "Aktualisiert ein Team teilweise, indem nur die zu ändernden Felder angegeben werden. Ausgelassene Felder werden nicht aktualisiert. Die aktualisierbaren Felder sind im Request-Body definiert, alle anderen angegebenen Felder werden ignoriert.\n##### Berechtigungen\nErfordert die Berechtigung `manage_team`."
+    },
+    "updateTeamsScheme": {
+      "description": "Legt das Schema eines Teams fest, genauer gesagt den Wert scheme_id eines Team-Datensatzes.\n\n##### Berechtigungen\nErfordert die Berechtigung `manage_system`.\n\n__Minimale Serverversion__: 5.0"
+    },
+    "updateUser": {
+      "description": "Aktualisiert einen Benutzer anhand des Benutzerobjekts. Die aktualisierbaren Felder sind im Request-Body definiert, alle anderen angegebenen Felder werden ignoriert. Alle nicht im Request-Body enthaltenen Felder werden auf null gesetzt oder auf Standardwerte zurückgesetzt.\n##### Berechtigungen\nSie müssen als der zu aktualisierende Benutzer angemeldet sein oder die Berechtigung `edit_other_users` besitzen."
+    },
+    "updateUsersActive": {
+      "description": "Aktualisiert den aktiven oder inaktiven Status eines Benutzers.\n\n__Seit Serverversion 4.6 können Benutzer, die sich über einen SSO-Anbieter anmelden, mit diesem Endpunkt aktiviert oder deaktiviert werden. Entspricht ihr Aktivierungsstatus in Mattermost jedoch nicht ihrem Status beim SSO-Anbieter, setzt die nächste Synchronisierung oder Anmeldung dieses Benutzers den Aktivierungsstatus auf den seines Kontos beim SSO-Anbieter zurück. Serverversionen bis 4.5 erlauben das Aktivieren oder Deaktivieren von SSO-Benutzern über diesen Endpunkt nicht.__\n##### Berechtigungen\nBenutzer können sich selbst deaktivieren.\nBenutzer mit der Berechtigung `manage_system` können einen Benutzer aktivieren oder deaktivieren."
+    },
+    "updateUsersAuth": {
+      "description": "Aktualisiert die Authentifizierungsmethode eines Benutzers. Damit lässt sich beispielsweise auf LDAP-Authentifizierung oder von ihr weg umstellen.\n\n__Minimale Serverversion__: 4.6\n##### Berechtigungen\nErfordert die Berechtigung `edit_other_users`."
+    },
+    "updateUsersMfa": {
+      "description": "Aktiviert die Multi-Faktor-Authentifizierung für den Benutzer, wenn `activate` true ist und ein gültiger `code` angegeben wird. Ist activate false, wird `code` nicht benötigt, und die Multi-Faktor-Authentifizierung wird für den Benutzer deaktiviert.\n##### Berechtigungen\nSie müssen als der zu aktualisierende Benutzer angemeldet sein oder die Berechtigung `edit_other_users` besitzen."
+    },
+    "updateUsersPassword": {
+      "description": "Aktualisiert das Passwort eines Benutzers. Das neue Passwort muss der in der Serverkonfiguration festgelegten Passwortrichtlinie entsprechen. Das aktuelle Passwort ist erforderlich, wenn Sie Ihr eigenes Passwort aktualisieren.\n##### Berechtigungen\nSie müssen als der Benutzer angemeldet sein, dessen Passwort geändert wird, oder die Berechtigung `manage_system` besitzen."
+    },
+    "updateUsersPatch": {
+      "description": "Aktualisiert einen Benutzer teilweise, indem nur die zu ändernden Felder angegeben werden. Ausgelassene Felder werden nicht aktualisiert. Die aktualisierbaren Felder sind im Request-Body definiert, alle anderen angegebenen Felder werden ignoriert.\n##### Berechtigungen\nSie müssen als der zu aktualisierende Benutzer angemeldet sein oder die Berechtigung `edit_other_users` besitzen."
+    },
+    "updateUsersPreferences": {
+      "description": "Speichert eine Liste der Einstellungen des Benutzers.\n##### Berechtigungen\nSie müssen als der zu aktualisierende Benutzer angemeldet sein oder die Berechtigung `edit_other_users` besitzen."
+    },
+    "updateUsersRoles": {
+      "description": "Aktualisiert die Rollen eines Benutzers auf Systemebene. Gültige Benutzerrollen sind „system_user“, „system_admin“ oder beide. Überschreibt alle zuvor zugewiesenen Rollen auf Systemebene.\n##### Berechtigungen\nErfordert die Berechtigung `manage_roles`."
+    },
+    "updateUsersSessionsDevice": {
+      "description": "Verknüpft eine mobile Geräte-ID mit der aktuell angemeldeten Sitzung. Dadurch werden Push-Benachrichtigungen für einen Benutzer aktiviert, sofern der Server dies konfiguriert hat.\n##### Berechtigungen\nSie müssen authentifiziert sein."
+    },
+    "updateUsersStatus": {
+      "description": "Setzt den Status eines Benutzers manuell. Der gesetzte Status bleibt bestehen, bis er wieder auf „online“ gesetzt wird; danach wird der Status wieder automatisch anhand der Benutzeraktivität aktualisiert.\n##### Berechtigungen\nErfordert die Berechtigung `edit_other_users` für das Team."
+    }
+  },
+  "variable": {
+    "MATTERMOST_BASE_URL": {
+      "displayName": "Mattermost-Basis-URL",
+      "description": "Die Basis-URL der Mattermost-API."
+    }
+  },
+  "credential": {
+    "mattermost": {
+      "displayName": "Mattermost",
+      "description": "Mattermost-Integration für Pikku"
+    }
+  }
+}

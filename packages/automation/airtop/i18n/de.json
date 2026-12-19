@@ -1,0 +1,76 @@
+{
+  "function": {
+    "agentRun": {
+      "description": "Führt einen Airtop-Agenten aus"
+    },
+    "extractionGetPaginated": {
+      "description": "Paginierte Daten extrahieren"
+    },
+    "extractionQuery": {
+      "description": "Eine Seite abfragen"
+    },
+    "extractionScrape": {
+      "description": "Seiteninhalt scrapen"
+    },
+    "fileDelete": {
+      "description": "Datei löschen"
+    },
+    "fileGet": {
+      "description": "Datei abrufen"
+    },
+    "fileGetMany": {
+      "description": "Mehrere Dateien abrufen"
+    },
+    "fileLoad": {
+      "description": "Datei in eine Sitzung laden"
+    },
+    "fileUpload": {
+      "description": "Datei hochladen"
+    },
+    "interactionClick": {
+      "description": "Auf ein Element klicken"
+    },
+    "interactionFill": {
+      "description": "Formular per Automatisierung ausfüllen"
+    },
+    "interactionHover": {
+      "description": "Mit der Maus über ein Element fahren"
+    },
+    "interactionType": {
+      "description": "Text in ein Element eingeben"
+    },
+    "sessionCreate": {
+      "description": "Sitzung erstellen"
+    },
+    "sessionSave": {
+      "description": "Profil beim Beenden der Sitzung speichern"
+    },
+    "sessionTerminate": {
+      "description": "Sitzung beenden"
+    },
+    "windowClose": {
+      "description": "Fenster schließen"
+    },
+    "windowCreate": {
+      "description": "Fenster erstellen"
+    },
+    "windowLoad": {
+      "description": "URL in einem Fenster laden"
+    },
+    "windowTakeScreenshot": {
+      "description": "Screenshot eines Fensters erstellen"
+    }
+  },
+  "variable": {
+    "AIRTOP_BASE_URL": {
+      "displayName": "Airtop-Basis-URL",
+      "description": "Die Basis-URL der Airtop-API."
+    }
+  },
+  "credential": {
+    "airtop": {
+      "displayName": "Airtop",
+      "description": "Beliebige Websites mit Airtop scrapen und steuern"
+    }
+  }
+}

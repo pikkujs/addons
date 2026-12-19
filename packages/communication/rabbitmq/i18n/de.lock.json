@@ -1,0 +1,26 @@
+{
+  "function.deleteMessage.description": {
+    "en": "87e7176a7ce7",
+    "by": "machine"
+  },
+  "function.sendMessage.description": {
+    "en": "93a26b1eaff9",
+    "by": "machine"
+  },
+  "variable.RABBITMQ_BASE_URL.displayName": {
+    "en": "ddeb5c48dddf",
+    "by": "machine"
+  },
+  "variable.RABBITMQ_BASE_URL.description": {
+    "en": "4340c0d1e3a1",
+    "by": "machine"
+  },
+  "credential.rabbitmq.displayName": {
+    "en": "7b173343f539",
+    "by": "machine"
+  },
+  "credential.rabbitmq.description": {
+    "en": "d8a632d77f6e",
+    "by": "machine"
+  }
+}

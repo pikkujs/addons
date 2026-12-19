@@ -1,0 +1,52 @@
+{
+  "function": {
+    "dnsRecordsCreate": {
+      "description": "DNS-Eintrag erstellen"
+    },
+    "dnsRecordsDelete": {
+      "description": "DNS-Eintrag löschen"
+    },
+    "dnsRecordsList": {
+      "description": "DNS-Einträge einer Zone auflisten"
+    },
+    "zonesGet": {
+      "description": "Cloudflare-Zonendetails abrufen"
+    },
+    "zonesList": {
+      "description": "Cloudflare-Zonen (Domains) auflisten"
+    }
+  },
+  "node": {
+    "dnsRecordsCreate": {
+      "displayName": "DNS-Eintrag erstellen",
+      "category": "DNS",
+      "description": "DNS-Eintrag erstellen"
+    },
+    "dnsRecordsDelete": {
+      "displayName": "DNS-Eintrag löschen",
+      "category": "DNS",
+      "description": "DNS-Eintrag löschen"
+    },
+    "dnsRecordsList": {
+      "displayName": "DNS-Einträge auflisten",
+      "category": "DNS",
+      "description": "DNS-Einträge einer Zone auflisten"
+    },
+    "zonesGet": {
+      "displayName": "Zone abrufen",
+      "category": "Zonen",
+      "description": "Cloudflare-Zonendetails abrufen"
+    },
+    "zonesList": {
+      "displayName": "Zonen auflisten",
+      "category": "Zonen",
+      "description": "Cloudflare-Zonen (Domains) auflisten"
+    }
+  },
+  "secret": {
+    "cloudflare": {
+      "displayName": "Cloudflare-API",
+      "description": "Websicherheit und CDN"
+    }
+  }
+}

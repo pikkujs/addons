@@ -1,0 +1,257 @@
+{
+  "function": {
+    "youtubeWebhookReceive": {
+      "description": "Liest einen YouTube-Webhook in Trigger-Ereignisse ein"
+    },
+    "youtubeAbuseReportsInsert": {
+      "description": "Fügt dieser Collection eine neue Ressource hinzu."
+    },
+    "youtubeActivitiesList": {
+      "description": "Ruft eine Liste von Ressourcen ab, ggf. gefiltert."
+    },
+    "youtubeCaptionsDelete": {
+      "description": "Löscht eine Ressource."
+    },
+    "youtubeCaptionsDownload": {
+      "description": "Lädt eine Untertitelspur herunter."
+    },
+    "youtubeCaptionsInsert": {
+      "description": "Fügt dieser Collection eine neue Ressource hinzu."
+    },
+    "youtubeCaptionsList": {
+      "description": "Ruft eine Liste von Ressourcen ab, ggf. gefiltert."
+    },
+    "youtubeCaptionsUpdate": {
+      "description": "Aktualisiert eine bestehende Ressource."
+    },
+    "youtubeChannelBannersInsert": {
+      "description": "Fügt dieser Collection eine neue Ressource hinzu."
+    },
+    "youtubeChannelSectionsDelete": {
+      "description": "Löscht eine Ressource."
+    },
+    "youtubeChannelSectionsInsert": {
+      "description": "Fügt dieser Collection eine neue Ressource hinzu."
+    },
+    "youtubeChannelSectionsList": {
+      "description": "Ruft eine Liste von Ressourcen ab, ggf. gefiltert."
+    },
+    "youtubeChannelSectionsUpdate": {
+      "description": "Aktualisiert eine bestehende Ressource."
+    },
+    "youtubeChannelsList": {
+      "description": "Ruft eine Liste von Ressourcen ab, ggf. gefiltert."
+    },
+    "youtubeChannelsUpdate": {
+      "description": "Aktualisiert eine bestehende Ressource."
+    },
+    "youtubeCommentThreadsInsert": {
+      "description": "Fügt dieser Collection eine neue Ressource hinzu."
+    },
+    "youtubeCommentThreadsList": {
+      "description": "Ruft eine Liste von Ressourcen ab, ggf. gefiltert."
+    },
+    "youtubeCommentsDelete": {
+      "description": "Löscht eine Ressource."
+    },
+    "youtubeCommentsInsert": {
+      "description": "Fügt dieser Collection eine neue Ressource hinzu."
+    },
+    "youtubeCommentsList": {
+      "description": "Ruft eine Liste von Ressourcen ab, ggf. gefiltert."
+    },
+    "youtubeCommentsMarkAsSpam": {
+      "description": "Drückt die Einschätzung des Aufrufers aus, dass ein oder mehrere Kommentare als Spam markiert werden sollten."
+    },
+    "youtubeCommentsSetModerationStatus": {
+      "description": "Legt den Moderationsstatus eines oder mehrerer Kommentare fest."
+    },
+    "youtubeCommentsUpdate": {
+      "description": "Aktualisiert eine bestehende Ressource."
+    },
+    "youtubeI18nLanguagesList": {
+      "description": "Ruft eine Liste von Ressourcen ab, ggf. gefiltert."
+    },
+    "youtubeI18nRegionsList": {
+      "description": "Ruft eine Liste von Ressourcen ab, ggf. gefiltert."
+    },
+    "youtubeLiveBroadcastsBind": {
+      "description": "Bindet eine Übertragung an einen Stream."
+    },
+    "youtubeLiveBroadcastsDelete": {
+      "description": "Löscht eine bestimmte Übertragung."
+    },
+    "youtubeLiveBroadcastsInsert": {
+      "description": "Fügt einen neuen Stream für den authentifizierten Benutzer hinzu."
+    },
+    "youtubeLiveBroadcastsInsertCuepoint": {
+      "description": "Fügt Cuepoints in eine Übertragung ein"
+    },
+    "youtubeLiveBroadcastsList": {
+      "description": "Ruft die Liste der Übertragungen ab, die dem angegebenen Kanal zugeordnet sind."
+    },
+    "youtubeLiveBroadcastsTransition": {
+      "description": "Versetzt eine Übertragung in einen bestimmten Status."
+    },
+    "youtubeLiveBroadcastsUpdate": {
+      "description": "Aktualisiert eine bestehende Übertragung für den authentifizierten Benutzer."
+    },
+    "youtubeLiveChatBansDelete": {
+      "description": "Löscht eine Chat-Sperre."
+    },
+    "youtubeLiveChatBansInsert": {
+      "description": "Fügt dieser Collection eine neue Ressource hinzu."
+    },
+    "youtubeLiveChatMessagesDelete": {
+      "description": "Löscht eine Chat-Nachricht."
+    },
+    "youtubeLiveChatMessagesInsert": {
+      "description": "Fügt dieser Collection eine neue Ressource hinzu."
+    },
+    "youtubeLiveChatMessagesList": {
+      "description": "Ruft eine Liste von Ressourcen ab, ggf. gefiltert."
+    },
+    "youtubeLiveChatModeratorsDelete": {
+      "description": "Löscht einen Chat-Moderator."
+    },
+    "youtubeLiveChatModeratorsInsert": {
+      "description": "Fügt dieser Collection eine neue Ressource hinzu."
+    },
+    "youtubeLiveChatModeratorsList": {
+      "description": "Ruft eine Liste von Ressourcen ab, ggf. gefiltert."
+    },
+    "youtubeLiveStreamsDelete": {
+      "description": "Löscht einen bestehenden Stream für den authentifizierten Benutzer."
+    },
+    "youtubeLiveStreamsInsert": {
+      "description": "Fügt einen neuen Stream für den authentifizierten Benutzer hinzu."
+    },
+    "youtubeLiveStreamsList": {
+      "description": "Ruft die Liste der Streams ab, die dem angegebenen Kanal zugeordnet sind. --"
+    },
+    "youtubeLiveStreamsUpdate": {
+      "description": "Aktualisiert einen bestehenden Stream für den authentifizierten Benutzer."
+    },
+    "youtubeMembersList": {
+      "description": "Ruft eine Liste von Mitgliedern ab, die den Anfragekriterien für einen Kanal entsprechen."
+    },
+    "youtubeMembershipsLevelsList": {
+      "description": "Ruft eine Liste aller Preisstufen ab, die ein Creator seinen Fans anbietet."
+    },
+    "youtubePlaylistItemsDelete": {
+      "description": "Löscht eine Ressource."
+    },
+    "youtubePlaylistItemsInsert": {
+      "description": "Fügt dieser Collection eine neue Ressource hinzu."
+    },
+    "youtubePlaylistItemsList": {
+      "description": "Ruft eine Liste von Ressourcen ab, ggf. gefiltert."
+    },
+    "youtubePlaylistItemsUpdate": {
+      "description": "Aktualisiert eine bestehende Ressource."
+    },
+    "youtubePlaylistsDelete": {
+      "description": "Löscht eine Ressource."
+    },
+    "youtubePlaylistsInsert": {
+      "description": "Fügt dieser Collection eine neue Ressource hinzu."
+    },
+    "youtubePlaylistsList": {
+      "description": "Ruft eine Liste von Ressourcen ab, ggf. gefiltert."
+    },
+    "youtubePlaylistsUpdate": {
+      "description": "Aktualisiert eine bestehende Ressource."
+    },
+    "youtubeSearchList": {
+      "description": "Ruft eine Liste von Suchressourcen ab"
+    },
+    "youtubeSubscriptionsDelete": {
+      "description": "Löscht eine Ressource."
+    },
+    "youtubeSubscriptionsInsert": {
+      "description": "Fügt dieser Collection eine neue Ressource hinzu."
+    },
+    "youtubeSubscriptionsList": {
+      "description": "Ruft eine Liste von Ressourcen ab, ggf. gefiltert."
+    },
+    "youtubeSuperChatEventsList": {
+      "description": "Ruft eine Liste von Ressourcen ab, ggf. gefiltert."
+    },
+    "youtubeTestsInsert": {
+      "description": "POST-Methode."
+    },
+    "youtubeThirdPartyLinksDelete": {
+      "description": "Löscht eine Ressource."
+    },
+    "youtubeThirdPartyLinksInsert": {
+      "description": "Fügt dieser Collection eine neue Ressource hinzu."
+    },
+    "youtubeThirdPartyLinksList": {
+      "description": "Ruft eine Liste von Ressourcen ab, ggf. gefiltert."
+    },
+    "youtubeThirdPartyLinksUpdate": {
+      "description": "Aktualisiert eine bestehende Ressource."
+    },
+    "youtubeThumbnailsSet": {
+      "description": "Da dies im strengen Sinne kein Insert ist (es unterstützt das Hochladen/Festlegen einer Miniaturansicht für mehrere Videos, wodurch keine einzelne Ressource erstellt wird), wird hier ein benutzerdefiniertes Verb verwendet."
+    },
+    "youtubeVideoAbuseReportReasonsList": {
+      "description": "Ruft eine Liste von Ressourcen ab, ggf. gefiltert."
+    },
+    "youtubeVideoCategoriesList": {
+      "description": "Ruft eine Liste von Ressourcen ab, ggf. gefiltert."
+    },
+    "youtubeVideosDelete": {
+      "description": "Löscht eine Ressource."
+    },
+    "youtubeVideosGetRating": {
+      "description": "Ruft die Bewertungen ab, die der autorisierte Benutzer für eine Liste bestimmter Videos abgegeben hat."
+    },
+    "youtubeVideosInsert": {
+      "description": "Fügt dieser Collection eine neue Ressource hinzu."
+    },
+    "youtubeVideosList": {
+      "description": "Ruft eine Liste von Ressourcen ab, ggf. gefiltert."
+    },
+    "youtubeVideosRate": {
+      "description": "Fügt einem Video eine Like- oder Dislike-Bewertung hinzu oder entfernt eine Bewertung von einem Video."
+    },
+    "youtubeVideosReportAbuse": {
+      "description": "Meldet Missbrauch bei einem Video."
+    },
+    "youtubeVideosUpdate": {
+      "description": "Aktualisiert eine bestehende Ressource."
+    },
+    "youtubeWatermarksSet": {
+      "description": "Ermöglicht das Hochladen eines Wasserzeichenbilds und das Festlegen für einen Kanal."
+    },
+    "youtubeWatermarksUnset": {
+      "description": "Ermöglicht das Entfernen des Kanal-Wasserzeichens."
+    },
+    "youtubeYoutubeV3UpdateCommentThreads": {
+      "description": "Aktualisiert eine bestehende Ressource."
+    }
+  },
+  "secret": {
+    "youtubeApp": {
+      "displayName": "YouTube OAuth-App",
+      "description": "OAuth2-App-Client-ID und -Secret für YouTube."
+    }
+  },
+  "variable": {
+    "YOUTUBE_BASE_URL": {
+      "displayName": "YouTube-Basis-URL",
+      "description": "Die Basis-URL der YouTube-API."
+    }
+  },
+  "credential": {
+    "youtube": {
+      "displayName": "YouTube",
+      "description": "YouTube-Integration für Pikku"
+    },
+    "youtubeWebhookSecret": {
+      "displayName": "YouTube Webhook-Secret",
+      "description": "Das hub.secret, das beim Abonnieren des Kanal-Feeds angegeben wurde"
+    }
+  }
+}

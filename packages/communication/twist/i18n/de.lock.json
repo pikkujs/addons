@@ -1,0 +1,114 @@
+{
+  "function.channelArchive.description": {
+    "en": "8655e723087f",
+    "by": "machine"
+  },
+  "function.channelCreate.description": {
+    "en": "075fee454655",
+    "by": "machine"
+  },
+  "function.channelDelete.description": {
+    "en": "7a7ad4feaeef",
+    "by": "machine"
+  },
+  "function.channelGet.description": {
+    "en": "a5a16f7151d2",
+    "by": "machine"
+  },
+  "function.channelGetAll.description": {
+    "en": "906487ae5eb1",
+    "by": "machine"
+  },
+  "function.channelUnarchive.description": {
+    "en": "7e7fafc1f0d2",
+    "by": "machine"
+  },
+  "function.channelUpdate.description": {
+    "en": "7ea98bd040db",
+    "by": "machine"
+  },
+  "function.commentCreate.description": {
+    "en": "66aaf2571db8",
+    "by": "machine"
+  },
+  "function.commentDelete.description": {
+    "en": "76dd36293254",
+    "by": "machine"
+  },
+  "function.commentGet.description": {
+    "en": "d35e0951f332",
+    "by": "machine"
+  },
+  "function.commentGetAll.description": {
+    "en": "0443a5622a86",
+    "by": "machine"
+  },
+  "function.commentUpdate.description": {
+    "en": "e4244f7df6d2",
+    "by": "machine"
+  },
+  "function.messageCreate.description": {
+    "en": "37fdecff1845",
+    "by": "machine"
+  },
+  "function.messageDelete.description": {
+    "en": "3fabde913844",
+    "by": "machine"
+  },
+  "function.messageGet.description": {
+    "en": "c4c172d6cc48",
+    "by": "machine"
+  },
+  "function.messageGetAll.description": {
+    "en": "fe2f1632a2b3",
+    "by": "machine"
+  },
+  "function.messageUpdate.description": {
+    "en": "7aa226d0ab01",
+    "by": "machine"
+  },
+  "function.threadCreate.description": {
+    "en": "1b96aeb83ccb",
+    "by": "machine"
+  },
+  "function.threadDelete.description": {
+    "en": "5c26609a7e97",
+    "by": "machine"
+  },
+  "function.threadGet.description": {
+    "en": "0c5d0dddc7c9",
+    "by": "machine"
+  },
+  "function.threadGetAll.description": {
+    "en": "1a8c3945b4fc",
+    "by": "machine"
+  },
+  "function.threadUpdate.description": {
+    "en": "477c6b1081a7",
+    "by": "machine"
+  },
+  "secret.twistApp.displayName": {
+    "en": "96741c324213",
+    "by": "machine"
+  },
+  "secret.twistApp.description": {
+    "en": "c2acdd4e3904",
+    "by": "machine"
+  },
+  "variable.TWIST_BASE_URL.displayName": {
+    "en": "1f283d35937c",
+    "by": "machine"
+  },
+  "variable.TWIST_BASE_URL.description": {
+    "en": "3f6b5f7b9c8f",
+    "by": "machine"
+  },
+  "credential.twist.displayName": {
+    "en": "aff763430dc0",
+    "by": "machine"
+  },
+  "credential.twist.description": {
+    "en": "dd8c981ad76f",
+    "by": "machine"
+  }
+}

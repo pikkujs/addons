@@ -1,0 +1,90 @@
+{
+  "function.customerCreate.description": {
+    "en": "9acd6ebc1036",
+    "by": "machine"
+  },
+  "function.customerDelete.description": {
+    "en": "ba88910b3535",
+    "by": "machine"
+  },
+  "function.customerGet.description": {
+    "en": "62b04c877e00",
+    "by": "machine"
+  },
+  "function.customerGetAll.description": {
+    "en": "98ae3ef3e945",
+    "by": "machine"
+  },
+  "function.customerUpdate.description": {
+    "en": "6be327bfe0e7",
+    "by": "machine"
+  },
+  "function.orderCreate.description": {
+    "en": "18adf271f884",
+    "by": "machine"
+  },
+  "function.orderDelete.description": {
+    "en": "7dcc867336f4",
+    "by": "machine"
+  },
+  "function.orderGet.description": {
+    "en": "5acd8306fff0",
+    "by": "machine"
+  },
+  "function.orderGetAll.description": {
+    "en": "cdee18e2306c",
+    "by": "machine"
+  },
+  "function.orderUpdate.description": {
+    "en": "48fe1f1b7d74",
+    "by": "machine"
+  },
+  "function.productCreate.description": {
+    "en": "f72213da3268",
+    "by": "machine"
+  },
+  "function.productDelete.description": {
+    "en": "4f7f7e9b5ed0",
+    "by": "machine"
+  },
+  "function.productGet.description": {
+    "en": "e44e1c3e5c4d",
+    "by": "machine"
+  },
+  "function.productGetAll.description": {
+    "en": "76c98ab240bf",
+    "by": "machine"
+  },
+  "function.productUpdate.description": {
+    "en": "4e052051da81",
+    "by": "machine"
+  },
+  "function.woocommerceWebhookReceive.description": {
+    "en": "6ebe076eb5ae",
+    "by": "machine"
+  },
+  "variable.WOOCOMMERCE_BASE_URL.displayName": {
+    "en": "94bceb75afa1",
+    "by": "machine"
+  },
+  "variable.WOOCOMMERCE_BASE_URL.description": {
+    "en": "104eff47b472",
+    "by": "machine"
+  },
+  "credential.woocommerce.displayName": {
+    "en": "b03e8dbab897",
+    "by": "machine"
+  },
+  "credential.woocommerce.description": {
+    "en": "1b93dad3a17a",
+    "by": "machine"
+  },
+  "credential.woocommerceWebhookSecret.displayName": {
+    "en": "a5571eea9a58",
+    "by": "machine"
+  },
+  "credential.woocommerceWebhookSecret.description": {
+    "en": "fc8fe74303bf",
+    "by": "machine"
+  }
+}

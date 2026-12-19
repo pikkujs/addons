@@ -1,0 +1,67 @@
+{
+  "function": {
+    "fileCopy": {
+      "description": "Datei kopieren"
+    },
+    "fileDelete": {
+      "description": "Datei löschen"
+    },
+    "fileDownload": {
+      "description": "Datei herunterladen"
+    },
+    "fileMove": {
+      "description": "Datei verschieben"
+    },
+    "fileShare": {
+      "description": "Datei freigeben"
+    },
+    "fileUpload": {
+      "description": "Datei hochladen"
+    },
+    "folderCopy": {
+      "description": "Ordner kopieren"
+    },
+    "folderCreate": {
+      "description": "Ordner erstellen"
+    },
+    "folderDelete": {
+      "description": "Ordner löschen"
+    },
+    "folderList": {
+      "description": "Ordnerinhalt auflisten"
+    },
+    "folderMove": {
+      "description": "Ordner verschieben"
+    },
+    "folderShare": {
+      "description": "Ordner freigeben"
+    },
+    "userCreate": {
+      "description": "Benutzer erstellen"
+    },
+    "userDelete": {
+      "description": "Benutzer löschen"
+    },
+    "userGet": {
+      "description": "Benutzer abrufen"
+    },
+    "userGetAll": {
+      "description": "Mehrere Benutzer abrufen"
+    },
+    "userUpdate": {
+      "description": "Benutzer aktualisieren"
+    }
+  },
+  "variable": {
+    "NEXTCLOUD_BASE_URL": {
+      "displayName": "Nextcloud-Basis-URL",
+      "description": "Die Basis-URL der Nextcloud-API."
+    }
+  },
+  "credential": {
+    "nextcloud": {
+      "displayName": "Nextcloud",
+      "description": "Auf Dateien, Ordner und Benutzer in Nextcloud zugreifen"
+    }
+  }
+}

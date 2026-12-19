@@ -1,0 +1,30 @@
+{
+  "function": {
+    "ask": {
+      "title": "System One befragen",
+      "description": "Stellt TypeSafe System One eine oder mehrere typisierte Fragen zu einem Zustand und liefert kalibrierte Einschätzungen statt generierten Texts."
+    },
+    "classifyTask": {
+      "title": "Aufgabe klassifizieren",
+      "description": "Beurteilt anhand einer Aufgabenbeschreibung, ob sie zuerst geplant werden sollte und ob sie als Funktion, Workflow oder Agent umgesetzt werden soll."
+    }
+  },
+  "node": {
+    "ask": {
+      "displayName": "System One befragen",
+      "category": "KI",
+      "description": "Stellt TypeSafe System One eine oder mehrere typisierte Fragen zu einem Zustand und liefert kalibrierte Einschätzungen statt generierten Texts."
+    },
+    "classifyTask": {
+      "displayName": "Aufgabe klassifizieren",
+      "category": "KI",
+      "description": "Beurteilt anhand einer Aufgabenbeschreibung, ob sie zuerst geplant werden sollte und ob sie als Funktion, Workflow oder Agent umgesetzt werden soll."
+    }
+  },
+  "secret": {
+    "typesafe": {
+      "displayName": "TypeSafe-API",
+      "description": "Kalibrierte Einschätzungen und Klassifizierungen von TypeSafe System One"
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "function": {
+    "htmlToMarkdown": {
+      "description": "Konvertiert HTML in Markdown"
+    },
+    "htmlToTable": {
+      "description": "Konvertiert JSON-Daten in eine HTML-Tabelle"
+    },
+    "htmlToText": {
+      "description": "Konvertiert HTML in reinen Text"
+    }
+  },
+  "node": {
+    "htmlToMarkdown": {
+      "displayName": "HTML zu Markdown",
+      "category": "Daten",
+      "description": "Konvertiert HTML in Markdown"
+    },
+    "htmlToTable": {
+      "displayName": "HTML-Tabelle",
+      "category": "Daten",
+      "description": "Konvertiert JSON-Daten in eine HTML-Tabelle"
+    },
+    "htmlToText": {
+      "displayName": "HTML zu Text",
+      "category": "Daten",
+      "description": "Konvertiert HTML in reinen Text"
+    }
+  },
+  "variable": {
+    "html_variable": {
+      "displayName": "HTML-Variable",
+      "description": "TODO: Diese Variable beschreiben"
+    }
+  }
+}

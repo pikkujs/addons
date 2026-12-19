@@ -1,0 +1,30 @@
+{
+  "function.analyzeSentiment.description": {
+    "en": "4549c1e3a90b",
+    "by": "machine"
+  },
+  "secret.googleCloudNaturalLanguageApp.displayName": {
+    "en": "df8c5dc64d2c",
+    "by": "machine"
+  },
+  "secret.googleCloudNaturalLanguageApp.description": {
+    "en": "343a65d353f7",
+    "by": "machine"
+  },
+  "variable.GOOGLE_CLOUD_NATURAL_LANGUAGE_BASE_URL.displayName": {
+    "en": "1a623c68b7a7",
+    "by": "machine"
+  },
+  "variable.GOOGLE_CLOUD_NATURAL_LANGUAGE_BASE_URL.description": {
+    "en": "3bcfb99f78c7",
+    "by": "machine"
+  },
+  "credential.googleCloudNaturalLanguage.displayName": {
+    "en": "8904b02ae027",
+    "by": "machine"
+  },
+  "credential.googleCloudNaturalLanguage.description": {
+    "en": "f3307a013f4e",
+    "by": "machine"
+  }
+}

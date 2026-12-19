@@ -1,0 +1,186 @@
+{
+  "function.aclDelete.description": {
+    "en": "4b453825e110",
+    "by": "machine"
+  },
+  "function.aclGet.description": {
+    "en": "0966eff0aad3",
+    "by": "machine"
+  },
+  "function.aclInsert.description": {
+    "en": "813da175d0a8",
+    "by": "machine"
+  },
+  "function.aclList.description": {
+    "en": "c3b67fd4ea75",
+    "by": "machine"
+  },
+  "function.aclPatch.description": {
+    "en": "1aef647084ec",
+    "by": "machine"
+  },
+  "function.aclUpdate.description": {
+    "en": "03983974a569",
+    "by": "machine"
+  },
+  "function.aclWatch.description": {
+    "en": "2ca3de9afedf",
+    "by": "machine"
+  },
+  "function.calendarListDelete.description": {
+    "en": "833f41964bcc",
+    "by": "machine"
+  },
+  "function.calendarListGet.description": {
+    "en": "b89cb4158e67",
+    "by": "machine"
+  },
+  "function.calendarListInsert.description": {
+    "en": "f8eae9613cca",
+    "by": "machine"
+  },
+  "function.calendarListList.description": {
+    "en": "5da276b2200c",
+    "by": "machine"
+  },
+  "function.calendarListPatch.description": {
+    "en": "d70f4c35ef2a",
+    "by": "machine"
+  },
+  "function.calendarListUpdate.description": {
+    "en": "a0e5e0abfb9c",
+    "by": "machine"
+  },
+  "function.calendarListWatch.description": {
+    "en": "3947f23e68aa",
+    "by": "machine"
+  },
+  "function.calendarsClear.description": {
+    "en": "925136dbc06e",
+    "by": "machine"
+  },
+  "function.calendarsDelete.description": {
+    "en": "34c0c7ea4ef8",
+    "by": "machine"
+  },
+  "function.calendarsGet.description": {
+    "en": "66e5bef50f5b",
+    "by": "machine"
+  },
+  "function.calendarsInsert.description": {
+    "en": "13d5c0cc45c8",
+    "by": "machine"
+  },
+  "function.calendarsPatch.description": {
+    "en": "98b0a16bd36e",
+    "by": "machine"
+  },
+  "function.calendarsUpdate.description": {
+    "en": "62d7dd7d8819",
+    "by": "machine"
+  },
+  "function.channelsStop.description": {
+    "en": "595375d3d2a3",
+    "by": "machine"
+  },
+  "function.colorsGet.description": {
+    "en": "fb47b966c601",
+    "by": "machine"
+  },
+  "function.eventsDelete.description": {
+    "en": "cb09601e112b",
+    "by": "machine"
+  },
+  "function.eventsGet.description": {
+    "en": "1e6883e5dabf",
+    "by": "machine"
+  },
+  "function.eventsImport.description": {
+    "en": "eb2ce75ba064",
+    "by": "machine"
+  },
+  "function.eventsInsert.description": {
+    "en": "9b6c564c668c",
+    "by": "machine"
+  },
+  "function.eventsInstances.description": {
+    "en": "ffe97dd1a18a",
+    "by": "machine"
+  },
+  "function.eventsList.description": {
+    "en": "b45847f3b4b3",
+    "by": "machine"
+  },
+  "function.eventsMove.description": {
+    "en": "0abceba9bd6e",
+    "by": "machine"
+  },
+  "function.eventsPatch.description": {
+    "en": "38944212696b",
+    "by": "machine"
+  },
+  "function.eventsQuickAdd.description": {
+    "en": "bcf4ddf42224",
+    "by": "machine"
+  },
+  "function.eventsUpdate.description": {
+    "en": "69d2e653a3b0",
+    "by": "machine"
+  },
+  "function.eventsWatch.description": {
+    "en": "00390cded468",
+    "by": "machine"
+  },
+  "function.freebusyQuery.description": {
+    "en": "d948f6f1bab4",
+    "by": "machine"
+  },
+  "function.settingsGet.description": {
+    "en": "51f125b7bde4",
+    "by": "machine"
+  },
+  "function.settingsList.description": {
+    "en": "c46bb8dff342",
+    "by": "machine"
+  },
+  "function.settingsWatch.description": {
+    "en": "b7e0302413df",
+    "by": "machine"
+  },
+  "function.googleCalendarWebhookReceive.description": {
+    "en": "b6629baa8535",
+    "by": "machine"
+  },
+  "secret.googleCalendarApp.displayName": {
+    "en": "0f1ea8560213",
+    "by": "machine"
+  },
+  "secret.googleCalendarApp.description": {
+    "en": "ba09784d2d5b",
+    "by": "machine"
+  },
+  "variable.GOOGLE_CALENDAR_BASE_URL.displayName": {
+    "en": "a716328bc732",
+    "by": "machine"
+  },
+  "variable.GOOGLE_CALENDAR_BASE_URL.description": {
+    "en": "4c484b3b5cc9",
+    "by": "machine"
+  },
+  "credential.googleCalendar.displayName": {
+    "en": "b074310e911f",
+    "by": "machine"
+  },
+  "credential.googleCalendar.description": {
+    "en": "7ddfccceeecf",
+    "by": "machine"
+  },
+  "credential.googleCalendarWebhookSecret.displayName": {
+    "en": "a1fda6977711",
+    "by": "machine"
+  },
+  "credential.googleCalendarWebhookSecret.description": {
+    "en": "970f4594bd07",
+    "by": "machine"
+  }
+}

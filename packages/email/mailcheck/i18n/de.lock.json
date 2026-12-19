@@ -1,0 +1,22 @@
+{
+  "function.emailCheck.description": {
+    "en": "f7340813b6d8",
+    "by": "machine"
+  },
+  "variable.MAILCHECK_BASE_URL.displayName": {
+    "en": "c0e39c41465b",
+    "by": "machine"
+  },
+  "variable.MAILCHECK_BASE_URL.description": {
+    "en": "8f34ae37d4d9",
+    "by": "machine"
+  },
+  "credential.mailcheck.displayName": {
+    "en": "5479c027cbd1",
+    "by": "machine"
+  },
+  "credential.mailcheck.description": {
+    "en": "9dbaf8a119aa",
+    "by": "machine"
+  }
+}

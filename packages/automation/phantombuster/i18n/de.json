@@ -1,0 +1,34 @@
+{
+  "function": {
+    "agentDelete": {
+      "description": "Löscht einen Agenten anhand der ID"
+    },
+    "agentGet": {
+      "description": "Ruft einen Agenten anhand der ID ab"
+    },
+    "agentGetAll": {
+      "description": "Ruft mehrere Agenten der Organisation des aktuellen Benutzers ab"
+    },
+    "agentGetOutput": {
+      "description": "Ruft die Ausgabe des zuletzt gestarteten Containers eines Agenten ab"
+    },
+    "agentLaunch": {
+      "description": "Fügt einen Agenten der Startwarteschlange hinzu"
+    },
+    "agentLaunchSync": {
+      "description": "Startet einen Agenten und streamt die Ergebnisse"
+    }
+  },
+  "variable": {
+    "PHANTOMBUSTER_BASE_URL": {
+      "displayName": "Phantombuster-Basis-URL",
+      "description": "Die Basis-URL der Phantombuster-API."
+    }
+  },
+  "credential": {
+    "phantombuster": {
+      "displayName": "Phantombuster",
+      "description": "Nutzt die Phantombuster-API zum Starten und Verwalten von Agenten"
+    }
+  }
+}

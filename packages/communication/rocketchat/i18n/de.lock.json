@@ -1,0 +1,34 @@
+{
+  "function.chatPostMessage.description": {
+    "en": "ef672902ae4f",
+    "by": "machine"
+  },
+  "function.dmMessages.description": {
+    "en": "b1dfa1eb4ec2",
+    "by": "machine"
+  },
+  "function.subscriptionsGet.description": {
+    "en": "6a4724da79ac",
+    "by": "machine"
+  },
+  "function.subscriptionsRead.description": {
+    "en": "8a76fc78741e",
+    "by": "machine"
+  },
+  "variable.ROCKETCHAT_BASE_URL.displayName": {
+    "en": "3412457ac070",
+    "by": "machine"
+  },
+  "variable.ROCKETCHAT_BASE_URL.description": {
+    "en": "c5894cb0116d",
+    "by": "machine"
+  },
+  "credential.rocketchat.displayName": {
+    "en": "501daa155692",
+    "by": "machine"
+  },
+  "credential.rocketchat.description": {
+    "en": "9ad02ce31fd0",
+    "by": "machine"
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "function": {
+    "checklistCreate": {
+      "description": "Checkliste erstellen"
+    },
+    "checklistDelete": {
+      "description": "Checkliste löschen"
+    },
+    "checklistUpdate": {
+      "description": "Checkliste aktualisieren"
+    },
+    "commentCreate": {
+      "description": "Kommentar erstellen"
+    },
+    "commentDelete": {
+      "description": "Kommentar löschen"
+    },
+    "commentGetAll": {
+      "description": "Alle Kommentare abrufen"
+    },
+    "commentUpdate": {
+      "description": "Kommentar aktualisieren"
+    },
+    "folderCreate": {
+      "description": "Ordner erstellen"
+    },
+    "folderDelete": {
+      "description": "Ordner löschen"
+    },
+    "folderGet": {
+      "description": "Ordner abrufen"
+    },
+    "folderGetAll": {
+      "description": "Alle Ordner abrufen"
+    },
+    "folderUpdate": {
+      "description": "Ordner aktualisieren"
+    },
+    "goalCreate": {
+      "description": "Ziel erstellen"
+    },
+    "goalDelete": {
+      "description": "Ziel löschen"
+    },
+    "goalGet": {
+      "description": "Ziel abrufen"
+    },
+    "goalGetAll": {
+      "description": "Alle Ziele abrufen"
+    },
+    "goalUpdate": {
+      "description": "Ziel aktualisieren"
+    },
+    "listCreate": {
+      "description": "Liste erstellen"
+    },
+    "listCustomFields": {
+      "description": "Benutzerdefinierte Listenfelder"
+    },
+    "listDelete": {
+      "description": "Liste löschen"
+    },
+    "listGet": {
+      "description": "Liste abrufen"
+    },
+    "listGetAll": {
+      "description": "Alle Listen abrufen"
+    },
+    "listMember": {
+      "description": "Listenmitglied"
+    },
+    "listUpdate": {
+      "description": "Liste aktualisieren"
+    },
+    "spaceTagCreate": {
+      "description": "Space-Tag erstellen"
+    },
+    "spaceTagDelete": {
+      "description": "Space-Tag löschen"
+    },
+    "spaceTagGetAll": {
+      "description": "Alle Space-Tags abrufen"
+    },
+    "spaceTagUpdate": {
+      "description": "Space-Tag aktualisieren"
+    },
+    "taskCreate": {
+      "description": "Aufgabe erstellen"
+    },
+    "taskDelete": {
+      "description": "Aufgabe löschen"
+    },
+    "taskGet": {
+      "description": "Aufgabe abrufen"
+    },
+    "taskGetAll": {
+      "description": "Alle Aufgaben abrufen"
+    },
+    "taskMember": {
+      "description": "Aufgabenmitglied"
+    },
+    "taskSetCustomField": {
+      "description": "Benutzerdefiniertes Feld einer Aufgabe setzen"
+    },
+    "taskTagAdd": {
+      "description": "Tag zu Aufgabe hinzufügen"
+    },
+    "taskTagRemove": {
+      "description": "Tag von Aufgabe entfernen"
+    },
+    "taskUpdate": {
+      "description": "Aufgabe aktualisieren"
+    },
+    "timeEntryCreate": {
+      "description": "Zeiteintrag erstellen"
+    },
+    "timeEntryDelete": {
+      "description": "Zeiteintrag löschen"
+    },
+    "timeEntryGet": {
+      "description": "Zeiteintrag abrufen"
+    },
+    "timeEntryGetAll": {
+      "description": "Alle Zeiteinträge abrufen"
+    },
+    "timeEntryStart": {
+      "description": "Zeiteintrag starten"
+    },
+    "timeEntryStop": {
+      "description": "Zeiteintrag stoppen"
+    },
+    "timeEntryUpdate": {
+      "description": "Zeiteintrag aktualisieren"
+    },
+    "clickupWebhookReceive": {
+      "description": "Liest einen ClickUp-Webhook in Trigger-Ereignisse ein"
+    }
+  },
+  "variable": {
+    "CLICKUP_BASE_URL": {
+      "displayName": "ClickUp-Basis-URL",
+      "description": "Die Basis-URL der ClickUp-API."
+    }
+  },
+  "credential": {
+    "clickup": {
+      "displayName": "ClickUp",
+      "description": "Nutzt die ClickUp-API"
+    },
+    "clickupWebhookSecret": {
+      "displayName": "ClickUp Webhook-Secret",
+      "description": "Das Secret, das ClickUp beim Erstellen des Webhooks zurückgegeben hat"
+    }
+  }
+}

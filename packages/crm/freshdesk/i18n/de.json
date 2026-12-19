@@ -1,0 +1,53 @@
+{
+  "function": {
+    "contactCreate": {
+      "description": "Kontakt erstellen"
+    },
+    "contactDelete": {
+      "description": "Kontakt löschen"
+    },
+    "contactGet": {
+      "description": "Kontakt abrufen"
+    },
+    "contactGetAll": {
+      "description": "Alle Kontakte abrufen"
+    },
+    "contactUpdate": {
+      "description": "Kontakt aktualisieren"
+    },
+    "ticketCreate": {
+      "description": "Ticket erstellen"
+    },
+    "ticketDelete": {
+      "description": "Ticket löschen"
+    },
+    "ticketGet": {
+      "description": "Ticket abrufen"
+    },
+    "ticketGetAll": {
+      "description": "Alle Tickets abrufen"
+    },
+    "ticketUpdate": {
+      "description": "Ticket aktualisieren"
+    },
+    "freshdeskWebhookReceive": {
+      "description": "Liest einen Freshdesk-Webhook in Trigger-Ereignisse ein"
+    }
+  },
+  "variable": {
+    "FRESHDESK_BASE_URL": {
+      "displayName": "Freshdesk-Basis-URL",
+      "description": "Die Basis-URL der Freshdesk-API."
+    }
+  },
+  "credential": {
+    "freshdesk": {
+      "displayName": "Freshdesk",
+      "description": "Freshdesk-Addon"
+    },
+    "freshdeskWebhookSecret": {
+      "displayName": "Freshdesk Webhook-Secret",
+      "description": "Ein frei gewähltes Token, das der Automatisierungs-Webhook-URL als ?token= angehängt wird"
+    }
+  }
+}

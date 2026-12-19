@@ -1,0 +1,26 @@
+{
+  "function.companyEnrich.description": {
+    "en": "386e51ba6df8",
+    "by": "machine"
+  },
+  "function.personEnrich.description": {
+    "en": "da01ab983b53",
+    "by": "machine"
+  },
+  "variable.UPLEAD_BASE_URL.displayName": {
+    "en": "813ef4e709bf",
+    "by": "machine"
+  },
+  "variable.UPLEAD_BASE_URL.description": {
+    "en": "3520a6043d80",
+    "by": "machine"
+  },
+  "credential.uplead.displayName": {
+    "en": "ca4aebb2a413",
+    "by": "machine"
+  },
+  "credential.uplead.description": {
+    "en": "89ad05de3422",
+    "by": "machine"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "function": {
+    "directMessageCreate": {
+      "description": "Direktnachricht senden"
+    },
+    "listAdd": {
+      "description": "Mitglied zu einer Liste hinzufügen"
+    },
+    "tweetCreate": {
+      "description": "Tweet erstellen"
+    },
+    "tweetDelete": {
+      "description": "Tweet löschen"
+    },
+    "tweetLike": {
+      "description": "Tweet liken"
+    },
+    "tweetRetweet": {
+      "description": "Tweet retweeten"
+    },
+    "tweetSearch": {
+      "description": "Aktuelle Tweets suchen"
+    },
+    "userSearch": {
+      "description": "Benutzer anhand des Benutzernamens suchen"
+    }
+  },
+  "secret": {
+    "twitterApp": {
+      "displayName": "X (Twitter) OAuth-App",
+      "description": "OAuth2-App-Client-ID und -Secret für X (Twitter)."
+    }
+  },
+  "variable": {
+    "TWITTER_BASE_URL": {
+      "displayName": "X-(Twitter)-Basis-URL",
+      "description": "Die Basis-URL der X-(Twitter)-API."
+    }
+  },
+  "credential": {
+    "twitter": {
+      "displayName": "X (Twitter)",
+      "description": "Über die X-API Tweets posten, liken und suchen, DMs senden sowie Listen und Benutzer verwalten"
+    }
+  }
+}

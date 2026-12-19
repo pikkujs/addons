@@ -1,0 +1,60 @@
+{
+  "function": {
+    "eventSend": {
+      "description": "Sendet ein oder mehrere Ereignisse per Measurement Protocol an Google Analytics 4"
+    },
+    "eventValidate": {
+      "description": "Validiert Ereignisse gegen das GA4 Measurement Protocol, ohne sie zu senden"
+    },
+    "metadataGet": {
+      "description": "Listet die verfügbaren Dimensionen und Metriken einer GA4-Property auf"
+    },
+    "reportRun": {
+      "description": "Führt einen Bericht über Google-Analytics-4-Daten mit Metriken, Dimensionen und Zeiträumen aus"
+    }
+  },
+  "node": {
+    "eventSend": {
+      "displayName": "Ereignis senden",
+      "category": "Ereignisse",
+      "description": "Sendet ein oder mehrere Ereignisse per Measurement Protocol an Google Analytics 4"
+    },
+    "eventValidate": {
+      "displayName": "Ereignis validieren",
+      "category": "Ereignisse",
+      "description": "Validiert Ereignisse gegen das GA4 Measurement Protocol, ohne sie zu senden"
+    },
+    "metadataGet": {
+      "displayName": "Metadaten abrufen",
+      "category": "Berichte",
+      "description": "Listet die verfügbaren Dimensionen und Metriken einer GA4-Property auf"
+    },
+    "reportRun": {
+      "displayName": "Bericht ausführen",
+      "category": "Berichte",
+      "description": "Führt einen Bericht über Google-Analytics-4-Daten mit Metriken, Dimensionen und Zeiträumen aus"
+    }
+  },
+  "secret": {
+    "googleAnalytics": {
+      "displayName": "Google Analytics 4 Measurement Protocol",
+      "description": "API-Schlüssel und Measurement-ID zum Senden von Ereignissen über das Measurement Protocol"
+    },
+    "googleAnalyticsOAuthApp": {
+      "displayName": "Google Analytics 4 Reporting OAuth-App",
+      "description": "OAuth2-App-Client-ID und -Secret für Google Analytics 4 Reporting."
+    }
+  },
+  "variable": {
+    "googleAnalytics_propertyId": {
+      "displayName": "GA4-Property-ID",
+      "description": "Die GA4-Property-ID für Reporting-Vorgänge der Data API"
+    }
+  },
+  "credential": {
+    "googleAnalyticsOAuth": {
+      "displayName": "Google Analytics 4 Reporting",
+      "description": "Google-OAuth2-Zugangsdaten für die GA4 Data API (Reporting)"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "function.executeQuery.description": {
+    "en": "75250b0cbf3a",
+    "by": "machine"
+  },
+  "function.insert.description": {
+    "en": "ec63e370a1f0",
+    "by": "machine"
+  },
+  "secret.googleBigQueryApp.displayName": {
+    "en": "e1e70eada84e",
+    "by": "machine"
+  },
+  "secret.googleBigQueryApp.description": {
+    "en": "aa4b782e714e",
+    "by": "machine"
+  },
+  "variable.GOOGLE_BIG_QUERY_BASE_URL.displayName": {
+    "en": "57e59a3b479d",
+    "by": "machine"
+  },
+  "variable.GOOGLE_BIG_QUERY_BASE_URL.description": {
+    "en": "32219fbe2d05",
+    "by": "machine"
+  },
+  "credential.googleBigQuery.displayName": {
+    "en": "8042cabd7873",
+    "by": "machine"
+  },
+  "credential.googleBigQuery.description": {
+    "en": "db01059a147a",
+    "by": "machine"
+  }
+}

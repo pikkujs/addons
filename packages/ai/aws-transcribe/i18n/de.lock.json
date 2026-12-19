@@ -1,0 +1,34 @@
+{
+  "function.transcriptionJobCreate.description": {
+    "en": "e7aa5751b323",
+    "by": "machine"
+  },
+  "function.transcriptionJobDelete.description": {
+    "en": "bea8fea97a89",
+    "by": "machine"
+  },
+  "function.transcriptionJobGet.description": {
+    "en": "175989a5a3fa",
+    "by": "machine"
+  },
+  "function.transcriptionJobGetAll.description": {
+    "en": "05eac15c64ea",
+    "by": "machine"
+  },
+  "variable.AWS_TRANSCRIBE_BASE_URL.displayName": {
+    "en": "58d92176352c",
+    "by": "machine"
+  },
+  "variable.AWS_TRANSCRIBE_BASE_URL.description": {
+    "en": "a6adb9eba109",
+    "by": "machine"
+  },
+  "credential.awsTranscribe.displayName": {
+    "en": "6e476762e76d",
+    "by": "machine"
+  },
+  "credential.awsTranscribe.description": {
+    "en": "4e8b9fe06322",
+    "by": "machine"
+  }
+}

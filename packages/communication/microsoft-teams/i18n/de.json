@@ -1,0 +1,77 @@
+{
+  "function": {
+    "channelCreate": {
+      "description": "Channel erstellen"
+    },
+    "channelDelete": {
+      "description": "Channel löschen"
+    },
+    "channelGet": {
+      "description": "Channel abrufen"
+    },
+    "channelGetAll": {
+      "description": "Mehrere Channels abrufen"
+    },
+    "channelMessageCreate": {
+      "description": "Channel-Nachricht erstellen"
+    },
+    "channelMessageGetAll": {
+      "description": "Mehrere Channel-Nachrichten abrufen"
+    },
+    "channelUpdate": {
+      "description": "Channel aktualisieren"
+    },
+    "chatMessageCreate": {
+      "description": "Chat-Nachricht erstellen"
+    },
+    "chatMessageGet": {
+      "description": "Chat-Nachricht abrufen"
+    },
+    "chatMessageGetAll": {
+      "description": "Mehrere Chat-Nachrichten abrufen"
+    },
+    "chatMessageSendAndWait": {
+      "description": "Chat-Nachricht senden und auf Antwort warten"
+    },
+    "taskCreate": {
+      "description": "Aufgabe erstellen"
+    },
+    "taskDelete": {
+      "description": "Aufgabe löschen"
+    },
+    "taskGet": {
+      "description": "Aufgabe abrufen"
+    },
+    "taskGetAll": {
+      "description": "Mehrere Aufgaben abrufen"
+    },
+    "taskUpdate": {
+      "description": "Aufgabe aktualisieren"
+    },
+    "microsoftTeamsWebhookReceive": {
+      "description": "Liest einen Microsoft-Teams-Webhook in Trigger-Ereignisse ein"
+    }
+  },
+  "secret": {
+    "microsoftTeamsApp": {
+      "displayName": "Microsoft Teams OAuth-App",
+      "description": "OAuth2-App-Client-ID und -Secret für Microsoft Teams."
+    }
+  },
+  "variable": {
+    "MICROSOFT_TEAMS_BASE_URL": {
+      "displayName": "Microsoft-Teams-Basis-URL",
+      "description": "Die Basis-URL der Microsoft-Teams-API."
+    }
+  },
+  "credential": {
+    "microsoftTeams": {
+      "displayName": "Microsoft Teams",
+      "description": "Nutzt die Microsoft-Teams-API (Graph)"
+    },
+    "microsoftTeamsWebhookSecret": {
+      "displayName": "Microsoft Teams Webhook-Secret",
+      "description": "Der clientState, der beim Erstellen des Graph-Abonnements angegeben wurde"
+    }
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "function.eventSend.description": {
+    "en": "4b7b2763c711",
+    "by": "machine"
+  },
+  "function.eventValidate.description": {
+    "en": "a0d059454f4e",
+    "by": "machine"
+  },
+  "function.metadataGet.description": {
+    "en": "186cf5726ce6",
+    "by": "machine"
+  },
+  "function.reportRun.description": {
+    "en": "a5ef57f22c59",
+    "by": "machine"
+  },
+  "node.eventSend.displayName": {
+    "en": "a4c54cf2d952",
+    "by": "machine"
+  },
+  "node.eventSend.category": {
+    "en": "8d14f6e72de8",
+    "by": "machine"
+  },
+  "node.eventSend.description": {
+    "en": "4b7b2763c711",
+    "by": "machine"
+  },
+  "node.eventValidate.displayName": {
+    "en": "305c96b628b2",
+    "by": "machine"
+  },
+  "node.eventValidate.category": {
+    "en": "8d14f6e72de8",
+    "by": "machine"
+  },
+  "node.eventValidate.description": {
+    "en": "a0d059454f4e",
+    "by": "machine"
+  },
+  "node.metadataGet.displayName": {
+    "en": "cf3b370fe597",
+    "by": "machine"
+  },
+  "node.metadataGet.category": {
+    "en": "dacca3cba3f3",
+    "by": "machine"
+  },
+  "node.metadataGet.description": {
+    "en": "186cf5726ce6",
+    "by": "machine"
+  },
+  "node.reportRun.displayName": {
+    "en": "6ade50b3b899",
+    "by": "machine"
+  },
+  "node.reportRun.category": {
+    "en": "dacca3cba3f3",
+    "by": "machine"
+  },
+  "node.reportRun.description": {
+    "en": "a5ef57f22c59",
+    "by": "machine"
+  },
+  "secret.googleAnalytics.displayName": {
+    "en": "f69eed19ef12",
+    "by": "machine"
+  },
+  "secret.googleAnalytics.description": {
+    "en": "757cdb75251b",
+    "by": "machine"
+  },
+  "secret.googleAnalyticsOAuthApp.displayName": {
+    "en": "17bb109842ee",
+    "by": "machine"
+  },
+  "secret.googleAnalyticsOAuthApp.description": {
+    "en": "5e6d54ae2560",
+    "by": "machine"
+  },
+  "variable.googleAnalytics_propertyId.displayName": {
+    "en": "5943013feba6",
+    "by": "machine"
+  },
+  "variable.googleAnalytics_propertyId.description": {
+    "en": "01be51cfaafe",
+    "by": "machine"
+  },
+  "credential.googleAnalyticsOAuth.displayName": {
+    "en": "60db01fec97c",
+    "by": "machine"
+  },
+  "credential.googleAnalyticsOAuth.description": {
+    "en": "7a508ad4a67c",
+    "by": "machine"
+  }
+}

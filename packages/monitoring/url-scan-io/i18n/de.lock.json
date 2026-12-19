@@ -1,0 +1,30 @@
+{
+  "function.scanGet.description": {
+    "en": "9ed9f40db067",
+    "by": "machine"
+  },
+  "function.scanGetAll.description": {
+    "en": "9cedd0adfc56",
+    "by": "machine"
+  },
+  "function.scanPerform.description": {
+    "en": "05aceab8723d",
+    "by": "machine"
+  },
+  "variable.URL_SCAN_IO_BASE_URL.displayName": {
+    "en": "604734795bed",
+    "by": "machine"
+  },
+  "variable.URL_SCAN_IO_BASE_URL.description": {
+    "en": "f44975874b96",
+    "by": "machine"
+  },
+  "credential.urlScanIo.displayName": {
+    "en": "0ee1e4ef14ab",
+    "by": "machine"
+  },
+  "credential.urlScanIo.description": {
+    "en": "b4340d548dfb",
+    "by": "machine"
+  }
+}

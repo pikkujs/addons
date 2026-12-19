@@ -1,0 +1,22 @@
+{
+  "function": {
+    "currentWeather": {
+      "description": "Ruft aktuelle Wetterdaten ab"
+    },
+    "fiveDayForecast": {
+      "description": "Ruft die 5-Tage-Wettervorhersage ab"
+    }
+  },
+  "variable": {
+    "OPEN_WEATHER_MAP_BASE_URL": {
+      "displayName": "OpenWeatherMap-Basis-URL",
+      "description": "Die Basis-URL der OpenWeatherMap-API."
+    }
+  },
+  "credential": {
+    "openWeatherMap": {
+      "displayName": "OpenWeatherMap",
+      "description": "Ruft aktuelle und künftige Wetterinformationen ab"
+    }
+  }
+}

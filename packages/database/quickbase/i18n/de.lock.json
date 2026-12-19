@@ -1,0 +1,58 @@
+{
+  "function.fieldGetAll.description": {
+    "en": "0794634eb2f7",
+    "by": "machine"
+  },
+  "function.fileDelete.description": {
+    "en": "53d0a1b27aa9",
+    "by": "machine"
+  },
+  "function.fileDownload.description": {
+    "en": "fd0202f39afc",
+    "by": "machine"
+  },
+  "function.recordCreate.description": {
+    "en": "4bcbef42e64f",
+    "by": "machine"
+  },
+  "function.recordDelete.description": {
+    "en": "f1d6ada8e12a",
+    "by": "machine"
+  },
+  "function.recordGetAll.description": {
+    "en": "c9bc78ed9f3f",
+    "by": "machine"
+  },
+  "function.recordUpdate.description": {
+    "en": "8242317f04dd",
+    "by": "machine"
+  },
+  "function.recordUpsert.description": {
+    "en": "0443249079f9",
+    "by": "machine"
+  },
+  "function.reportGet.description": {
+    "en": "e916d9736fcd",
+    "by": "machine"
+  },
+  "function.reportRun.description": {
+    "en": "f174ccc0f3cf",
+    "by": "machine"
+  },
+  "variable.QUICKBASE_BASE_URL.displayName": {
+    "en": "0163684c0b1e",
+    "by": "machine"
+  },
+  "variable.QUICKBASE_BASE_URL.description": {
+    "en": "989cbf3bfdfb",
+    "by": "machine"
+  },
+  "credential.quickbase.displayName": {
+    "en": "66721fea3060",
+    "by": "machine"
+  },
+  "credential.quickbase.description": {
+    "en": "d78e68436fb6",
+    "by": "machine"
+  }
+}

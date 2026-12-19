@@ -1,0 +1,47 @@
+{
+  "function": {
+    "rowBatchCreate": {
+      "description": "Erstellt bis zu 200 Zeilen in einer Anfrage"
+    },
+    "rowBatchDelete": {
+      "description": "Löscht bis zu 200 Zeilen in einer Anfrage"
+    },
+    "rowBatchUpdate": {
+      "description": "Aktualisiert bis zu 200 Zeilen in einer Anfrage"
+    },
+    "rowCreate": {
+      "description": "Zeile erstellen"
+    },
+    "rowDelete": {
+      "description": "Zeile löschen"
+    },
+    "rowGet": {
+      "description": "Zeile abrufen"
+    },
+    "rowGetAll": {
+      "description": "Zeilen einer Tabelle auflisten"
+    },
+    "rowUpdate": {
+      "description": "Zeile aktualisieren"
+    },
+    "baserowWebhookReceive": {
+      "description": "Liest einen Baserow-Webhook in Trigger-Ereignisse ein"
+    }
+  },
+  "variable": {
+    "BASEROW_BASE_URL": {
+      "displayName": "Baserow-Basis-URL",
+      "description": "Die Basis-URL der Baserow-API."
+    }
+  },
+  "credential": {
+    "baserow": {
+      "displayName": "Baserow",
+      "description": "Nutzt die Baserow-API"
+    },
+    "baserowWebhookSecret": {
+      "displayName": "Baserow Webhook-Secret",
+      "description": "Der Wert eines Headers, der dem Baserow-Webhook als X-Webhook-Token hinzugefügt wird"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "function.buildsGet.description": {
+    "en": "ee280279054b",
+    "by": "machine"
+  },
+  "function.jobsList.description": {
+    "en": "005b94164076",
+    "by": "machine"
+  },
+  "function.jobsTrigger.description": {
+    "en": "8ed39c0e957d",
+    "by": "machine"
+  },
+  "node.buildsGet.displayName": {
+    "en": "8afcdb8d02c2",
+    "by": "machine"
+  },
+  "node.buildsGet.category": {
+    "en": "6a3fe8876b56",
+    "by": "machine"
+  },
+  "node.buildsGet.description": {
+    "en": "ee280279054b",
+    "by": "machine"
+  },
+  "node.jobsList.displayName": {
+    "en": "b42d1c70165e",
+    "by": "machine"
+  },
+  "node.jobsList.category": {
+    "en": "2f17a0f8d518",
+    "by": "machine"
+  },
+  "node.jobsList.description": {
+    "en": "005b94164076",
+    "by": "machine"
+  },
+  "node.jobsTrigger.displayName": {
+    "en": "8f2b2da63f8a",
+    "by": "machine"
+  },
+  "node.jobsTrigger.category": {
+    "en": "2f17a0f8d518",
+    "by": "machine"
+  },
+  "node.jobsTrigger.description": {
+    "en": "8ed39c0e957d",
+    "by": "machine"
+  },
+  "secret.jenkins.displayName": {
+    "en": "dbbd736cc0c2",
+    "by": "machine"
+  },
+  "secret.jenkins.description": {
+    "en": "dde27bfd977c",
+    "by": "machine"
+  }
+}

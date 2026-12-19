@@ -1,0 +1,214 @@
+{
+  "function": {
+    "gitAdd": {
+      "description": "Dateien für den Commit in einem Git-Repository vormerken"
+    },
+    "gitBranchList": {
+      "description": "Branches in einem Git-Repository auflisten"
+    },
+    "gitBranchCreate": {
+      "description": "Neuen Branch in einem Git-Repository erstellen"
+    },
+    "gitBranchDelete": {
+      "description": "Branch aus einem Git-Repository löschen"
+    },
+    "gitCheckout": {
+      "description": "Branch, Tag oder Commit auschecken"
+    },
+    "gitClean": {
+      "description": "Nicht verfolgte Dateien aus dem Arbeitsverzeichnis entfernen"
+    },
+    "gitClone": {
+      "description": "Git-Repository klonen"
+    },
+    "gitCommit": {
+      "description": "Vorgemerkte Änderungen in einem Git-Repository committen"
+    },
+    "gitDiff": {
+      "description": "Diff der Änderungen in einem Git-Repository abrufen"
+    },
+    "gitFetch": {
+      "description": "Updates aus einem Remote-Repository abrufen (Fetch)"
+    },
+    "gitInit": {
+      "description": "Neues Git-Repository initialisieren"
+    },
+    "gitLog": {
+      "description": "Commit-Log eines Git-Repositorys abrufen"
+    },
+    "gitMerge": {
+      "description": "Branch in den aktuellen Branch mergen"
+    },
+    "gitPull": {
+      "description": "Änderungen aus einem Remote-Repository pullen"
+    },
+    "gitPush": {
+      "description": "Commits in ein Remote-Repository pushen"
+    },
+    "gitRaw": {
+      "description": "Rohen Git-Befehl ausführen"
+    },
+    "gitRemoteList": {
+      "description": "Remotes eines Git-Repositorys auflisten"
+    },
+    "gitRemoteAdd": {
+      "description": "Remote zu einem Git-Repository hinzufügen"
+    },
+    "gitRemoteRemove": {
+      "description": "Remote aus einem Git-Repository entfernen"
+    },
+    "gitReset": {
+      "description": "Aktuellen HEAD auf einen angegebenen Zustand zurücksetzen"
+    },
+    "gitRevert": {
+      "description": "Commit rückgängig machen, indem ein neuer Commit erstellt wird, der die Änderungen aufhebt"
+    },
+    "gitShow": {
+      "description": "Details eines Git-Objekts anzeigen (Commit, Tag usw.)"
+    },
+    "gitStash": {
+      "description": "Gestashte Änderungen in einem Git-Repository verwalten"
+    },
+    "gitStatus": {
+      "description": "Status eines Git-Repositorys abrufen"
+    },
+    "gitTagCreate": {
+      "description": "Neuen Tag in einem Git-Repository erstellen"
+    },
+    "gitTagList": {
+      "description": "Tags in einem Git-Repository auflisten"
+    }
+  },
+  "node": {
+    "gitAdd": {
+      "displayName": "Git Add",
+      "category": "Versionsverwaltung",
+      "description": "Dateien für den Commit in einem Git-Repository vormerken"
+    },
+    "gitBranchList": {
+      "displayName": "Git-Branch-Liste",
+      "category": "Versionsverwaltung",
+      "description": "Branches in einem Git-Repository auflisten"
+    },
+    "gitBranchCreate": {
+      "displayName": "Git-Branch erstellen",
+      "category": "Versionsverwaltung",
+      "description": "Neuen Branch in einem Git-Repository erstellen"
+    },
+    "gitBranchDelete": {
+      "displayName": "Git-Branch löschen",
+      "category": "Versionsverwaltung",
+      "description": "Branch aus einem Git-Repository löschen"
+    },
+    "gitCheckout": {
+      "displayName": "Git Checkout",
+      "category": "Versionsverwaltung",
+      "description": "Branch, Tag oder Commit auschecken"
+    },
+    "gitClean": {
+      "displayName": "Git Clean",
+      "category": "Versionsverwaltung",
+      "description": "Nicht verfolgte Dateien aus dem Arbeitsverzeichnis entfernen"
+    },
+    "gitClone": {
+      "displayName": "Git Clone",
+      "category": "Versionsverwaltung",
+      "description": "Git-Repository klonen"
+    },
+    "gitCommit": {
+      "displayName": "Git Commit",
+      "category": "Versionsverwaltung",
+      "description": "Vorgemerkte Änderungen in einem Git-Repository committen"
+    },
+    "gitDiff": {
+      "displayName": "Git Diff",
+      "category": "Versionsverwaltung",
+      "description": "Diff der Änderungen in einem Git-Repository abrufen"
+    },
+    "gitFetch": {
+      "displayName": "Git Fetch",
+      "category": "Versionsverwaltung",
+      "description": "Updates aus einem Remote-Repository abrufen (Fetch)"
+    },
+    "gitInit": {
+      "displayName": "Git Init",
+      "category": "Versionsverwaltung",
+      "description": "Neues Git-Repository initialisieren"
+    },
+    "gitLog": {
+      "displayName": "Git Log",
+      "category": "Versionsverwaltung",
+      "description": "Commit-Log eines Git-Repositorys abrufen"
+    },
+    "gitMerge": {
+      "displayName": "Git Merge",
+      "category": "Versionsverwaltung",
+      "description": "Branch in den aktuellen Branch mergen"
+    },
+    "gitPull": {
+      "displayName": "Git Pull",
+      "category": "Versionsverwaltung",
+      "description": "Änderungen aus einem Remote-Repository pullen"
+    },
+    "gitPush": {
+      "displayName": "Git Push",
+      "category": "Versionsverwaltung",
+      "description": "Commits in ein Remote-Repository pushen"
+    },
+    "gitRaw": {
+      "displayName": "Git Raw",
+      "category": "Versionsverwaltung",
+      "description": "Rohen Git-Befehl ausführen"
+    },
+    "gitRemoteList": {
+      "displayName": "Git-Remote-Liste",
+      "category": "Versionsverwaltung",
+      "description": "Remotes eines Git-Repositorys auflisten"
+    },
+    "gitRemoteAdd": {
+      "displayName": "Git Remote Add",
+      "category": "Versionsverwaltung",
+      "description": "Remote zu einem Git-Repository hinzufügen"
+    },
+    "gitRemoteRemove": {
+      "displayName": "Git Remote Remove",
+      "category": "Versionsverwaltung",
+      "description": "Remote aus einem Git-Repository entfernen"
+    },
+    "gitReset": {
+      "displayName": "Git Reset",
+      "category": "Versionsverwaltung",
+      "description": "Aktuellen HEAD auf einen angegebenen Zustand zurücksetzen"
+    },
+    "gitRevert": {
+      "displayName": "Git Revert",
+      "category": "Versionsverwaltung",
+      "description": "Commit rückgängig machen, indem ein neuer Commit erstellt wird, der die Änderungen aufhebt"
+    },
+    "gitShow": {
+      "displayName": "Git Show",
+      "category": "Versionsverwaltung",
+      "description": "Details eines Git-Objekts anzeigen (Commit, Tag usw.)"
+    },
+    "gitStash": {
+      "displayName": "Git Stash",
+      "category": "Versionsverwaltung",
+      "description": "Gestashte Änderungen in einem Git-Repository verwalten"
+    },
+    "gitStatus": {
+      "displayName": "Git Status",
+      "category": "Versionsverwaltung",
+      "description": "Status eines Git-Repositorys abrufen"
+    },
+    "gitTagCreate": {
+      "displayName": "Git-Tag erstellen",
+      "category": "Versionsverwaltung",
+      "description": "Neuen Tag in einem Git-Repository erstellen"
+    },
+    "gitTagList": {
+      "displayName": "Git-Tag-Liste",
+      "category": "Versionsverwaltung",
+      "description": "Tags in einem Git-Repository auflisten"
+    }
+  }
+}
