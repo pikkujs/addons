@@ -16,8 +16,8 @@
   },
   "devDependencies": {
     "@pikku/cli": "^0.12.190",
-    "@types/node": "^24",
-    "@typescript/native": "npm:typescript@^7.0.2",
+    "@types/node": "^26",
+    "@typescript/native": "npm:typescript@^7.1.2",
     "tsx": "^4",
     "zod": "^4"
   }

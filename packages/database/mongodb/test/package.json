@@ -16,10 +16,10 @@
   },
   "devDependencies": {
     "@pikku/cli": "^0.12.225",
-    "@testcontainers/mongodb": "^10",
-    "@types/node": "^24",
-    "@typescript/native": "npm:typescript@^7.0.2",
-    "testcontainers": "^10",
+    "@testcontainers/mongodb": "^12",
+    "@types/node": "^26",
+    "@typescript/native": "npm:typescript@^7.1.2",
+    "testcontainers": "^12",
     "tsx": "^4",
     "zod": "^4"
   }
