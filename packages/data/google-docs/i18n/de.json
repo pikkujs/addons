@@ -24,8 +24,7 @@
   },
   "credential": {
     "googleDocs": {
-      "displayName": "Google Docs",
-      "description": "Google-Docs-Integration für Pikku"
+      "displayName": "Google Docs"
     }
   }
 }

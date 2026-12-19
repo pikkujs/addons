@@ -105,8 +105,7 @@
   },
   "credential": {
     "googleCloudStorageOAuth": {
-      "displayName": "Google Cloud Storage",
-      "description": "Google-OAuth2-Zugangsdaten für den Zugriff auf die Cloud Storage API"
+      "displayName": "Google Cloud Storage"
     }
   }
 }

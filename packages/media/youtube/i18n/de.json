@@ -246,8 +246,7 @@
   },
   "credential": {
     "youtube": {
-      "displayName": "YouTube",
-      "description": "YouTube-Integration für Pikku"
+      "displayName": "YouTube"
     },
     "youtubeWebhookSecret": {
       "displayName": "YouTube Webhook-Secret",

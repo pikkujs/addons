@@ -66,9 +66,5 @@
   "secret.api_key.displayName": {
     "en": "8418bdbdcdc1",
     "by": "machine"
-  },
-  "secret.api_key.description": {
-    "en": "51aa8bdcedfd",
-    "by": "machine"
   }
 }

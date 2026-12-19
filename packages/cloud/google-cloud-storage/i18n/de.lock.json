@@ -194,9 +194,5 @@
   "credential.googleCloudStorageOAuth.displayName": {
     "en": "53fa0ba12faa",
     "by": "machine"
-  },
-  "credential.googleCloudStorageOAuth.description": {
-    "en": "26843641d0aa",
-    "by": "machine"
   }
 }

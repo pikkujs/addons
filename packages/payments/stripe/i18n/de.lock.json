@@ -979,10 +979,6 @@
     "en": "91737b44fb8b",
     "by": "machine"
   },
-  "secret.secret_key.description": {
-    "en": "35bb558f7561",
-    "by": "machine"
-  },
   "variable.stripe_api_url.displayName": {
     "en": "c7281797a6f7",
     "by": "machine"
@@ -1009,10 +1005,6 @@
   },
   "credential.stripeWebhookSecret.displayName": {
     "en": "00f8a9512ce5",
-    "by": "machine"
-  },
-  "credential.stripeWebhookSecret.description": {
-    "en": "5e7795131eb3",
     "by": "machine"
   }
 }

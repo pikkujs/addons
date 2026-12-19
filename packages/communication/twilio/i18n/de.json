@@ -24,8 +24,7 @@
   },
   "secret": {
     "secrets": {
-      "displayName": "Twilio-Secrets",
-      "description": "Twilio-Account-SID und Auth-Token"
+      "displayName": "Twilio-Secrets"
     }
   },
   "credential": {

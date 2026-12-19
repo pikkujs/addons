@@ -16,8 +16,7 @@
   },
   "secret": {
     "resend": {
-      "displayName": "Resend-API",
-      "description": "E-Mail-API für Entwickler"
+      "displayName": "Resend-API"
     }
   },
   "credential": {

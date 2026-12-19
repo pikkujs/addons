@@ -22,7 +22,8 @@
   },
   "files": [
     "dist",
-    "i18n"
+    "i18n",
+    "messages"
   ],
   "scripts": {
     "prebuild": "pikku all",

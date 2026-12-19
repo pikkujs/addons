@@ -21,8 +21,7 @@
   },
   "credential": {
     "googleBigQuery": {
-      "displayName": "Google BigQuery",
-      "description": "Google-BigQuery-Integration für Pikku"
+      "displayName": "Google BigQuery"
     }
   }
 }

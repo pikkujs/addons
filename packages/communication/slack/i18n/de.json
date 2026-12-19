@@ -537,8 +537,7 @@
   },
   "credential": {
     "slack": {
-      "displayName": "Slack",
-      "description": "Slack-Integration für Pikku"
+      "displayName": "Slack"
     }
   }
 }

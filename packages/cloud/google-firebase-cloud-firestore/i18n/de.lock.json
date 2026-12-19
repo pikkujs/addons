@@ -46,9 +46,5 @@
   "credential.googleFirebaseCloudFirestore.displayName": {
     "en": "c50a9bc403c9",
     "by": "machine"
-  },
-  "credential.googleFirebaseCloudFirestore.description": {
-    "en": "6fa9fdbfcec3",
-    "by": "machine"
   }
 }

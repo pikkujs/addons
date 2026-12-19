@@ -26,9 +26,5 @@
   "credential.googleBigQuery.displayName": {
     "en": "8042cabd7873",
     "by": "machine"
-  },
-  "credential.googleBigQuery.description": {
-    "en": "db01059a147a",
-    "by": "machine"
   }
 }

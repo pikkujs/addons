@@ -11,7 +11,8 @@ export type ShopifySecrets = z.infer<typeof shopifySecretsSchema>
 defineSecret({
   name: 'shopify',
   displayName: 'Shopify API',
-  description: 'Shopify Admin API secrets',
+  description: 'Your store domain (like mystore.myshopify.com) and its Admin API access token. Let this app read and change your Shopify store.',
+  docsUrl: 'https://help.shopify.com/en/manual/apps/app-types/custom-apps',
   secretId: 'SHOPIFY_CREDENTIALS',
   schema: shopifySecretsSchema,
 })

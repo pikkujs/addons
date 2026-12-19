@@ -187,8 +187,7 @@
   },
   "secret": {
     "secret_key": {
-      "displayName": "Stripe-Secret-Key",
-      "description": "Stripe-API-Secret-Key, der für jeden Aufruf dieses Addons verwendet wird"
+      "displayName": "Stripe-Secret-Key"
     },
     "webhook_secret": {
       "displayName": "Stripe-Webhook-Signatur-Secret",

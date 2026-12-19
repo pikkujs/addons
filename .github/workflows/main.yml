@@ -104,6 +104,8 @@ jobs:
           path: ~/.bun/install/cache
           key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
           restore-keys: bun-${{ runner.os }}-
+      # Every secret, credential and variable says in plain words what it is and where to get it.
+      - run: node scripts/lint-secret-docs.mjs
       - run: bun install
       - run: scripts/foreach-addon.sh --changed -- sh -c 'npx pikku all && npx tsc --noEmit'
 

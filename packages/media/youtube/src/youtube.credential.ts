@@ -9,7 +9,9 @@ export const youtubeTokenSchema = z.object({
 defineCredential({
   name: 'youtube',
   displayName: 'YouTube',
-  description: 'YouTube integration for Pikku',
+  description:
+    'Connects a Google account so this app can use YouTube. Needs an OAuth client ID and secret from a Google Cloud project.',
+  docsUrl: 'https://console.cloud.google.com/apis/credentials',
   type: 'wire',
   schema: youtubeTokenSchema,
   oauth2: {

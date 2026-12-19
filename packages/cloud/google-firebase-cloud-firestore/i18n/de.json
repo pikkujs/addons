@@ -36,8 +36,7 @@
   },
   "credential": {
     "googleFirebaseCloudFirestore": {
-      "displayName": "Google Cloud Firestore",
-      "description": "Mit Google Firebase Cloud Firestore interagieren"
+      "displayName": "Google Cloud Firestore"
     }
   }
 }

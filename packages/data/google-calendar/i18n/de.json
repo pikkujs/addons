@@ -129,8 +129,7 @@
   },
   "credential": {
     "googleCalendar": {
-      "displayName": "Google Calendar",
-      "description": "Google-Calendar-Integration für Pikku"
+      "displayName": "Google Calendar"
     },
     "googleCalendarWebhookSecret": {
       "displayName": "Google Calendar Webhook-Secret",

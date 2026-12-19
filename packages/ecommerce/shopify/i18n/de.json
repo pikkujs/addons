@@ -153,8 +153,7 @@
   },
   "secret": {
     "shopify": {
-      "displayName": "Shopify-API",
-      "description": "Shopify-Admin-API-Secrets"
+      "displayName": "Shopify-API"
     }
   },
   "credential": {
