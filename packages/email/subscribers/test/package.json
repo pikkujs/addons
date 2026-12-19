@@ -1,0 +1,36 @@
+{
+  "name": "@pikku/test-subscribers",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#pikku/*.js": "./.pikku/*.ts",
+    "#pikku/*": [
+      "./.pikku/*/index.ts",
+      "./.pikku/*"
+    ]
+  },
+  "scripts": {
+    "pretest": "bun run --cwd .. build && pikku all && pikku emails generate",
+    "test": "node --import tsx --test src/*.test.ts",
+    "tsc": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@pikku/addon-subscribers": "workspace:*",
+    "@pikku/core": "^0.12.162",
+    "@pikku/kysely": "^0.13.47"
+  },
+  "devDependencies": {
+    "@pikku/cli": "^0.12.213",
+    "@pikku/schema-cfworker": "^0.12.9",
+    "@testcontainers/postgresql": "^10",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^24",
+    "@types/pg": "^8.15.0",
+    "@typescript/native": "npm:typescript@^7.0.2",
+    "better-sqlite3": "^13.0.3",
+    "kysely": "^0.29.9",
+    "pg": "^8.16.0",
+    "tsx": "^4",
+    "zod": "^4"
+  }
+}
