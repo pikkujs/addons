@@ -1,4 +1,4 @@
-import { pikkuSessionlessFunc } from '#pikku/addon/function'
+import { pikkuSessionlessFunc } from '#pikku/function'
 
 export const onSubscribe = pikkuSessionlessFunc<
   { channel: string; message: any },

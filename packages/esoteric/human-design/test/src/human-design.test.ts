@@ -2,9 +2,13 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { rpcService } from '@pikku/core/rpc'
 import { createSingletonServices } from './services.js'
+import { createPlatformServices } from './platform.js'
 
 test('human-design addon', async () => {
-  const singletonServices = await createSingletonServices({}, {})
+  const singletonServices = await createSingletonServices(
+    {},
+    await createPlatformServices(process.env, {}, { requiredServices: [] })
+  )
   const rpc = rpcService.getContextRPCService(singletonServices, {})
 
   const birthDateUtc = '1987-04-17T10:25:00.000Z'
@@ -80,7 +84,9 @@ test('human-design addon', async () => {
   await test('getTransitChart returns transit centers', async () => {
     const result = await rpc.invoke('humanDesign:getTransitChart', { birthDateUtc, transitDateUtc })
     assert.ok(result.centers, 'Expected centers to be defined')
-    const firstCenter = Object.values(result.centers)[0]
+    const firstCenter = Object.values(
+      result.centers as Record<string, { natal: boolean; transit: boolean }>
+    )[0]
     assert.ok(typeof firstCenter.natal === 'boolean', 'Expected center.natal to be boolean')
     assert.ok(typeof firstCenter.transit === 'boolean', 'Expected center.transit to be boolean')
   })

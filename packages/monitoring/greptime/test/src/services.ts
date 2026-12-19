@@ -1,10 +1,13 @@
-import { pikkuConfig, pikkuServices, pikkuWireServices } from '#pikku/setup'
 import {
-  ConsoleLogger,
-  LocalSecretService,
-  LocalVariablesService,
-} from '@pikku/core/services'
-import { CFWorkerSchemaService } from '@pikku/schema-cfworker'
+  pikkuConfig,
+  pikkuServerLifecycle,
+  pikkuServices,
+  pikkuWireServices,
+} from '#pikku/setup'
+import {
+  createGreptimeTelemetry,
+  startGreptimeTelemetry,
+} from '@pikku/addon-greptime/store'
 import type { RequiredSingletonServices } from '#pikku/pikku-services.gen.js'
 
 export const createConfig = pikkuConfig(async () => {
@@ -13,29 +16,27 @@ export const createConfig = pikkuConfig(async () => {
 
 export const createSingletonServices = pikkuServices(
   async (config, existingServices): Promise<RequiredSingletonServices> => {
-    const variables = existingServices?.variables || new LocalVariablesService()
-    const secrets =
-      existingServices?.secrets || new LocalSecretService(variables)
-    const logger = new ConsoleLogger()
-    const schema = new CFWorkerSchemaService(logger)
+    const telemetryStore = createGreptimeTelemetry(process.env)
 
-    // `telemetryStore` is what the greptime contributor provides, handed on
-    // from the platform services. It is not in the generated
-    // RequiredSingletonServices (a known contributor typing gap, see the
-    // addon's knowledge note), so it is passed on untyped. There is no
-    // fallback: without the contributor the function below reports it missing.
     return {
       config,
-      secrets,
-      logger,
-      variables,
-      schema,
-      ...((existingServices as any)?.telemetryStore
-        ? { telemetryStore: (existingServices as any).telemetryStore }
-        : {}),
+      secrets: existingServices?.secrets,
+      logger: existingServices?.logger,
+      variables: existingServices?.variables,
+      schema: existingServices?.schema,
+      telemetryStore,
     } as unknown as RequiredSingletonServices
   }
 )
+
+export const createServerLifecycle = pikkuServerLifecycle({
+  beforeStart: async (services) => {
+    await startGreptimeTelemetry(
+      (services as any).telemetryStore,
+      services.logger
+    )
+  },
+})
 
 export const createWireServices = pikkuWireServices(async () => {
   return {}

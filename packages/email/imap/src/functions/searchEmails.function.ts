@@ -67,13 +67,14 @@ export const searchEmails = pikkuSessionlessFunc({
           envelope: true,
           flags: true,
         })) {
+          const envelopeDate = message.envelope?.date
           emails.push({
             uid: message.uid,
             seq: message.seq,
             from: message.envelope?.from?.[0]?.address,
             to: message.envelope?.to?.[0]?.address,
             subject: message.envelope?.subject,
-            date: message.envelope?.date?.toISOString(),
+            date: envelopeDate instanceof Date ? envelopeDate.toISOString() : envelopeDate,
             flags: Array.from(message.flags || []),
           })
         }

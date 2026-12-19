@@ -5,6 +5,11 @@
     "./types"
   ],
   "tsconfig": "./tsconfig.json",
+  "backends": {
+    "api": {
+      "filter": {}
+    }
+  },
   "ignoreFiles": [
     "**/node_modules/**",
     "**/dist/**"

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { pikkuSessionlessFunc } from '#pikku/addon/function'
+import { pikkuSessionlessFunc } from '#pikku/function'
 
 export type TestGoogleSheetsInput = {}
 export type TestGoogleSheetsOutput = { passed: number; failed: string[] }

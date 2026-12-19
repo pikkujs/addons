@@ -5,10 +5,12 @@ export {
 } from './greptime-store.js'
 export type { GreptimeStoreOptions } from './greptime-store.js'
 export {
-  createGreptimeContributor,
+  GreptimeTelemetryService,
+  createGreptimeTelemetry,
   greptimeOptionsFromEnv,
-  greptimeTelemetry,
-} from './greptime-contributor.js'
+  greptimeRetentionFromEnv,
+  startGreptimeTelemetry,
+} from './greptime-service.js'
 export {
   runRetention,
   startRetentionJob,

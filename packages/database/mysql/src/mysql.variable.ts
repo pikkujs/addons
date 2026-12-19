@@ -6,6 +6,7 @@ export const mysqlParamsSchema = z.object({
   port: z.string().default('3306').describe('MySQL server port'),
   database: z.string().describe('MySQL database name'),
   ssl: z.string().optional().describe('Enable SSL connection'),
+  allowPublicKeyRetrieval: z.string().optional().describe('Set to "true" to let the client fetch the server RSA public key for caching_sha2_password over a connection without TLS'),
 })
 
 defineVariable({

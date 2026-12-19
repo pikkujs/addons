@@ -75,7 +75,6 @@
 "@pikku/addon-google-tasks": patch
 "@pikku/addon-gotify": patch
 "@pikku/addon-grafana": patch
-"@pikku/addon-greptime": patch
 "@pikku/addon-grist": patch
 "@pikku/addon-hackernews": patch
 "@pikku/addon-harvest": patch

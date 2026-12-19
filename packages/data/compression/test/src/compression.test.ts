@@ -2,13 +2,17 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { rpcService } from '@pikku/core/rpc'
 import { createSingletonServices } from './services.js'
+import { createPlatformServices } from './platform.js'
 import { readFileSync, existsSync, unlinkSync } from 'node:fs'
 import { join } from 'node:path'
 
-const fixturesDir = new URL('../fixtures', import.meta.url).pathname
+const fixturesDir = new URL('../fixtures/private/compression', import.meta.url).pathname
 
 test('compression addon', async (t) => {
-  const singletonServices = await createSingletonServices({}, {})
+  const singletonServices = await createSingletonServices(
+    {},
+    await createPlatformServices(process.env, {}, { requiredServices: [] })
+  )
   const rpc = rpcService.getContextRPCService(singletonServices, {})
 
   await t.test('gzipCompress compresses a file', async () => {

@@ -4,5 +4,10 @@
     "./src",
     "./types"
   ],
-  "tsconfig": "./tsconfig.json"
+  "tsconfig": "./tsconfig.json",
+  "backends": {
+    "api": {
+      "filter": {}
+    }
+  }
 }

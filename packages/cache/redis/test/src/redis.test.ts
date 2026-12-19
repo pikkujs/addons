@@ -5,8 +5,9 @@ import assert from 'node:assert/strict'
 import { GenericContainer, Wait } from 'testcontainers'
 import { stopSingletonServices } from '@pikku/core/utils'
 import { rpcService } from '@pikku/core/rpc'
-import { InMemoryTriggerService, LocalVariablesService, LocalSecretService } from '@pikku/core/services'
+import { InMemoryTriggerService } from '@pikku/core/services/in-memory-trigger'
 import { createSingletonServices } from './services.js'
+import { createPlatformServices } from './platform.js'
 
 const REDIS_PASSWORD = 'testpass'
 
@@ -19,17 +20,20 @@ test('redis external package', async () => {
     .start()
 
   try {
-    const variables = new LocalVariablesService({
-      REDIS_PARAMS: JSON.stringify({
-        host: container.getHost(),
-        port: String(container.getMappedPort(6379)),
-        database: '0',
-      }),
-      REDIS_PASSWORD,
-    })
-    const secrets = new LocalSecretService(variables)
+    const platformServices = await createPlatformServices(
+      {
+        REDIS_PARAMS: JSON.stringify({
+          host: container.getHost(),
+          port: String(container.getMappedPort(6379)),
+          database: '0',
+        }),
+        REDIS_PASSWORD,
+      },
+      {},
+      { requiredServices: [] }
+    )
 
-    const singletonServices = await createSingletonServices({}, { variables, secrets })
+    const singletonServices = await createSingletonServices({}, platformServices)
     const rpc = rpcService.getContextRPCService(singletonServices as any, {})
 
     const triggerService = new InMemoryTriggerService()

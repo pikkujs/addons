@@ -3,26 +3,17 @@ import '../.pikku/pikku-bootstrap.gen.js'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { dirname, join } from 'node:path'
+import { cpSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { fileURLToPath } from 'node:url'
 import { GenericContainer, Wait } from 'testcontainers'
 import { stopSingletonServices } from '@pikku/core/utils'
 import { rpcService } from '@pikku/core/rpc'
 import { LocalVariablesService, ConsoleLogger } from '@pikku/core/services'
-import type { JWTService } from '@pikku/core/services'
 import { LocalContent } from '@pikku/core/services/local-content'
 import { createSingletonServices } from './services.js'
 
-/**
- * LocalContent signs asset URLs and so requires a JWTService since
- * @pikku/core 0.12.74. This test only reads a fixture off disk and never
- * verifies a signature, so an unsigned base64 round-trip is enough — it is a
- * test double, not something to reach for outside this harness.
- */
-const jwt: JWTService = {
-  encode: async (_expiresIn, payload) =>
-    Buffer.from(JSON.stringify(payload)).toString('base64url'),
-  decode: async (hash) => JSON.parse(Buffer.from(hash, 'base64url').toString()),
-}
+const signingKey = 'test-signing-key'
 
 const WHISPER_ASR_IMAGE = process.env.WHISPER_ASR_IMAGE || 'onerahmet/openai-whisper-asr-webservice:latest'
 
@@ -45,13 +36,16 @@ test('whisper-asr external package', async () => {
   try {
     const variables = new LocalVariablesService({ WHISPER_ASR_BASE_URL: baseURL })
 
-    const fixturesDir = join(dirname(fileURLToPath(import.meta.url)), '../fixtures')
+    const fixturesSource = join(dirname(fileURLToPath(import.meta.url)), '../fixtures')
+    const fixturesDir = mkdtempSync(join(tmpdir(), 'whisper-asr-'))
+    mkdirSync(join(fixturesDir, 'private', 'whisperASR'), { recursive: true })
+    cpSync(fixturesSource, join(fixturesDir, 'private', 'whisperASR'), { recursive: true })
     const logger = new ConsoleLogger()
     const content = new LocalContent({
       localFileUploadPath: fixturesDir,
       uploadUrlPrefix: '/uploads',
       assetUrlPrefix: '/assets',
-    }, logger, jwt)
+    }, logger, signingKey)
 
     const singletonServices = await createSingletonServices({}, { variables, content } as any)
     const rpc = rpcService.getContextRPCService(singletonServices as any, {})
@@ -68,6 +62,7 @@ test('whisper-asr external package', async () => {
       assert.equal(failed.length, 0, `Failed tests:\n${failed.join('\n')}`)
     } finally {
       await stopSingletonServices()
+      rmSync(fixturesDir, { recursive: true, force: true })
     }
   } finally {
     await container.stop()

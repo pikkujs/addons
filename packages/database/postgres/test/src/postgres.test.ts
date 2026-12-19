@@ -5,8 +5,10 @@ import assert from 'node:assert/strict'
 import { PostgreSqlContainer } from '@testcontainers/postgresql'
 import { stopSingletonServices } from '@pikku/core/utils'
 import { rpcService } from '@pikku/core/rpc'
-import { InMemoryTriggerService, LocalVariablesService, LocalSecretService } from '@pikku/core/services'
+import { InMemoryTriggerService } from '@pikku/core/services/in-memory-trigger'
 import { createSingletonServices } from './services.js'
+import { createPlatformServices } from './platform.js'
+import { triggerHooks } from './postgres-tests.function.js'
 
 test('postgres external package', async () => {
   const container = await new PostgreSqlContainer('postgres:16-alpine')
@@ -17,30 +19,33 @@ test('postgres external package', async () => {
     .start()
 
   try {
-    const variables = new LocalVariablesService({
-      POSTGRES_PARAMS: JSON.stringify({
-        host: container.getHost(),
-        port: String(container.getPort()),
-        database: container.getDatabase(),
-      }),
-    })
-    const secrets = new LocalSecretService(variables)
-    await secrets.setSecret('POSTGRES_CREDENTIALS', {
+    const platformServices = await createPlatformServices(
+      {
+        POSTGRES_PARAMS: JSON.stringify({
+          host: container.getHost(),
+          port: String(container.getPort()),
+          database: container.getDatabase(),
+        }),
+      },
+      {},
+      { requiredServices: [] }
+    )
+    await platformServices.secrets!.setSecret('POSTGRES_CREDENTIALS', {
       user: container.getUsername(),
       password: container.getPassword(),
     })
 
-    const singletonServices = await createSingletonServices({}, { variables, secrets })
+    const singletonServices = await createSingletonServices({}, platformServices)
     const rpc = rpcService.getContextRPCService(singletonServices as any, {})
 
     const triggerService = new InMemoryTriggerService()
 
-    const startTriggers = async () => {
+    triggerHooks.start = async () => {
       await triggerService.start()
     }
 
     try {
-      const { passed, failed } = await rpc.invoke('testPostgres', { startTriggers })
+      const { passed, failed } = await rpc.invoke('testPostgres', {})
 
       console.log(`\n  ${passed} passed`)
       if (failed.length > 0) {
