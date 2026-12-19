@@ -26,5 +26,6 @@ jobs:
           path: ~/.bun/install/cache
           key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
           restore-keys: bun-${{ runner.os }}-
+      - run: node scripts/lint-secret-docs.mjs
       - run: bun install --frozen-lockfile
       - run: bun run build
