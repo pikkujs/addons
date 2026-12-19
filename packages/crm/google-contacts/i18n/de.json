@@ -30,8 +30,7 @@
   },
   "credential": {
     "googleContacts": {
-      "displayName": "Google Contacts",
-      "description": "Nutzt die Google-Contacts-API (People)"
+      "displayName": "Google Contacts"
     }
   }
 }

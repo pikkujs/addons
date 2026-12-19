@@ -33,8 +33,7 @@
   },
   "credential": {
     "googleSlides": {
-      "displayName": "Google Slides",
-      "description": "Nutzt die Google-Slides-API"
+      "displayName": "Google Slides"
     }
   }
 }

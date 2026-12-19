@@ -30,8 +30,7 @@
   },
   "credential": {
     "googleTasks": {
-      "displayName": "Google Tasks",
-      "description": "Nutzt die Google-Tasks-API"
+      "displayName": "Google Tasks"
     }
   }
 }

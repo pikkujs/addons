@@ -76,8 +76,7 @@
   },
   "credential": {
     "googleSheets": {
-      "displayName": "Google Sheets",
-      "description": "Google-Sheets-Integration für Pikku"
+      "displayName": "Google Sheets"
     }
   }
 }

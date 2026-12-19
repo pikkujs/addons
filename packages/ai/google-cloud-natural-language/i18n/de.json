@@ -18,8 +18,7 @@
   },
   "credential": {
     "googleCloudNaturalLanguage": {
-      "displayName": "Google Cloud Natural Language",
-      "description": "Nutzt die Google Cloud Natural Language API"
+      "displayName": "Google Cloud Natural Language"
     }
   }
 }

@@ -446,9 +446,5 @@
   "credential.gmailOAuth.displayName": {
     "en": "d19a15c70437",
     "by": "machine"
-  },
-  "credential.gmailOAuth.description": {
-    "en": "b65b21b4fbc6",
-    "by": "machine"
   }
 }

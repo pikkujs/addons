@@ -67,10 +67,6 @@
     "en": "f69eed19ef12",
     "by": "machine"
   },
-  "secret.googleAnalytics.description": {
-    "en": "757cdb75251b",
-    "by": "machine"
-  },
   "secret.googleAnalyticsOAuthApp.displayName": {
     "en": "17bb109842ee",
     "by": "machine"
@@ -89,10 +85,6 @@
   },
   "credential.googleAnalyticsOAuth.displayName": {
     "en": "60db01fec97c",
-    "by": "machine"
-  },
-  "credential.googleAnalyticsOAuth.description": {
-    "en": "7a508ad4a67c",
     "by": "machine"
   }
 }

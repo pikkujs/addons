@@ -363,10 +363,6 @@
     "en": "91737b44fb8b",
     "by": "machine"
   },
-  "secret.secret_key.description": {
-    "en": "507f3859f683",
-    "by": "machine"
-  },
   "secret.webhook_secret.displayName": {
     "en": "00f8a9512ce5",
     "by": "machine"

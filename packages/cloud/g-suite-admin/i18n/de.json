@@ -51,8 +51,7 @@
   },
   "credential": {
     "gSuiteAdmin": {
-      "displayName": "Google Workspace Admin",
-      "description": "Google-Workspace-Benutzer und -Gruppen über die Admin SDK Directory API verwalten"
+      "displayName": "Google Workspace Admin"
     }
   }
 }

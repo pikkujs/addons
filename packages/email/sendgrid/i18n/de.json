@@ -97,8 +97,7 @@
   },
   "secret": {
     "api_key": {
-      "displayName": "SendGrid-API-Schlüssel",
-      "description": "SendGrid-API-Schlüssel"
+      "displayName": "SendGrid-API-Schlüssel"
     }
   },
   "credential": {

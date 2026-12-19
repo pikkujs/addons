@@ -497,8 +497,7 @@
   },
   "secret": {
     "secret_key": {
-      "displayName": "Stripe-Secret-Key",
-      "description": "Stripe-API-Secret-Key"
+      "displayName": "Stripe-Secret-Key"
     }
   },
   "variable": {
@@ -517,8 +516,7 @@
   },
   "credential": {
     "stripeWebhookSecret": {
-      "displayName": "Stripe-Webhook-Signatur-Secret",
-      "description": "Signatur-Secret zur Verifizierung der Signaturen eingehender Stripe-Webhooks"
+      "displayName": "Stripe-Webhook-Signatur-Secret"
     }
   }
 }

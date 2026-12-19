@@ -228,8 +228,7 @@
   },
   "credential": {
     "gmailOAuth": {
-      "displayName": "Gmail",
-      "description": "Google-OAuth2-Secrets für den Zugriff auf die Gmail-API"
+      "displayName": "Gmail"
     }
   }
 }

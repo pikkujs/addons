@@ -37,8 +37,7 @@
   },
   "secret": {
     "api_key": {
-      "displayName": "OpenAI-API-Schlüssel",
-      "description": "OpenAI-API-Schlüssel"
+      "displayName": "OpenAI-API-Schlüssel"
     }
   }
 }

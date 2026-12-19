@@ -162,8 +162,7 @@
   },
   "credential": {
     "googleDrive": {
-      "displayName": "Google Drive",
-      "description": "Google-Drive-Integration für Pikku"
+      "displayName": "Google Drive"
     },
     "googleDriveWebhookSecret": {
       "displayName": "Google Drive Webhook-Secret",

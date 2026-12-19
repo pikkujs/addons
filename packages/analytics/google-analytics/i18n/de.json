@@ -37,8 +37,7 @@
   },
   "secret": {
     "googleAnalytics": {
-      "displayName": "Google Analytics 4 Measurement Protocol",
-      "description": "API-Schlüssel und Measurement-ID zum Senden von Ereignissen über das Measurement Protocol"
+      "displayName": "Google Analytics 4 Measurement Protocol"
     },
     "googleAnalyticsOAuthApp": {
       "displayName": "Google Analytics 4 Reporting OAuth-App",
@@ -53,8 +52,7 @@
   },
   "credential": {
     "googleAnalyticsOAuth": {
-      "displayName": "Google Analytics 4 Reporting",
-      "description": "Google-OAuth2-Zugangsdaten für die GA4 Data API (Reporting)"
+      "displayName": "Google Analytics 4 Reporting"
     }
   }
 }

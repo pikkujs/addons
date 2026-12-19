@@ -179,10 +179,6 @@
     "en": "c987069cbcc7",
     "by": "machine"
   },
-  "secret.api_key.description": {
-    "en": "85aaf6a2aacd",
-    "by": "machine"
-  },
   "credential.sendgridWebhookSecret.displayName": {
     "en": "dcd8f892068f",
     "by": "machine"
