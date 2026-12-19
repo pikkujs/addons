@@ -1,5 +1,11 @@
 # @pikku/addon-github
 
+## 0.2.2
+
+### Patch Changes
+
+- 6c007fc: Build with the latest @pikku/cli and @pikku/core; drop the removed `outDir` config key.
+
 ## 0.2.1
 
 ### Patch Changes

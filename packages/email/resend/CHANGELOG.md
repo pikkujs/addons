@@ -1,5 +1,12 @@
 # @pikku/addon-resend
 
+## 0.1.2
+
+### Patch Changes
+
+- 9ab77c6: Ships German (`de`) translations of the addon's titles, descriptions and secret, variable and credential names in `i18n/de.json`.
+- 6c007fc: Rebuild against @pikku/cli 0.12.225 and @pikku/core 0.12.171, so the published generated files no longer import the removed `@pikku/core/scenario`. The build now deletes `.pikku` and `dist` before generating, so files an older CLI left behind are not shipped.
+
 ## 0.1.1
 
 ### Patch Changes
