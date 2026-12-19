@@ -1,0 +1,74 @@
+{
+  "function.chatComplete.description": {
+    "en": "1212c0a3f820",
+    "by": "machine"
+  },
+  "function.imageCreate.description": {
+    "en": "de635e9357dd",
+    "by": "machine"
+  },
+  "function.textEmbedding.description": {
+    "en": "765640ffaa18",
+    "by": "machine"
+  },
+  "function.textModerate.description": {
+    "en": "2bbb3912c279",
+    "by": "machine"
+  },
+  "node.chatComplete.displayName": {
+    "en": "b85178d9910e",
+    "by": "machine"
+  },
+  "node.chatComplete.category": {
+    "en": "460b3a7da007",
+    "by": "machine"
+  },
+  "node.chatComplete.description": {
+    "en": "1212c0a3f820",
+    "by": "machine"
+  },
+  "node.imageCreate.displayName": {
+    "en": "81fc5194eb7c",
+    "by": "machine"
+  },
+  "node.imageCreate.category": {
+    "en": "be7e2f201293",
+    "by": "machine"
+  },
+  "node.imageCreate.description": {
+    "en": "de635e9357dd",
+    "by": "machine"
+  },
+  "node.textEmbedding.displayName": {
+    "en": "835a3e702dee",
+    "by": "machine"
+  },
+  "node.textEmbedding.category": {
+    "en": "71988c4d8e08",
+    "by": "machine"
+  },
+  "node.textEmbedding.description": {
+    "en": "765640ffaa18",
+    "by": "machine"
+  },
+  "node.textModerate.displayName": {
+    "en": "6c50ab47a33c",
+    "by": "machine"
+  },
+  "node.textModerate.category": {
+    "en": "71988c4d8e08",
+    "by": "machine"
+  },
+  "node.textModerate.description": {
+    "en": "2bbb3912c279",
+    "by": "machine"
+  },
+  "secret.api_key.displayName": {
+    "en": "8418bdbdcdc1",
+    "by": "machine"
+  },
+  "secret.api_key.description": {
+    "en": "51aa8bdcedfd",
+    "by": "machine"
+  }
+}

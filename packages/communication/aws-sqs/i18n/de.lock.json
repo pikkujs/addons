@@ -1,0 +1,22 @@
+{
+  "function.sendMessage.description": {
+    "en": "93a26b1eaff9",
+    "by": "machine"
+  },
+  "variable.AWS_SQS_BASE_URL.displayName": {
+    "en": "63d42375755d",
+    "by": "machine"
+  },
+  "variable.AWS_SQS_BASE_URL.description": {
+    "en": "92ae57dbd6b8",
+    "by": "machine"
+  },
+  "credential.awsSqs.displayName": {
+    "en": "6e6e07127554",
+    "by": "machine"
+  },
+  "credential.awsSqs.description": {
+    "en": "0b4abf4313e7",
+    "by": "machine"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "function": {
+    "formsList": {
+      "description": "Alle Typeform-Formulare auflisten"
+    },
+    "responsesList": {
+      "description": "Antworten auf ein Typeform auflisten"
+    },
+    "typeformWebhookReceive": {
+      "description": "Liest einen Typeform-Webhook in Trigger-Ereignisse ein"
+    }
+  },
+  "node": {
+    "formsList": {
+      "displayName": "Formulare auflisten",
+      "category": "Formulare",
+      "description": "Alle Typeform-Formulare auflisten"
+    },
+    "responsesList": {
+      "displayName": "Antworten auflisten",
+      "category": "Formulare",
+      "description": "Antworten auf ein Typeform auflisten"
+    }
+  },
+  "secret": {
+    "typeform": {
+      "displayName": "Typeform-API",
+      "description": "Formularersteller"
+    }
+  },
+  "credential": {
+    "typeformWebhookSecret": {
+      "displayName": "Typeform Webhook-Secret",
+      "description": "Das am Typeform-Webhook gesetzte Secret"
+    }
+  }
+}

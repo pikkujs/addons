@@ -1,0 +1,100 @@
+{
+  "function": {
+    "mongoAggregate": {
+      "description": "Führt eine Aggregations-Pipeline auf einer MongoDB-Collection aus"
+    },
+    "mongoListCollections": {
+      "description": "Listet die Collections in der MongoDB-Datenbank auf"
+    },
+    "mongoCount": {
+      "description": "Zählt Dokumente in einer MongoDB-Collection"
+    },
+    "mongoDeleteOne": {
+      "description": "Löscht ein einzelnes Dokument aus einer MongoDB-Collection"
+    },
+    "mongoDeleteMany": {
+      "description": "Löscht mehrere Dokumente aus einer MongoDB-Collection"
+    },
+    "mongoFind": {
+      "description": "Sucht Dokumente in einer MongoDB-Collection"
+    },
+    "mongoInsertOne": {
+      "description": "Fügt ein Dokument in eine MongoDB-Collection ein"
+    },
+    "mongoInsertMany": {
+      "description": "Fügt mehrere Dokumente in eine MongoDB-Collection ein"
+    },
+    "mongoUpdateOne": {
+      "description": "Aktualisiert ein einzelnes Dokument in einer MongoDB-Collection"
+    },
+    "mongoUpdateMany": {
+      "description": "Aktualisiert mehrere Dokumente in einer MongoDB-Collection"
+    },
+    "mongoFindOneAndUpdate": {
+      "description": "Sucht und aktualisiert ein Dokument atomar"
+    }
+  },
+  "node": {
+    "mongoAggregate": {
+      "displayName": "Aggregieren",
+      "category": "Datenbank",
+      "description": "Führt eine Aggregations-Pipeline auf einer MongoDB-Collection aus"
+    },
+    "mongoListCollections": {
+      "displayName": "Collections auflisten",
+      "category": "Datenbank",
+      "description": "Listet die Collections in der MongoDB-Datenbank auf"
+    },
+    "mongoCount": {
+      "displayName": "Dokumente zählen",
+      "category": "Datenbank",
+      "description": "Zählt Dokumente in einer MongoDB-Collection"
+    },
+    "mongoDeleteOne": {
+      "displayName": "Dokument löschen",
+      "category": "Datenbank",
+      "description": "Löscht ein einzelnes Dokument aus einer MongoDB-Collection"
+    },
+    "mongoDeleteMany": {
+      "displayName": "Dokumente löschen",
+      "category": "Datenbank",
+      "description": "Löscht mehrere Dokumente aus einer MongoDB-Collection"
+    },
+    "mongoFind": {
+      "displayName": "Dokumente suchen",
+      "category": "Datenbank",
+      "description": "Sucht Dokumente in einer MongoDB-Collection"
+    },
+    "mongoInsertOne": {
+      "displayName": "Dokument einfügen",
+      "category": "Datenbank",
+      "description": "Fügt ein Dokument in eine MongoDB-Collection ein"
+    },
+    "mongoInsertMany": {
+      "displayName": "Dokumente einfügen",
+      "category": "Datenbank",
+      "description": "Fügt mehrere Dokumente in eine MongoDB-Collection ein"
+    },
+    "mongoUpdateOne": {
+      "displayName": "Dokument aktualisieren",
+      "category": "Datenbank",
+      "description": "Aktualisiert ein einzelnes Dokument in einer MongoDB-Collection"
+    },
+    "mongoUpdateMany": {
+      "displayName": "Dokumente aktualisieren",
+      "category": "Datenbank",
+      "description": "Aktualisiert mehrere Dokumente in einer MongoDB-Collection"
+    },
+    "mongoFindOneAndUpdate": {
+      "displayName": "Suchen und aktualisieren",
+      "category": "Datenbank",
+      "description": "Sucht und aktualisiert ein Dokument atomar"
+    }
+  },
+  "secret": {
+    "secrets": {
+      "displayName": "MongoDB-Secrets",
+      "description": "MongoDB-Verbindungs-Secrets"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "function.invoke.description": {
+    "en": "90092e5fb861",
+    "by": "machine"
+  },
+  "variable.AWS_LAMBDA_BASE_URL.displayName": {
+    "en": "99730a444e61",
+    "by": "machine"
+  },
+  "variable.AWS_LAMBDA_BASE_URL.description": {
+    "en": "04554d9894ce",
+    "by": "machine"
+  },
+  "credential.awsLambda.displayName": {
+    "en": "41a31e6fe250",
+    "by": "machine"
+  },
+  "credential.awsLambda.description": {
+    "en": "73c80812af2a",
+    "by": "machine"
+  }
+}

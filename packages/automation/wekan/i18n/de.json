@@ -1,0 +1,95 @@
+{
+  "function": {
+    "boardCreate": {
+      "description": "Board erstellen"
+    },
+    "boardDelete": {
+      "description": "Board löschen"
+    },
+    "boardGet": {
+      "description": "Board abrufen"
+    },
+    "boardGetAll": {
+      "description": "Alle Boards eines Benutzers abrufen"
+    },
+    "cardCommentCreate": {
+      "description": "Kommentar zu einer Karte erstellen"
+    },
+    "cardCommentDelete": {
+      "description": "Kommentar löschen"
+    },
+    "cardCommentGet": {
+      "description": "Kommentar abrufen"
+    },
+    "cardCommentGetAll": {
+      "description": "Alle Kommentare einer Karte abrufen"
+    },
+    "cardCreate": {
+      "description": "Karte erstellen"
+    },
+    "cardDelete": {
+      "description": "Karte löschen"
+    },
+    "cardGet": {
+      "description": "Karte abrufen"
+    },
+    "cardGetAll": {
+      "description": "Alle Karten einer Liste abrufen"
+    },
+    "cardUpdate": {
+      "description": "Karte aktualisieren"
+    },
+    "checklistCreate": {
+      "description": "Checkliste erstellen"
+    },
+    "checklistDelete": {
+      "description": "Checkliste löschen"
+    },
+    "checklistGet": {
+      "description": "Checkliste abrufen"
+    },
+    "checklistGetAll": {
+      "description": "Alle Checklisten einer Karte abrufen"
+    },
+    "checklistItemDelete": {
+      "description": "Checklistenpunkt löschen"
+    },
+    "checklistItemGet": {
+      "description": "Checklistenpunkt abrufen"
+    },
+    "checklistItemUpdate": {
+      "description": "Checklistenpunkt aktualisieren"
+    },
+    "listCreate": {
+      "description": "Liste erstellen"
+    },
+    "listDelete": {
+      "description": "Liste löschen"
+    },
+    "listGet": {
+      "description": "Liste abrufen"
+    },
+    "listGetAll": {
+      "description": "Alle Listen eines Boards abrufen"
+    },
+    "wekanWebhookReceive": {
+      "description": "Liest einen Wekan-Webhook in Trigger-Ereignisse ein"
+    }
+  },
+  "variable": {
+    "WEKAN_BASE_URL": {
+      "displayName": "Wekan-Basis-URL",
+      "description": "Die Basis-URL der Wekan-API."
+    }
+  },
+  "credential": {
+    "wekan": {
+      "displayName": "Wekan",
+      "description": "Nutzt die Wekan-Kanban-API"
+    },
+    "wekanWebhookSecret": {
+      "displayName": "Wekan Webhook-Secret",
+      "description": "Ein frei gewähltes Token, das der URL des ausgehenden Webhooks als ?token= angehängt wird"
+    }
+  }
+}

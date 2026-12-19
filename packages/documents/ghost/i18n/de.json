@@ -1,0 +1,38 @@
+{
+  "function": {
+    "postCreate": {
+      "description": "Beitrag erstellen"
+    },
+    "postDelete": {
+      "description": "Beitrag löschen"
+    },
+    "postGet": {
+      "description": "Beitrag abrufen"
+    },
+    "postGetAll": {
+      "description": "Mehrere Beiträge abrufen"
+    },
+    "postUpdate": {
+      "description": "Beitrag aktualisieren"
+    },
+    "ghostWebhookReceive": {
+      "description": "Liest einen Ghost-Webhook in Trigger-Ereignisse ein"
+    }
+  },
+  "variable": {
+    "GHOST_BASE_URL": {
+      "displayName": "Ghost-Basis-URL",
+      "description": "Die Basis-URL der Ghost-API."
+    }
+  },
+  "credential": {
+    "ghost": {
+      "displayName": "Ghost",
+      "description": "Nutzt die Admin- und Content-API des Ghost-Blogging-CMS"
+    },
+    "ghostWebhookSecret": {
+      "displayName": "Ghost Webhook-Secret",
+      "description": "Das Secret des Webhooks"
+    }
+  }
+}

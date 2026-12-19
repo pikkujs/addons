@@ -1,0 +1,34 @@
+{
+  "function.barcodeGenerate.description": {
+    "en": "60cf9d9dc2dc",
+    "by": "machine"
+  },
+  "function.barcodeToDataUrl.description": {
+    "en": "068a6b12ee6d",
+    "by": "machine"
+  },
+  "node.barcodeGenerate.displayName": {
+    "en": "770148eee562",
+    "by": "machine"
+  },
+  "node.barcodeGenerate.category": {
+    "en": "cec3a9b89b2e",
+    "by": "machine"
+  },
+  "node.barcodeGenerate.description": {
+    "en": "60cf9d9dc2dc",
+    "by": "machine"
+  },
+  "node.barcodeToDataUrl.displayName": {
+    "en": "355489640137",
+    "by": "machine"
+  },
+  "node.barcodeToDataUrl.category": {
+    "en": "cec3a9b89b2e",
+    "by": "machine"
+  },
+  "node.barcodeToDataUrl.description": {
+    "en": "068a6b12ee6d",
+    "by": "machine"
+  }
+}

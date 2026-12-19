@@ -1,0 +1,26 @@
+{
+  "function.alertResolve.description": {
+    "en": "f4b4252c71cf",
+    "by": "machine"
+  },
+  "function.alertSend.description": {
+    "en": "5bacfce4a335",
+    "by": "machine"
+  },
+  "variable.SIGNL4_BASE_URL.displayName": {
+    "en": "cef572b02dbb",
+    "by": "machine"
+  },
+  "variable.SIGNL4_BASE_URL.description": {
+    "en": "e0887aa8fccc",
+    "by": "machine"
+  },
+  "credential.signl4.displayName": {
+    "en": "a84f1efe5bb1",
+    "by": "machine"
+  },
+  "credential.signl4.description": {
+    "en": "5cd011134573",
+    "by": "machine"
+  }
+}

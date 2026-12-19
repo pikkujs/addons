@@ -1,0 +1,77 @@
+{
+  "function": {
+    "fileCopy": {
+      "description": "Datei kopieren"
+    },
+    "fileDelete": {
+      "description": "Datei löschen"
+    },
+    "fileDownload": {
+      "description": "Datei herunterladen"
+    },
+    "fileGet": {
+      "description": "Datei abrufen"
+    },
+    "fileMove": {
+      "description": "Datei verschieben"
+    },
+    "fileRename": {
+      "description": "Datei umbenennen"
+    },
+    "fileSearch": {
+      "description": "Dateien suchen"
+    },
+    "fileShare": {
+      "description": "Freigabelink für eine Datei erstellen"
+    },
+    "fileUpload": {
+      "description": "Datei hochladen"
+    },
+    "folderCreate": {
+      "description": "Ordner erstellen"
+    },
+    "folderDelete": {
+      "description": "Ordner löschen"
+    },
+    "folderGetChildren": {
+      "description": "Unterelemente eines Ordners abrufen"
+    },
+    "folderMove": {
+      "description": "Ordner verschieben"
+    },
+    "folderRename": {
+      "description": "Ordner umbenennen"
+    },
+    "folderSearch": {
+      "description": "Ordner suchen"
+    },
+    "folderShare": {
+      "description": "Freigabelink für einen Ordner erstellen"
+    },
+    "microsoftOneDriveWebhookReceive": {
+      "description": "Liest einen Microsoft-OneDrive-Webhook in Trigger-Ereignisse ein"
+    }
+  },
+  "secret": {
+    "microsoftOneDriveApp": {
+      "displayName": "Microsoft OneDrive OAuth-App",
+      "description": "OAuth2-App-Client-ID und -Secret für Microsoft OneDrive."
+    }
+  },
+  "variable": {
+    "MICROSOFT_ONE_DRIVE_BASE_URL": {
+      "displayName": "Microsoft-OneDrive-Basis-URL",
+      "description": "Die Basis-URL der Microsoft-OneDrive-API."
+    }
+  },
+  "credential": {
+    "microsoftOneDrive": {
+      "displayName": "Microsoft OneDrive",
+      "description": "Nutzt die Microsoft-OneDrive-API"
+    },
+    "microsoftOneDriveWebhookSecret": {
+      "displayName": "Microsoft OneDrive Webhook-Secret",
+      "description": "Der clientState, der beim Erstellen des Graph-Abonnements angegeben wurde"
+    }
+  }
+}

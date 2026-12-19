@@ -1,0 +1,78 @@
+{
+  "function.bookmarkCreate.description": {
+    "en": "e254b6b61f92",
+    "by": "machine"
+  },
+  "function.bookmarkDelete.description": {
+    "en": "26a1b6bba409",
+    "by": "machine"
+  },
+  "function.bookmarkGet.description": {
+    "en": "55dfc381cbad",
+    "by": "machine"
+  },
+  "function.bookmarkGetAll.description": {
+    "en": "00ed731ecbdd",
+    "by": "machine"
+  },
+  "function.bookmarkUpdate.description": {
+    "en": "86e442500c82",
+    "by": "machine"
+  },
+  "function.collectionCreate.description": {
+    "en": "172026b4e1e9",
+    "by": "machine"
+  },
+  "function.collectionDelete.description": {
+    "en": "620f0473ab60",
+    "by": "machine"
+  },
+  "function.collectionGet.description": {
+    "en": "8c32d203e37c",
+    "by": "machine"
+  },
+  "function.collectionGetAll.description": {
+    "en": "08c9db5b066f",
+    "by": "machine"
+  },
+  "function.collectionUpdate.description": {
+    "en": "30ed116cfcba",
+    "by": "machine"
+  },
+  "function.tagDelete.description": {
+    "en": "781c132a6df6",
+    "by": "machine"
+  },
+  "function.tagGetAll.description": {
+    "en": "899c9ee202a8",
+    "by": "machine"
+  },
+  "function.userGet.description": {
+    "en": "29887f989360",
+    "by": "machine"
+  },
+  "secret.raindropApp.displayName": {
+    "en": "268fe359ec00",
+    "by": "machine"
+  },
+  "secret.raindropApp.description": {
+    "en": "07dc034b1334",
+    "by": "machine"
+  },
+  "variable.RAINDROP_BASE_URL.displayName": {
+    "en": "f3041e3ddbdc",
+    "by": "machine"
+  },
+  "variable.RAINDROP_BASE_URL.description": {
+    "en": "9c20eafdaff9",
+    "by": "machine"
+  },
+  "credential.raindrop.displayName": {
+    "en": "3d66893fa3bb",
+    "by": "machine"
+  },
+  "credential.raindrop.description": {
+    "en": "903300954332",
+    "by": "machine"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "function._delete.description": {
+    "en": "8318786a5a2f",
+    "by": "machine"
+  },
+  "function.create.description": {
+    "en": "adaacf364d2d",
+    "by": "machine"
+  },
+  "function.getAll.description": {
+    "en": "25972a25bfd3",
+    "by": "machine"
+  },
+  "function.update.description": {
+    "en": "51d00a1c4ee7",
+    "by": "machine"
+  },
+  "variable.GRIST_BASE_URL.displayName": {
+    "en": "975a7c86bb6e",
+    "by": "machine"
+  },
+  "variable.GRIST_BASE_URL.description": {
+    "en": "1b9b84d1aa78",
+    "by": "machine"
+  },
+  "credential.grist.displayName": {
+    "en": "05e7a904ff86",
+    "by": "machine"
+  },
+  "credential.grist.description": {
+    "en": "01c0276b083a",
+    "by": "machine"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "function.pushCreate.description": {
+    "en": "fe4508ca89d6",
+    "by": "machine"
+  },
+  "function.pushDelete.description": {
+    "en": "ee27146fd75e",
+    "by": "machine"
+  },
+  "function.pushGetAll.description": {
+    "en": "fcfc7b327a66",
+    "by": "machine"
+  },
+  "function.pushUpdate.description": {
+    "en": "d402a2772e7b",
+    "by": "machine"
+  },
+  "variable.PUSHBULLET_BASE_URL.displayName": {
+    "en": "c22b6165ac01",
+    "by": "machine"
+  },
+  "variable.PUSHBULLET_BASE_URL.description": {
+    "en": "df2fd5fc23cf",
+    "by": "machine"
+  },
+  "credential.pushbullet.displayName": {
+    "en": "454ef55ab8dc",
+    "by": "machine"
+  },
+  "credential.pushbullet.description": {
+    "en": "055bb9142e11",
+    "by": "machine"
+  }
+}

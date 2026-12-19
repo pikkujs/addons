@@ -1,0 +1,68 @@
+{
+  "function": {
+    "customerCreate": {
+      "description": "Kunden erstellen"
+    },
+    "customerDelete": {
+      "description": "Kunden löschen"
+    },
+    "customerGet": {
+      "description": "Kunden abrufen"
+    },
+    "customerGetAll": {
+      "description": "Mehrere Kunden abrufen"
+    },
+    "customerUpdate": {
+      "description": "Kunden aktualisieren"
+    },
+    "orderCreate": {
+      "description": "Bestellung erstellen"
+    },
+    "orderDelete": {
+      "description": "Bestellung löschen"
+    },
+    "orderGet": {
+      "description": "Bestellung abrufen"
+    },
+    "orderGetAll": {
+      "description": "Mehrere Bestellungen abrufen"
+    },
+    "orderUpdate": {
+      "description": "Bestellung aktualisieren"
+    },
+    "productCreate": {
+      "description": "Produkt erstellen"
+    },
+    "productDelete": {
+      "description": "Produkt löschen"
+    },
+    "productGet": {
+      "description": "Produkt abrufen"
+    },
+    "productGetAll": {
+      "description": "Mehrere Produkte abrufen"
+    },
+    "productUpdate": {
+      "description": "Produkt aktualisieren"
+    },
+    "woocommerceWebhookReceive": {
+      "description": "Liest einen WooCommerce-Webhook in Trigger-Ereignisse ein"
+    }
+  },
+  "variable": {
+    "WOOCOMMERCE_BASE_URL": {
+      "displayName": "WooCommerce-Basis-URL",
+      "description": "Die Basis-URL der WooCommerce-API."
+    }
+  },
+  "credential": {
+    "woocommerce": {
+      "displayName": "WooCommerce",
+      "description": "Nutzt die WooCommerce-REST-API (Produkte, Bestellungen, Kunden)"
+    },
+    "woocommerceWebhookSecret": {
+      "displayName": "WooCommerce Webhook-Secret",
+      "description": "Das am WooCommerce-Webhook gesetzte Secret"
+    }
+  }
+}

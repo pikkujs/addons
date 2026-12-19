@@ -1,0 +1,22 @@
+{
+  "function.totpGenerate.description": {
+    "en": "4dc6ec31f680",
+    "by": "machine"
+  },
+  "variable.TOTP_BASE_URL.displayName": {
+    "en": "181079382cb8",
+    "by": "machine"
+  },
+  "variable.TOTP_BASE_URL.description": {
+    "en": "5331581a50b0",
+    "by": "machine"
+  },
+  "credential.totp.displayName": {
+    "en": "de15fb4aa3a3",
+    "by": "machine"
+  },
+  "credential.totp.description": {
+    "en": "ccd8a1292622",
+    "by": "machine"
+  }
+}

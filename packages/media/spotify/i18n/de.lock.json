@@ -1,0 +1,378 @@
+{
+  "function.addToQueue.description": {
+    "en": "460f77144b13",
+    "by": "machine"
+  },
+  "function.addTracksToPlaylist.description": {
+    "en": "7b27e5ffb199",
+    "by": "machine"
+  },
+  "function.changePlaylistDetails.description": {
+    "en": "e372297052a4",
+    "by": "machine"
+  },
+  "function.checkCurrentUserFollows.description": {
+    "en": "de2c6aae4f1c",
+    "by": "machine"
+  },
+  "function.checkIfUserFollowsPlaylist.description": {
+    "en": "c49bd60d2dd5",
+    "by": "machine"
+  },
+  "function.checkUsersSavedAlbums.description": {
+    "en": "0b55a2ab8add",
+    "by": "machine"
+  },
+  "function.checkUsersSavedAudiobooks.description": {
+    "en": "0c5a6c768e13",
+    "by": "machine"
+  },
+  "function.checkUsersSavedEpisodes.description": {
+    "en": "33463154ba98",
+    "by": "machine"
+  },
+  "function.checkUsersSavedShows.description": {
+    "en": "aae8c847a933",
+    "by": "machine"
+  },
+  "function.checkUsersSavedTracks.description": {
+    "en": "b8996301e2b2",
+    "by": "machine"
+  },
+  "function.createPlaylist.description": {
+    "en": "dd6491ab0eed",
+    "by": "machine"
+  },
+  "function.followArtistsUsers.description": {
+    "en": "bbc3f9350f98",
+    "by": "machine"
+  },
+  "function.followPlaylist.description": {
+    "en": "76a45e39d0f9",
+    "by": "machine"
+  },
+  "function.getACategoriesPlaylists.description": {
+    "en": "88a580a53d61",
+    "by": "machine"
+  },
+  "function.getACategory.description": {
+    "en": "6ca491721c85",
+    "by": "machine"
+  },
+  "function.getAChapter.description": {
+    "en": "bdcfab9f9788",
+    "by": "machine"
+  },
+  "function.getAListOfCurrentUsersPlaylists.description": {
+    "en": "64814754a6f9",
+    "by": "machine"
+  },
+  "function.getAShow.description": {
+    "en": "18ffd14bc3a3",
+    "by": "machine"
+  },
+  "function.getAShowsEpisodes.description": {
+    "en": "3196310ade49",
+    "by": "machine"
+  },
+  "function.getAUsersAvailableDevices.description": {
+    "en": "38bcd105b27e",
+    "by": "machine"
+  },
+  "function.getAnAlbum.description": {
+    "en": "06c3ec4765e3",
+    "by": "machine"
+  },
+  "function.getAnAlbumsTracks.description": {
+    "en": "8b636944e342",
+    "by": "machine"
+  },
+  "function.getAnArtist.description": {
+    "en": "9a7e5fc21f68",
+    "by": "machine"
+  },
+  "function.getAnArtistsAlbums.description": {
+    "en": "348a3b1b9896",
+    "by": "machine"
+  },
+  "function.getAnArtistsRelatedArtists.description": {
+    "en": "0cb58292eee8",
+    "by": "machine"
+  },
+  "function.getAnArtistsTopTracks.description": {
+    "en": "d13a7191992d",
+    "by": "machine"
+  },
+  "function.getAnAudiobook.description": {
+    "en": "72e220188ab9",
+    "by": "machine"
+  },
+  "function.getAnEpisode.description": {
+    "en": "619a196f6a02",
+    "by": "machine"
+  },
+  "function.getAudioFeatures.description": {
+    "en": "90107fb1df9e",
+    "by": "machine"
+  },
+  "function.getAudiobookChapters.description": {
+    "en": "6976301c1ab4",
+    "by": "machine"
+  },
+  "function.getAvailableMarkets.description": {
+    "en": "594386d2cff7",
+    "by": "machine"
+  },
+  "function.getCategories.description": {
+    "en": "14272779798c",
+    "by": "machine"
+  },
+  "function.getCurrentUsersProfile.description": {
+    "en": "50f5b39e20c3",
+    "by": "machine"
+  },
+  "function.getFeaturedPlaylists.description": {
+    "en": "3595694911d0",
+    "by": "machine"
+  },
+  "function.getFollowed.description": {
+    "en": "11eb247a2eb4",
+    "by": "machine"
+  },
+  "function.getInformationAboutTheUsersCurrentPlayback.description": {
+    "en": "1fded06e3a85",
+    "by": "machine"
+  },
+  "function.getListUsersPlaylists.description": {
+    "en": "96f2b7db4e8a",
+    "by": "machine"
+  },
+  "function.getMultipleAlbums.description": {
+    "en": "b8cc2bcf5ec9",
+    "by": "machine"
+  },
+  "function.getMultipleArtists.description": {
+    "en": "66f9c0b238a5",
+    "by": "machine"
+  },
+  "function.getMultipleAudiobooks.description": {
+    "en": "9977c1b7cb93",
+    "by": "machine"
+  },
+  "function.getMultipleEpisodes.description": {
+    "en": "53ec9186263d",
+    "by": "machine"
+  },
+  "function.getMultipleShows.description": {
+    "en": "8208a6f3cd7d",
+    "by": "machine"
+  },
+  "function.getNewReleases.description": {
+    "en": "cec90ec8decf",
+    "by": "machine"
+  },
+  "function.getPlaylist.description": {
+    "en": "402cd3ae2213",
+    "by": "machine"
+  },
+  "function.getPlaylistCover.description": {
+    "en": "458bc4e4b537",
+    "by": "machine"
+  },
+  "function.getPlaylistsTracks.description": {
+    "en": "0246df54a134",
+    "by": "machine"
+  },
+  "function.getQueue.description": {
+    "en": "2f8c4098603c",
+    "by": "machine"
+  },
+  "function.getRecentlyPlayed.description": {
+    "en": "3e2d96576700",
+    "by": "machine"
+  },
+  "function.getRecommendationGenres.description": {
+    "en": "e40646802412",
+    "by": "machine"
+  },
+  "function.getRecommendations.description": {
+    "en": "c564af538c1e",
+    "by": "machine"
+  },
+  "function.getSeveralAudioFeatures.description": {
+    "en": "f5914accf2db",
+    "by": "machine"
+  },
+  "function.getSeveralChapters.description": {
+    "en": "363f4f5e7e56",
+    "by": "machine"
+  },
+  "function.getSeveralTracks.description": {
+    "en": "c351b655be50",
+    "by": "machine"
+  },
+  "function.getTheUsersCurrentlyPlayingTrack.description": {
+    "en": "946c7b91a9d1",
+    "by": "machine"
+  },
+  "function.getTrack.description": {
+    "en": "ca703fa7e134",
+    "by": "machine"
+  },
+  "function.getUsersProfile.description": {
+    "en": "dff4a32bfea2",
+    "by": "machine"
+  },
+  "function.getUsersSavedAlbums.description": {
+    "en": "4d7f500cd0ce",
+    "by": "machine"
+  },
+  "function.getUsersSavedAudiobooks.description": {
+    "en": "dfa3ba6e8712",
+    "by": "machine"
+  },
+  "function.getUsersSavedEpisodes.description": {
+    "en": "ed0ad140bb92",
+    "by": "machine"
+  },
+  "function.getUsersSavedShows.description": {
+    "en": "001ab0ca5229",
+    "by": "machine"
+  },
+  "function.getUsersSavedTracks.description": {
+    "en": "2d193a7fcb4f",
+    "by": "machine"
+  },
+  "function.getUsersTopArtists.description": {
+    "en": "0c787615e53a",
+    "by": "machine"
+  },
+  "function.getUsersTopTracks.description": {
+    "en": "d287b20a938b",
+    "by": "machine"
+  },
+  "function.pauseAUsersPlayback.description": {
+    "en": "58feb7da8830",
+    "by": "machine"
+  },
+  "function.removeAlbumsUser.description": {
+    "en": "f7fdf70a6e58",
+    "by": "machine"
+  },
+  "function.removeAudiobooksUser.description": {
+    "en": "04f041d40cab",
+    "by": "machine"
+  },
+  "function.removeEpisodesUser.description": {
+    "en": "6dbdc2e19b0b",
+    "by": "machine"
+  },
+  "function.removeShowsUser.description": {
+    "en": "274316e1fa6e",
+    "by": "machine"
+  },
+  "function.removeTracksPlaylist.description": {
+    "en": "17e689b10815",
+    "by": "machine"
+  },
+  "function.removeTracksUser.description": {
+    "en": "567918b0ebe4",
+    "by": "machine"
+  },
+  "function.reorderOrReplacePlaylistsTracks.description": {
+    "en": "fdd976607319",
+    "by": "machine"
+  },
+  "function.saveAlbumsUser.description": {
+    "en": "81a8eef58209",
+    "by": "machine"
+  },
+  "function.saveAudiobooksUser.description": {
+    "en": "317a4f7b3b04",
+    "by": "machine"
+  },
+  "function.saveEpisodesUser.description": {
+    "en": "a82d81bd07a2",
+    "by": "machine"
+  },
+  "function.saveShowsUser.description": {
+    "en": "8b6e1c72f826",
+    "by": "machine"
+  },
+  "function.saveTracksUser.description": {
+    "en": "b26dad78156a",
+    "by": "machine"
+  },
+  "function.search.description": {
+    "en": "2ecaf701c277",
+    "by": "machine"
+  },
+  "function.seekToPositionInCurrentlyPlayingTrack.description": {
+    "en": "4eb47480f695",
+    "by": "machine"
+  },
+  "function.setRepeatModeOnUsersPlayback.description": {
+    "en": "f5a064bb4e5b",
+    "by": "machine"
+  },
+  "function.setVolumeForUsersPlayback.description": {
+    "en": "17159a36e08c",
+    "by": "machine"
+  },
+  "function.skipUsersPlaybackToNextTrack.description": {
+    "en": "e85b23bbccef",
+    "by": "machine"
+  },
+  "function.skipUsersPlaybackToPreviousTrack.description": {
+    "en": "fa14df9b4fe7",
+    "by": "machine"
+  },
+  "function.startAUsersPlayback.description": {
+    "en": "49d423ff8366",
+    "by": "machine"
+  },
+  "function.toggleShuffleForUsersPlayback.description": {
+    "en": "c940f08ebc1e",
+    "by": "machine"
+  },
+  "function.transferAUsersPlayback.description": {
+    "en": "9686394f7188",
+    "by": "machine"
+  },
+  "function.unfollowArtistsUsers.description": {
+    "en": "024880cc2d31",
+    "by": "machine"
+  },
+  "function.unfollowPlaylist.description": {
+    "en": "91dd0438208a",
+    "by": "machine"
+  },
+  "function.uploadCustomPlaylistCover.description": {
+    "en": "806a495f4968",
+    "by": "machine"
+  },
+  "secret.spotifyApp.displayName": {
+    "en": "35132e402d6b",
+    "by": "machine"
+  },
+  "secret.spotifyApp.description": {
+    "en": "596c6ab05339",
+    "by": "machine"
+  },
+  "variable.SPOTIFY_BASE_URL.displayName": {
+    "en": "b55257f2edb3",
+    "by": "machine"
+  },
+  "variable.SPOTIFY_BASE_URL.description": {
+    "en": "d6e602eb304f",
+    "by": "machine"
+  },
+  "credential.spotify.displayName": {
+    "en": "7005c0064bda",
+    "by": "machine"
+  },
+  "credential.spotify.description": {
+    "en": "bee6ce513b57",
+    "by": "machine"
+  }
+}

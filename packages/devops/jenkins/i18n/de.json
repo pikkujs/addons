@@ -1,0 +1,36 @@
+{
+  "function": {
+    "buildsGet": {
+      "description": "Ruft Jenkins-Build-Informationen ab"
+    },
+    "jobsList": {
+      "description": "Listet Jenkins-Jobs auf"
+    },
+    "jobsTrigger": {
+      "description": "Löst den Build eines Jenkins-Jobs aus"
+    }
+  },
+  "node": {
+    "buildsGet": {
+      "displayName": "Build abrufen",
+      "category": "Builds",
+      "description": "Ruft Jenkins-Build-Informationen ab"
+    },
+    "jobsList": {
+      "displayName": "Jobs auflisten",
+      "category": "Jobs",
+      "description": "Listet Jenkins-Jobs auf"
+    },
+    "jobsTrigger": {
+      "displayName": "Build auslösen",
+      "category": "Jobs",
+      "description": "Löst den Build eines Jenkins-Jobs aus"
+    }
+  },
+  "secret": {
+    "jenkins": {
+      "displayName": "Jenkins-API",
+      "description": "Automatisierungsserver für CI/CD"
+    }
+  }
+}

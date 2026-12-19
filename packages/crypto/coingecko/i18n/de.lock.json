@@ -1,0 +1,50 @@
+{
+  "function.getCoinList.description": {
+    "en": "cd154d223bf7",
+    "by": "machine"
+  },
+  "function.getCoinPrice.description": {
+    "en": "1892e56d30d7",
+    "by": "machine"
+  },
+  "function.getMarketChart.description": {
+    "en": "cce693543c04",
+    "by": "machine"
+  },
+  "node.getCoinList.displayName": {
+    "en": "e13f84bedf93",
+    "by": "machine"
+  },
+  "node.getCoinList.category": {
+    "en": "df12b8f89b61",
+    "by": "machine"
+  },
+  "node.getCoinList.description": {
+    "en": "cd154d223bf7",
+    "by": "machine"
+  },
+  "node.getCoinPrice.displayName": {
+    "en": "0c6967bf099d",
+    "by": "machine"
+  },
+  "node.getCoinPrice.category": {
+    "en": "df12b8f89b61",
+    "by": "machine"
+  },
+  "node.getCoinPrice.description": {
+    "en": "1892e56d30d7",
+    "by": "machine"
+  },
+  "node.getMarketChart.displayName": {
+    "en": "94db2e2c193b",
+    "by": "machine"
+  },
+  "node.getMarketChart.category": {
+    "en": "df12b8f89b61",
+    "by": "machine"
+  },
+  "node.getMarketChart.description": {
+    "en": "cce693543c04",
+    "by": "machine"
+  }
+}

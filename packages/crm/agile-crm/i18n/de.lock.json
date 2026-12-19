@@ -1,0 +1,78 @@
+{
+  "function.companyCreate.description": {
+    "en": "4d7679556859",
+    "by": "machine"
+  },
+  "function.companyDelete.description": {
+    "en": "456809bef080",
+    "by": "machine"
+  },
+  "function.companyGet.description": {
+    "en": "699e6f8fe7fe",
+    "by": "machine"
+  },
+  "function.companyGetAll.description": {
+    "en": "d7093391beb4",
+    "by": "machine"
+  },
+  "function.companyUpdate.description": {
+    "en": "a611fe095812",
+    "by": "machine"
+  },
+  "function.contactCreate.description": {
+    "en": "e6e7ba65bd12",
+    "by": "machine"
+  },
+  "function.contactDelete.description": {
+    "en": "981f5a05a032",
+    "by": "machine"
+  },
+  "function.contactGet.description": {
+    "en": "2f70f9c1edf7",
+    "by": "machine"
+  },
+  "function.contactGetAll.description": {
+    "en": "9efd431961ec",
+    "by": "machine"
+  },
+  "function.contactUpdate.description": {
+    "en": "b09f135a4265",
+    "by": "machine"
+  },
+  "function.dealCreate.description": {
+    "en": "a9178461c75c",
+    "by": "machine"
+  },
+  "function.dealDelete.description": {
+    "en": "a1843c179218",
+    "by": "machine"
+  },
+  "function.dealGet.description": {
+    "en": "e09dd670be04",
+    "by": "machine"
+  },
+  "function.dealGetAll.description": {
+    "en": "85776e32fd10",
+    "by": "machine"
+  },
+  "function.dealUpdate.description": {
+    "en": "1f28c6e00223",
+    "by": "machine"
+  },
+  "variable.AGILE_CRM_BASE_URL.displayName": {
+    "en": "ed3d5b95132e",
+    "by": "machine"
+  },
+  "variable.AGILE_CRM_BASE_URL.description": {
+    "en": "8efe4e1a7d83",
+    "by": "machine"
+  },
+  "credential.agileCrm.displayName": {
+    "en": "b635ec18bf51",
+    "by": "machine"
+  },
+  "credential.agileCrm.description": {
+    "en": "5d904632fd0b",
+    "by": "machine"
+  }
+}

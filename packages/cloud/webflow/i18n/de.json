@@ -1,0 +1,38 @@
+{
+  "function": {
+    "itemCreate": {
+      "description": "Collection-Element erstellen"
+    },
+    "itemDelete": {
+      "description": "Collection-Element löschen"
+    },
+    "itemGet": {
+      "description": "Collection-Element abrufen"
+    },
+    "itemGetAll": {
+      "description": "Collection-Elemente auflisten"
+    },
+    "itemUpdate": {
+      "description": "Collection-Element aktualisieren"
+    },
+    "webflowWebhookReceive": {
+      "description": "Liest einen Webflow-Webhook in Trigger-Ereignisse ein"
+    }
+  },
+  "variable": {
+    "WEBFLOW_BASE_URL": {
+      "displayName": "Webflow-Basis-URL",
+      "description": "Die Basis-URL der Webflow-API."
+    }
+  },
+  "credential": {
+    "webflow": {
+      "displayName": "Webflow",
+      "description": "Nutzt die Webflow-CMS-API"
+    },
+    "webflowWebhookSecret": {
+      "displayName": "Webflow Webhook-Secret",
+      "description": "Das Webhook-Secret der Website bzw. das Client-Secret der App bei OAuth-Apps"
+    }
+  }
+}

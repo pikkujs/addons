@@ -1,0 +1,76 @@
+{
+  "function": {
+    "campaignContactAdd": {
+      "description": "Kontakt zu einer Kampagne hinzufügen"
+    },
+    "campaignContactRemove": {
+      "description": "Kontakt aus einer Kampagne entfernen"
+    },
+    "companyContactAdd": {
+      "description": "Kontakt zu einem Unternehmen hinzufügen"
+    },
+    "companyContactRemove": {
+      "description": "Kontakt aus einem Unternehmen entfernen"
+    },
+    "companyCreate": {
+      "description": "Unternehmen erstellen"
+    },
+    "companyDelete": {
+      "description": "Unternehmen löschen"
+    },
+    "companyGet": {
+      "description": "Unternehmen abrufen"
+    },
+    "companyGetAll": {
+      "description": "Unternehmen auflisten"
+    },
+    "companyUpdate": {
+      "description": "Unternehmen aktualisieren"
+    },
+    "contactCreate": {
+      "description": "Kontakt erstellen"
+    },
+    "contactDelete": {
+      "description": "Kontakt löschen"
+    },
+    "contactEditContactPoint": {
+      "description": "Punkte für einen Kontakt addieren oder abziehen"
+    },
+    "contactEditDoNotContactList": {
+      "description": "Do-not-contact-Liste eines Kontakts bearbeiten"
+    },
+    "contactGet": {
+      "description": "Kontakt abrufen"
+    },
+    "contactGetAll": {
+      "description": "Kontakte auflisten"
+    },
+    "contactSegmentAdd": {
+      "description": "Kontakt zu einem Segment hinzufügen"
+    },
+    "contactSegmentRemove": {
+      "description": "Kontakt aus einem Segment entfernen"
+    },
+    "contactSendEmail": {
+      "description": "E-Mail an einen Kontakt senden"
+    },
+    "contactUpdate": {
+      "description": "Kontakt aktualisieren"
+    },
+    "segmentEmailSend": {
+      "description": "E-Mail an ein Segment senden"
+    }
+  },
+  "variable": {
+    "MAUTIC_BASE_URL": {
+      "displayName": "Mautic-Basis-URL",
+      "description": "Die Basis-URL der Mautic-API."
+    }
+  },
+  "credential": {
+    "mautic": {
+      "displayName": "Mautic",
+      "description": "Nutzt die Mautic-Marketing-Automation-API"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "function.messagesSend.description": {
+    "en": "eb99d4798e9e",
+    "by": "machine"
+  },
+  "function.mailgunWebhookReceive.description": {
+    "en": "a87c30866869",
+    "by": "machine"
+  },
+  "node.messagesSend.displayName": {
+    "en": "5908bccf2211",
+    "by": "machine"
+  },
+  "node.messagesSend.category": {
+    "en": "04d7b4833927",
+    "by": "machine"
+  },
+  "node.messagesSend.description": {
+    "en": "eb99d4798e9e",
+    "by": "machine"
+  },
+  "secret.mailgun.displayName": {
+    "en": "a82b91cfbb31",
+    "by": "machine"
+  },
+  "secret.mailgun.description": {
+    "en": "901fb258de9e",
+    "by": "machine"
+  },
+  "credential.mailgunWebhookSecret.displayName": {
+    "en": "4728a92b4404",
+    "by": "machine"
+  },
+  "credential.mailgunWebhookSecret.description": {
+    "en": "09faf12b38c1",
+    "by": "machine"
+  }
+}

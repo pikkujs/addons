@@ -1,0 +1,22 @@
+{
+  "function": {
+    "invoicePredict": {
+      "description": "Rechnungsdaten per OCR erkennen"
+    },
+    "receiptPredict": {
+      "description": "Belegdaten per OCR erkennen"
+    }
+  },
+  "variable": {
+    "MINDEE_BASE_URL": {
+      "displayName": "Mindee-Basis-URL",
+      "description": "Die Basis-URL der Mindee-API."
+    }
+  },
+  "credential": {
+    "mindee": {
+      "displayName": "Mindee",
+      "description": "Mindee-API zur OCR-Dokumentenerkennung"
+    }
+  }
+}

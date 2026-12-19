@@ -1,0 +1,114 @@
+{
+  "function.groupCreate.description": {
+    "en": "e3c4877576de",
+    "by": "machine"
+  },
+  "function.groupDelete.description": {
+    "en": "bb05eb503fa1",
+    "by": "machine"
+  },
+  "function.groupGet.description": {
+    "en": "f4224ede4048",
+    "by": "machine"
+  },
+  "function.groupGetAll.description": {
+    "en": "8782d3154d25",
+    "by": "machine"
+  },
+  "function.groupUpdate.description": {
+    "en": "3d2e2a682739",
+    "by": "machine"
+  },
+  "function.organizationCreate.description": {
+    "en": "9176bf40a5dc",
+    "by": "machine"
+  },
+  "function.organizationDelete.description": {
+    "en": "dbd026e99fe4",
+    "by": "machine"
+  },
+  "function.organizationGet.description": {
+    "en": "167cf1824e3a",
+    "by": "machine"
+  },
+  "function.organizationGetAll.description": {
+    "en": "7ff67da76e81",
+    "by": "machine"
+  },
+  "function.organizationUpdate.description": {
+    "en": "2b656d64b8c1",
+    "by": "machine"
+  },
+  "function.ticketCreate.description": {
+    "en": "e52e08f981d3",
+    "by": "machine"
+  },
+  "function.ticketDelete.description": {
+    "en": "1ca1e1c4fbcb",
+    "by": "machine"
+  },
+  "function.ticketGet.description": {
+    "en": "ec2968429ce0",
+    "by": "machine"
+  },
+  "function.ticketGetAll.description": {
+    "en": "3434ce0763e9",
+    "by": "machine"
+  },
+  "function.ticketUpdate.description": {
+    "en": "76caf7a6b03a",
+    "by": "machine"
+  },
+  "function.userCreate.description": {
+    "en": "f69e90ff4735",
+    "by": "machine"
+  },
+  "function.userDelete.description": {
+    "en": "a8467e359283",
+    "by": "machine"
+  },
+  "function.userGet.description": {
+    "en": "7503ffcbf8a5",
+    "by": "machine"
+  },
+  "function.userGetAll.description": {
+    "en": "a0339ca60dc9",
+    "by": "machine"
+  },
+  "function.userGetSelf.description": {
+    "en": "cf37d1b5aea9",
+    "by": "machine"
+  },
+  "function.userUpdate.description": {
+    "en": "8fb997acb7af",
+    "by": "machine"
+  },
+  "function.zammadWebhookReceive.description": {
+    "en": "38dd6bde3d06",
+    "by": "machine"
+  },
+  "variable.ZAMMAD_BASE_URL.displayName": {
+    "en": "ee855cb25a1c",
+    "by": "machine"
+  },
+  "variable.ZAMMAD_BASE_URL.description": {
+    "en": "2af70c1e074a",
+    "by": "machine"
+  },
+  "credential.zammad.displayName": {
+    "en": "4cfd6469f7de",
+    "by": "machine"
+  },
+  "credential.zammad.description": {
+    "en": "a3be398eed21",
+    "by": "machine"
+  },
+  "credential.zammadWebhookSecret.displayName": {
+    "en": "558e92f76982",
+    "by": "machine"
+  },
+  "credential.zammadWebhookSecret.description": {
+    "en": "587a7e2c11e6",
+    "by": "machine"
+  }
+}

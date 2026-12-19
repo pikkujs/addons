@@ -1,0 +1,73 @@
+{
+  "function": {
+    "tableAppend": {
+      "description": "Zeilen an Tabelle anhängen"
+    },
+    "tableConvertToRange": {
+      "description": "In Bereich umwandeln"
+    },
+    "tableCreate": {
+      "description": "Tabelle erstellen"
+    },
+    "tableDelete": {
+      "description": "Tabelle löschen"
+    },
+    "tableGetColumns": {
+      "description": "Spalten abrufen"
+    },
+    "tableGetRows": {
+      "description": "Zeilen abrufen"
+    },
+    "tableLookup": {
+      "description": "Spalte nachschlagen"
+    },
+    "workbookAddWorksheet": {
+      "description": "Tabellenblatt zu einer Arbeitsmappe hinzufügen"
+    },
+    "workbookDelete": {
+      "description": "Arbeitsmappe löschen"
+    },
+    "workbookGetAll": {
+      "description": "Arbeitsmappen abrufen"
+    },
+    "worksheetAppend": {
+      "description": "Daten an Tabellenblatt anhängen"
+    },
+    "worksheetClear": {
+      "description": "Tabellenblatt leeren"
+    },
+    "worksheetDelete": {
+      "description": "Tabellenblatt löschen"
+    },
+    "worksheetGetAll": {
+      "description": "Tabellenblätter abrufen"
+    },
+    "worksheetReadRows": {
+      "description": "Zeilen aus Tabellenblatt abrufen"
+    },
+    "worksheetUpdate": {
+      "description": "Tabellenblatt aktualisieren"
+    },
+    "worksheetUpsert": {
+      "description": "Tabellenblatt anhängen oder aktualisieren"
+    }
+  },
+  "secret": {
+    "microsoftExcelApp": {
+      "displayName": "Microsoft Excel (OneDrive) OAuth-App",
+      "description": "OAuth2-App-Client-ID und -Secret für Microsoft Excel (OneDrive)."
+    }
+  },
+  "variable": {
+    "MICROSOFT_EXCEL_BASE_URL": {
+      "displayName": "Microsoft-Excel-(OneDrive)-Basis-URL",
+      "description": "Die Basis-URL der Microsoft-Excel-(OneDrive)-API."
+    }
+  },
+  "credential": {
+    "microsoftExcel": {
+      "displayName": "Microsoft Excel (OneDrive)",
+      "description": "Nutzt die Microsoft-Excel-API für in OneDrive gespeicherte Arbeitsmappen"
+    }
+  }
+}

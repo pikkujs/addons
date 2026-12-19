@@ -1,0 +1,19 @@
+{
+  "function": {
+    "smsSend": {
+      "description": "SMS-Nachricht senden"
+    }
+  },
+  "variable": {
+    "VONAGE_BASE_URL": {
+      "displayName": "Vonage-Basis-URL",
+      "description": "Die Basis-URL der Vonage-API."
+    }
+  },
+  "credential": {
+    "vonage": {
+      "displayName": "Vonage",
+      "description": "SMS-Nachrichten über die Vonage-API (Nexmo) senden"
+    }
+  }
+}

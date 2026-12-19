@@ -1,0 +1,52 @@
+{
+  "function": {
+    "ldapCompare": {
+      "description": "Attributwert in einem LDAP-Eintrag vergleichen"
+    },
+    "ldapCreate": {
+      "description": "Neuen Eintrag in einem LDAP-Verzeichnis erstellen"
+    },
+    "ldapDelete": {
+      "description": "Eintrag aus einem LDAP-Verzeichnis löschen"
+    },
+    "ldapSearch": {
+      "description": "Einträge in einem LDAP-Verzeichnis suchen"
+    },
+    "ldapUpdate": {
+      "description": "Bestehenden Eintrag in einem LDAP-Verzeichnis ändern"
+    }
+  },
+  "node": {
+    "ldapCompare": {
+      "displayName": "LDAP-Vergleich",
+      "category": "Infrastruktur",
+      "description": "Attributwert in einem LDAP-Eintrag vergleichen"
+    },
+    "ldapCreate": {
+      "displayName": "LDAP-Erstellung",
+      "category": "Infrastruktur",
+      "description": "Neuen Eintrag in einem LDAP-Verzeichnis erstellen"
+    },
+    "ldapDelete": {
+      "displayName": "LDAP-Löschung",
+      "category": "Infrastruktur",
+      "description": "Eintrag aus einem LDAP-Verzeichnis löschen"
+    },
+    "ldapSearch": {
+      "displayName": "LDAP-Suche",
+      "category": "Infrastruktur",
+      "description": "Einträge in einem LDAP-Verzeichnis suchen"
+    },
+    "ldapUpdate": {
+      "displayName": "LDAP-Aktualisierung",
+      "category": "Infrastruktur",
+      "description": "Bestehenden Eintrag in einem LDAP-Verzeichnis ändern"
+    }
+  },
+  "secret": {
+    "secrets": {
+      "displayName": "LDAP-Zugangsdaten",
+      "description": "Zugangsdaten für die Verbindung zum LDAP-Server"
+    }
+  }
+}

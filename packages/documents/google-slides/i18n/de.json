@@ -1,0 +1,40 @@
+{
+  "function": {
+    "pageGet": {
+      "description": "Seite abrufen"
+    },
+    "pageGetThumbnail": {
+      "description": "Miniaturansicht einer Seite abrufen"
+    },
+    "presentationCreate": {
+      "description": "Präsentation erstellen"
+    },
+    "presentationGet": {
+      "description": "Präsentation abrufen"
+    },
+    "presentationGetSlides": {
+      "description": "Folien einer Präsentation abrufen"
+    },
+    "presentationReplaceText": {
+      "description": "Text in einer Präsentation ersetzen"
+    }
+  },
+  "secret": {
+    "googleSlidesApp": {
+      "displayName": "Google Slides OAuth-App",
+      "description": "OAuth2-App-Client-ID und -Secret für Google Slides."
+    }
+  },
+  "variable": {
+    "GOOGLE_SLIDES_BASE_URL": {
+      "displayName": "Google-Slides-Basis-URL",
+      "description": "Die Basis-URL der Google-Slides-API."
+    }
+  },
+  "credential": {
+    "googleSlides": {
+      "displayName": "Google Slides",
+      "description": "Nutzt die Google-Slides-API"
+    }
+  }
+}

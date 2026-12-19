@@ -1,0 +1,22 @@
+{
+  "function": {
+    "companyEnrich": {
+      "description": "Unternehmen anreichern"
+    },
+    "personEnrich": {
+      "description": "Person anreichern"
+    }
+  },
+  "variable": {
+    "UPLEAD_BASE_URL": {
+      "displayName": "uplead-Basis-URL",
+      "description": "Die Basis-URL der uplead-API."
+    }
+  },
+  "credential": {
+    "uplead": {
+      "displayName": "uplead",
+      "description": "uplead-Addon"
+    }
+  }
+}

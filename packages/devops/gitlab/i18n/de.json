@@ -1,0 +1,77 @@
+{
+  "function": {
+    "fileCreate": {
+      "description": "Datei erstellen"
+    },
+    "fileDelete": {
+      "description": "Datei löschen"
+    },
+    "fileEdit": {
+      "description": "Datei bearbeiten"
+    },
+    "fileGet": {
+      "description": "Datei abrufen"
+    },
+    "fileList": {
+      "description": "Dateien auflisten"
+    },
+    "issueCreate": {
+      "description": "Issue erstellen"
+    },
+    "issueCreateComment": {
+      "description": "Kommentar zu einem Issue erstellen"
+    },
+    "issueEdit": {
+      "description": "Issue bearbeiten"
+    },
+    "issueGet": {
+      "description": "Issue abrufen"
+    },
+    "issueLock": {
+      "description": "Issue sperren"
+    },
+    "releaseCreate": {
+      "description": "Release erstellen"
+    },
+    "releaseDelete": {
+      "description": "Release löschen"
+    },
+    "releaseGet": {
+      "description": "Release abrufen"
+    },
+    "releaseGetAll": {
+      "description": "Mehrere Releases abrufen"
+    },
+    "releaseUpdate": {
+      "description": "Release aktualisieren"
+    },
+    "repositoryGet": {
+      "description": "Repository abrufen"
+    },
+    "repositoryGetIssues": {
+      "description": "Issues eines Repositorys abrufen"
+    },
+    "userGetRepositories": {
+      "description": "Repositorys eines Benutzers abrufen"
+    },
+    "gitlabWebhookReceive": {
+      "description": "Liest einen GitLab-Webhook in Trigger-Ereignisse ein"
+    }
+  },
+  "variable": {
+    "GITLAB_BASE_URL": {
+      "displayName": "GitLab-Basis-URL",
+      "description": "Die Basis-URL der GitLab-API."
+    }
+  },
+  "credential": {
+    "gitlab": {
+      "displayName": "GitLab",
+      "description": "Mit der GitLab-API interagieren"
+    },
+    "gitlabWebhookSecret": {
+      "displayName": "GitLab Webhook-Secret",
+      "description": "Das am GitLab-Webhook gesetzte Secret-Token, das GitLab in X-Gitlab-Token sendet"
+    }
+  }
+}

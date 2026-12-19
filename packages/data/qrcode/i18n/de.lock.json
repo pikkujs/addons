@@ -1,0 +1,50 @@
+{
+  "function.qrCodeGenerate.description": {
+    "en": "6a643622ffae",
+    "by": "machine"
+  },
+  "function.qrCodeRead.description": {
+    "en": "d11ca51f08a4",
+    "by": "machine"
+  },
+  "function.qrCodeToDataUrl.description": {
+    "en": "76d7222faa82",
+    "by": "machine"
+  },
+  "node.qrCodeGenerate.displayName": {
+    "en": "94b61374b3b9",
+    "by": "machine"
+  },
+  "node.qrCodeGenerate.category": {
+    "en": "cec3a9b89b2e",
+    "by": "machine"
+  },
+  "node.qrCodeGenerate.description": {
+    "en": "6a643622ffae",
+    "by": "machine"
+  },
+  "node.qrCodeRead.displayName": {
+    "en": "b4aa003252a2",
+    "by": "machine"
+  },
+  "node.qrCodeRead.category": {
+    "en": "cec3a9b89b2e",
+    "by": "machine"
+  },
+  "node.qrCodeRead.description": {
+    "en": "d11ca51f08a4",
+    "by": "machine"
+  },
+  "node.qrCodeToDataUrl.displayName": {
+    "en": "6437103b1c4c",
+    "by": "machine"
+  },
+  "node.qrCodeToDataUrl.category": {
+    "en": "cec3a9b89b2e",
+    "by": "machine"
+  },
+  "node.qrCodeToDataUrl.description": {
+    "en": "76d7222faa82",
+    "by": "machine"
+  }
+}

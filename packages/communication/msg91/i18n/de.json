@@ -1,0 +1,19 @@
+{
+  "function": {
+    "smsSend": {
+      "description": "SMS senden"
+    }
+  },
+  "variable": {
+    "MSG91_BASE_URL": {
+      "displayName": "MSG91-Basis-URL",
+      "description": "Die Basis-URL der MSG91-API."
+    }
+  },
+  "credential": {
+    "msg91": {
+      "displayName": "MSG91",
+      "description": "MSG91-Addon"
+    }
+  }
+}

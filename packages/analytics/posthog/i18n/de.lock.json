@@ -1,0 +1,42 @@
+{
+  "function.eventsCapture.description": {
+    "en": "2b3ccc688840",
+    "by": "machine"
+  },
+  "function.personsList.description": {
+    "en": "07768ac62ca1",
+    "by": "machine"
+  },
+  "node.eventsCapture.displayName": {
+    "en": "b71ddeaebd01",
+    "by": "machine"
+  },
+  "node.eventsCapture.category": {
+    "en": "94c116ee118a",
+    "by": "machine"
+  },
+  "node.eventsCapture.description": {
+    "en": "2b3ccc688840",
+    "by": "machine"
+  },
+  "node.personsList.displayName": {
+    "en": "f34b8b25b377",
+    "by": "machine"
+  },
+  "node.personsList.category": {
+    "en": "94c116ee118a",
+    "by": "machine"
+  },
+  "node.personsList.description": {
+    "en": "07768ac62ca1",
+    "by": "machine"
+  },
+  "secret.posthog.displayName": {
+    "en": "65fa959ee5f4",
+    "by": "machine"
+  },
+  "secret.posthog.description": {
+    "en": "2f050a07553c",
+    "by": "machine"
+  }
+}

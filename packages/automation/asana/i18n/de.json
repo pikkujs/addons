@@ -1,0 +1,92 @@
+{
+  "function": {
+    "projectCreate": {
+      "description": "Projekt erstellen"
+    },
+    "projectDelete": {
+      "description": "Projekt löschen"
+    },
+    "projectGet": {
+      "description": "Projekt abrufen"
+    },
+    "projectGetAll": {
+      "description": "Alle Projekte abrufen"
+    },
+    "projectUpdate": {
+      "description": "Projekt aktualisieren"
+    },
+    "subtaskCreate": {
+      "description": "Unteraufgabe erstellen"
+    },
+    "subtaskGetAll": {
+      "description": "Alle Unteraufgaben abrufen"
+    },
+    "taskCommentAdd": {
+      "description": "Aufgabenkommentar hinzufügen"
+    },
+    "taskCommentRemove": {
+      "description": "Aufgabenkommentar entfernen"
+    },
+    "taskCreate": {
+      "description": "Aufgabe erstellen"
+    },
+    "taskDelete": {
+      "description": "Aufgabe löschen"
+    },
+    "taskGet": {
+      "description": "Aufgabe abrufen"
+    },
+    "taskGetAll": {
+      "description": "Alle Aufgaben abrufen"
+    },
+    "taskMove": {
+      "description": "Aufgabe verschieben"
+    },
+    "taskProjectAdd": {
+      "description": "Aufgabe zu Projekt hinzufügen"
+    },
+    "taskProjectRemove": {
+      "description": "Aufgabe aus Projekt entfernen"
+    },
+    "taskSearch": {
+      "description": "Aufgaben suchen"
+    },
+    "taskTagAdd": {
+      "description": "Tag zu Aufgabe hinzufügen"
+    },
+    "taskTagRemove": {
+      "description": "Tag von Aufgabe entfernen"
+    },
+    "taskUpdate": {
+      "description": "Aufgabe aktualisieren"
+    },
+    "userGet": {
+      "description": "Benutzer abrufen"
+    },
+    "userGetAll": {
+      "description": "Alle Benutzer abrufen"
+    },
+    "asanaWebhookCreate": {
+      "description": "Erstellt einen Asana-Webhook, der auf diese App verweist"
+    },
+    "asanaWebhookReceive": {
+      "description": "Liest einen Asana-Webhook in Trigger-Ereignisse ein"
+    }
+  },
+  "variable": {
+    "ASANA_BASE_URL": {
+      "displayName": "Asana-Basis-URL",
+      "description": "Die Basis-URL der Asana-API."
+    }
+  },
+  "credential": {
+    "asana": {
+      "displayName": "Asana",
+      "description": "Nutzt die Asana-REST-API"
+    },
+    "asanaWebhookSecret": {
+      "displayName": "Asana Webhook-Secret",
+      "description": "Das X-Hook-Secret, das Asana beim Erstellen des Webhooks im Handshake gesendet hat"
+    }
+  }
+}

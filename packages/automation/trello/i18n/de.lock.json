@@ -1,0 +1,194 @@
+{
+  "function.attachmentCreate.description": {
+    "en": "d804cb65ad56",
+    "by": "machine"
+  },
+  "function.attachmentDelete.description": {
+    "en": "1a282e243d16",
+    "by": "machine"
+  },
+  "function.attachmentGet.description": {
+    "en": "55cba38a0127",
+    "by": "machine"
+  },
+  "function.attachmentGetAll.description": {
+    "en": "22f8af4e5315",
+    "by": "machine"
+  },
+  "function.boardCreate.description": {
+    "en": "61bbfcd3dd72",
+    "by": "machine"
+  },
+  "function.boardDelete.description": {
+    "en": "33783c3e9af7",
+    "by": "machine"
+  },
+  "function.boardGet.description": {
+    "en": "c2599c4a5def",
+    "by": "machine"
+  },
+  "function.boardMemberAdd.description": {
+    "en": "ad98c7534f0f",
+    "by": "machine"
+  },
+  "function.boardMemberGetAll.description": {
+    "en": "96218c80d1cf",
+    "by": "machine"
+  },
+  "function.boardMemberInvite.description": {
+    "en": "56aba4d543be",
+    "by": "machine"
+  },
+  "function.boardMemberRemove.description": {
+    "en": "bc63621f7171",
+    "by": "machine"
+  },
+  "function.boardUpdate.description": {
+    "en": "50ba94986ac1",
+    "by": "machine"
+  },
+  "function.cardCommentCreate.description": {
+    "en": "078a229b5ad1",
+    "by": "machine"
+  },
+  "function.cardCommentDelete.description": {
+    "en": "6f1062a8577c",
+    "by": "machine"
+  },
+  "function.cardCommentUpdate.description": {
+    "en": "9c86f7a8584e",
+    "by": "machine"
+  },
+  "function.cardCreate.description": {
+    "en": "85fc6c5be16d",
+    "by": "machine"
+  },
+  "function.cardDelete.description": {
+    "en": "25854d60829e",
+    "by": "machine"
+  },
+  "function.cardGet.description": {
+    "en": "3299320223f3",
+    "by": "machine"
+  },
+  "function.cardUpdate.description": {
+    "en": "0b3f517db4aa",
+    "by": "machine"
+  },
+  "function.checklistCompletedCheckItems.description": {
+    "en": "6f2712698bb8",
+    "by": "machine"
+  },
+  "function.checklistCreate.description": {
+    "en": "82193b461ebf",
+    "by": "machine"
+  },
+  "function.checklistCreateCheckItem.description": {
+    "en": "e9cb609bcbc9",
+    "by": "machine"
+  },
+  "function.checklistDelete.description": {
+    "en": "cf333b4fe6a3",
+    "by": "machine"
+  },
+  "function.checklistDeleteCheckItem.description": {
+    "en": "7317dc86e8f9",
+    "by": "machine"
+  },
+  "function.checklistGet.description": {
+    "en": "a04d562de063",
+    "by": "machine"
+  },
+  "function.checklistGetAll.description": {
+    "en": "8d4d3809348f",
+    "by": "machine"
+  },
+  "function.checklistGetCheckItem.description": {
+    "en": "1f4b6e9f5db1",
+    "by": "machine"
+  },
+  "function.checklistUpdateCheckItem.description": {
+    "en": "7eca7cc4dafc",
+    "by": "machine"
+  },
+  "function.labelAddLabel.description": {
+    "en": "fcdde8bde20e",
+    "by": "machine"
+  },
+  "function.labelCreate.description": {
+    "en": "ffa2689b0fcc",
+    "by": "machine"
+  },
+  "function.labelDelete.description": {
+    "en": "6ea68ed2a805",
+    "by": "machine"
+  },
+  "function.labelGet.description": {
+    "en": "7f97dd864c26",
+    "by": "machine"
+  },
+  "function.labelGetAll.description": {
+    "en": "7aacd27646d6",
+    "by": "machine"
+  },
+  "function.labelRemoveLabel.description": {
+    "en": "5f2878d81bfd",
+    "by": "machine"
+  },
+  "function.labelUpdate.description": {
+    "en": "0f02a59e873d",
+    "by": "machine"
+  },
+  "function.listArchive.description": {
+    "en": "ce2605664b1d",
+    "by": "machine"
+  },
+  "function.listCreate.description": {
+    "en": "8655268cfab7",
+    "by": "machine"
+  },
+  "function.listGet.description": {
+    "en": "e64656622430",
+    "by": "machine"
+  },
+  "function.listGetAll.description": {
+    "en": "4aa970a04ffd",
+    "by": "machine"
+  },
+  "function.listGetCards.description": {
+    "en": "539c79e25ec1",
+    "by": "machine"
+  },
+  "function.listUpdate.description": {
+    "en": "84a18060ddce",
+    "by": "machine"
+  },
+  "function.trelloWebhookReceive.description": {
+    "en": "a35bbda40735",
+    "by": "machine"
+  },
+  "variable.TRELLO_BASE_URL.displayName": {
+    "en": "5cf7d85eb1e7",
+    "by": "machine"
+  },
+  "variable.TRELLO_BASE_URL.description": {
+    "en": "18b77b822f5f",
+    "by": "machine"
+  },
+  "credential.trello.displayName": {
+    "en": "bd81ba4ee85c",
+    "by": "machine"
+  },
+  "credential.trello.description": {
+    "en": "9deb15003312",
+    "by": "machine"
+  },
+  "credential.trelloWebhookSecret.displayName": {
+    "en": "e4853654af73",
+    "by": "machine"
+  },
+  "credential.trelloWebhookSecret.description": {
+    "en": "fc8867d9a0c8",
+    "by": "machine"
+  }
+}

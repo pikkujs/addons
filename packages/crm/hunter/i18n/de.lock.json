@@ -1,0 +1,30 @@
+{
+  "function.domainSearch.description": {
+    "en": "823c1a47c30f",
+    "by": "machine"
+  },
+  "function.emailFinder.description": {
+    "en": "0cd08fab16ba",
+    "by": "machine"
+  },
+  "function.emailVerifier.description": {
+    "en": "22ba2e527d87",
+    "by": "machine"
+  },
+  "variable.HUNTER_BASE_URL.displayName": {
+    "en": "ef65d9aef662",
+    "by": "machine"
+  },
+  "variable.HUNTER_BASE_URL.description": {
+    "en": "f3cb1157f95f",
+    "by": "machine"
+  },
+  "credential.hunter.displayName": {
+    "en": "680ce38047bf",
+    "by": "machine"
+  },
+  "credential.hunter.description": {
+    "en": "515af4f193b3",
+    "by": "machine"
+  }
+}

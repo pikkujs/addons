@@ -1,0 +1,94 @@
+{
+  "function.customFieldCreate.description": {
+    "en": "a2fdfcb1a664",
+    "by": "machine"
+  },
+  "function.customFieldDelete.description": {
+    "en": "624f1c90f57c",
+    "by": "machine"
+  },
+  "function.customFieldGet.description": {
+    "en": "85f7d9ba5c25",
+    "by": "machine"
+  },
+  "function.customFieldGetAll.description": {
+    "en": "9d1707850216",
+    "by": "machine"
+  },
+  "function.customFieldUpdate.description": {
+    "en": "a4c1d3c44a10",
+    "by": "machine"
+  },
+  "function.formAddSubscriber.description": {
+    "en": "5b6a163e81b9",
+    "by": "machine"
+  },
+  "function.formGetAll.description": {
+    "en": "3c37a9769435",
+    "by": "machine"
+  },
+  "function.formGetSubscriptions.description": {
+    "en": "d573a47915fb",
+    "by": "machine"
+  },
+  "function.sequenceAddSubscriber.description": {
+    "en": "9193aa3159af",
+    "by": "machine"
+  },
+  "function.sequenceGetAll.description": {
+    "en": "0dd00885248c",
+    "by": "machine"
+  },
+  "function.sequenceGetSubscriptions.description": {
+    "en": "d10759fd5235",
+    "by": "machine"
+  },
+  "function.tagCreate.description": {
+    "en": "00712e6760c7",
+    "by": "machine"
+  },
+  "function.tagGetAll.description": {
+    "en": "60755037d331",
+    "by": "machine"
+  },
+  "function.tagSubscriberAdd.description": {
+    "en": "54cb611b6271",
+    "by": "machine"
+  },
+  "function.tagSubscriberDelete.description": {
+    "en": "d61c44ac4da8",
+    "by": "machine"
+  },
+  "function.tagSubscriberGetAll.description": {
+    "en": "b6bcc573f3a0",
+    "by": "machine"
+  },
+  "function.convertkitWebhookReceive.description": {
+    "en": "591a0bc92dc5",
+    "by": "machine"
+  },
+  "variable.CONVERTKIT_BASE_URL.displayName": {
+    "en": "b78e03a9aa31",
+    "by": "machine"
+  },
+  "variable.CONVERTKIT_BASE_URL.description": {
+    "en": "bd791c155232",
+    "by": "machine"
+  },
+  "credential.convertkit.displayName": {
+    "en": "b805713b394c",
+    "by": "machine"
+  },
+  "credential.convertkit.description": {
+    "en": "8b3a7d3747eb",
+    "by": "machine"
+  },
+  "credential.convertkitWebhookSecret.displayName": {
+    "en": "88e425a50a6d",
+    "by": "machine"
+  },
+  "credential.convertkitWebhookSecret.description": {
+    "en": "01d83e93e0d6",
+    "by": "machine"
+  }
+}

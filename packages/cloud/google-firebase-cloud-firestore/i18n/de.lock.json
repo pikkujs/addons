@@ -1,0 +1,54 @@
+{
+  "function.collectionGetAll.description": {
+    "en": "aefe8e19e608",
+    "by": "machine"
+  },
+  "function.documentCreate.description": {
+    "en": "783ca8f3bc03",
+    "by": "machine"
+  },
+  "function.documentDelete.description": {
+    "en": "44a5efc11c08",
+    "by": "machine"
+  },
+  "function.documentGet.description": {
+    "en": "15daeffa2ccf",
+    "by": "machine"
+  },
+  "function.documentGetAll.description": {
+    "en": "395753c6cb34",
+    "by": "machine"
+  },
+  "function.documentQuery.description": {
+    "en": "ba3c3d03f86d",
+    "by": "machine"
+  },
+  "function.documentUpsert.description": {
+    "en": "b64f706555ff",
+    "by": "machine"
+  },
+  "secret.googleFirebaseCloudFirestoreApp.displayName": {
+    "en": "b1b5b1c53768",
+    "by": "machine"
+  },
+  "secret.googleFirebaseCloudFirestoreApp.description": {
+    "en": "23a88af0afb8",
+    "by": "machine"
+  },
+  "variable.GOOGLE_FIREBASE_CLOUD_FIRESTORE_BASE_URL.displayName": {
+    "en": "9c834ca38d41",
+    "by": "machine"
+  },
+  "variable.GOOGLE_FIREBASE_CLOUD_FIRESTORE_BASE_URL.description": {
+    "en": "56c2790e9aa9",
+    "by": "machine"
+  },
+  "credential.googleFirebaseCloudFirestore.displayName": {
+    "en": "c50a9bc403c9",
+    "by": "machine"
+  },
+  "credential.googleFirebaseCloudFirestore.description": {
+    "en": "6fa9fdbfcec3",
+    "by": "machine"
+  }
+}

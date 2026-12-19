@@ -1,0 +1,31 @@
+{
+  "function": {
+    "fileDelete": {
+      "description": "Datei oder Ordner löschen"
+    },
+    "fileDownload": {
+      "description": "Datei herunterladen"
+    },
+    "fileList": {
+      "description": "Ordnerinhalt auflisten"
+    },
+    "fileRename": {
+      "description": "Datei oder Ordner umbenennen oder verschieben"
+    },
+    "fileUpload": {
+      "description": "Datei hochladen"
+    }
+  },
+  "variable": {
+    "FTP_BASE_URL": {
+      "displayName": "FTP-Basis-URL",
+      "description": "Die Basis-URL der FTP-API."
+    }
+  },
+  "credential": {
+    "ftp": {
+      "displayName": "FTP",
+      "description": "Dateien über FTP oder SFTP übertragen"
+    }
+  }
+}

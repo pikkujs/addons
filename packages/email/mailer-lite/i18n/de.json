@@ -1,0 +1,41 @@
+{
+  "function": {
+    "groupCreate": {
+      "description": "Gruppe erstellen"
+    },
+    "groupGetAll": {
+      "description": "Gruppen auflisten"
+    },
+    "subscriberCreate": {
+      "description": "Abonnent erstellen oder per Upsert schreiben"
+    },
+    "subscriberGet": {
+      "description": "Einzelnen Abonnenten abrufen"
+    },
+    "subscriberGetAll": {
+      "description": "Abonnenten auflisten"
+    },
+    "subscriberUpdate": {
+      "description": "Abonnent aktualisieren"
+    },
+    "mailerLiteWebhookReceive": {
+      "description": "Liest einen MailerLite-Webhook in Trigger-Ereignisse ein"
+    }
+  },
+  "variable": {
+    "MAILER_LITE_BASE_URL": {
+      "displayName": "MailerLite-Basis-URL",
+      "description": "Die Basis-URL der MailerLite-API."
+    }
+  },
+  "credential": {
+    "mailerLite": {
+      "displayName": "MailerLite",
+      "description": "Nutzt die MailerLite-E-Mail-Marketing-API"
+    },
+    "mailerLiteWebhookSecret": {
+      "displayName": "MailerLite Webhook-Secret",
+      "description": "Das Signatur-Secret des Webhooks"
+    }
+  }
+}

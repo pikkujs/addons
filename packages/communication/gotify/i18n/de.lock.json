@@ -1,0 +1,30 @@
+{
+  "function.messageCreate.description": {
+    "en": "bdf72c605f68",
+    "by": "machine"
+  },
+  "function.messageDelete.description": {
+    "en": "96b04997bf9d",
+    "by": "machine"
+  },
+  "function.messageGetAll.description": {
+    "en": "e8497339b295",
+    "by": "machine"
+  },
+  "variable.GOTIFY_BASE_URL.displayName": {
+    "en": "60704b8bbab1",
+    "by": "machine"
+  },
+  "variable.GOTIFY_BASE_URL.description": {
+    "en": "00d25b82c332",
+    "by": "machine"
+  },
+  "credential.gotify.displayName": {
+    "en": "0974e90b8840",
+    "by": "machine"
+  },
+  "credential.gotify.description": {
+    "en": "20498c1149a6",
+    "by": "machine"
+  }
+}

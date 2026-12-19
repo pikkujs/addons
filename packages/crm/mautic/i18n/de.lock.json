@@ -1,0 +1,98 @@
+{
+  "function.campaignContactAdd.description": {
+    "en": "47d864f919ea",
+    "by": "machine"
+  },
+  "function.campaignContactRemove.description": {
+    "en": "207a0c3c090f",
+    "by": "machine"
+  },
+  "function.companyContactAdd.description": {
+    "en": "2602fa56eeb3",
+    "by": "machine"
+  },
+  "function.companyContactRemove.description": {
+    "en": "68b80566d0ba",
+    "by": "machine"
+  },
+  "function.companyCreate.description": {
+    "en": "4d7679556859",
+    "by": "machine"
+  },
+  "function.companyDelete.description": {
+    "en": "456809bef080",
+    "by": "machine"
+  },
+  "function.companyGet.description": {
+    "en": "699e6f8fe7fe",
+    "by": "machine"
+  },
+  "function.companyGetAll.description": {
+    "en": "1a9fe3f43a5f",
+    "by": "machine"
+  },
+  "function.companyUpdate.description": {
+    "en": "a611fe095812",
+    "by": "machine"
+  },
+  "function.contactCreate.description": {
+    "en": "e6e7ba65bd12",
+    "by": "machine"
+  },
+  "function.contactDelete.description": {
+    "en": "981f5a05a032",
+    "by": "machine"
+  },
+  "function.contactEditContactPoint.description": {
+    "en": "b4ced3a3dcdd",
+    "by": "machine"
+  },
+  "function.contactEditDoNotContactList.description": {
+    "en": "3ca61d1786e8",
+    "by": "machine"
+  },
+  "function.contactGet.description": {
+    "en": "2f70f9c1edf7",
+    "by": "machine"
+  },
+  "function.contactGetAll.description": {
+    "en": "148a5b963acf",
+    "by": "machine"
+  },
+  "function.contactSegmentAdd.description": {
+    "en": "e4ef04729b3b",
+    "by": "machine"
+  },
+  "function.contactSegmentRemove.description": {
+    "en": "4d75d8196dd3",
+    "by": "machine"
+  },
+  "function.contactSendEmail.description": {
+    "en": "8ac367a69931",
+    "by": "machine"
+  },
+  "function.contactUpdate.description": {
+    "en": "b09f135a4265",
+    "by": "machine"
+  },
+  "function.segmentEmailSend.description": {
+    "en": "a92f4fcf2f37",
+    "by": "machine"
+  },
+  "variable.MAUTIC_BASE_URL.displayName": {
+    "en": "5f5b71b51d24",
+    "by": "machine"
+  },
+  "variable.MAUTIC_BASE_URL.description": {
+    "en": "792a3877132c",
+    "by": "machine"
+  },
+  "credential.mautic.displayName": {
+    "en": "96fba5d58ac0",
+    "by": "machine"
+  },
+  "credential.mautic.description": {
+    "en": "fc5a4fd95eab",
+    "by": "machine"
+  }
+}

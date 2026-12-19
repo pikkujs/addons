@@ -1,0 +1,30 @@
+{
+  "function.graphDelete.description": {
+    "en": "b34e96d81897",
+    "by": "machine"
+  },
+  "function.graphGet.description": {
+    "en": "df3642e38598",
+    "by": "machine"
+  },
+  "function.graphPost.description": {
+    "en": "d90be05d0a45",
+    "by": "machine"
+  },
+  "variable.FACEBOOK_GRAPH_API_BASE_URL.displayName": {
+    "en": "b2d57f31db46",
+    "by": "machine"
+  },
+  "variable.FACEBOOK_GRAPH_API_BASE_URL.description": {
+    "en": "f36ea54f0281",
+    "by": "machine"
+  },
+  "credential.facebookGraphApi.displayName": {
+    "en": "00c02c9beb01",
+    "by": "machine"
+  },
+  "credential.facebookGraphApi.description": {
+    "en": "8c2aebca208c",
+    "by": "machine"
+  }
+}

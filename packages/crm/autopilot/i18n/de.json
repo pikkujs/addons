@@ -1,0 +1,49 @@
+{
+  "function": {
+    "contactDelete": {
+      "description": "Kontakt löschen"
+    },
+    "contactGet": {
+      "description": "Kontakt abrufen"
+    },
+    "contactGetAll": {
+      "description": "Alle Kontakte abrufen"
+    },
+    "contactJourneyAdd": {
+      "description": "Kontakt zu einer Journey hinzufügen"
+    },
+    "contactListAdd": {
+      "description": "Kontakt zu einer Liste hinzufügen"
+    },
+    "contactListExist": {
+      "description": "Prüfen, ob ein Kontakt in einer Liste ist"
+    },
+    "contactListGetAll": {
+      "description": "Alle Kontakte einer Liste abrufen"
+    },
+    "contactListRemove": {
+      "description": "Kontakt aus einer Liste entfernen"
+    },
+    "contactUpsert": {
+      "description": "Kontakt erstellen oder aktualisieren"
+    },
+    "listCreate": {
+      "description": "Liste erstellen"
+    },
+    "listGetAll": {
+      "description": "Alle Listen abrufen"
+    }
+  },
+  "variable": {
+    "AUTOPILOT_BASE_URL": {
+      "displayName": "Autopilot-Basis-URL",
+      "description": "Die Basis-URL der Autopilot-API."
+    }
+  },
+  "credential": {
+    "autopilot": {
+      "displayName": "Autopilot",
+      "description": "Nutzt die Autopilot-Marketing-Automation-API"
+    }
+  }
+}

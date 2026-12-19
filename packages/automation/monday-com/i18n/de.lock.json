@@ -1,0 +1,102 @@
+{
+  "function.boardArchive.description": {
+    "en": "0aa2f0b34119",
+    "by": "machine"
+  },
+  "function.boardColumnCreate.description": {
+    "en": "08796e345368",
+    "by": "machine"
+  },
+  "function.boardColumnGetAll.description": {
+    "en": "e88332c74d88",
+    "by": "machine"
+  },
+  "function.boardCreate.description": {
+    "en": "61bbfcd3dd72",
+    "by": "machine"
+  },
+  "function.boardGet.description": {
+    "en": "c2599c4a5def",
+    "by": "machine"
+  },
+  "function.boardGetAll.description": {
+    "en": "a2de3546f560",
+    "by": "machine"
+  },
+  "function.boardGroupCreate.description": {
+    "en": "9acef0de0496",
+    "by": "machine"
+  },
+  "function.boardGroupDelete.description": {
+    "en": "aa0c36c45330",
+    "by": "machine"
+  },
+  "function.boardGroupGetAll.description": {
+    "en": "db64803aa135",
+    "by": "machine"
+  },
+  "function.boardItemAddUpdate.description": {
+    "en": "37eb90f3b244",
+    "by": "machine"
+  },
+  "function.boardItemChangeColumnValue.description": {
+    "en": "7c89aceadeb1",
+    "by": "machine"
+  },
+  "function.boardItemChangeMultipleColumnValues.description": {
+    "en": "8b9e7d58a621",
+    "by": "machine"
+  },
+  "function.boardItemCreate.description": {
+    "en": "b9d5168608d0",
+    "by": "machine"
+  },
+  "function.boardItemDelete.description": {
+    "en": "3bf6521be39d",
+    "by": "machine"
+  },
+  "function.boardItemGet.description": {
+    "en": "6000348327fe",
+    "by": "machine"
+  },
+  "function.boardItemGetAll.description": {
+    "en": "25cee8726e12",
+    "by": "machine"
+  },
+  "function.boardItemGetByColumnValue.description": {
+    "en": "256c190381f6",
+    "by": "machine"
+  },
+  "function.boardItemMove.description": {
+    "en": "4ab851188296",
+    "by": "machine"
+  },
+  "function.mondayComWebhookReceive.description": {
+    "en": "3efed5b9a6b0",
+    "by": "machine"
+  },
+  "variable.MONDAY_COM_BASE_URL.displayName": {
+    "en": "91391ea592d5",
+    "by": "machine"
+  },
+  "variable.MONDAY_COM_BASE_URL.description": {
+    "en": "0522391041a8",
+    "by": "machine"
+  },
+  "credential.mondayCom.displayName": {
+    "en": "ff8fdf4e47f0",
+    "by": "machine"
+  },
+  "credential.mondayCom.description": {
+    "en": "edb402e3a48c",
+    "by": "machine"
+  },
+  "credential.mondayComWebhookSecret.displayName": {
+    "en": "7bcbb180e2e1",
+    "by": "machine"
+  },
+  "credential.mondayComWebhookSecret.description": {
+    "en": "01d83e93e0d6",
+    "by": "machine"
+  }
+}

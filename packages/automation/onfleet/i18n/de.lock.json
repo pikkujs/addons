@@ -1,0 +1,178 @@
+{
+  "function.adminCreate.description": {
+    "en": "f2551de5a83e",
+    "by": "machine"
+  },
+  "function.adminDelete.description": {
+    "en": "f3907d6f1bab",
+    "by": "machine"
+  },
+  "function.adminGetAll.description": {
+    "en": "326ef666c755",
+    "by": "machine"
+  },
+  "function.adminUpdate.description": {
+    "en": "a54b0ca01085",
+    "by": "machine"
+  },
+  "function.containerAddTask.description": {
+    "en": "cd8c82780b49",
+    "by": "machine"
+  },
+  "function.containerGet.description": {
+    "en": "e0e03dfff0e7",
+    "by": "machine"
+  },
+  "function.containerUpdateTask.description": {
+    "en": "dffd793ab7cf",
+    "by": "machine"
+  },
+  "function.destinationCreate.description": {
+    "en": "39c96c615e6e",
+    "by": "machine"
+  },
+  "function.destinationGet.description": {
+    "en": "573262d57250",
+    "by": "machine"
+  },
+  "function.hubCreate.description": {
+    "en": "8e5e80c44b60",
+    "by": "machine"
+  },
+  "function.hubGetAll.description": {
+    "en": "5fe3c8c4d63c",
+    "by": "machine"
+  },
+  "function.hubUpdate.description": {
+    "en": "0d16cf32a9f0",
+    "by": "machine"
+  },
+  "function.organizationGet.description": {
+    "en": "ff58f68e283f",
+    "by": "machine"
+  },
+  "function.organizationGetDelegatee.description": {
+    "en": "ae82cafe2aa2",
+    "by": "machine"
+  },
+  "function.recipientCreate.description": {
+    "en": "ab61f31a9ecb",
+    "by": "machine"
+  },
+  "function.recipientGet.description": {
+    "en": "c997351f772b",
+    "by": "machine"
+  },
+  "function.recipientUpdate.description": {
+    "en": "5a9788e41c7f",
+    "by": "machine"
+  },
+  "function.taskClone.description": {
+    "en": "a0e31460ba26",
+    "by": "machine"
+  },
+  "function.taskComplete.description": {
+    "en": "1289c056b057",
+    "by": "machine"
+  },
+  "function.taskCreate.description": {
+    "en": "187858b28c93",
+    "by": "machine"
+  },
+  "function.taskDelete.description": {
+    "en": "5813b79f9dde",
+    "by": "machine"
+  },
+  "function.taskGet.description": {
+    "en": "b342d92620e5",
+    "by": "machine"
+  },
+  "function.taskGetAll.description": {
+    "en": "7c630c51a5ec",
+    "by": "machine"
+  },
+  "function.taskUpdate.description": {
+    "en": "7f324d183a45",
+    "by": "machine"
+  },
+  "function.teamAutoDispatch.description": {
+    "en": "de3da94d8391",
+    "by": "machine"
+  },
+  "function.teamCreate.description": {
+    "en": "00766ad4b096",
+    "by": "machine"
+  },
+  "function.teamDelete.description": {
+    "en": "b51488367ba6",
+    "by": "machine"
+  },
+  "function.teamGet.description": {
+    "en": "d131d5d2d540",
+    "by": "machine"
+  },
+  "function.teamGetAll.description": {
+    "en": "ab0d531afb0a",
+    "by": "machine"
+  },
+  "function.teamGetTimeEstimates.description": {
+    "en": "b2fe8cafea6f",
+    "by": "machine"
+  },
+  "function.teamUpdate.description": {
+    "en": "645d474857ba",
+    "by": "machine"
+  },
+  "function.onfleetWebhookReceive.description": {
+    "en": "c2657dbc4471",
+    "by": "machine"
+  },
+  "function.workerCreate.description": {
+    "en": "de565871de5c",
+    "by": "machine"
+  },
+  "function.workerDelete.description": {
+    "en": "23e1f2d0cba1",
+    "by": "machine"
+  },
+  "function.workerGet.description": {
+    "en": "15aab512f8ee",
+    "by": "machine"
+  },
+  "function.workerGetAll.description": {
+    "en": "961cbe9f5679",
+    "by": "machine"
+  },
+  "function.workerGetSchedule.description": {
+    "en": "9a143356fa7c",
+    "by": "machine"
+  },
+  "function.workerUpdate.description": {
+    "en": "904a9ef57dea",
+    "by": "machine"
+  },
+  "variable.ONFLEET_BASE_URL.displayName": {
+    "en": "917472ada16e",
+    "by": "machine"
+  },
+  "variable.ONFLEET_BASE_URL.description": {
+    "en": "eca259709912",
+    "by": "machine"
+  },
+  "credential.onfleet.displayName": {
+    "en": "4883b9edc21b",
+    "by": "machine"
+  },
+  "credential.onfleet.description": {
+    "en": "0d45b421dce3",
+    "by": "machine"
+  },
+  "credential.onfleetWebhookSecret.displayName": {
+    "en": "90d67e7b3427",
+    "by": "machine"
+  },
+  "credential.onfleetWebhookSecret.description": {
+    "en": "b482f499f97f",
+    "by": "machine"
+  }
+}

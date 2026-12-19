@@ -1,0 +1,126 @@
+{
+  "function.boardCreate.description": {
+    "en": "61bbfcd3dd72",
+    "by": "machine"
+  },
+  "function.boardDelete.description": {
+    "en": "33783c3e9af7",
+    "by": "machine"
+  },
+  "function.boardGet.description": {
+    "en": "c2599c4a5def",
+    "by": "machine"
+  },
+  "function.boardGetAll.description": {
+    "en": "96eb0b201bbc",
+    "by": "machine"
+  },
+  "function.cardCommentCreate.description": {
+    "en": "8f035d3efdfa",
+    "by": "machine"
+  },
+  "function.cardCommentDelete.description": {
+    "en": "5fff61a6dead",
+    "by": "machine"
+  },
+  "function.cardCommentGet.description": {
+    "en": "d35e0951f332",
+    "by": "machine"
+  },
+  "function.cardCommentGetAll.description": {
+    "en": "2ca95d4bdd06",
+    "by": "machine"
+  },
+  "function.cardCreate.description": {
+    "en": "85fc6c5be16d",
+    "by": "machine"
+  },
+  "function.cardDelete.description": {
+    "en": "25854d60829e",
+    "by": "machine"
+  },
+  "function.cardGet.description": {
+    "en": "3299320223f3",
+    "by": "machine"
+  },
+  "function.cardGetAll.description": {
+    "en": "539c79e25ec1",
+    "by": "machine"
+  },
+  "function.cardUpdate.description": {
+    "en": "0b3f517db4aa",
+    "by": "machine"
+  },
+  "function.checklistCreate.description": {
+    "en": "82193b461ebf",
+    "by": "machine"
+  },
+  "function.checklistDelete.description": {
+    "en": "cf333b4fe6a3",
+    "by": "machine"
+  },
+  "function.checklistGet.description": {
+    "en": "a04d562de063",
+    "by": "machine"
+  },
+  "function.checklistGetAll.description": {
+    "en": "982046dd83a9",
+    "by": "machine"
+  },
+  "function.checklistItemDelete.description": {
+    "en": "7317dc86e8f9",
+    "by": "machine"
+  },
+  "function.checklistItemGet.description": {
+    "en": "12cf429f6118",
+    "by": "machine"
+  },
+  "function.checklistItemUpdate.description": {
+    "en": "7eca7cc4dafc",
+    "by": "machine"
+  },
+  "function.listCreate.description": {
+    "en": "8655268cfab7",
+    "by": "machine"
+  },
+  "function.listDelete.description": {
+    "en": "c64523ed4bed",
+    "by": "machine"
+  },
+  "function.listGet.description": {
+    "en": "e64656622430",
+    "by": "machine"
+  },
+  "function.listGetAll.description": {
+    "en": "77197bc09d33",
+    "by": "machine"
+  },
+  "function.wekanWebhookReceive.description": {
+    "en": "35d13da54a2a",
+    "by": "machine"
+  },
+  "variable.WEKAN_BASE_URL.displayName": {
+    "en": "3eca4f8fa804",
+    "by": "machine"
+  },
+  "variable.WEKAN_BASE_URL.description": {
+    "en": "c418e456db81",
+    "by": "machine"
+  },
+  "credential.wekan.displayName": {
+    "en": "a63d665178a2",
+    "by": "machine"
+  },
+  "credential.wekan.description": {
+    "en": "5668127220e1",
+    "by": "machine"
+  },
+  "credential.wekanWebhookSecret.displayName": {
+    "en": "f4283dea4f2e",
+    "by": "machine"
+  },
+  "credential.wekanWebhookSecret.description": {
+    "en": "e457718e2947",
+    "by": "machine"
+  }
+}

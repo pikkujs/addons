@@ -1,0 +1,22 @@
+{
+  "function": {
+    "barcodeGenerate": {
+      "description": "Erzeugt aus Text ein Barcode-Bild"
+    },
+    "barcodeToDataUrl": {
+      "description": "Erzeugt einen Barcode als Base64-Daten-URL zur Einbettung in HTML"
+    }
+  },
+  "node": {
+    "barcodeGenerate": {
+      "displayName": "Barcode generieren",
+      "category": "Daten",
+      "description": "Erzeugt aus Text ein Barcode-Bild"
+    },
+    "barcodeToDataUrl": {
+      "displayName": "Barcode als Daten-URL",
+      "category": "Daten",
+      "description": "Erzeugt einen Barcode als Base64-Daten-URL zur Einbettung in HTML"
+    }
+  }
+}

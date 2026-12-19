@@ -1,0 +1,50 @@
+{
+  "function.ask.title": {
+    "en": "0862e7b3cbbf",
+    "by": "machine"
+  },
+  "function.ask.description": {
+    "en": "265b1053bf68",
+    "by": "machine"
+  },
+  "function.classifyTask.title": {
+    "en": "ea01ffc4f58e",
+    "by": "machine"
+  },
+  "function.classifyTask.description": {
+    "en": "5650e60064cb",
+    "by": "machine"
+  },
+  "node.ask.displayName": {
+    "en": "0862e7b3cbbf",
+    "by": "machine"
+  },
+  "node.ask.category": {
+    "en": "11fb682be0a0",
+    "by": "machine"
+  },
+  "node.ask.description": {
+    "en": "265b1053bf68",
+    "by": "machine"
+  },
+  "node.classifyTask.displayName": {
+    "en": "7bf38bcc527d",
+    "by": "machine"
+  },
+  "node.classifyTask.category": {
+    "en": "11fb682be0a0",
+    "by": "machine"
+  },
+  "node.classifyTask.description": {
+    "en": "5650e60064cb",
+    "by": "machine"
+  },
+  "secret.typesafe.displayName": {
+    "en": "e12fa9de97b5",
+    "by": "machine"
+  },
+  "secret.typesafe.description": {
+    "en": "5e83508fb812",
+    "by": "machine"
+  }
+}

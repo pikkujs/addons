@@ -1,0 +1,430 @@
+{
+  "function.callbackAnswerInlineQuery.description": {
+    "en": "cdd9c07823fd",
+    "by": "machine"
+  },
+  "function.callbackAnswerQuery.description": {
+    "en": "b8dec4cf2c18",
+    "by": "machine"
+  },
+  "function.chatGetAdministrators.description": {
+    "en": "f313eb5d0cb9",
+    "by": "machine"
+  },
+  "function.chatGetMember.description": {
+    "en": "7c0b0205618f",
+    "by": "machine"
+  },
+  "function.chatGet.description": {
+    "en": "c6505a256929",
+    "by": "machine"
+  },
+  "function.chatLeave.description": {
+    "en": "994f2fe4ce2a",
+    "by": "machine"
+  },
+  "function.chatSetDescription.description": {
+    "en": "84da07aba375",
+    "by": "machine"
+  },
+  "function.chatSetTitle.description": {
+    "en": "f3e446d82d3c",
+    "by": "machine"
+  },
+  "function.fileGet.description": {
+    "en": "7a651a180adf",
+    "by": "machine"
+  },
+  "function.messageDelete.description": {
+    "en": "36e096319f0c",
+    "by": "machine"
+  },
+  "function.messageEdit.description": {
+    "en": "30019ecbda5d",
+    "by": "machine"
+  },
+  "function.messagePin.description": {
+    "en": "2ef8988434b8",
+    "by": "machine"
+  },
+  "function.messageSendAnimation.description": {
+    "en": "7c832229d73e",
+    "by": "machine"
+  },
+  "function.messageSendAudio.description": {
+    "en": "6a3f1aa8efb8",
+    "by": "machine"
+  },
+  "function.messageSendChatAction.description": {
+    "en": "7ff5f0765ebb",
+    "by": "machine"
+  },
+  "function.messageSendDocument.description": {
+    "en": "cd74fb23ca4e",
+    "by": "machine"
+  },
+  "function.messageSendLocation.description": {
+    "en": "8576d6b87c79",
+    "by": "machine"
+  },
+  "function.messageSendMediaGroup.description": {
+    "en": "595d5a5a768b",
+    "by": "machine"
+  },
+  "function.messageSendPhoto.description": {
+    "en": "04ed232e8e0a",
+    "by": "machine"
+  },
+  "function.messageSendSticker.description": {
+    "en": "e8dfab8ae531",
+    "by": "machine"
+  },
+  "function.messageSendVideo.description": {
+    "en": "5820adaa7175",
+    "by": "machine"
+  },
+  "function.messageSend.description": {
+    "en": "912be2be19af",
+    "by": "machine"
+  },
+  "function.messageUnpin.description": {
+    "en": "9616b40ed843",
+    "by": "machine"
+  },
+  "function.onUpdate.title": {
+    "en": "51f5bbad4d2a",
+    "by": "machine"
+  },
+  "function.onUpdate.description": {
+    "en": "ac28d34acd9d",
+    "by": "machine"
+  },
+  "function.telegramWebhookCheck.description": {
+    "en": "e6a85801b5da",
+    "by": "machine"
+  },
+  "function.telegramWebhookSetup.description": {
+    "en": "bef9a8d634e4",
+    "by": "machine"
+  },
+  "function.telegramWebhookTeardown.description": {
+    "en": "c2df1b045bbf",
+    "by": "machine"
+  },
+  "function.telegramWebhookReceive.description": {
+    "en": "06897e092e5f",
+    "by": "machine"
+  },
+  "node.callbackAnswerInlineQuery.displayName": {
+    "en": "4055be6bc2a4",
+    "by": "machine"
+  },
+  "node.callbackAnswerInlineQuery.category": {
+    "en": "32e8d276eeb9",
+    "by": "machine"
+  },
+  "node.callbackAnswerInlineQuery.description": {
+    "en": "cdd9c07823fd",
+    "by": "machine"
+  },
+  "node.callbackAnswerQuery.displayName": {
+    "en": "e6a3f06326e7",
+    "by": "machine"
+  },
+  "node.callbackAnswerQuery.category": {
+    "en": "32e8d276eeb9",
+    "by": "machine"
+  },
+  "node.callbackAnswerQuery.description": {
+    "en": "b8dec4cf2c18",
+    "by": "machine"
+  },
+  "node.chatGetAdministrators.displayName": {
+    "en": "e170737385b0",
+    "by": "machine"
+  },
+  "node.chatGetAdministrators.category": {
+    "en": "460b3a7da007",
+    "by": "machine"
+  },
+  "node.chatGetAdministrators.description": {
+    "en": "f313eb5d0cb9",
+    "by": "machine"
+  },
+  "node.chatGetMember.displayName": {
+    "en": "7641d132c301",
+    "by": "machine"
+  },
+  "node.chatGetMember.category": {
+    "en": "460b3a7da007",
+    "by": "machine"
+  },
+  "node.chatGetMember.description": {
+    "en": "7c0b0205618f",
+    "by": "machine"
+  },
+  "node.chatGet.displayName": {
+    "en": "d93728512918",
+    "by": "machine"
+  },
+  "node.chatGet.category": {
+    "en": "460b3a7da007",
+    "by": "machine"
+  },
+  "node.chatGet.description": {
+    "en": "c6505a256929",
+    "by": "machine"
+  },
+  "node.chatLeave.displayName": {
+    "en": "3333a969dc3f",
+    "by": "machine"
+  },
+  "node.chatLeave.category": {
+    "en": "460b3a7da007",
+    "by": "machine"
+  },
+  "node.chatLeave.description": {
+    "en": "994f2fe4ce2a",
+    "by": "machine"
+  },
+  "node.chatSetDescription.displayName": {
+    "en": "025b4f54e2e3",
+    "by": "machine"
+  },
+  "node.chatSetDescription.category": {
+    "en": "460b3a7da007",
+    "by": "machine"
+  },
+  "node.chatSetDescription.description": {
+    "en": "84da07aba375",
+    "by": "machine"
+  },
+  "node.chatSetTitle.displayName": {
+    "en": "3f2ee2e3d13b",
+    "by": "machine"
+  },
+  "node.chatSetTitle.category": {
+    "en": "460b3a7da007",
+    "by": "machine"
+  },
+  "node.chatSetTitle.description": {
+    "en": "f3e446d82d3c",
+    "by": "machine"
+  },
+  "node.fileGet.displayName": {
+    "en": "1258d90daa2b",
+    "by": "machine"
+  },
+  "node.fileGet.category": {
+    "en": "50009ce1da4d",
+    "by": "machine"
+  },
+  "node.fileGet.description": {
+    "en": "7a651a180adf",
+    "by": "machine"
+  },
+  "node.messageDelete.displayName": {
+    "en": "43e94c3cb95e",
+    "by": "machine"
+  },
+  "node.messageDelete.category": {
+    "en": "2f77668a9dfb",
+    "by": "machine"
+  },
+  "node.messageDelete.description": {
+    "en": "36e096319f0c",
+    "by": "machine"
+  },
+  "node.messageEdit.displayName": {
+    "en": "8d227a2cfa58",
+    "by": "machine"
+  },
+  "node.messageEdit.category": {
+    "en": "2f77668a9dfb",
+    "by": "machine"
+  },
+  "node.messageEdit.description": {
+    "en": "30019ecbda5d",
+    "by": "machine"
+  },
+  "node.messagePin.displayName": {
+    "en": "3ffb5dec1c06",
+    "by": "machine"
+  },
+  "node.messagePin.category": {
+    "en": "2f77668a9dfb",
+    "by": "machine"
+  },
+  "node.messagePin.description": {
+    "en": "2ef8988434b8",
+    "by": "machine"
+  },
+  "node.messageSendAnimation.displayName": {
+    "en": "d3751b1154f0",
+    "by": "machine"
+  },
+  "node.messageSendAnimation.category": {
+    "en": "2f77668a9dfb",
+    "by": "machine"
+  },
+  "node.messageSendAnimation.description": {
+    "en": "7c832229d73e",
+    "by": "machine"
+  },
+  "node.messageSendAudio.displayName": {
+    "en": "6c25cc489061",
+    "by": "machine"
+  },
+  "node.messageSendAudio.category": {
+    "en": "2f77668a9dfb",
+    "by": "machine"
+  },
+  "node.messageSendAudio.description": {
+    "en": "6a3f1aa8efb8",
+    "by": "machine"
+  },
+  "node.messageSendChatAction.displayName": {
+    "en": "bc6f6d9a28ca",
+    "by": "machine"
+  },
+  "node.messageSendChatAction.category": {
+    "en": "2f77668a9dfb",
+    "by": "machine"
+  },
+  "node.messageSendChatAction.description": {
+    "en": "7ff5f0765ebb",
+    "by": "machine"
+  },
+  "node.messageSendDocument.displayName": {
+    "en": "87a632563986",
+    "by": "machine"
+  },
+  "node.messageSendDocument.category": {
+    "en": "2f77668a9dfb",
+    "by": "machine"
+  },
+  "node.messageSendDocument.description": {
+    "en": "cd74fb23ca4e",
+    "by": "machine"
+  },
+  "node.messageSendLocation.displayName": {
+    "en": "a68bbdb84c8c",
+    "by": "machine"
+  },
+  "node.messageSendLocation.category": {
+    "en": "2f77668a9dfb",
+    "by": "machine"
+  },
+  "node.messageSendLocation.description": {
+    "en": "8576d6b87c79",
+    "by": "machine"
+  },
+  "node.messageSendMediaGroup.displayName": {
+    "en": "4f1a508ddf0b",
+    "by": "machine"
+  },
+  "node.messageSendMediaGroup.category": {
+    "en": "2f77668a9dfb",
+    "by": "machine"
+  },
+  "node.messageSendMediaGroup.description": {
+    "en": "595d5a5a768b",
+    "by": "machine"
+  },
+  "node.messageSendPhoto.displayName": {
+    "en": "bd0b4cc70407",
+    "by": "machine"
+  },
+  "node.messageSendPhoto.category": {
+    "en": "2f77668a9dfb",
+    "by": "machine"
+  },
+  "node.messageSendPhoto.description": {
+    "en": "04ed232e8e0a",
+    "by": "machine"
+  },
+  "node.messageSendSticker.displayName": {
+    "en": "0dd8c5a82baf",
+    "by": "machine"
+  },
+  "node.messageSendSticker.category": {
+    "en": "2f77668a9dfb",
+    "by": "machine"
+  },
+  "node.messageSendSticker.description": {
+    "en": "e8dfab8ae531",
+    "by": "machine"
+  },
+  "node.messageSendVideo.displayName": {
+    "en": "23aa731a3fa4",
+    "by": "machine"
+  },
+  "node.messageSendVideo.category": {
+    "en": "2f77668a9dfb",
+    "by": "machine"
+  },
+  "node.messageSendVideo.description": {
+    "en": "5820adaa7175",
+    "by": "machine"
+  },
+  "node.messageSend.displayName": {
+    "en": "0fe0571facd9",
+    "by": "machine"
+  },
+  "node.messageSend.category": {
+    "en": "2f77668a9dfb",
+    "by": "machine"
+  },
+  "node.messageSend.description": {
+    "en": "912be2be19af",
+    "by": "machine"
+  },
+  "node.messageUnpin.displayName": {
+    "en": "b8fe95db363e",
+    "by": "machine"
+  },
+  "node.messageUnpin.category": {
+    "en": "2f77668a9dfb",
+    "by": "machine"
+  },
+  "node.messageUnpin.description": {
+    "en": "9616b40ed843",
+    "by": "machine"
+  },
+  "node.onUpdate.displayName": {
+    "en": "0829e7d699d7",
+    "by": "machine"
+  },
+  "node.onUpdate.category": {
+    "en": "8b9c643731c9",
+    "by": "machine"
+  },
+  "node.onUpdate.description": {
+    "en": "ac28d34acd9d",
+    "by": "machine"
+  },
+  "secret.bot_token.displayName": {
+    "en": "054e6c29d726",
+    "by": "machine"
+  },
+  "secret.bot_token.description": {
+    "en": "5cfd68089bb3",
+    "by": "machine"
+  },
+  "variable.telegram_base_url.displayName": {
+    "en": "fb053a05d14c",
+    "by": "machine"
+  },
+  "variable.telegram_base_url.description": {
+    "en": "ed9c9d2eed48",
+    "by": "machine"
+  },
+  "credential.telegramWebhookSecret.displayName": {
+    "en": "bc8191de1481",
+    "by": "machine"
+  },
+  "credential.telegramWebhookSecret.description": {
+    "en": "5b6afb8b3adf",
+    "by": "machine"
+  }
+}

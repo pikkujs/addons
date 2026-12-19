@@ -1,0 +1,46 @@
+{
+  "function": {
+    "contactCreate": {
+      "description": "Kontakt in einer Liste erstellen"
+    },
+    "contactDelete": {
+      "description": "Kontakt löschen"
+    },
+    "contactGet": {
+      "description": "Kontakt abrufen"
+    },
+    "contactGetAll": {
+      "description": "Alle Kontakte einer Liste abrufen"
+    },
+    "contactUpdate": {
+      "description": "Kontakt in einer Liste aktualisieren"
+    },
+    "listCreate": {
+      "description": "Liste erstellen"
+    },
+    "listDelete": {
+      "description": "Liste löschen"
+    },
+    "listGet": {
+      "description": "Liste abrufen"
+    },
+    "listGetAll": {
+      "description": "Alle Listen abrufen"
+    },
+    "listUpdate": {
+      "description": "Liste aktualisieren"
+    }
+  },
+  "variable": {
+    "AUTOMIZY_BASE_URL": {
+      "displayName": "Automizy-Basis-URL",
+      "description": "Die Basis-URL der Automizy-API."
+    }
+  },
+  "credential": {
+    "automizy": {
+      "displayName": "Automizy",
+      "description": "Automizy-E-Mail-Marketing – Kontakte und Smart Lists"
+    }
+  }
+}

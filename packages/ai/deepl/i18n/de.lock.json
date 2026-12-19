@@ -1,0 +1,42 @@
+{
+  "function.languagesList.description": {
+    "en": "14d905e2e57f",
+    "by": "machine"
+  },
+  "function.translateText.description": {
+    "en": "22daffa72398",
+    "by": "machine"
+  },
+  "node.languagesList.displayName": {
+    "en": "f941d97b5ff3",
+    "by": "machine"
+  },
+  "node.languagesList.category": {
+    "en": "266a41b90d4f",
+    "by": "machine"
+  },
+  "node.languagesList.description": {
+    "en": "14d905e2e57f",
+    "by": "machine"
+  },
+  "node.translateText.displayName": {
+    "en": "467a48adf2e8",
+    "by": "machine"
+  },
+  "node.translateText.category": {
+    "en": "266a41b90d4f",
+    "by": "machine"
+  },
+  "node.translateText.description": {
+    "en": "22daffa72398",
+    "by": "machine"
+  },
+  "secret.deepl.displayName": {
+    "en": "89ed78850829",
+    "by": "machine"
+  },
+  "secret.deepl.description": {
+    "en": "13e5e41ab1ef",
+    "by": "machine"
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "function": {
+    "sentryEventGetMany": {
+      "description": "Mehrere Sentry-Events eines Projekts abrufen"
+    },
+    "sentryEventGet": {
+      "description": "Sentry-Event anhand der ID abrufen"
+    },
+    "sentryIssueDelete": {
+      "description": "Sentry-Issue löschen"
+    },
+    "sentryIssueGetMany": {
+      "description": "Mehrere Sentry-Issues eines Projekts abrufen"
+    },
+    "sentryIssueGet": {
+      "description": "Sentry-Issue anhand der ID abrufen"
+    },
+    "sentryIssueUpdate": {
+      "description": "Sentry-Issue aktualisieren"
+    },
+    "sentryOrgCreate": {
+      "description": "Neue Sentry-Organisation erstellen"
+    },
+    "sentryOrgGetMany": {
+      "description": "Mehrere Sentry-Organisationen abrufen"
+    },
+    "sentryOrgGet": {
+      "description": "Sentry-Organisation anhand des Slugs abrufen"
+    },
+    "sentryOrgUpdate": {
+      "description": "Sentry-Organisation aktualisieren"
+    },
+    "sentryWebhookReceive": {
+      "description": "Liest einen Sentry-Webhook in Trigger-Ereignisse ein"
+    }
+  },
+  "node": {
+    "sentryEventGetMany": {
+      "displayName": "Events abrufen",
+      "category": "Ereignisse",
+      "description": "Mehrere Sentry-Events eines Projekts abrufen"
+    },
+    "sentryEventGet": {
+      "displayName": "Event abrufen",
+      "category": "Ereignisse",
+      "description": "Sentry-Event anhand der ID abrufen"
+    },
+    "sentryIssueDelete": {
+      "displayName": "Issue löschen",
+      "category": "Issues",
+      "description": "Sentry-Issue löschen"
+    },
+    "sentryIssueGetMany": {
+      "displayName": "Issues abrufen",
+      "category": "Issues",
+      "description": "Mehrere Sentry-Issues eines Projekts abrufen"
+    },
+    "sentryIssueGet": {
+      "displayName": "Issue abrufen",
+      "category": "Issues",
+      "description": "Sentry-Issue anhand der ID abrufen"
+    },
+    "sentryIssueUpdate": {
+      "displayName": "Issue aktualisieren",
+      "category": "Issues",
+      "description": "Sentry-Issue aktualisieren"
+    },
+    "sentryOrgCreate": {
+      "displayName": "Organisation erstellen",
+      "category": "Organisationen",
+      "description": "Neue Sentry-Organisation erstellen"
+    },
+    "sentryOrgGetMany": {
+      "displayName": "Organisationen abrufen",
+      "category": "Organisationen",
+      "description": "Mehrere Sentry-Organisationen abrufen"
+    },
+    "sentryOrgGet": {
+      "displayName": "Organisation abrufen",
+      "category": "Organisationen",
+      "description": "Sentry-Organisation anhand des Slugs abrufen"
+    },
+    "sentryOrgUpdate": {
+      "displayName": "Organisation aktualisieren",
+      "category": "Organisationen",
+      "description": "Sentry-Organisation aktualisieren"
+    }
+  },
+  "secret": {
+    "secrets": {
+      "displayName": "Sentry-Secrets",
+      "description": "API-Secrets für Sentry.io oder selbst gehostetes Sentry"
+    }
+  },
+  "credential": {
+    "sentryWebhookSecret": {
+      "displayName": "Sentry Webhook-Secret",
+      "description": "Das Client-Secret der Integration"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "function": {
+    "documentCreate": {
+      "description": "Dokument eines DocType erstellen"
+    },
+    "documentDelete": {
+      "description": "Dokument löschen"
+    },
+    "documentGet": {
+      "description": "Einzelnes Dokument abrufen"
+    },
+    "documentGetAll": {
+      "description": "Alle Dokumente eines DocType abrufen"
+    },
+    "documentUpdate": {
+      "description": "Dokument aktualisieren"
+    }
+  },
+  "variable": {
+    "ERPNEXT_BASE_URL": {
+      "displayName": "ERPNext-Basis-URL",
+      "description": "Die Basis-URL der ERPNext-API."
+    }
+  },
+  "credential": {
+    "erpnext": {
+      "displayName": "ERPNext",
+      "description": "Nutzt die ERPNext-REST-API"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "function.sshDownload.description": {
+    "en": "23c2a060603b",
+    "by": "machine"
+  },
+  "function.sshExecute.description": {
+    "en": "851fab5f423c",
+    "by": "machine"
+  },
+  "function.sshUpload.description": {
+    "en": "8379f39ede2b",
+    "by": "machine"
+  },
+  "node.sshDownload.displayName": {
+    "en": "b4a53be16d9d",
+    "by": "machine"
+  },
+  "node.sshDownload.category": {
+    "en": "ce0cff719a94",
+    "by": "machine"
+  },
+  "node.sshDownload.description": {
+    "en": "23c2a060603b",
+    "by": "machine"
+  },
+  "node.sshExecute.displayName": {
+    "en": "fc504a753e56",
+    "by": "machine"
+  },
+  "node.sshExecute.category": {
+    "en": "ce0cff719a94",
+    "by": "machine"
+  },
+  "node.sshExecute.description": {
+    "en": "851fab5f423c",
+    "by": "machine"
+  },
+  "node.sshUpload.displayName": {
+    "en": "2c4ce75782dc",
+    "by": "machine"
+  },
+  "node.sshUpload.category": {
+    "en": "ce0cff719a94",
+    "by": "machine"
+  },
+  "node.sshUpload.description": {
+    "en": "8379f39ede2b",
+    "by": "machine"
+  },
+  "secret.secrets.displayName": {
+    "en": "2302a8828627",
+    "by": "machine"
+  },
+  "secret.secrets.description": {
+    "en": "c510603b34ff",
+    "by": "machine"
+  }
+}

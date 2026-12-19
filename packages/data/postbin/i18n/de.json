@@ -1,0 +1,34 @@
+{
+  "function": {
+    "binCreate": {
+      "description": "Bin erstellen"
+    },
+    "binDelete": {
+      "description": "Bin löschen"
+    },
+    "binGet": {
+      "description": "Bin abrufen"
+    },
+    "requestGet": {
+      "description": "Request abrufen"
+    },
+    "requestSend": {
+      "description": "Testanfrage an den Bin senden"
+    },
+    "requestShift": {
+      "description": "Ersten Request aus einem Bin entfernen"
+    }
+  },
+  "variable": {
+    "POSTBIN_BASE_URL": {
+      "displayName": "PostBin-Basis-URL",
+      "description": "Die Basis-URL der PostBin-API."
+    }
+  },
+  "credential": {
+    "postbin": {
+      "displayName": "PostBin",
+      "description": "Nutzt die PostBin-API"
+    }
+  }
+}

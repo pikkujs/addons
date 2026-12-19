@@ -1,0 +1,22 @@
+{
+  "function": {
+    "htmlToMarkdown": {
+      "description": "Konvertiert HTML in Markdown"
+    },
+    "markdownToHtml": {
+      "description": "Konvertiert Markdown in HTML"
+    }
+  },
+  "node": {
+    "htmlToMarkdown": {
+      "displayName": "HTML zu Markdown",
+      "category": "Daten",
+      "description": "Konvertiert HTML in Markdown"
+    },
+    "markdownToHtml": {
+      "displayName": "Markdown zu HTML",
+      "category": "Daten",
+      "description": "Konvertiert Markdown in HTML"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "function": {
+    "sendMessage": {
+      "description": "Veröffentlicht eine Nachricht in einem MQTT-Topic"
+    }
+  },
+  "variable": {
+    "MQTT_BASE_URL": {
+      "displayName": "MQTT-Basis-URL",
+      "description": "Die Basis-URL der MQTT-API."
+    }
+  },
+  "credential": {
+    "mqtt": {
+      "displayName": "MQTT",
+      "description": "Nachrichten an einen MQTT-Broker veröffentlichen"
+    }
+  }
+}

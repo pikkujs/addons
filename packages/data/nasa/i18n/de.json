@@ -1,0 +1,61 @@
+{
+  "function": {
+    "asteroidNeoBrowseGetAll": {
+      "description": "Durchsucht den gesamten Asteroiden-Datensatz"
+    },
+    "asteroidNeoFeedGet": {
+      "description": "Ruft Asteroiden nach Datum der größten Annäherung ab"
+    },
+    "asteroidNeoLookupGet": {
+      "description": "Sucht einen Asteroiden anhand der SPK-ID"
+    },
+    "astronomyPictureOfTheDayGet": {
+      "description": "Ruft das Astronomy Picture of the Day ab"
+    },
+    "donkiCoronalMassEjectionGet": {
+      "description": "Ruft DONKI-Daten zu koronalen Massenauswürfen ab"
+    },
+    "donkiHighSpeedStreamGet": {
+      "description": "Ruft DONKI-Daten zu Hochgeschwindigkeitsströmen ab"
+    },
+    "donkiInterplanetaryShockGet": {
+      "description": "Ruft DONKI-Daten zu interplanetaren Stoßwellen ab"
+    },
+    "donkiMagnetopauseCrossingGet": {
+      "description": "Ruft DONKI-Daten zu Magnetopausen-Durchquerungen ab"
+    },
+    "donkiNotificationsGet": {
+      "description": "Ruft DONKI-Benachrichtigungsdaten ab"
+    },
+    "donkiRadiationBeltEnhancementGet": {
+      "description": "Ruft DONKI-Daten zu Strahlungsgürtel-Verstärkungen ab"
+    },
+    "donkiSolarEnergeticParticleGet": {
+      "description": "Ruft DONKI-Daten zu solaren energiereichen Teilchen ab"
+    },
+    "donkiSolarFlareGet": {
+      "description": "Ruft DONKI-Daten zu Sonneneruptionen ab"
+    },
+    "donkiWsaEnlilSimulationGet": {
+      "description": "Ruft DONKI-Daten zu WSA+Enlil-Simulationen ab"
+    },
+    "earthAssetsGet": {
+      "description": "Ruft Earth-Assets ab"
+    },
+    "earthImageryGet": {
+      "description": "Ruft Earth-Bilder ab"
+    }
+  },
+  "variable": {
+    "NASA_BASE_URL": {
+      "displayName": "NASA-Basis-URL",
+      "description": "Die Basis-URL der NASA-API."
+    }
+  },
+  "credential": {
+    "nasa": {
+      "displayName": "NASA",
+      "description": "Daten aus der NASA-API abrufen"
+    }
+  }
+}

@@ -1,0 +1,226 @@
+{
+  "function.count.description": {
+    "en": "63f67cb5bfdb",
+    "by": "machine"
+  },
+  "function.deleteRows.description": {
+    "en": "2c4e832166e2",
+    "by": "machine"
+  },
+  "function.describeTable.description": {
+    "en": "db6924e809f5",
+    "by": "machine"
+  },
+  "function.dropTable.description": {
+    "en": "6c862b32dee0",
+    "by": "machine"
+  },
+  "function.executeQuery.description": {
+    "en": "5f3b35b4b2ea",
+    "by": "machine"
+  },
+  "function.insertMany.description": {
+    "en": "15f6da419433",
+    "by": "machine"
+  },
+  "function.insert.description": {
+    "en": "6edf5d929a61",
+    "by": "machine"
+  },
+  "function.listTables.description": {
+    "en": "a6c18fe0360a",
+    "by": "machine"
+  },
+  "function.select.description": {
+    "en": "5ef0a7f880f5",
+    "by": "machine"
+  },
+  "function.transaction.description": {
+    "en": "caae55d07dd7",
+    "by": "machine"
+  },
+  "function.truncate.description": {
+    "en": "9bbd4cfb1c2c",
+    "by": "machine"
+  },
+  "function.update.description": {
+    "en": "d3772dd36274",
+    "by": "machine"
+  },
+  "function.upsert.description": {
+    "en": "39253b010e43",
+    "by": "machine"
+  },
+  "node.count.displayName": {
+    "en": "8900717b0e78",
+    "by": "machine"
+  },
+  "node.count.category": {
+    "en": "fa7fe67124e9",
+    "by": "machine"
+  },
+  "node.count.description": {
+    "en": "63f67cb5bfdb",
+    "by": "machine"
+  },
+  "node.deleteRows.displayName": {
+    "en": "af3d82c21398",
+    "by": "machine"
+  },
+  "node.deleteRows.category": {
+    "en": "fa7fe67124e9",
+    "by": "machine"
+  },
+  "node.deleteRows.description": {
+    "en": "2c4e832166e2",
+    "by": "machine"
+  },
+  "node.describeTable.displayName": {
+    "en": "85b9f9239a08",
+    "by": "machine"
+  },
+  "node.describeTable.category": {
+    "en": "fa7fe67124e9",
+    "by": "machine"
+  },
+  "node.describeTable.description": {
+    "en": "db6924e809f5",
+    "by": "machine"
+  },
+  "node.dropTable.displayName": {
+    "en": "4ec4398d5536",
+    "by": "machine"
+  },
+  "node.dropTable.category": {
+    "en": "fa7fe67124e9",
+    "by": "machine"
+  },
+  "node.dropTable.description": {
+    "en": "6c862b32dee0",
+    "by": "machine"
+  },
+  "node.executeQuery.displayName": {
+    "en": "db523fa8bed8",
+    "by": "machine"
+  },
+  "node.executeQuery.category": {
+    "en": "fa7fe67124e9",
+    "by": "machine"
+  },
+  "node.executeQuery.description": {
+    "en": "5f3b35b4b2ea",
+    "by": "machine"
+  },
+  "node.insertMany.displayName": {
+    "en": "7f1c938efeb0",
+    "by": "machine"
+  },
+  "node.insertMany.category": {
+    "en": "fa7fe67124e9",
+    "by": "machine"
+  },
+  "node.insertMany.description": {
+    "en": "15f6da419433",
+    "by": "machine"
+  },
+  "node.insert.displayName": {
+    "en": "09bf98b4cae4",
+    "by": "machine"
+  },
+  "node.insert.category": {
+    "en": "fa7fe67124e9",
+    "by": "machine"
+  },
+  "node.insert.description": {
+    "en": "6edf5d929a61",
+    "by": "machine"
+  },
+  "node.listTables.displayName": {
+    "en": "00806af7575c",
+    "by": "machine"
+  },
+  "node.listTables.category": {
+    "en": "fa7fe67124e9",
+    "by": "machine"
+  },
+  "node.listTables.description": {
+    "en": "a6c18fe0360a",
+    "by": "machine"
+  },
+  "node.select.displayName": {
+    "en": "d1eff9ce4631",
+    "by": "machine"
+  },
+  "node.select.category": {
+    "en": "fa7fe67124e9",
+    "by": "machine"
+  },
+  "node.select.description": {
+    "en": "5ef0a7f880f5",
+    "by": "machine"
+  },
+  "node.transaction.displayName": {
+    "en": "ca21428a1f17",
+    "by": "machine"
+  },
+  "node.transaction.category": {
+    "en": "fa7fe67124e9",
+    "by": "machine"
+  },
+  "node.transaction.description": {
+    "en": "caae55d07dd7",
+    "by": "machine"
+  },
+  "node.truncate.displayName": {
+    "en": "ab4dae1f979b",
+    "by": "machine"
+  },
+  "node.truncate.category": {
+    "en": "fa7fe67124e9",
+    "by": "machine"
+  },
+  "node.truncate.description": {
+    "en": "9bbd4cfb1c2c",
+    "by": "machine"
+  },
+  "node.update.displayName": {
+    "en": "77bc78176d0c",
+    "by": "machine"
+  },
+  "node.update.category": {
+    "en": "fa7fe67124e9",
+    "by": "machine"
+  },
+  "node.update.description": {
+    "en": "d3772dd36274",
+    "by": "machine"
+  },
+  "node.upsert.displayName": {
+    "en": "24956e54bbc9",
+    "by": "machine"
+  },
+  "node.upsert.category": {
+    "en": "fa7fe67124e9",
+    "by": "machine"
+  },
+  "node.upsert.description": {
+    "en": "39253b010e43",
+    "by": "machine"
+  },
+  "secret.secrets.displayName": {
+    "en": "c41248e5f70e",
+    "by": "machine"
+  },
+  "secret.secrets.description": {
+    "en": "bf816549a214",
+    "by": "machine"
+  },
+  "variable.mysql_params.displayName": {
+    "en": "8f7036a58734",
+    "by": "machine"
+  },
+  "variable.mysql_params.description": {
+    "en": "ce09b75babf4",
+    "by": "machine"
+  }
+}

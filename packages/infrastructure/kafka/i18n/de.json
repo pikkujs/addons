@@ -1,0 +1,44 @@
+{
+  "function": {
+    "kafkaCreateTopic": {
+      "description": "Kafka-Topic erstellen"
+    },
+    "kafkaDeleteTopic": {
+      "description": "Kafka-Topics löschen"
+    },
+    "kafkaListTopics": {
+      "description": "Alle Kafka-Topics auflisten"
+    },
+    "kafkaProduce": {
+      "description": "Nachrichten an ein Kafka-Topic senden"
+    }
+  },
+  "node": {
+    "kafkaCreateTopic": {
+      "displayName": "Kafka: Topic erstellen",
+      "category": "Infrastruktur",
+      "description": "Kafka-Topic erstellen"
+    },
+    "kafkaDeleteTopic": {
+      "displayName": "Kafka: Topic löschen",
+      "category": "Infrastruktur",
+      "description": "Kafka-Topics löschen"
+    },
+    "kafkaListTopics": {
+      "displayName": "Kafka: Topics auflisten",
+      "category": "Infrastruktur",
+      "description": "Alle Kafka-Topics auflisten"
+    },
+    "kafkaProduce": {
+      "displayName": "Kafka: Produzieren",
+      "category": "Infrastruktur",
+      "description": "Nachrichten an ein Kafka-Topic senden"
+    }
+  },
+  "secret": {
+    "secrets": {
+      "displayName": "Kafka-Zugangsdaten",
+      "description": "Zugangsdaten für die Verbindung zum Kafka-Broker"
+    }
+  }
+}

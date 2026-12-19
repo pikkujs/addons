@@ -1,0 +1,71 @@
+{
+  "function": {
+    "customFieldCreate": {
+      "description": "Benutzerdefiniertes Feld erstellen"
+    },
+    "customFieldDelete": {
+      "description": "Benutzerdefiniertes Feld löschen"
+    },
+    "customFieldGet": {
+      "description": "Benutzerdefiniertes Feld abrufen"
+    },
+    "customFieldGetAll": {
+      "description": "Alle benutzerdefinierten Felder abrufen"
+    },
+    "customFieldUpdate": {
+      "description": "Benutzerdefiniertes Feld aktualisieren"
+    },
+    "formAddSubscriber": {
+      "description": "Abonnent zu Formular hinzufügen"
+    },
+    "formGetAll": {
+      "description": "Alle Formulare abrufen"
+    },
+    "formGetSubscriptions": {
+      "description": "Formularabonnements abrufen"
+    },
+    "sequenceAddSubscriber": {
+      "description": "Abonnent zu Sequenz hinzufügen"
+    },
+    "sequenceGetAll": {
+      "description": "Alle Sequenzen abrufen"
+    },
+    "sequenceGetSubscriptions": {
+      "description": "Sequenzabonnements abrufen"
+    },
+    "tagCreate": {
+      "description": "Tag erstellen"
+    },
+    "tagGetAll": {
+      "description": "Alle Tags abrufen"
+    },
+    "tagSubscriberAdd": {
+      "description": "Abonnent zu Tag hinzufügen"
+    },
+    "tagSubscriberDelete": {
+      "description": "Abonnent von Tag entfernen"
+    },
+    "tagSubscriberGetAll": {
+      "description": "Alle Tag-Abonnenten abrufen"
+    },
+    "convertkitWebhookReceive": {
+      "description": "Liest einen Kit-Webhook in Trigger-Ereignisse ein"
+    }
+  },
+  "variable": {
+    "CONVERTKIT_BASE_URL": {
+      "displayName": "ConvertKit-Basis-URL",
+      "description": "Die Basis-URL der ConvertKit-API."
+    }
+  },
+  "credential": {
+    "convertkit": {
+      "displayName": "ConvertKit",
+      "description": "Nutzt die ConvertKit-API"
+    },
+    "convertkitWebhookSecret": {
+      "displayName": "ConvertKit Webhook-Secret",
+      "description": "Ein frei gewähltes Token, das der Webhook-URL als ?token= angehängt wird"
+    }
+  }
+}

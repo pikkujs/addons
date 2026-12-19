@@ -1,0 +1,61 @@
+{
+  "function": {
+    "bookmarkCreate": {
+      "description": "Lesezeichen erstellen"
+    },
+    "bookmarkDelete": {
+      "description": "Lesezeichen löschen"
+    },
+    "bookmarkGet": {
+      "description": "Lesezeichen abrufen"
+    },
+    "bookmarkGetAll": {
+      "description": "Alle Lesezeichen einer Sammlung abrufen"
+    },
+    "bookmarkUpdate": {
+      "description": "Lesezeichen aktualisieren"
+    },
+    "collectionCreate": {
+      "description": "Sammlung erstellen"
+    },
+    "collectionDelete": {
+      "description": "Sammlung löschen"
+    },
+    "collectionGet": {
+      "description": "Sammlung abrufen"
+    },
+    "collectionGetAll": {
+      "description": "Alle Sammlungen der obersten Ebene abrufen"
+    },
+    "collectionUpdate": {
+      "description": "Sammlung aktualisieren"
+    },
+    "tagDelete": {
+      "description": "Tags löschen"
+    },
+    "tagGetAll": {
+      "description": "Alle Tags abrufen"
+    },
+    "userGet": {
+      "description": "Authentifizierten Benutzer abrufen"
+    }
+  },
+  "secret": {
+    "raindropApp": {
+      "displayName": "Raindrop OAuth-App",
+      "description": "OAuth2-App-Client-ID und -Secret für Raindrop."
+    }
+  },
+  "variable": {
+    "RAINDROP_BASE_URL": {
+      "displayName": "Raindrop-Basis-URL",
+      "description": "Die Basis-URL der Raindrop-API."
+    }
+  },
+  "credential": {
+    "raindrop": {
+      "displayName": "Raindrop",
+      "description": "Nutzt die Raindrop-Lesezeichen-API"
+    }
+  }
+}

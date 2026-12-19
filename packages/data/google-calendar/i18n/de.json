@@ -1,0 +1,140 @@
+{
+  "function": {
+    "aclDelete": {
+      "description": "Löscht eine Zugriffssteuerungsregel."
+    },
+    "aclGet": {
+      "description": "Gibt eine Zugriffssteuerungsregel zurück."
+    },
+    "aclInsert": {
+      "description": "Erstellt eine Zugriffssteuerungsregel."
+    },
+    "aclList": {
+      "description": "Gibt die Regeln in der Zugriffssteuerungsliste des Kalenders zurück."
+    },
+    "aclPatch": {
+      "description": "Aktualisiert eine Zugriffssteuerungsregel. Diese Methode unterstützt Patch-Semantik."
+    },
+    "aclUpdate": {
+      "description": "Aktualisiert eine Zugriffssteuerungsregel."
+    },
+    "aclWatch": {
+      "description": "Überwacht Änderungen an ACL-Ressourcen."
+    },
+    "calendarListDelete": {
+      "description": "Entfernt einen Kalender aus der Kalenderliste des Benutzers."
+    },
+    "calendarListGet": {
+      "description": "Gibt einen Kalender aus der Kalenderliste des Benutzers zurück."
+    },
+    "calendarListInsert": {
+      "description": "Fügt einen bestehenden Kalender in die Kalenderliste des Benutzers ein."
+    },
+    "calendarListList": {
+      "description": "Gibt die Kalender in der Kalenderliste des Benutzers zurück."
+    },
+    "calendarListPatch": {
+      "description": "Aktualisiert einen bestehenden Kalender in der Kalenderliste des Benutzers. Diese Methode unterstützt Patch-Semantik."
+    },
+    "calendarListUpdate": {
+      "description": "Aktualisiert einen bestehenden Kalender in der Kalenderliste des Benutzers."
+    },
+    "calendarListWatch": {
+      "description": "Überwacht Änderungen an CalendarList-Ressourcen."
+    },
+    "calendarsClear": {
+      "description": "Leert einen primären Kalender. Dieser Vorgang löscht alle Ereignisse, die dem primären Kalender eines Kontos zugeordnet sind."
+    },
+    "calendarsDelete": {
+      "description": "Löscht einen sekundären Kalender. Verwenden Sie calendars.clear, um alle Ereignisse in primären Kalendern zu leeren."
+    },
+    "calendarsGet": {
+      "description": "Gibt die Metadaten eines Kalenders zurück."
+    },
+    "calendarsInsert": {
+      "description": "Erstellt einen sekundären Kalender."
+    },
+    "calendarsPatch": {
+      "description": "Aktualisiert die Metadaten eines Kalenders. Diese Methode unterstützt Patch-Semantik."
+    },
+    "calendarsUpdate": {
+      "description": "Aktualisiert die Metadaten eines Kalenders."
+    },
+    "channelsStop": {
+      "description": "Beendet die Überwachung von Ressourcen über diesen Channel"
+    },
+    "colorsGet": {
+      "description": "Gibt die Farbdefinitionen für Kalender und Ereignisse zurück."
+    },
+    "eventsDelete": {
+      "description": "Löscht ein Ereignis."
+    },
+    "eventsGet": {
+      "description": "Gibt ein Ereignis anhand seiner Google-Calendar-ID zurück. Um ein Ereignis anhand seiner iCalendar-ID abzurufen, rufen Sie die Methode events.list mit dem Parameter iCalUID auf."
+    },
+    "eventsImport": {
+      "description": "Importiert ein Ereignis. Dieser Vorgang dient dazu, einem Kalender eine private Kopie eines bestehenden Ereignisses hinzuzufügen."
+    },
+    "eventsInsert": {
+      "description": "Erstellt ein Ereignis."
+    },
+    "eventsInstances": {
+      "description": "Gibt die Instanzen des angegebenen wiederkehrenden Ereignisses zurück."
+    },
+    "eventsList": {
+      "description": "Gibt die Ereignisse des angegebenen Kalenders zurück."
+    },
+    "eventsMove": {
+      "description": "Verschiebt ein Ereignis in einen anderen Kalender, d. h. ändert den Organisator eines Ereignisses."
+    },
+    "eventsPatch": {
+      "description": "Aktualisiert ein Ereignis. Diese Methode unterstützt Patch-Semantik."
+    },
+    "eventsQuickAdd": {
+      "description": "Erstellt ein Ereignis anhand einer einfachen Textzeichenfolge."
+    },
+    "eventsUpdate": {
+      "description": "Aktualisiert ein Ereignis."
+    },
+    "eventsWatch": {
+      "description": "Überwacht Änderungen an Events-Ressourcen."
+    },
+    "freebusyQuery": {
+      "description": "Gibt Frei/Belegt-Informationen für eine Gruppe von Kalendern zurück."
+    },
+    "settingsGet": {
+      "description": "Gibt eine einzelne Benutzereinstellung zurück."
+    },
+    "settingsList": {
+      "description": "Gibt alle Benutzereinstellungen des authentifizierten Benutzers zurück."
+    },
+    "settingsWatch": {
+      "description": "Überwacht Änderungen an Settings-Ressourcen."
+    },
+    "googleCalendarWebhookReceive": {
+      "description": "Liest einen Google-Calendar-Webhook in Trigger-Ereignisse ein"
+    }
+  },
+  "secret": {
+    "googleCalendarApp": {
+      "displayName": "Google Calendar OAuth-App",
+      "description": "OAuth2-App-Client-ID und -Secret für Google Calendar."
+    }
+  },
+  "variable": {
+    "GOOGLE_CALENDAR_BASE_URL": {
+      "displayName": "Google-Calendar-Basis-URL",
+      "description": "Die Basis-URL der Google-Calendar-API."
+    }
+  },
+  "credential": {
+    "googleCalendar": {
+      "displayName": "Google Calendar",
+      "description": "Google-Calendar-Integration für Pikku"
+    },
+    "googleCalendarWebhookSecret": {
+      "displayName": "Google Calendar Webhook-Secret",
+      "description": "Das Token, das beim Öffnen des Push-Channels angegeben wurde"
+    }
+  }
+}

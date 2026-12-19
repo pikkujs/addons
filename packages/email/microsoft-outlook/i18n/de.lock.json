@@ -1,0 +1,1274 @@
+{
+  "function.groupCalendarCalendarViewDelta.description": {
+    "en": "808e43dbb8ef",
+    "by": "machine"
+  },
+  "function.groupCalendarEventAccept.description": {
+    "en": "de44d982cc43",
+    "by": "machine"
+  },
+  "function.groupCalendarEventAttachmentCreateUploadSession.description": {
+    "en": "599f2aa25d51",
+    "by": "machine"
+  },
+  "function.groupCalendarEventCancel.description": {
+    "en": "48b930fa0bda",
+    "by": "machine"
+  },
+  "function.groupCalendarEventDecline.description": {
+    "en": "0d23aa264b6a",
+    "by": "machine"
+  },
+  "function.groupCalendarEventDelta.description": {
+    "en": "808e43dbb8ef",
+    "by": "machine"
+  },
+  "function.groupCalendarEventDismissReminder.description": {
+    "en": "5c920b9e2b29",
+    "by": "machine"
+  },
+  "function.groupCalendarEventForward.description": {
+    "en": "1e1f90bc89cf",
+    "by": "machine"
+  },
+  "function.groupCalendarEventGetAttachment.description": {
+    "en": "d6df0741d76b",
+    "by": "machine"
+  },
+  "function.groupCalendarEventGetCalendar.description": {
+    "en": "4ee31474fc13",
+    "by": "machine"
+  },
+  "function.groupCalendarEventGetExtension.description": {
+    "en": "5a60f277b076",
+    "by": "machine"
+  },
+  "function.groupCalendarEventInstanceDelta.description": {
+    "en": "808e43dbb8ef",
+    "by": "machine"
+  },
+  "function.groupCalendarEventListAttachment.description": {
+    "en": "d6df0741d76b",
+    "by": "machine"
+  },
+  "function.groupCalendarEventListExtension.description": {
+    "en": "5a60f277b076",
+    "by": "machine"
+  },
+  "function.groupCalendarEventListInstance.description": {
+    "en": "d6857270b55b",
+    "by": "machine"
+  },
+  "function.groupCalendarEventSnoozeReminder.description": {
+    "en": "48c179ffc25d",
+    "by": "machine"
+  },
+  "function.groupCalendarEventTentativelyAccept.description": {
+    "en": "45a53230219a",
+    "by": "machine"
+  },
+  "function.groupCalendarGetCalendarPermission.description": {
+    "en": "bacea043c9c2",
+    "by": "machine"
+  },
+  "function.groupCalendarGetEvent.description": {
+    "en": "ea0b1af40c9f",
+    "by": "machine"
+  },
+  "function.groupCalendarGetSchedule.description": {
+    "en": "1ccf9fd87552",
+    "by": "machine"
+  },
+  "function.groupCalendarListCalendarPermission.description": {
+    "en": "bacea043c9c2",
+    "by": "machine"
+  },
+  "function.groupCalendarListCalendarView.description": {
+    "en": "2f43e1beacd4",
+    "by": "machine"
+  },
+  "function.groupCalendarListEvent.description": {
+    "en": "ea0b1af40c9f",
+    "by": "machine"
+  },
+  "function.groupCalendarUpdateEvent.description": {
+    "en": "e8999878ea02",
+    "by": "machine"
+  },
+  "function.groupCalendarViewDelta.description": {
+    "en": "808e43dbb8ef",
+    "by": "machine"
+  },
+  "function.groupCreateEvent.description": {
+    "en": "3c61f4a78d0f",
+    "by": "machine"
+  },
+  "function.groupDeleteEvent.description": {
+    "en": "f62e6cc2ca45",
+    "by": "machine"
+  },
+  "function.groupEventAccept.description": {
+    "en": "de44d982cc43",
+    "by": "machine"
+  },
+  "function.groupEventAttachmentCreateUploadSession.description": {
+    "en": "599f2aa25d51",
+    "by": "machine"
+  },
+  "function.groupEventCancel.description": {
+    "en": "48b930fa0bda",
+    "by": "machine"
+  },
+  "function.groupEventCreateExtension.description": {
+    "en": "35df20926fc3",
+    "by": "machine"
+  },
+  "function.groupEventDecline.description": {
+    "en": "0d23aa264b6a",
+    "by": "machine"
+  },
+  "function.groupEventDelta.description": {
+    "en": "808e43dbb8ef",
+    "by": "machine"
+  },
+  "function.groupEventDismissReminder.description": {
+    "en": "5c920b9e2b29",
+    "by": "machine"
+  },
+  "function.groupEventForward.description": {
+    "en": "1e1f90bc89cf",
+    "by": "machine"
+  },
+  "function.groupEventGetAttachment.description": {
+    "en": "d6df0741d76b",
+    "by": "machine"
+  },
+  "function.groupEventGetCalendar.description": {
+    "en": "4ee31474fc13",
+    "by": "machine"
+  },
+  "function.groupEventGetExtension.description": {
+    "en": "4f810960effe",
+    "by": "machine"
+  },
+  "function.groupEventInstanceDelta.description": {
+    "en": "808e43dbb8ef",
+    "by": "machine"
+  },
+  "function.groupEventListAttachment.description": {
+    "en": "d6df0741d76b",
+    "by": "machine"
+  },
+  "function.groupEventListExtension.description": {
+    "en": "4f810960effe",
+    "by": "machine"
+  },
+  "function.groupEventListInstance.description": {
+    "en": "d6857270b55b",
+    "by": "machine"
+  },
+  "function.groupEventSnoozeReminder.description": {
+    "en": "48c179ffc25d",
+    "by": "machine"
+  },
+  "function.groupEventTentativelyAccept.description": {
+    "en": "45a53230219a",
+    "by": "machine"
+  },
+  "function.groupGetCalendar.description": {
+    "en": "573ce14d45ab",
+    "by": "machine"
+  },
+  "function.groupGetEvent.description": {
+    "en": "ac4b7cd2f972",
+    "by": "machine"
+  },
+  "function.groupListCalendarView.description": {
+    "en": "b3e07f60ddf9",
+    "by": "machine"
+  },
+  "function.groupListEvent.description": {
+    "en": "22b1b95e865b",
+    "by": "machine"
+  },
+  "function.placeAsBuildingDeleteMap.description": {
+    "en": "15eee0ec2475",
+    "by": "machine"
+  },
+  "function.placeAsBuildingGetCheckIn.description": {
+    "en": "be9141e6715c",
+    "by": "machine"
+  },
+  "function.placeAsBuildingGetMap.description": {
+    "en": "5a06bc05ee82",
+    "by": "machine"
+  },
+  "function.placeAsBuildingListCheckIn.description": {
+    "en": "be9141e6715c",
+    "by": "machine"
+  },
+  "function.placeAsBuildingMapGetFootprint.description": {
+    "en": "7e8e9913d6d0",
+    "by": "machine"
+  },
+  "function.placeAsBuildingMapGetLevel.description": {
+    "en": "c4f12906d251",
+    "by": "machine"
+  },
+  "function.placeAsBuildingMapLevelDeleteFixture.description": {
+    "en": "716c5454a7e1",
+    "by": "machine"
+  },
+  "function.placeAsBuildingMapLevelDeleteUnit.description": {
+    "en": "f24621cb42b0",
+    "by": "machine"
+  },
+  "function.placeAsBuildingMapLevelGetFixture.description": {
+    "en": "ade984711635",
+    "by": "machine"
+  },
+  "function.placeAsBuildingMapLevelGetSection.description": {
+    "en": "1faeace77518",
+    "by": "machine"
+  },
+  "function.placeAsBuildingMapLevelGetUnit.description": {
+    "en": "31323027b5e8",
+    "by": "machine"
+  },
+  "function.placeAsBuildingMapLevelListFixture.description": {
+    "en": "de367e7eca8d",
+    "by": "machine"
+  },
+  "function.placeAsBuildingMapLevelListSection.description": {
+    "en": "b9d87ca9673e",
+    "by": "machine"
+  },
+  "function.placeAsBuildingMapLevelListUnit.description": {
+    "en": "a8e41c0de9bc",
+    "by": "machine"
+  },
+  "function.placeAsBuildingMapLevelUpdateFixture.description": {
+    "en": "657406f94abf",
+    "by": "machine"
+  },
+  "function.placeAsBuildingMapLevelUpdateUnit.description": {
+    "en": "0958686cfdf1",
+    "by": "machine"
+  },
+  "function.placeAsBuildingMapListFootprint.description": {
+    "en": "5ad5b1c3a157",
+    "by": "machine"
+  },
+  "function.placeAsBuildingMapListLevel.description": {
+    "en": "e608ba91254e",
+    "by": "machine"
+  },
+  "function.placeAsDeskGetCheckIn.description": {
+    "en": "be9141e6715c",
+    "by": "machine"
+  },
+  "function.placeAsDeskListCheckIn.description": {
+    "en": "be9141e6715c",
+    "by": "machine"
+  },
+  "function.placeAsFloorGetCheckIn.description": {
+    "en": "be9141e6715c",
+    "by": "machine"
+  },
+  "function.placeAsFloorListCheckIn.description": {
+    "en": "be9141e6715c",
+    "by": "machine"
+  },
+  "function.placeAsRoomGetCheckIn.description": {
+    "en": "be9141e6715c",
+    "by": "machine"
+  },
+  "function.placeAsRoomListCheckIn.description": {
+    "en": "be9141e6715c",
+    "by": "machine"
+  },
+  "function.placeAsRoomListGetCheckIn.description": {
+    "en": "be9141e6715c",
+    "by": "machine"
+  },
+  "function.placeAsRoomListListCheckIn.description": {
+    "en": "be9141e6715c",
+    "by": "machine"
+  },
+  "function.placeAsRoomListRoomGetCheckIn.description": {
+    "en": "be9141e6715c",
+    "by": "machine"
+  },
+  "function.placeAsRoomListRoomListCheckIn.description": {
+    "en": "be9141e6715c",
+    "by": "machine"
+  },
+  "function.placeAsRoomListWorkspaceGetCheckIn.description": {
+    "en": "be9141e6715c",
+    "by": "machine"
+  },
+  "function.placeAsRoomListWorkspaceListCheckIn.description": {
+    "en": "be9141e6715c",
+    "by": "machine"
+  },
+  "function.placeAsSectionGetCheckIn.description": {
+    "en": "be9141e6715c",
+    "by": "machine"
+  },
+  "function.placeAsSectionListCheckIn.description": {
+    "en": "be9141e6715c",
+    "by": "machine"
+  },
+  "function.placeAsWorkspaceGetCheckIn.description": {
+    "en": "be9141e6715c",
+    "by": "machine"
+  },
+  "function.placeAsWorkspaceListCheckIn.description": {
+    "en": "be9141e6715c",
+    "by": "machine"
+  },
+  "function.placeCreateCheckIn.description": {
+    "en": "669cdab92139",
+    "by": "machine"
+  },
+  "function.placeCreatePlace.description": {
+    "en": "e45dbc1b3643",
+    "by": "machine"
+  },
+  "function.placeDeletePlace.description": {
+    "en": "4601273d95ba",
+    "by": "machine"
+  },
+  "function.placeGetCheckIn.description": {
+    "en": "b73e9a6da8db",
+    "by": "machine"
+  },
+  "function.placeGetPlaceAsBuilding.description": {
+    "en": "59e57bbff8c3",
+    "by": "machine"
+  },
+  "function.placeGetPlaceAsDesk.description": {
+    "en": "59e57bbff8c3",
+    "by": "machine"
+  },
+  "function.placeGetPlaceAsFloor.description": {
+    "en": "59e57bbff8c3",
+    "by": "machine"
+  },
+  "function.placeGetPlaceAsRoom.description": {
+    "en": "59e57bbff8c3",
+    "by": "machine"
+  },
+  "function.placeGetPlaceAsRoomList.description": {
+    "en": "3975a4c572d3",
+    "by": "machine"
+  },
+  "function.placeGetPlaceAsSection.description": {
+    "en": "59e57bbff8c3",
+    "by": "machine"
+  },
+  "function.placeGetPlaceAsWorkspace.description": {
+    "en": "59e57bbff8c3",
+    "by": "machine"
+  },
+  "function.placeListCheckIn.description": {
+    "en": "b73e9a6da8db",
+    "by": "machine"
+  },
+  "function.placeListPlaceAsBuilding.description": {
+    "en": "59e57bbff8c3",
+    "by": "machine"
+  },
+  "function.placeListPlaceAsDesk.description": {
+    "en": "59e57bbff8c3",
+    "by": "machine"
+  },
+  "function.placeListPlaceAsFloor.description": {
+    "en": "59e57bbff8c3",
+    "by": "machine"
+  },
+  "function.placeListPlaceAsRoom.description": {
+    "en": "59e57bbff8c3",
+    "by": "machine"
+  },
+  "function.placeListPlaceAsRoomList.description": {
+    "en": "3975a4c572d3",
+    "by": "machine"
+  },
+  "function.placeListPlaceAsSection.description": {
+    "en": "59e57bbff8c3",
+    "by": "machine"
+  },
+  "function.placeListPlaceAsWorkspace.description": {
+    "en": "59e57bbff8c3",
+    "by": "machine"
+  },
+  "function.placeUpdatePlace.description": {
+    "en": "323833563dba",
+    "by": "machine"
+  },
+  "function.userCalendarCalendarViewDelta.description": {
+    "en": "808e43dbb8ef",
+    "by": "machine"
+  },
+  "function.userCalendarCalendarViewDelta2.description": {
+    "en": "808e43dbb8ef",
+    "by": "machine"
+  },
+  "function.userCalendarDeleteCalendarPermission.description": {
+    "en": "8f380a9a286a",
+    "by": "machine"
+  },
+  "function.userCalendarEventAccept.description": {
+    "en": "de44d982cc43",
+    "by": "machine"
+  },
+  "function.userCalendarEventAccept2.description": {
+    "en": "de44d982cc43",
+    "by": "machine"
+  },
+  "function.userCalendarEventAttachmentCreateUploadSession.description": {
+    "en": "599f2aa25d51",
+    "by": "machine"
+  },
+  "function.userCalendarEventAttachmentCreateUploadSession2.description": {
+    "en": "599f2aa25d51",
+    "by": "machine"
+  },
+  "function.userCalendarEventCancel.description": {
+    "en": "48b930fa0bda",
+    "by": "machine"
+  },
+  "function.userCalendarEventCancel2.description": {
+    "en": "48b930fa0bda",
+    "by": "machine"
+  },
+  "function.userCalendarEventDecline.description": {
+    "en": "0d23aa264b6a",
+    "by": "machine"
+  },
+  "function.userCalendarEventDecline2.description": {
+    "en": "0d23aa264b6a",
+    "by": "machine"
+  },
+  "function.userCalendarEventDelta.description": {
+    "en": "808e43dbb8ef",
+    "by": "machine"
+  },
+  "function.userCalendarEventDelta2.description": {
+    "en": "808e43dbb8ef",
+    "by": "machine"
+  },
+  "function.userCalendarEventDismissReminder.description": {
+    "en": "5c920b9e2b29",
+    "by": "machine"
+  },
+  "function.userCalendarEventDismissReminder2.description": {
+    "en": "5c920b9e2b29",
+    "by": "machine"
+  },
+  "function.userCalendarEventForward.description": {
+    "en": "1e1f90bc89cf",
+    "by": "machine"
+  },
+  "function.userCalendarEventForward2.description": {
+    "en": "1e1f90bc89cf",
+    "by": "machine"
+  },
+  "function.userCalendarEventGetAttachment.description": {
+    "en": "d6df0741d76b",
+    "by": "machine"
+  },
+  "function.userCalendarEventGetAttachment2.description": {
+    "en": "d6df0741d76b",
+    "by": "machine"
+  },
+  "function.userCalendarEventGetCalendar.description": {
+    "en": "4ee31474fc13",
+    "by": "machine"
+  },
+  "function.userCalendarEventGetCalendar2.description": {
+    "en": "4ee31474fc13",
+    "by": "machine"
+  },
+  "function.userCalendarEventGetExtension.description": {
+    "en": "5a60f277b076",
+    "by": "machine"
+  },
+  "function.userCalendarEventGetExtension2.description": {
+    "en": "5a60f277b076",
+    "by": "machine"
+  },
+  "function.userCalendarEventInstanceDelta.description": {
+    "en": "808e43dbb8ef",
+    "by": "machine"
+  },
+  "function.userCalendarEventInstanceDelta2.description": {
+    "en": "808e43dbb8ef",
+    "by": "machine"
+  },
+  "function.userCalendarEventListAttachment.description": {
+    "en": "d6df0741d76b",
+    "by": "machine"
+  },
+  "function.userCalendarEventListAttachment2.description": {
+    "en": "d6df0741d76b",
+    "by": "machine"
+  },
+  "function.userCalendarEventListExtension.description": {
+    "en": "5a60f277b076",
+    "by": "machine"
+  },
+  "function.userCalendarEventListExtension2.description": {
+    "en": "5a60f277b076",
+    "by": "machine"
+  },
+  "function.userCalendarEventListInstance.description": {
+    "en": "d6857270b55b",
+    "by": "machine"
+  },
+  "function.userCalendarEventListInstance2.description": {
+    "en": "d6857270b55b",
+    "by": "machine"
+  },
+  "function.userCalendarEventSnoozeReminder.description": {
+    "en": "48c179ffc25d",
+    "by": "machine"
+  },
+  "function.userCalendarEventSnoozeReminder2.description": {
+    "en": "48c179ffc25d",
+    "by": "machine"
+  },
+  "function.userCalendarEventTentativelyAccept.description": {
+    "en": "45a53230219a",
+    "by": "machine"
+  },
+  "function.userCalendarEventTentativelyAccept2.description": {
+    "en": "45a53230219a",
+    "by": "machine"
+  },
+  "function.userCalendarGetCalendarPermission.description": {
+    "en": "61d799e2bd95",
+    "by": "machine"
+  },
+  "function.userCalendarGetCalendarPermission2.description": {
+    "en": "bacea043c9c2",
+    "by": "machine"
+  },
+  "function.userCalendarGetEvent.description": {
+    "en": "ea0b1af40c9f",
+    "by": "machine"
+  },
+  "function.userCalendarGetEvent2.description": {
+    "en": "ea0b1af40c9f",
+    "by": "machine"
+  },
+  "function.userCalendarGetSchedule.description": {
+    "en": "1ccf9fd87552",
+    "by": "machine"
+  },
+  "function.userCalendarGetSchedule2.description": {
+    "en": "1ccf9fd87552",
+    "by": "machine"
+  },
+  "function.userCalendarGroupCalendarCalendarViewDelta.description": {
+    "en": "808e43dbb8ef",
+    "by": "machine"
+  },
+  "function.userCalendarGroupCalendarEventAccept.description": {
+    "en": "de44d982cc43",
+    "by": "machine"
+  },
+  "function.userCalendarGroupCalendarEventAttachmentCreateUploadSession.description": {
+    "en": "599f2aa25d51",
+    "by": "machine"
+  },
+  "function.userCalendarGroupCalendarEventCancel.description": {
+    "en": "48b930fa0bda",
+    "by": "machine"
+  },
+  "function.userCalendarGroupCalendarEventDecline.description": {
+    "en": "0d23aa264b6a",
+    "by": "machine"
+  },
+  "function.userCalendarGroupCalendarEventDelta.description": {
+    "en": "808e43dbb8ef",
+    "by": "machine"
+  },
+  "function.userCalendarGroupCalendarEventDismissReminder.description": {
+    "en": "5c920b9e2b29",
+    "by": "machine"
+  },
+  "function.userCalendarGroupCalendarEventForward.description": {
+    "en": "1e1f90bc89cf",
+    "by": "machine"
+  },
+  "function.userCalendarGroupCalendarEventGetAttachment.description": {
+    "en": "d6df0741d76b",
+    "by": "machine"
+  },
+  "function.userCalendarGroupCalendarEventGetCalendar.description": {
+    "en": "4ee31474fc13",
+    "by": "machine"
+  },
+  "function.userCalendarGroupCalendarEventGetExtension.description": {
+    "en": "5a60f277b076",
+    "by": "machine"
+  },
+  "function.userCalendarGroupCalendarEventInstanceDelta.description": {
+    "en": "808e43dbb8ef",
+    "by": "machine"
+  },
+  "function.userCalendarGroupCalendarEventListAttachment.description": {
+    "en": "d6df0741d76b",
+    "by": "machine"
+  },
+  "function.userCalendarGroupCalendarEventListExtension.description": {
+    "en": "5a60f277b076",
+    "by": "machine"
+  },
+  "function.userCalendarGroupCalendarEventListInstance.description": {
+    "en": "d6857270b55b",
+    "by": "machine"
+  },
+  "function.userCalendarGroupCalendarEventSnoozeReminder.description": {
+    "en": "48c179ffc25d",
+    "by": "machine"
+  },
+  "function.userCalendarGroupCalendarEventTentativelyAccept.description": {
+    "en": "45a53230219a",
+    "by": "machine"
+  },
+  "function.userCalendarGroupCalendarGetCalendarPermission.description": {
+    "en": "bacea043c9c2",
+    "by": "machine"
+  },
+  "function.userCalendarGroupCalendarGetEvent.description": {
+    "en": "ea0b1af40c9f",
+    "by": "machine"
+  },
+  "function.userCalendarGroupCalendarGetSchedule.description": {
+    "en": "1ccf9fd87552",
+    "by": "machine"
+  },
+  "function.userCalendarGroupCalendarListCalendarPermission.description": {
+    "en": "bacea043c9c2",
+    "by": "machine"
+  },
+  "function.userCalendarGroupCalendarListCalendarView.description": {
+    "en": "2f43e1beacd4",
+    "by": "machine"
+  },
+  "function.userCalendarGroupCalendarListEvent.description": {
+    "en": "ea0b1af40c9f",
+    "by": "machine"
+  },
+  "function.userCalendarGroupGetCalendar.description": {
+    "en": "cecd01cf79d9",
+    "by": "machine"
+  },
+  "function.userCalendarGroupListCalendar.description": {
+    "en": "cecd01cf79d9",
+    "by": "machine"
+  },
+  "function.userCalendarListCalendarPermission.description": {
+    "en": "fdd1c75f5a44",
+    "by": "machine"
+  },
+  "function.userCalendarListCalendarPermission2.description": {
+    "en": "bacea043c9c2",
+    "by": "machine"
+  },
+  "function.userCalendarListCalendarView.description": {
+    "en": "2f43e1beacd4",
+    "by": "machine"
+  },
+  "function.userCalendarListCalendarView2.description": {
+    "en": "2f43e1beacd4",
+    "by": "machine"
+  },
+  "function.userCalendarListEvent.description": {
+    "en": "ea0b1af40c9f",
+    "by": "machine"
+  },
+  "function.userCalendarListEvent2.description": {
+    "en": "ea0b1af40c9f",
+    "by": "machine"
+  },
+  "function.userCalendarPermanentDelete2.description": {
+    "en": "0972fb92565d",
+    "by": "machine"
+  },
+  "function.userCalendarUpdateCalendarPermission.description": {
+    "en": "cff31c437c96",
+    "by": "machine"
+  },
+  "function.userCalendarViewDelta.description": {
+    "en": "808e43dbb8ef",
+    "by": "machine"
+  },
+  "function.userContactDeletePhotoContent.description": {
+    "en": "e28ececba6f4",
+    "by": "machine"
+  },
+  "function.userContactDelta.description": {
+    "en": "eb9dbdc2907d",
+    "by": "machine"
+  },
+  "function.userContactFolderChildFolderContactDeletePhotoContent.description": {
+    "en": "e28ececba6f4",
+    "by": "machine"
+  },
+  "function.userContactFolderChildFolderContactDelta.description": {
+    "en": "eb9dbdc2907d",
+    "by": "machine"
+  },
+  "function.userContactFolderChildFolderContactGetExtension.description": {
+    "en": "3b790659396b",
+    "by": "machine"
+  },
+  "function.userContactFolderChildFolderContactGetPhoto.description": {
+    "en": "e28ececba6f4",
+    "by": "machine"
+  },
+  "function.userContactFolderChildFolderContactGetPhotoContent.description": {
+    "en": "e28ececba6f4",
+    "by": "machine"
+  },
+  "function.userContactFolderChildFolderContactListExtension.description": {
+    "en": "3b790659396b",
+    "by": "machine"
+  },
+  "function.userContactFolderChildFolderContactSetPhotoContent.description": {
+    "en": "e28ececba6f4",
+    "by": "machine"
+  },
+  "function.userContactFolderChildFolderDelta.description": {
+    "en": "962d643fe1fe",
+    "by": "machine"
+  },
+  "function.userContactFolderChildFolderGetContact.description": {
+    "en": "796049e91a61",
+    "by": "machine"
+  },
+  "function.userContactFolderChildFolderListContact.description": {
+    "en": "796049e91a61",
+    "by": "machine"
+  },
+  "function.userContactFolderContactDeletePhotoContent.description": {
+    "en": "e28ececba6f4",
+    "by": "machine"
+  },
+  "function.userContactFolderContactDelta.description": {
+    "en": "eb9dbdc2907d",
+    "by": "machine"
+  },
+  "function.userContactFolderContactGetExtension.description": {
+    "en": "3b790659396b",
+    "by": "machine"
+  },
+  "function.userContactFolderContactGetPhoto.description": {
+    "en": "e28ececba6f4",
+    "by": "machine"
+  },
+  "function.userContactFolderContactGetPhotoContent.description": {
+    "en": "e28ececba6f4",
+    "by": "machine"
+  },
+  "function.userContactFolderContactListExtension.description": {
+    "en": "3b790659396b",
+    "by": "machine"
+  },
+  "function.userContactFolderContactSetPhotoContent.description": {
+    "en": "e28ececba6f4",
+    "by": "machine"
+  },
+  "function.userContactFolderDelta.description": {
+    "en": "962d643fe1fe",
+    "by": "machine"
+  },
+  "function.userContactFolderGetChildFolder.description": {
+    "en": "a64a56bbbe26",
+    "by": "machine"
+  },
+  "function.userContactFolderGetContact.description": {
+    "en": "796049e91a61",
+    "by": "machine"
+  },
+  "function.userContactFolderListChildFolder.description": {
+    "en": "a64a56bbbe26",
+    "by": "machine"
+  },
+  "function.userContactFolderListContact.description": {
+    "en": "796049e91a61",
+    "by": "machine"
+  },
+  "function.userContactGetExtension.description": {
+    "en": "3b790659396b",
+    "by": "machine"
+  },
+  "function.userContactGetPhoto.description": {
+    "en": "e28ececba6f4",
+    "by": "machine"
+  },
+  "function.userContactGetPhotoContent.description": {
+    "en": "e28ececba6f4",
+    "by": "machine"
+  },
+  "function.userContactListExtension.description": {
+    "en": "3b790659396b",
+    "by": "machine"
+  },
+  "function.userContactSetPhotoContent.description": {
+    "en": "e28ececba6f4",
+    "by": "machine"
+  },
+  "function.userDeleteMessagesContent.description": {
+    "en": "8a155f242059",
+    "by": "machine"
+  },
+  "function.userEventAccept.description": {
+    "en": "de44d982cc43",
+    "by": "machine"
+  },
+  "function.userEventAttachmentCreateUploadSession.description": {
+    "en": "599f2aa25d51",
+    "by": "machine"
+  },
+  "function.userEventCancel.description": {
+    "en": "48b930fa0bda",
+    "by": "machine"
+  },
+  "function.userEventDecline.description": {
+    "en": "0d23aa264b6a",
+    "by": "machine"
+  },
+  "function.userEventDelta.description": {
+    "en": "808e43dbb8ef",
+    "by": "machine"
+  },
+  "function.userEventDismissReminder.description": {
+    "en": "5c920b9e2b29",
+    "by": "machine"
+  },
+  "function.userEventForward.description": {
+    "en": "1e1f90bc89cf",
+    "by": "machine"
+  },
+  "function.userEventGetAttachment.description": {
+    "en": "d6df0741d76b",
+    "by": "machine"
+  },
+  "function.userEventGetCalendar.description": {
+    "en": "4ee31474fc13",
+    "by": "machine"
+  },
+  "function.userEventGetExtension.description": {
+    "en": "5a60f277b076",
+    "by": "machine"
+  },
+  "function.userEventInstanceDelta.description": {
+    "en": "808e43dbb8ef",
+    "by": "machine"
+  },
+  "function.userEventListAttachment.description": {
+    "en": "d6df0741d76b",
+    "by": "machine"
+  },
+  "function.userEventListExtension.description": {
+    "en": "5a60f277b076",
+    "by": "machine"
+  },
+  "function.userEventListInstance.description": {
+    "en": "d6857270b55b",
+    "by": "machine"
+  },
+  "function.userEventSnoozeReminder.description": {
+    "en": "48c179ffc25d",
+    "by": "machine"
+  },
+  "function.userEventTentativelyAccept.description": {
+    "en": "45a53230219a",
+    "by": "machine"
+  },
+  "function.userGetCalendar.description": {
+    "en": "8a4aa0aaadf1",
+    "by": "machine"
+  },
+  "function.userGetCalendar2.description": {
+    "en": "8e5a43b467c5",
+    "by": "machine"
+  },
+  "function.userGetCalendarGroup.description": {
+    "en": "a1701f76bb83",
+    "by": "machine"
+  },
+  "function.userGetContact.description": {
+    "en": "f4954eaff712",
+    "by": "machine"
+  },
+  "function.userGetContactFolder.description": {
+    "en": "8fcc6183761a",
+    "by": "machine"
+  },
+  "function.userGetEvent.description": {
+    "en": "c11faab7098e",
+    "by": "machine"
+  },
+  "function.userGetInferenceClassification.description": {
+    "en": "85075c466cc5",
+    "by": "machine"
+  },
+  "function.userGetMailFolder.description": {
+    "en": "30f2eac6e768",
+    "by": "machine"
+  },
+  "function.userGetMessage.description": {
+    "en": "cce9723938ea",
+    "by": "machine"
+  },
+  "function.userGetMessagesContent.description": {
+    "en": "8a155f242059",
+    "by": "machine"
+  },
+  "function.userInferenceClassificationGetOverride.description": {
+    "en": "ca514b8471c0",
+    "by": "machine"
+  },
+  "function.userInferenceClassificationListOverride.description": {
+    "en": "ca514b8471c0",
+    "by": "machine"
+  },
+  "function.userListCalendar.description": {
+    "en": "8e5a43b467c5",
+    "by": "machine"
+  },
+  "function.userListCalendarGroup.description": {
+    "en": "a1701f76bb83",
+    "by": "machine"
+  },
+  "function.userListCalendarView.description": {
+    "en": "18c924679f69",
+    "by": "machine"
+  },
+  "function.userListContact.description": {
+    "en": "f4954eaff712",
+    "by": "machine"
+  },
+  "function.userListContactFolder.description": {
+    "en": "8fcc6183761a",
+    "by": "machine"
+  },
+  "function.userListEvent.description": {
+    "en": "c11faab7098e",
+    "by": "machine"
+  },
+  "function.userListMailFolder.description": {
+    "en": "30f2eac6e768",
+    "by": "machine"
+  },
+  "function.userListMessage.description": {
+    "en": "cce9723938ea",
+    "by": "machine"
+  },
+  "function.userMailFolderChildFolderCopy.description": {
+    "en": "087d1ff1f112",
+    "by": "machine"
+  },
+  "function.userMailFolderChildFolderDeleteMessagesContent.description": {
+    "en": "8a155f242059",
+    "by": "machine"
+  },
+  "function.userMailFolderChildFolderDelta.description": {
+    "en": "31084569d4df",
+    "by": "machine"
+  },
+  "function.userMailFolderChildFolderGetMessage.description": {
+    "en": "cd5ab7dc2ef2",
+    "by": "machine"
+  },
+  "function.userMailFolderChildFolderGetMessageRule.description": {
+    "en": "9209a9d11a52",
+    "by": "machine"
+  },
+  "function.userMailFolderChildFolderGetMessagesContent.description": {
+    "en": "8a155f242059",
+    "by": "machine"
+  },
+  "function.userMailFolderChildFolderListMessage.description": {
+    "en": "cd5ab7dc2ef2",
+    "by": "machine"
+  },
+  "function.userMailFolderChildFolderListMessageRule.description": {
+    "en": "9209a9d11a52",
+    "by": "machine"
+  },
+  "function.userMailFolderChildFolderMessageAttachmentCreateUploadSession.description": {
+    "en": "599f2aa25d51",
+    "by": "machine"
+  },
+  "function.userMailFolderChildFolderMessageCopy.description": {
+    "en": "4417d2b0feb6",
+    "by": "machine"
+  },
+  "function.userMailFolderChildFolderMessageCreateReply.description": {
+    "en": "28ddb4a0661f",
+    "by": "machine"
+  },
+  "function.userMailFolderChildFolderMessageCreateReplyAll.description": {
+    "en": "14bc420a102a",
+    "by": "machine"
+  },
+  "function.userMailFolderChildFolderMessageDelta.description": {
+    "en": "9fc511347e7b",
+    "by": "machine"
+  },
+  "function.userMailFolderChildFolderMessageForward.description": {
+    "en": "1d297a5aef23",
+    "by": "machine"
+  },
+  "function.userMailFolderChildFolderMessageGetAttachment.description": {
+    "en": "1cadec95927a",
+    "by": "machine"
+  },
+  "function.userMailFolderChildFolderMessageGetExtension.description": {
+    "en": "64128918b75d",
+    "by": "machine"
+  },
+  "function.userMailFolderChildFolderMessageListAttachment.description": {
+    "en": "1cadec95927a",
+    "by": "machine"
+  },
+  "function.userMailFolderChildFolderMessageListExtension.description": {
+    "en": "64128918b75d",
+    "by": "machine"
+  },
+  "function.userMailFolderChildFolderMessageMove.description": {
+    "en": "3777f9e35095",
+    "by": "machine"
+  },
+  "function.userMailFolderChildFolderMessageReply.description": {
+    "en": "57e9e20f874e",
+    "by": "machine"
+  },
+  "function.userMailFolderChildFolderMessageReplyAll.description": {
+    "en": "eaec42dd88c2",
+    "by": "machine"
+  },
+  "function.userMailFolderChildFolderMessageSend.description": {
+    "en": "d1fd105f77c1",
+    "by": "machine"
+  },
+  "function.userMailFolderChildFolderMove.description": {
+    "en": "291412fac724",
+    "by": "machine"
+  },
+  "function.userMailFolderChildFolderSetMessagesContent.description": {
+    "en": "8a155f242059",
+    "by": "machine"
+  },
+  "function.userMailFolderCopy.description": {
+    "en": "087d1ff1f112",
+    "by": "machine"
+  },
+  "function.userMailFolderDeleteMessagesContent.description": {
+    "en": "8a155f242059",
+    "by": "machine"
+  },
+  "function.userMailFolderDelta.description": {
+    "en": "31084569d4df",
+    "by": "machine"
+  },
+  "function.userMailFolderGetChildFolder.description": {
+    "en": "b0413669c7d7",
+    "by": "machine"
+  },
+  "function.userMailFolderGetMessage.description": {
+    "en": "cd5ab7dc2ef2",
+    "by": "machine"
+  },
+  "function.userMailFolderGetMessageRule.description": {
+    "en": "9209a9d11a52",
+    "by": "machine"
+  },
+  "function.userMailFolderGetMessagesContent.description": {
+    "en": "8a155f242059",
+    "by": "machine"
+  },
+  "function.userMailFolderListChildFolder.description": {
+    "en": "b0413669c7d7",
+    "by": "machine"
+  },
+  "function.userMailFolderListMessage.description": {
+    "en": "cd5ab7dc2ef2",
+    "by": "machine"
+  },
+  "function.userMailFolderListMessageRule.description": {
+    "en": "9209a9d11a52",
+    "by": "machine"
+  },
+  "function.userMailFolderMessageAttachmentCreateUploadSession.description": {
+    "en": "599f2aa25d51",
+    "by": "machine"
+  },
+  "function.userMailFolderMessageCopy.description": {
+    "en": "4417d2b0feb6",
+    "by": "machine"
+  },
+  "function.userMailFolderMessageCreateReply.description": {
+    "en": "28ddb4a0661f",
+    "by": "machine"
+  },
+  "function.userMailFolderMessageCreateReplyAll.description": {
+    "en": "14bc420a102a",
+    "by": "machine"
+  },
+  "function.userMailFolderMessageDelta.description": {
+    "en": "9fc511347e7b",
+    "by": "machine"
+  },
+  "function.userMailFolderMessageForward.description": {
+    "en": "1d297a5aef23",
+    "by": "machine"
+  },
+  "function.userMailFolderMessageGetAttachment.description": {
+    "en": "1cadec95927a",
+    "by": "machine"
+  },
+  "function.userMailFolderMessageGetExtension.description": {
+    "en": "64128918b75d",
+    "by": "machine"
+  },
+  "function.userMailFolderMessageListAttachment.description": {
+    "en": "1cadec95927a",
+    "by": "machine"
+  },
+  "function.userMailFolderMessageListExtension.description": {
+    "en": "64128918b75d",
+    "by": "machine"
+  },
+  "function.userMailFolderMessageMove.description": {
+    "en": "3777f9e35095",
+    "by": "machine"
+  },
+  "function.userMailFolderMessageReply.description": {
+    "en": "57e9e20f874e",
+    "by": "machine"
+  },
+  "function.userMailFolderMessageReplyAll.description": {
+    "en": "eaec42dd88c2",
+    "by": "machine"
+  },
+  "function.userMailFolderMessageSend.description": {
+    "en": "d1fd105f77c1",
+    "by": "machine"
+  },
+  "function.userMailFolderMove.description": {
+    "en": "291412fac724",
+    "by": "machine"
+  },
+  "function.userMailFolderSetMessagesContent.description": {
+    "en": "8a155f242059",
+    "by": "machine"
+  },
+  "function.userMessageAttachmentCreateUploadSession.description": {
+    "en": "599f2aa25d51",
+    "by": "machine"
+  },
+  "function.userMessageCopy.description": {
+    "en": "4417d2b0feb6",
+    "by": "machine"
+  },
+  "function.userMessageCreateReply.description": {
+    "en": "28ddb4a0661f",
+    "by": "machine"
+  },
+  "function.userMessageCreateReplyAll.description": {
+    "en": "14bc420a102a",
+    "by": "machine"
+  },
+  "function.userMessageDelta.description": {
+    "en": "9fc511347e7b",
+    "by": "machine"
+  },
+  "function.userMessageForward.description": {
+    "en": "1d297a5aef23",
+    "by": "machine"
+  },
+  "function.userMessageGetAttachment.description": {
+    "en": "1cadec95927a",
+    "by": "machine"
+  },
+  "function.userMessageGetExtension.description": {
+    "en": "64128918b75d",
+    "by": "machine"
+  },
+  "function.userMessageListAttachment.description": {
+    "en": "1cadec95927a",
+    "by": "machine"
+  },
+  "function.userMessageListExtension.description": {
+    "en": "64128918b75d",
+    "by": "machine"
+  },
+  "function.userMessageMove.description": {
+    "en": "3777f9e35095",
+    "by": "machine"
+  },
+  "function.userMessageReply.description": {
+    "en": "57e9e20f874e",
+    "by": "machine"
+  },
+  "function.userMessageReplyAll.description": {
+    "en": "eaec42dd88c2",
+    "by": "machine"
+  },
+  "function.userMessageSend.description": {
+    "en": "d1fd105f77c1",
+    "by": "machine"
+  },
+  "function.userSendMail.description": {
+    "en": "2a4f071486b5",
+    "by": "machine"
+  },
+  "function.userSetMessagesContent.description": {
+    "en": "8a155f242059",
+    "by": "machine"
+  },
+  "function.microsoftOutlookWebhookReceive.description": {
+    "en": "c7da35840ffe",
+    "by": "machine"
+  },
+  "secret.microsoftOutlookApp.displayName": {
+    "en": "49675fda408c",
+    "by": "machine"
+  },
+  "secret.microsoftOutlookApp.description": {
+    "en": "b241af423696",
+    "by": "machine"
+  },
+  "variable.MICROSOFT_OUTLOOK_BASE_URL.displayName": {
+    "en": "4585a684abee",
+    "by": "machine"
+  },
+  "variable.MICROSOFT_OUTLOOK_BASE_URL.description": {
+    "en": "a2bc357eef58",
+    "by": "machine"
+  },
+  "credential.microsoftOutlook.displayName": {
+    "en": "2f83b6ede8a1",
+    "by": "machine"
+  },
+  "credential.microsoftOutlook.description": {
+    "en": "1bd9f9c9b91a",
+    "by": "machine"
+  },
+  "credential.microsoftOutlookWebhookSecret.displayName": {
+    "en": "be12f23dbcfb",
+    "by": "machine"
+  },
+  "credential.microsoftOutlookWebhookSecret.description": {
+    "en": "5854da58582f",
+    "by": "machine"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "function": {
+    "extractJson": {
+      "description": "Parst Base64-Datei-Bytes als JSON"
+    },
+    "extractText": {
+      "description": "Dekodiert Base64-Datei-Bytes in eine Textzeichenfolge"
+    },
+    "moveBinaryData": {
+      "description": "Verschiebt Daten in beide Richtungen zwischen dem JSON- und dem Binärkanal"
+    },
+    "toJsonFile": {
+      "description": "Serialisiert einen JSON-Wert in Base64-Datei-Bytes"
+    },
+    "toTextFile": {
+      "description": "Kodiert eine Textzeichenfolge in Base64-Datei-Bytes"
+    }
+  },
+  "node": {
+    "extractJson": {
+      "displayName": "JSON aus Datei extrahieren",
+      "category": "Binär",
+      "description": "Parst Base64-Datei-Bytes als JSON"
+    },
+    "extractText": {
+      "displayName": "Text aus Datei extrahieren",
+      "category": "Binär",
+      "description": "Dekodiert Base64-Datei-Bytes in eine Textzeichenfolge"
+    },
+    "moveBinaryData": {
+      "displayName": "Binärdaten verschieben",
+      "category": "Binär",
+      "description": "Verschiebt Daten in beide Richtungen zwischen dem JSON- und dem Binärkanal"
+    },
+    "toJsonFile": {
+      "displayName": "JSON in Datei konvertieren",
+      "category": "Binär",
+      "description": "Serialisiert einen JSON-Wert in Base64-Datei-Bytes"
+    },
+    "toTextFile": {
+      "displayName": "Text in Datei konvertieren",
+      "category": "Binär",
+      "description": "Kodiert eine Textzeichenfolge in Base64-Datei-Bytes"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "function": {
+    "commentAddComment": {
+      "description": "Kommentar zu einem Issue hinzufügen"
+    },
+    "issueAddLink": {
+      "description": "Link zu einem Issue hinzufügen"
+    },
+    "issueCreate": {
+      "description": "Issue erstellen"
+    },
+    "issueDelete": {
+      "description": "Issue löschen"
+    },
+    "issueGet": {
+      "description": "Issue abrufen"
+    },
+    "issueGetAll": {
+      "description": "Mehrere Issues abrufen"
+    },
+    "issueUpdate": {
+      "description": "Issue aktualisieren"
+    },
+    "linearWebhookReceive": {
+      "description": "Liest einen Linear-Webhook in Trigger-Ereignisse ein"
+    }
+  },
+  "variable": {
+    "LINEAR_BASE_URL": {
+      "displayName": "Linear-Basis-URL",
+      "description": "Die Basis-URL der Linear-API."
+    }
+  },
+  "credential": {
+    "linear": {
+      "displayName": "Linear",
+      "description": "Nutzt die Linear-GraphQL-API zur Issue-Verfolgung"
+    },
+    "linearWebhookSecret": {
+      "displayName": "Linear Webhook-Secret",
+      "description": "Das Signatur-Secret des Linear-Webhooks"
+    }
+  }
+}

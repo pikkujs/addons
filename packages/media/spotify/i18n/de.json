@@ -1,0 +1,286 @@
+{
+  "function": {
+    "addToQueue": {
+      "description": "Fügt der aktuellen Wiedergabewarteschlange des Benutzers ein Element am Ende hinzu."
+    },
+    "addTracksToPlaylist": {
+      "description": "Fügt der Playlist eines Benutzers ein oder mehrere Elemente hinzu."
+    },
+    "changePlaylistDetails": {
+      "description": "Ändert den Namen und den Öffentlich/Privat-Status einer Playlist. (Der Benutzer muss die Playlist natürlich besitzen.)"
+    },
+    "checkCurrentUserFollows": {
+      "description": "Prüft, ob der aktuelle Benutzer einem oder mehreren Künstlern oder anderen Spotify-Benutzern folgt."
+    },
+    "checkIfUserFollowsPlaylist": {
+      "description": "Prüft, ob ein oder mehrere Spotify-Benutzer einer bestimmten Playlist folgen."
+    },
+    "checkUsersSavedAlbums": {
+      "description": "Prüft, ob ein oder mehrere Alben bereits in der Bibliothek „Deine Musik“ des aktuellen Spotify-Benutzers gespeichert sind."
+    },
+    "checkUsersSavedAudiobooks": {
+      "description": "Prüft, ob ein oder mehrere Hörbücher bereits in der Bibliothek des aktuellen Spotify-Benutzers gespeichert sind."
+    },
+    "checkUsersSavedEpisodes": {
+      "description": "Prüft, ob eine oder mehrere Episoden bereits in der Bibliothek „Deine Episoden“ des aktuellen Spotify-Benutzers gespeichert sind."
+    },
+    "checkUsersSavedShows": {
+      "description": "Prüft, ob eine oder mehrere Shows bereits in der Bibliothek des aktuellen Spotify-Benutzers gespeichert sind."
+    },
+    "checkUsersSavedTracks": {
+      "description": "Prüft, ob ein oder mehrere Titel bereits in der Bibliothek „Deine Musik“ des aktuellen Spotify-Benutzers gespeichert sind."
+    },
+    "createPlaylist": {
+      "description": "Erstellt eine Playlist für einen Spotify-Benutzer. (Die Playlist bleibt leer, bis Sie [Titel hinzufügen](/documentation/web-api/reference/#/operations/add-tracks-to-playlist).)"
+    },
+    "followArtistsUsers": {
+      "description": "Macht den aktuellen Benutzer zum Follower eines oder mehrerer Künstler oder anderer Spotify-Benutzer."
+    },
+    "followPlaylist": {
+      "description": "Macht den aktuellen Benutzer zum Follower einer Playlist."
+    },
+    "getACategoriesPlaylists": {
+      "description": "Ruft eine Liste von Spotify-Playlists ab, die mit einer bestimmten Kategorie getaggt sind."
+    },
+    "getACategory": {
+      "description": "Ruft eine einzelne Kategorie ab, mit der Elemente in Spotify getaggt werden (zum Beispiel im Tab „Durchsuchen“ des Spotify-Players)."
+    },
+    "getAChapter": {
+      "description": "Ruft Spotify-Katalogdaten zu einem einzelnen Kapitel ab.<br />\n**Hinweis: Kapitel sind nur in den Märkten USA, Großbritannien, Irland, Neuseeland und Australien verfügbar.**"
+    },
+    "getAListOfCurrentUsersPlaylists": {
+      "description": "Ruft eine Liste der Playlists ab, die dem aktuellen Spotify-Benutzer gehören oder denen er folgt."
+    },
+    "getAShow": {
+      "description": "Ruft Spotify-Katalogdaten zu einer einzelnen Show anhand ihrer eindeutigen Spotify-ID ab."
+    },
+    "getAShowsEpisodes": {
+      "description": "Ruft Spotify-Katalogdaten zu den Episoden einer Show ab. Mit optionalen Parametern lässt sich die Anzahl der zurückgegebenen Episoden begrenzen."
+    },
+    "getAUsersAvailableDevices": {
+      "description": "Ruft Informationen zu den verfügbaren Geräten eines Benutzers ab."
+    },
+    "getAnAlbum": {
+      "description": "Ruft Spotify-Katalogdaten zu einem einzelnen Album ab."
+    },
+    "getAnAlbumsTracks": {
+      "description": "Ruft Spotify-Katalogdaten zu den Titeln eines Albums ab.\nMit optionalen Parametern lässt sich die Anzahl der zurückgegebenen Titel begrenzen."
+    },
+    "getAnArtist": {
+      "description": "Ruft Spotify-Katalogdaten zu einem einzelnen Künstler anhand seiner eindeutigen Spotify-ID ab."
+    },
+    "getAnArtistsAlbums": {
+      "description": "Ruft Spotify-Katalogdaten zu den Alben eines Künstlers ab."
+    },
+    "getAnArtistsRelatedArtists": {
+      "description": "Ruft Spotify-Katalogdaten zu Künstlern ab, die einem bestimmten Künstler ähneln. Die Ähnlichkeit basiert auf der Analyse des [Hörverlaufs](http://news.spotify.com/se/2010/02/03/related-artists/) der Spotify-Community."
+    },
+    "getAnArtistsTopTracks": {
+      "description": "Ruft Spotify-Katalogdaten zu den Top-Titeln eines Künstlers nach Land ab."
+    },
+    "getAnAudiobook": {
+      "description": "Ruft Spotify-Katalogdaten zu einem einzelnen Hörbuch ab.<br />\n**Hinweis: Hörbücher sind nur in den Märkten USA, Großbritannien, Irland, Neuseeland und Australien verfügbar.**"
+    },
+    "getAnEpisode": {
+      "description": "Ruft Spotify-Katalogdaten zu einer einzelnen Episode anhand ihrer eindeutigen Spotify-ID ab."
+    },
+    "getAudioFeatures": {
+      "description": "Ruft Audio-Merkmale eines einzelnen Titels anhand seiner eindeutigen Spotify-ID ab."
+    },
+    "getAudiobookChapters": {
+      "description": "Ruft Spotify-Katalogdaten zu den Kapiteln eines Hörbuchs ab.<br />\n**Hinweis: Hörbücher sind nur in den Märkten USA, Großbritannien, Irland, Neuseeland und Australien verfügbar.**"
+    },
+    "getAvailableMarkets": {
+      "description": "Ruft die Liste der Märkte ab, in denen Spotify verfügbar ist."
+    },
+    "getCategories": {
+      "description": "Ruft eine Liste von Kategorien ab, mit denen Elemente in Spotify getaggt werden (zum Beispiel im Tab „Durchsuchen“ des Spotify-Players)."
+    },
+    "getCurrentUsersProfile": {
+      "description": "Ruft detaillierte Profilinformationen zum aktuellen Benutzer ab (einschließlich seines Benutzernamens)."
+    },
+    "getFeaturedPlaylists": {
+      "description": "Ruft eine Liste empfohlener Spotify-Playlists ab (zum Beispiel im Tab „Durchsuchen“ eines Spotify-Players angezeigt)."
+    },
+    "getFollowed": {
+      "description": "Ruft die vom aktuellen Benutzer gefolgten Künstler ab."
+    },
+    "getInformationAboutTheUsersCurrentPlayback": {
+      "description": "Ruft Informationen zum aktuellen Wiedergabestatus des Benutzers ab, einschließlich Titel oder Episode, Fortschritt und aktivem Gerät."
+    },
+    "getListUsersPlaylists": {
+      "description": "Ruft eine Liste der Playlists ab, die einem Spotify-Benutzer gehören oder denen er folgt."
+    },
+    "getMultipleAlbums": {
+      "description": "Ruft Spotify-Katalogdaten zu mehreren Alben anhand ihrer Spotify-IDs ab."
+    },
+    "getMultipleArtists": {
+      "description": "Ruft Spotify-Katalogdaten zu mehreren Künstlern anhand ihrer Spotify-IDs ab."
+    },
+    "getMultipleAudiobooks": {
+      "description": "Ruft Spotify-Katalogdaten zu mehreren Hörbüchern anhand ihrer Spotify-IDs ab.<br />\n**Hinweis: Hörbücher sind nur in den Märkten USA, Großbritannien, Irland, Neuseeland und Australien verfügbar.**"
+    },
+    "getMultipleEpisodes": {
+      "description": "Ruft Spotify-Katalogdaten zu mehreren Episoden anhand ihrer Spotify-IDs ab."
+    },
+    "getMultipleShows": {
+      "description": "Ruft Spotify-Katalogdaten zu mehreren Shows anhand ihrer Spotify-IDs ab."
+    },
+    "getNewReleases": {
+      "description": "Ruft eine Liste neuer Album-Veröffentlichungen ab, die in Spotify hervorgehoben werden (zum Beispiel im Tab „Durchsuchen“ eines Spotify-Players angezeigt)."
+    },
+    "getPlaylist": {
+      "description": "Ruft eine Playlist ab, die einem Spotify-Benutzer gehört."
+    },
+    "getPlaylistCover": {
+      "description": "Ruft das aktuelle Bild einer bestimmten Playlist ab."
+    },
+    "getPlaylistsTracks": {
+      "description": "Ruft die vollständigen Details der Elemente einer Playlist ab, die einem Spotify-Benutzer gehört."
+    },
+    "getQueue": {
+      "description": "Ruft die Liste der Objekte ab, aus denen die Warteschlange des Benutzers besteht."
+    },
+    "getRecentlyPlayed": {
+      "description": "Ruft Titel aus den zuletzt gespielten Titeln des aktuellen Benutzers ab.\n_**Hinweis**: Podcast-Episoden werden derzeit nicht unterstützt._"
+    },
+    "getRecommendationGenres": {
+      "description": "Ruft eine Liste verfügbarer Genre-Seed-Parameterwerte für [Empfehlungen](/documentation/web-api/reference/#/operations/get-recommendations) ab."
+    },
+    "getRecommendations": {
+      "description": "Empfehlungen werden anhand der verfügbaren Informationen zu einer bestimmten Seed-Entität generiert und mit ähnlichen Künstlern und Titeln abgeglichen. Sind zu den angegebenen Seeds genügend Informationen vorhanden, wird eine Titelliste zusammen mit Angaben zur Poolgröße zurückgegeben.\n\nBei sehr neuen oder unbekannten Künstlern und Titeln reichen die Daten möglicherweise nicht aus, um eine Titelliste zu erzeugen."
+    },
+    "getSeveralAudioFeatures": {
+      "description": "Ruft Audio-Merkmale mehrerer Titel anhand ihrer Spotify-IDs ab."
+    },
+    "getSeveralChapters": {
+      "description": "Ruft Spotify-Katalogdaten zu mehreren Kapiteln anhand ihrer Spotify-IDs ab.<br />\n**Hinweis: Kapitel sind nur in den Märkten USA, Großbritannien, Irland, Neuseeland und Australien verfügbar.**"
+    },
+    "getSeveralTracks": {
+      "description": "Ruft Spotify-Katalogdaten zu mehreren Titeln anhand ihrer Spotify-IDs ab."
+    },
+    "getTheUsersCurrentlyPlayingTrack": {
+      "description": "Ruft das Objekt ab, das gerade im Spotify-Konto des Benutzers abgespielt wird."
+    },
+    "getTrack": {
+      "description": "Ruft Spotify-Katalogdaten zu einem einzelnen Titel anhand seiner eindeutigen Spotify-ID ab."
+    },
+    "getUsersProfile": {
+      "description": "Ruft öffentliche Profilinformationen zu einem Spotify-Benutzer ab."
+    },
+    "getUsersSavedAlbums": {
+      "description": "Ruft eine Liste der Alben ab, die in der Bibliothek „Deine Musik“ des aktuellen Spotify-Benutzers gespeichert sind."
+    },
+    "getUsersSavedAudiobooks": {
+      "description": "Ruft eine Liste der Hörbücher ab, die in der Bibliothek „Deine Musik“ des aktuellen Spotify-Benutzers gespeichert sind."
+    },
+    "getUsersSavedEpisodes": {
+      "description": "Ruft eine Liste der Episoden ab, die in der Bibliothek des aktuellen Spotify-Benutzers gespeichert sind."
+    },
+    "getUsersSavedShows": {
+      "description": "Ruft eine Liste der Shows ab, die in der Bibliothek des aktuellen Spotify-Benutzers gespeichert sind. Mit optionalen Parametern lässt sich die Anzahl der zurückgegebenen Shows begrenzen."
+    },
+    "getUsersSavedTracks": {
+      "description": "Ruft eine Liste der Songs ab, die in der Bibliothek „Deine Musik“ des aktuellen Spotify-Benutzers gespeichert sind."
+    },
+    "getUsersTopArtists": {
+      "description": "Ruft die Top-Künstler des aktuellen Benutzers anhand der berechneten Affinität ab."
+    },
+    "getUsersTopTracks": {
+      "description": "Ruft die Top-Titel des aktuellen Benutzers anhand der berechneten Affinität ab."
+    },
+    "pauseAUsersPlayback": {
+      "description": "Pausiert die Wiedergabe im Konto des Benutzers."
+    },
+    "removeAlbumsUser": {
+      "description": "Entfernt ein oder mehrere Alben aus der Bibliothek „Deine Musik“ des aktuellen Benutzers."
+    },
+    "removeAudiobooksUser": {
+      "description": "Entfernt ein oder mehrere Hörbücher aus der Bibliothek des Spotify-Benutzers."
+    },
+    "removeEpisodesUser": {
+      "description": "Entfernt eine oder mehrere Episoden aus der Bibliothek des aktuellen Benutzers."
+    },
+    "removeShowsUser": {
+      "description": "Löscht eine oder mehrere Shows aus der Bibliothek des aktuellen Spotify-Benutzers."
+    },
+    "removeTracksPlaylist": {
+      "description": "Entfernt ein oder mehrere Elemente aus der Playlist eines Benutzers."
+    },
+    "removeTracksUser": {
+      "description": "Entfernt einen oder mehrere Titel aus der Bibliothek „Deine Musik“ des aktuellen Benutzers."
+    },
+    "reorderOrReplacePlaylistsTracks": {
+      "description": "Ändert je nach den Parametern der Anfrage entweder die Reihenfolge der Elemente einer Playlist oder ersetzt sie.\nUm Elemente neu anzuordnen, geben Sie `range_start`, `insert_before`, `range_length` und `snapshot_id` im Body der Anfrage an.\nUm Elemente zu ersetzen, geben Sie `uris` entweder als Query-Parameter oder im Body der Anfrage an.\nDas Ersetzen von Elementen in einer Playlist überschreibt die vorhandenen Elemente. Mit diesem Vorgang lassen sich Elemente einer Playlist ersetzen oder leeren.\n<br/>\n**Hinweis**: Ersetzen und Neuanordnen schließen sich gegenseitig aus, nutzen aber denselben Endpunkt mit unterschiedlichen Parametern.\nDiese Vorgänge können nicht gemeinsam in einer einzigen Anfrage angewendet werden."
+    },
+    "saveAlbumsUser": {
+      "description": "Speichert ein oder mehrere Alben in der Bibliothek „Deine Musik“ des aktuellen Benutzers."
+    },
+    "saveAudiobooksUser": {
+      "description": "Speichert ein oder mehrere Hörbücher in der Bibliothek des aktuellen Spotify-Benutzers."
+    },
+    "saveEpisodesUser": {
+      "description": "Speichert eine oder mehrere Episoden in der Bibliothek des aktuellen Benutzers."
+    },
+    "saveShowsUser": {
+      "description": "Speichert eine oder mehrere Shows in der Bibliothek des aktuellen Spotify-Benutzers."
+    },
+    "saveTracksUser": {
+      "description": "Speichert einen oder mehrere Titel in der Bibliothek „Deine Musik“ des aktuellen Benutzers."
+    },
+    "search": {
+      "description": "Ruft Spotify-Katalogdaten zu Alben, Künstlern, Playlists, Titeln, Shows, Episoden oder Hörbüchern ab, die zu einer Stichwortzeichenfolge passen.<br />\n**Hinweis: Hörbücher sind nur in den Märkten USA, Großbritannien, Irland, Neuseeland und Australien verfügbar.**"
+    },
+    "seekToPositionInCurrentlyPlayingTrack": {
+      "description": "Springt zur angegebenen Position im aktuell wiedergegebenen Titel des Benutzers."
+    },
+    "setRepeatModeOnUsersPlayback": {
+      "description": "Legt den Wiederholungsmodus der Wiedergabe des Benutzers fest. Optionen sind repeat-track, repeat-context und off."
+    },
+    "setVolumeForUsersPlayback": {
+      "description": "Legt die Lautstärke des aktuellen Wiedergabegeräts des Benutzers fest."
+    },
+    "skipUsersPlaybackToNextTrack": {
+      "description": "Springt zum nächsten Titel in der Warteschlange des Benutzers."
+    },
+    "skipUsersPlaybackToPreviousTrack": {
+      "description": "Springt zum vorherigen Titel in der Warteschlange des Benutzers."
+    },
+    "startAUsersPlayback": {
+      "description": "Startet einen neuen Kontext oder setzt die aktuelle Wiedergabe auf dem aktiven Gerät des Benutzers fort."
+    },
+    "toggleShuffleForUsersPlayback": {
+      "description": "Schaltet die Zufallswiedergabe für den Benutzer ein oder aus."
+    },
+    "transferAUsersPlayback": {
+      "description": "Überträgt die Wiedergabe auf ein neues Gerät und legt fest, ob sie starten soll."
+    },
+    "unfollowArtistsUsers": {
+      "description": "Entfernt den aktuellen Benutzer als Follower eines oder mehrerer Künstler oder anderer Spotify-Benutzer."
+    },
+    "unfollowPlaylist": {
+      "description": "Entfernt den aktuellen Benutzer als Follower einer Playlist."
+    },
+    "uploadCustomPlaylistCover": {
+      "description": "Ersetzt das Bild, das eine bestimmte Playlist repräsentiert."
+    }
+  },
+  "secret": {
+    "spotifyApp": {
+      "displayName": "Spotify OAuth-App",
+      "description": "OAuth2-App-Client-ID und -Secret für Spotify."
+    }
+  },
+  "variable": {
+    "SPOTIFY_BASE_URL": {
+      "displayName": "Spotify-Basis-URL",
+      "description": "Die Basis-URL der Spotify-API."
+    }
+  },
+  "credential": {
+    "spotify": {
+      "displayName": "Spotify",
+      "description": "Spotify-Integration für Pikku"
+    }
+  }
+}

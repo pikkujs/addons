@@ -1,0 +1,58 @@
+{
+  "function": {
+    "activityGetAll": {
+      "description": "Mehrere Aktivitäten abrufen"
+    },
+    "campaignGetAll": {
+      "description": "Mehrere Kampagnen abrufen"
+    },
+    "campaignGetStats": {
+      "description": "Kampagnenstatistiken abrufen"
+    },
+    "enrichGet": {
+      "description": "Eine zuvor abgeschlossene Anreicherung abrufen"
+    },
+    "enrichLead": {
+      "description": "Lead anhand einer E-Mail-Adresse oder LinkedIn-URL anreichern"
+    },
+    "enrichPerson": {
+      "description": "Person anhand einer E-Mail-Adresse oder LinkedIn-URL anreichern"
+    },
+    "leadCreate": {
+      "description": "Lead zu einer Kampagne hinzufügen"
+    },
+    "leadDelete": {
+      "description": "Lead aus einer Kampagne löschen oder abmelden"
+    },
+    "leadGet": {
+      "description": "Bestimmten Lead anhand der E-Mail-Adresse abrufen"
+    },
+    "teamGet": {
+      "description": "Team abrufen"
+    },
+    "teamGetCredits": {
+      "description": "Team-Credits abrufen"
+    },
+    "unsubscribeAdd": {
+      "description": "E-Mail-Adresse zur Abmeldeliste hinzufügen"
+    },
+    "unsubscribeDelete": {
+      "description": "E-Mail-Adresse aus der Abmeldeliste löschen"
+    },
+    "unsubscribeGetAll": {
+      "description": "Mehrere abgemeldete E-Mail-Adressen abrufen"
+    }
+  },
+  "variable": {
+    "LEMLIST_BASE_URL": {
+      "displayName": "Lemlist-Basis-URL",
+      "description": "Die Basis-URL der Lemlist-API."
+    }
+  },
+  "credential": {
+    "lemlist": {
+      "displayName": "Lemlist",
+      "description": "Nutzt die Lemlist-Cold-Email-API"
+    }
+  }
+}

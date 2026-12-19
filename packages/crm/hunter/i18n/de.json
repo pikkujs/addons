@@ -1,0 +1,25 @@
+{
+  "function": {
+    "domainSearch": {
+      "description": "Ruft alle im Internet gefundenen E-Mail-Adressen zu einem Domainnamen ab"
+    },
+    "emailFinder": {
+      "description": "Findet die wahrscheinlichste E-Mail-Adresse anhand einer Domain, eines Vornamens und eines Nachnamens"
+    },
+    "emailVerifier": {
+      "description": "Prüft die Zustellbarkeit einer E-Mail-Adresse"
+    }
+  },
+  "variable": {
+    "HUNTER_BASE_URL": {
+      "displayName": "Hunter-Basis-URL",
+      "description": "Die Basis-URL der Hunter-API."
+    }
+  },
+  "credential": {
+    "hunter": {
+      "displayName": "Hunter",
+      "description": "Nutzt die Hunter-E-Mail-Finder-API"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "function.documentCreateAsync.description": {
+    "en": "9b748f79d83a",
+    "by": "machine"
+  },
+  "function.documentCreate.description": {
+    "en": "0c49f5c422f7",
+    "by": "machine"
+  },
+  "function.documentGetStatus.description": {
+    "en": "13c292fc7050",
+    "by": "machine"
+  },
+  "node.documentCreateAsync.displayName": {
+    "en": "84c328a33829",
+    "by": "machine"
+  },
+  "node.documentCreateAsync.category": {
+    "en": "b4e929d8bcfe",
+    "by": "machine"
+  },
+  "node.documentCreateAsync.description": {
+    "en": "9b748f79d83a",
+    "by": "machine"
+  },
+  "node.documentCreate.displayName": {
+    "en": "13a30f2d8f9a",
+    "by": "machine"
+  },
+  "node.documentCreate.category": {
+    "en": "b4e929d8bcfe",
+    "by": "machine"
+  },
+  "node.documentCreate.description": {
+    "en": "0c49f5c422f7",
+    "by": "machine"
+  },
+  "node.documentGetStatus.displayName": {
+    "en": "4b620c6fe602",
+    "by": "machine"
+  },
+  "node.documentGetStatus.category": {
+    "en": "b4e929d8bcfe",
+    "by": "machine"
+  },
+  "node.documentGetStatus.description": {
+    "en": "13c292fc7050",
+    "by": "machine"
+  },
+  "secret.docraptor.displayName": {
+    "en": "294162ec1c52",
+    "by": "machine"
+  },
+  "secret.docraptor.description": {
+    "en": "060bf2a05580",
+    "by": "machine"
+  }
+}

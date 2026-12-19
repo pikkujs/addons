@@ -1,0 +1,43 @@
+{
+  "function": {
+    "campaignAddContact": {
+      "description": "Kontakt zu einer Kampagne hinzufügen"
+    },
+    "campaignCreate": {
+      "description": "Kampagne erstellen"
+    },
+    "campaignDuplicate": {
+      "description": "Kampagne duplizieren"
+    },
+    "campaignGet": {
+      "description": "Kampagne abrufen"
+    },
+    "campaignGetAll": {
+      "description": "Mehrere Kampagnen abrufen"
+    },
+    "campaignPause": {
+      "description": "Kampagne pausieren"
+    },
+    "campaignStart": {
+      "description": "Kampagne starten"
+    },
+    "contactListAdd": {
+      "description": "Kontakt zu einer Kontaktliste hinzufügen"
+    },
+    "contactListGetAll": {
+      "description": "Mehrere Kontaktlisten abrufen"
+    }
+  },
+  "variable": {
+    "EMELIA_BASE_URL": {
+      "displayName": "Emelia-Basis-URL",
+      "description": "Die Basis-URL der Emelia-API."
+    }
+  },
+  "credential": {
+    "emelia": {
+      "displayName": "Emelia",
+      "description": "Nutzt die Emelia-Cold-Email-API"
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "function": {
+    "collectionDelete": {
+      "description": "Sammlung löschen"
+    },
+    "collectionGet": {
+      "description": "Sammlung abrufen"
+    },
+    "collectionGetAll": {
+      "description": "Collections auflisten"
+    },
+    "collectionUpdate": {
+      "description": "Sammlung aktualisieren"
+    },
+    "eventGetAll": {
+      "description": "Ereignisse auflisten"
+    },
+    "groupCreate": {
+      "description": "Gruppe erstellen"
+    },
+    "groupDelete": {
+      "description": "Gruppe löschen"
+    },
+    "groupGet": {
+      "description": "Gruppe abrufen"
+    },
+    "groupGetAll": {
+      "description": "Gruppen auflisten"
+    },
+    "groupGetMembers": {
+      "description": "Mitglieds-IDs einer Gruppe abrufen"
+    },
+    "groupUpdate": {
+      "description": "Gruppe aktualisieren"
+    },
+    "groupUpdateMembers": {
+      "description": "Mitglieds-IDs einer Gruppe aktualisieren"
+    },
+    "memberCreate": {
+      "description": "Mitglied erstellen"
+    },
+    "memberDelete": {
+      "description": "Mitglied löschen"
+    },
+    "memberGet": {
+      "description": "Mitglied abrufen"
+    },
+    "memberGetAll": {
+      "description": "Mitglieder auflisten"
+    },
+    "memberGetGroups": {
+      "description": "Gruppen-IDs eines Mitglieds abrufen"
+    },
+    "memberUpdate": {
+      "description": "Mitglied aktualisieren"
+    },
+    "memberUpdateGroups": {
+      "description": "Gruppen-IDs eines Mitglieds aktualisieren"
+    }
+  },
+  "variable": {
+    "BITWARDEN_BASE_URL": {
+      "displayName": "Bitwarden-Basis-URL",
+      "description": "Die Basis-URL der Bitwarden-API."
+    }
+  },
+  "credential": {
+    "bitwarden": {
+      "displayName": "Bitwarden",
+      "description": "Nutzt die Bitwarden-API zur Organisationsverwaltung"
+    }
+  }
+}

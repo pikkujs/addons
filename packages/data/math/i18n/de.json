@@ -1,0 +1,30 @@
+{
+  "function": {
+    "derivative": {
+      "description": "Bildet die symbolische Ableitung eines Ausdrucks nach einer Variablen"
+    },
+    "evaluate": {
+      "description": "Wertet einen mathematischen Ausdruck aus – Arithmetik, Trigonometrie, Einheiten und Funktionen"
+    },
+    "simplify": {
+      "description": "Vereinfacht einen mathematischen Ausdruck algebraisch"
+    }
+  },
+  "node": {
+    "derivative": {
+      "displayName": "Ableitung",
+      "category": "Mathematik",
+      "description": "Bildet die symbolische Ableitung eines Ausdrucks nach einer Variablen"
+    },
+    "evaluate": {
+      "displayName": "Ausdruck auswerten",
+      "category": "Mathematik",
+      "description": "Wertet einen mathematischen Ausdruck aus – Arithmetik, Trigonometrie, Einheiten und Funktionen"
+    },
+    "simplify": {
+      "displayName": "Vereinfachen",
+      "category": "Mathematik",
+      "description": "Vereinfacht einen mathematischen Ausdruck algebraisch"
+    }
+  }
+}

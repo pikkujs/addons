@@ -1,0 +1,112 @@
+{
+  "function": {
+    "companyCreate": {
+      "description": "Unternehmen erstellen"
+    },
+    "companyDelete": {
+      "description": "Unternehmen löschen"
+    },
+    "companyGet": {
+      "description": "Unternehmen abrufen"
+    },
+    "companyGetAll": {
+      "description": "Unternehmen auflisten"
+    },
+    "companyUpdate": {
+      "description": "Unternehmen aktualisieren"
+    },
+    "customerSourceGetAll": {
+      "description": "Kundenquellen auflisten"
+    },
+    "leadCreate": {
+      "description": "Lead erstellen"
+    },
+    "leadDelete": {
+      "description": "Lead löschen"
+    },
+    "leadGet": {
+      "description": "Lead abrufen"
+    },
+    "leadGetAll": {
+      "description": "Leads auflisten"
+    },
+    "leadUpdate": {
+      "description": "Lead aktualisieren"
+    },
+    "opportunityCreate": {
+      "description": "Opportunity erstellen"
+    },
+    "opportunityDelete": {
+      "description": "Opportunity löschen"
+    },
+    "opportunityGet": {
+      "description": "Opportunity abrufen"
+    },
+    "opportunityGetAll": {
+      "description": "Opportunities auflisten"
+    },
+    "opportunityUpdate": {
+      "description": "Opportunity aktualisieren"
+    },
+    "personCreate": {
+      "description": "Person erstellen"
+    },
+    "personDelete": {
+      "description": "Person löschen"
+    },
+    "personGet": {
+      "description": "Person abrufen"
+    },
+    "personGetAll": {
+      "description": "Personen auflisten"
+    },
+    "personUpdate": {
+      "description": "Person aktualisieren"
+    },
+    "projectCreate": {
+      "description": "Projekt erstellen"
+    },
+    "projectDelete": {
+      "description": "Projekt löschen"
+    },
+    "projectGet": {
+      "description": "Projekt abrufen"
+    },
+    "projectGetAll": {
+      "description": "Projekte auflisten"
+    },
+    "projectUpdate": {
+      "description": "Projekt aktualisieren"
+    },
+    "taskCreate": {
+      "description": "Aufgabe erstellen"
+    },
+    "taskDelete": {
+      "description": "Aufgabe löschen"
+    },
+    "taskGet": {
+      "description": "Aufgabe abrufen"
+    },
+    "taskGetAll": {
+      "description": "Aufgaben auflisten"
+    },
+    "taskUpdate": {
+      "description": "Aufgabe aktualisieren"
+    },
+    "userGetAll": {
+      "description": "Benutzer auflisten"
+    }
+  },
+  "variable": {
+    "COPPER_BASE_URL": {
+      "displayName": "Copper-Basis-URL",
+      "description": "Die Basis-URL der Copper-API."
+    }
+  },
+  "credential": {
+    "copper": {
+      "displayName": "Copper",
+      "description": "Nutzt die Copper-CRM-API"
+    }
+  }
+}

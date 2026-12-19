@@ -1,0 +1,25 @@
+{
+  "function": {
+    "linkCreate": {
+      "description": "Link erstellen"
+    },
+    "linkGet": {
+      "description": "Link abrufen"
+    },
+    "linkUpdate": {
+      "description": "Link aktualisieren"
+    }
+  },
+  "variable": {
+    "BITLY_BASE_URL": {
+      "displayName": "bitly-Basis-URL",
+      "description": "Die Basis-URL der bitly-API."
+    }
+  },
+  "credential": {
+    "bitly": {
+      "displayName": "bitly",
+      "description": "bitly-Addon"
+    }
+  }
+}

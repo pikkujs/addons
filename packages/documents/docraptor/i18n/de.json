@@ -1,0 +1,36 @@
+{
+  "function": {
+    "documentCreateAsync": {
+      "description": "Erstellt ein Dokument asynchron und gibt eine Status-ID zum Abfragen (Polling) zurück"
+    },
+    "documentCreate": {
+      "description": "Erstellt aus HTML-Inhalt oder einer URL ein PDF-, XLS- oder XLSX-Dokument"
+    },
+    "documentGetStatus": {
+      "description": "Prüft den Status eines asynchron erstellten Dokuments"
+    }
+  },
+  "node": {
+    "documentCreateAsync": {
+      "displayName": "Dokument erstellen (asynchron)",
+      "category": "Dokumente",
+      "description": "Erstellt ein Dokument asynchron und gibt eine Status-ID zum Abfragen (Polling) zurück"
+    },
+    "documentCreate": {
+      "displayName": "Dokument erstellen",
+      "category": "Dokumente",
+      "description": "Erstellt aus HTML-Inhalt oder einer URL ein PDF-, XLS- oder XLSX-Dokument"
+    },
+    "documentGetStatus": {
+      "displayName": "Dokumentstatus abrufen",
+      "category": "Dokumente",
+      "description": "Prüft den Status eines asynchron erstellten Dokuments"
+    }
+  },
+  "secret": {
+    "docraptor": {
+      "displayName": "DocRaptor-API-Schlüssel",
+      "description": "API-Schlüssel für die DocRaptor-Dokumenterzeugung"
+    }
+  }
+}

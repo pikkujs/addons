@@ -1,0 +1,19 @@
+{
+  "function": {
+    "publish": {
+      "description": "Veröffentlichen"
+    }
+  },
+  "variable": {
+    "AWS_SNS_BASE_URL": {
+      "displayName": "awssns-Basis-URL",
+      "description": "Die Basis-URL der awssns-API."
+    }
+  },
+  "credential": {
+    "awsSns": {
+      "displayName": "awssns",
+      "description": "awssns-Addon"
+    }
+  }
+}

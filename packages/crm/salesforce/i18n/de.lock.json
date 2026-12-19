@@ -1,0 +1,286 @@
+{
+  "function.accountAddNote.description": {
+    "en": "ba06fd706d5f",
+    "by": "machine"
+  },
+  "function.accountCreate.description": {
+    "en": "0dffe234b447",
+    "by": "machine"
+  },
+  "function.accountDelete.description": {
+    "en": "c031bf992e17",
+    "by": "machine"
+  },
+  "function.accountGet.description": {
+    "en": "f80af502e0c9",
+    "by": "machine"
+  },
+  "function.accountGetAll.description": {
+    "en": "73968170f741",
+    "by": "machine"
+  },
+  "function.accountGetSummary.description": {
+    "en": "70ae772892a7",
+    "by": "machine"
+  },
+  "function.accountUpdate.description": {
+    "en": "bd39fbc164ae",
+    "by": "machine"
+  },
+  "function.accountUpsert.description": {
+    "en": "1f5472d9a0f6",
+    "by": "machine"
+  },
+  "function.attachmentCreate.description": {
+    "en": "e741fad9eb82",
+    "by": "machine"
+  },
+  "function.attachmentDelete.description": {
+    "en": "015affc8336c",
+    "by": "machine"
+  },
+  "function.attachmentGet.description": {
+    "en": "f9fb2009d852",
+    "by": "machine"
+  },
+  "function.attachmentGetAll.description": {
+    "en": "6fffa28f2bf2",
+    "by": "machine"
+  },
+  "function.attachmentGetSummary.description": {
+    "en": "b2b0b1303dc7",
+    "by": "machine"
+  },
+  "function.attachmentUpdate.description": {
+    "en": "972c8e06f798",
+    "by": "machine"
+  },
+  "function.caseAddComment.description": {
+    "en": "092ec15082e4",
+    "by": "machine"
+  },
+  "function.caseCreate.description": {
+    "en": "b40f4852b73d",
+    "by": "machine"
+  },
+  "function.caseDelete.description": {
+    "en": "f8b1898ae735",
+    "by": "machine"
+  },
+  "function.caseGet.description": {
+    "en": "4eafe9038704",
+    "by": "machine"
+  },
+  "function.caseGetAll.description": {
+    "en": "bf0f57eb5cd2",
+    "by": "machine"
+  },
+  "function.caseGetSummary.description": {
+    "en": "7301af7fbf83",
+    "by": "machine"
+  },
+  "function.caseUpdate.description": {
+    "en": "432fe5f07fe3",
+    "by": "machine"
+  },
+  "function.contactAddNote.description": {
+    "en": "22891fc6c678",
+    "by": "machine"
+  },
+  "function.contactAddToCampaign.description": {
+    "en": "d506dbe5db2b",
+    "by": "machine"
+  },
+  "function.contactCreate.description": {
+    "en": "7f2c6c37e37d",
+    "by": "machine"
+  },
+  "function.contactDelete.description": {
+    "en": "326d43c1ecee",
+    "by": "machine"
+  },
+  "function.contactGet.description": {
+    "en": "f767f7ebffb0",
+    "by": "machine"
+  },
+  "function.contactGetAll.description": {
+    "en": "34fe019027ec",
+    "by": "machine"
+  },
+  "function.contactGetSummary.description": {
+    "en": "3d4168a772fd",
+    "by": "machine"
+  },
+  "function.contactUpdate.description": {
+    "en": "ae89e30c5154",
+    "by": "machine"
+  },
+  "function.contactUpsert.description": {
+    "en": "6358d9fcb571",
+    "by": "machine"
+  },
+  "function.customObjectCreate.description": {
+    "en": "6621326070da",
+    "by": "machine"
+  },
+  "function.customObjectDelete.description": {
+    "en": "681b049268da",
+    "by": "machine"
+  },
+  "function.customObjectGet.description": {
+    "en": "ca57b0b3d185",
+    "by": "machine"
+  },
+  "function.customObjectGetAll.description": {
+    "en": "4bd64214f107",
+    "by": "machine"
+  },
+  "function.customObjectUpdate.description": {
+    "en": "ed813d2f9433",
+    "by": "machine"
+  },
+  "function.customObjectUpsert.description": {
+    "en": "725ea3988d0a",
+    "by": "machine"
+  },
+  "function.documentUpload.description": {
+    "en": "507ae671a6e1",
+    "by": "machine"
+  },
+  "function.flowGetAll.description": {
+    "en": "083ab74d55d2",
+    "by": "machine"
+  },
+  "function.flowInvoke.description": {
+    "en": "5aacbc38c964",
+    "by": "machine"
+  },
+  "function.leadAddNote.description": {
+    "en": "aaf3e4f68c6c",
+    "by": "machine"
+  },
+  "function.leadAddToCampaign.description": {
+    "en": "f4af879ee9d4",
+    "by": "machine"
+  },
+  "function.leadCreate.description": {
+    "en": "f10c8e4453fc",
+    "by": "machine"
+  },
+  "function.leadDelete.description": {
+    "en": "702ff3e31bc7",
+    "by": "machine"
+  },
+  "function.leadGet.description": {
+    "en": "54b8b9f8d652",
+    "by": "machine"
+  },
+  "function.leadGetAll.description": {
+    "en": "e96fc7498094",
+    "by": "machine"
+  },
+  "function.leadGetSummary.description": {
+    "en": "6bb62ab1ee8a",
+    "by": "machine"
+  },
+  "function.leadUpdate.description": {
+    "en": "c0b6f577a26f",
+    "by": "machine"
+  },
+  "function.leadUpsert.description": {
+    "en": "ca4b0bfbd8a3",
+    "by": "machine"
+  },
+  "function.opportunityAddNote.description": {
+    "en": "9e07c71a926a",
+    "by": "machine"
+  },
+  "function.opportunityCreate.description": {
+    "en": "b1ef6835a512",
+    "by": "machine"
+  },
+  "function.opportunityDelete.description": {
+    "en": "87a4a9dcbcea",
+    "by": "machine"
+  },
+  "function.opportunityGet.description": {
+    "en": "0d23706edb90",
+    "by": "machine"
+  },
+  "function.opportunityGetAll.description": {
+    "en": "47e524542447",
+    "by": "machine"
+  },
+  "function.opportunityGetSummary.description": {
+    "en": "b5700ce5f99d",
+    "by": "machine"
+  },
+  "function.opportunityUpdate.description": {
+    "en": "19160880e634",
+    "by": "machine"
+  },
+  "function.opportunityUpsert.description": {
+    "en": "91987ce95c66",
+    "by": "machine"
+  },
+  "function.searchQuery.description": {
+    "en": "cb6afaa7b350",
+    "by": "machine"
+  },
+  "function.taskCreate.description": {
+    "en": "5a9133cebfab",
+    "by": "machine"
+  },
+  "function.taskDelete.description": {
+    "en": "653b51c13cf4",
+    "by": "machine"
+  },
+  "function.taskGet.description": {
+    "en": "1a287655db45",
+    "by": "machine"
+  },
+  "function.taskGetAll.description": {
+    "en": "6abbfaab31de",
+    "by": "machine"
+  },
+  "function.taskGetSummary.description": {
+    "en": "ee27ef5cb197",
+    "by": "machine"
+  },
+  "function.taskUpdate.description": {
+    "en": "6cfe65a77f84",
+    "by": "machine"
+  },
+  "function.userGet.description": {
+    "en": "073430ad3a23",
+    "by": "machine"
+  },
+  "function.userGetAll.description": {
+    "en": "f9d66911658b",
+    "by": "machine"
+  },
+  "secret.salesforceApp.displayName": {
+    "en": "85df17c722a5",
+    "by": "machine"
+  },
+  "secret.salesforceApp.description": {
+    "en": "0eb48f8ef369",
+    "by": "machine"
+  },
+  "variable.SALESFORCE_BASE_URL.displayName": {
+    "en": "9f2f3a24d4a1",
+    "by": "machine"
+  },
+  "variable.SALESFORCE_BASE_URL.description": {
+    "en": "403a4fd5f50d",
+    "by": "machine"
+  },
+  "credential.salesforce.displayName": {
+    "en": "33a7935db79d",
+    "by": "machine"
+  },
+  "credential.salesforce.description": {
+    "en": "81b09093aabb",
+    "by": "machine"
+  }
+}

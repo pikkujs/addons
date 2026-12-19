@@ -1,0 +1,61 @@
+{
+  "function": {
+    "companyCreate": {
+      "description": "Unternehmen erstellen"
+    },
+    "companyDelete": {
+      "description": "Unternehmen löschen"
+    },
+    "companyGet": {
+      "description": "Unternehmen abrufen"
+    },
+    "companyGetAll": {
+      "description": "Mehrere Unternehmen abrufen"
+    },
+    "companyUpdate": {
+      "description": "Unternehmen aktualisieren"
+    },
+    "contactCreate": {
+      "description": "Kontakt erstellen"
+    },
+    "contactDelete": {
+      "description": "Kontakt löschen"
+    },
+    "contactGet": {
+      "description": "Kontakt abrufen"
+    },
+    "contactGetAll": {
+      "description": "Mehrere Kontakte abrufen"
+    },
+    "contactUpdate": {
+      "description": "Kontakt aktualisieren"
+    },
+    "dealCreate": {
+      "description": "Deal erstellen"
+    },
+    "dealDelete": {
+      "description": "Deal löschen"
+    },
+    "dealGet": {
+      "description": "Deal abrufen"
+    },
+    "dealGetAll": {
+      "description": "Mehrere Deals abrufen"
+    },
+    "dealUpdate": {
+      "description": "Deal aktualisieren"
+    }
+  },
+  "variable": {
+    "AGILE_CRM_BASE_URL": {
+      "displayName": "Agile-CRM-Basis-URL",
+      "description": "Die Basis-URL der Agile-CRM-API."
+    }
+  },
+  "credential": {
+    "agileCrm": {
+      "displayName": "Agile CRM",
+      "description": "Nutzt die Agile-CRM-API (Kontakte, Unternehmen, Deals)"
+    }
+  }
+}

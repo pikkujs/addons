@@ -1,0 +1,83 @@
+{
+  "function": {
+    "batchUpdate": {
+      "description": "Wendet ein oder mehrere Updates auf die Tabelle an. Jede Anfrage wird vor der Anwendung validiert. Ist eine Anfrage ungültig, schlägt die gesamte Anfrage fehl und nichts wird angewendet. Einige Anfragen liefern Antworten mit Informationen darüber, wie sie angewendet wurden. Die Antworten spiegeln die Anfragen wider. Wenn Sie beispielsweise vier Updates anwenden und das dritte eine Antwort liefert, enthält die Antwort zwei leere Antworten, die tatsächliche Antwort und eine weitere leere Antwort, in dieser Reihenfolge. Aufgrund der kollaborativen Natur von Tabellen ist nicht garantiert, dass die Tabelle nach Abschluss exakt Ihre Änderungen widerspiegelt; garantiert ist jedoch, dass die Updates der Anfrage gemeinsam atomar angewendet werden. Ihre Änderungen können im Hinblick auf Änderungen von Mitbearbeitern verändert werden. Gibt es keine Mitbearbeiter, sollte die Tabelle Ihre Änderungen widerspiegeln."
+    },
+    "create": {
+      "description": "Erstellt eine Tabelle und gibt die neu erstellte Tabelle zurück."
+    },
+    "developerMetadataGet": {
+      "description": "Gibt die Entwicklermetadaten mit der angegebenen ID zurück. Der Aufrufer muss die Tabellen-ID und die eindeutige metadataId der Entwicklermetadaten angeben."
+    },
+    "developerMetadataSearch": {
+      "description": "Gibt alle Entwicklermetadaten zurück, die dem angegebenen DataFilter entsprechen. Stellt der angegebene DataFilter ein DeveloperMetadataLookup-Objekt dar, werden alle davon ausgewählten DeveloperMetadata-Einträge zurückgegeben. Stellt der DataFilter eine Position in einer Tabelle dar, werden alle Entwicklermetadaten zurückgegeben, die mit Positionen verknüpft sind, die sich mit diesem Bereich überschneiden."
+    },
+    "get": {
+      "description": "Gibt die Tabelle mit der angegebenen ID zurück. Der Aufrufer muss die Tabellen-ID angeben. Standardmäßig werden Daten innerhalb von Rastern nicht zurückgegeben. Rasterdaten lassen sich auf zwei Arten einbeziehen: * Geben Sie über den URL-Parameter `fields` in HTTP eine [Feldmaske](https://developers.google.com/sheets/api/guides/field-masks) mit den gewünschten Feldern an * Setzen Sie den URL-Parameter includeGridData auf true. Ist eine Feldmaske gesetzt, wird der Parameter `includeGridData` ignoriert. Bei großen Tabellen empfiehlt es sich, nur die benötigten Tabellenfelder abzurufen. Um nur Teilmengen der Tabellendaten abzurufen, verwenden Sie den URL-Parameter ranges. Bereiche werden in der [A1-Notation](/sheets/api/guides/concepts#cell) angegeben. Sie können eine einzelne Zelle (zum Beispiel `A1`) oder mehrere Zellen (zum Beispiel `A1:D5`) definieren. Sie können auch Zellen aus anderen Tabellenblättern derselben Tabelle abrufen (zum Beispiel `Sheet2!A1:C4`) oder mehrere Bereiche gleichzeitig (zum Beispiel `?ranges=A1:D5&ranges=Sheet2!A1:C4`). Durch die Einschränkung des Bereichs werden nur die Teile der Tabelle zurückgegeben, die sich mit den angeforderten Bereichen überschneiden."
+    },
+    "getByDataFilter": {
+      "description": "Gibt die Tabelle mit der angegebenen ID zurück. Der Aufrufer muss die Tabellen-ID angeben. Diese Methode unterscheidet sich von GetSpreadsheet dadurch, dass über den Parameter dataFilters ausgewählt werden kann, welche Teilmengen der Tabellendaten zurückgegeben werden. Es können mehrere DataFilter angegeben werden. Werden ein oder mehrere Datenfilter angegeben, werden die Teile der Tabelle zurückgegeben, die sich mit den von einem der Filter erfassten Bereichen überschneiden. Standardmäßig werden Daten innerhalb von Rastern nicht zurückgegeben. Rasterdaten lassen sich auf zwei Arten einbeziehen: * Geben Sie über den URL-Parameter `fields` in HTTP eine [Feldmaske](https://developers.google.com/sheets/api/guides/field-masks) mit den gewünschten Feldern an * Setzen Sie den Parameter includeGridData auf true. Ist eine Feldmaske gesetzt, wird der Parameter `includeGridData` ignoriert. Bei großen Tabellen empfiehlt es sich, nur die benötigten Tabellenfelder abzurufen."
+    },
+    "readRows": {
+      "description": "Liest einen Bereich und gibt pro Zeile ein Objekt zurück, mit der Kopfzeile als Schlüssel (das Format, das n8n erzeugt), bereit zum Iterieren."
+    },
+    "sheetsCopyTo": {
+      "description": "Kopiert ein einzelnes Tabellenblatt aus einer Tabelle in eine andere Tabelle. Gibt die Eigenschaften des neu erstellten Tabellenblatts zurück."
+    },
+    "valuesAppend": {
+      "description": "Hängt Werte an eine Tabelle an. Der Eingabebereich dient dazu, vorhandene Daten zu suchen und innerhalb des Bereichs eine „Tabelle“ zu finden. Die Werte werden an die nächste Zeile der Tabelle angehängt, beginnend mit der ersten Spalte der Tabelle. Details dazu, wie Tabellen erkannt und Daten angehängt werden, finden Sie im [Leitfaden](/sheets/api/guides/values#appending_values) und im [Beispielcode](/sheets/api/samples/writing#append_values). Der Aufrufer muss die Tabellen-ID, den Bereich und eine valueInputOption angeben. Die `valueInputOption` steuert nur, wie die Eingabedaten dem Blatt hinzugefügt werden (spalten- oder zeilenweise); sie hat keinen Einfluss darauf, in welche Zelle die Daten zuerst geschrieben werden."
+    },
+    "valuesBatchClear": {
+      "description": "Löscht die Werte eines oder mehrerer Bereiche einer Tabelle. Der Aufrufer muss die Tabellen-ID und einen oder mehrere Bereiche angeben. Es werden nur Werte gelöscht – alle anderen Eigenschaften der Zelle (etwa Formatierung und Datenvalidierung) bleiben erhalten."
+    },
+    "valuesBatchClearByDataFilter": {
+      "description": "Löscht die Werte eines oder mehrerer Bereiche einer Tabelle. Der Aufrufer muss die Tabellen-ID und einen oder mehrere DataFilter angeben. Bereiche, die einem der angegebenen Datenfilter entsprechen, werden geleert. Es werden nur Werte gelöscht – alle anderen Eigenschaften der Zelle (etwa Formatierung, Datenvalidierung usw.) bleiben erhalten."
+    },
+    "valuesBatchGet": {
+      "description": "Gibt einen oder mehrere Wertebereiche einer Tabelle zurück. Der Aufrufer muss die Tabellen-ID und einen oder mehrere Bereiche angeben."
+    },
+    "valuesBatchGetByDataFilter": {
+      "description": "Gibt einen oder mehrere Wertebereiche zurück, die den angegebenen Datenfiltern entsprechen. Der Aufrufer muss die Tabellen-ID und einen oder mehrere DataFilter angeben. Bereiche, die einem der Datenfilter der Anfrage entsprechen, werden zurückgegeben."
+    },
+    "valuesBatchUpdate": {
+      "description": "Setzt Werte in einem oder mehreren Bereichen einer Tabelle. Der Aufrufer muss die Tabellen-ID, eine valueInputOption und einen oder mehrere ValueRanges angeben."
+    },
+    "valuesBatchUpdateByDataFilter": {
+      "description": "Setzt Werte in einem oder mehreren Bereichen einer Tabelle. Der Aufrufer muss die Tabellen-ID, eine valueInputOption und einen oder mehrere DataFilterValueRanges angeben."
+    },
+    "valuesClear": {
+      "description": "Löscht Werte aus einer Tabelle. Der Aufrufer muss die Tabellen-ID und den Bereich angeben. Es werden nur Werte gelöscht – alle anderen Eigenschaften der Zelle (etwa Formatierung, Datenvalidierung usw.) bleiben erhalten."
+    },
+    "valuesGet": {
+      "description": "Gibt einen Wertebereich einer Tabelle zurück. Der Aufrufer muss die Tabellen-ID und einen Bereich angeben."
+    },
+    "valuesUpdate": {
+      "description": "Setzt Werte in einem Bereich einer Tabelle. Der Aufrufer muss die Tabellen-ID, den Bereich und eine valueInputOption angeben."
+    }
+  },
+  "node": {
+    "readRows": {
+      "displayName": "Zeilen lesen",
+      "category": "Daten",
+      "description": "Liest einen Bereich und gibt pro Zeile ein Objekt zurück, mit der Kopfzeile als Schlüssel (das Format, das n8n erzeugt), bereit zum Iterieren."
+    }
+  },
+  "secret": {
+    "googleSheetsApp": {
+      "displayName": "Google Sheets OAuth-App",
+      "description": "OAuth2-App-Client-ID und -Secret für Google Sheets."
+    }
+  },
+  "variable": {
+    "GOOGLE_SHEETS_BASE_URL": {
+      "displayName": "Google-Sheets-Basis-URL",
+      "description": "Die Basis-URL der Google-Sheets-API."
+    }
+  },
+  "credential": {
+    "googleSheets": {
+      "displayName": "Google Sheets",
+      "description": "Google-Sheets-Integration für Pikku"
+    }
+  }
+}

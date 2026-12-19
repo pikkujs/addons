@@ -1,0 +1,22 @@
+{
+  "function.translate.description": {
+    "en": "bbd8aad83c24",
+    "by": "machine"
+  },
+  "variable.LINGVANEX_BASE_URL.displayName": {
+    "en": "dc613ff2966f",
+    "by": "machine"
+  },
+  "variable.LINGVANEX_BASE_URL.description": {
+    "en": "a9cfa9859c2e",
+    "by": "machine"
+  },
+  "credential.lingvanex.displayName": {
+    "en": "6e74954354cf",
+    "by": "machine"
+  },
+  "credential.lingvanex.description": {
+    "en": "34017cd8d1ee",
+    "by": "machine"
+  }
+}

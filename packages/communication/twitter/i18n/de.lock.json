@@ -1,0 +1,58 @@
+{
+  "function.directMessageCreate.description": {
+    "en": "ee3bd91c74d8",
+    "by": "machine"
+  },
+  "function.listAdd.description": {
+    "en": "a3cd94d99932",
+    "by": "machine"
+  },
+  "function.tweetCreate.description": {
+    "en": "61ca55a1e5ec",
+    "by": "machine"
+  },
+  "function.tweetDelete.description": {
+    "en": "c252922a1c0c",
+    "by": "machine"
+  },
+  "function.tweetLike.description": {
+    "en": "fd22b1bd9c27",
+    "by": "machine"
+  },
+  "function.tweetRetweet.description": {
+    "en": "31eca102c43a",
+    "by": "machine"
+  },
+  "function.tweetSearch.description": {
+    "en": "2b1f39e2715e",
+    "by": "machine"
+  },
+  "function.userSearch.description": {
+    "en": "2082d71f4f30",
+    "by": "machine"
+  },
+  "secret.twitterApp.displayName": {
+    "en": "9e486d26fc7c",
+    "by": "machine"
+  },
+  "secret.twitterApp.description": {
+    "en": "715515a631d4",
+    "by": "machine"
+  },
+  "variable.TWITTER_BASE_URL.displayName": {
+    "en": "118ed8c093ce",
+    "by": "machine"
+  },
+  "variable.TWITTER_BASE_URL.description": {
+    "en": "5b4c576b6659",
+    "by": "machine"
+  },
+  "credential.twitter.displayName": {
+    "en": "89c9b65356e3",
+    "by": "machine"
+  },
+  "credential.twitter.description": {
+    "en": "f42f86bb803f",
+    "by": "machine"
+  }
+}

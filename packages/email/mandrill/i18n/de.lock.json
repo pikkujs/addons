@@ -1,0 +1,66 @@
+{
+  "function.mandrillMessageSendTemplate.description": {
+    "en": "37f354de502e",
+    "by": "machine"
+  },
+  "function.mandrillMessageSend.description": {
+    "en": "fb177cbccb7f",
+    "by": "machine"
+  },
+  "function.mandrillWebhookCheck.description": {
+    "en": "b928c496adc0",
+    "by": "machine"
+  },
+  "function.mandrillWebhookSetup.description": {
+    "en": "ce8929bbdd3e",
+    "by": "machine"
+  },
+  "function.mandrillWebhookTeardown.description": {
+    "en": "7b2b322f3b44",
+    "by": "machine"
+  },
+  "function.mandrillWebhookReceive.description": {
+    "en": "f463cc852ea8",
+    "by": "machine"
+  },
+  "node.mandrillMessageSendTemplate.displayName": {
+    "en": "315b33d71680",
+    "by": "machine"
+  },
+  "node.mandrillMessageSendTemplate.category": {
+    "en": "04d7b4833927",
+    "by": "machine"
+  },
+  "node.mandrillMessageSendTemplate.description": {
+    "en": "37f354de502e",
+    "by": "machine"
+  },
+  "node.mandrillMessageSend.displayName": {
+    "en": "5908bccf2211",
+    "by": "machine"
+  },
+  "node.mandrillMessageSend.category": {
+    "en": "04d7b4833927",
+    "by": "machine"
+  },
+  "node.mandrillMessageSend.description": {
+    "en": "fb177cbccb7f",
+    "by": "machine"
+  },
+  "secret.api_key.displayName": {
+    "en": "68dab1d2e62e",
+    "by": "machine"
+  },
+  "secret.api_key.description": {
+    "en": "28cfa1a02ad5",
+    "by": "machine"
+  },
+  "credential.mandrillWebhookSecret.displayName": {
+    "en": "21b0fb77aa04",
+    "by": "machine"
+  },
+  "credential.mandrillWebhookSecret.description": {
+    "en": "3ad3b00d772f",
+    "by": "machine"
+  }
+}

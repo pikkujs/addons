@@ -1,0 +1,217 @@
+{
+  "function": {
+    "accountAddNote": {
+      "description": "Notiz zu Account hinzufügen"
+    },
+    "accountCreate": {
+      "description": "Account erstellen"
+    },
+    "accountDelete": {
+      "description": "Account löschen"
+    },
+    "accountGet": {
+      "description": "Account abrufen"
+    },
+    "accountGetAll": {
+      "description": "Mehrere Accounts abrufen"
+    },
+    "accountGetSummary": {
+      "description": "Account-Zusammenfassung abrufen"
+    },
+    "accountUpdate": {
+      "description": "Account aktualisieren"
+    },
+    "accountUpsert": {
+      "description": "Account erstellen oder aktualisieren"
+    },
+    "attachmentCreate": {
+      "description": "Anhang erstellen"
+    },
+    "attachmentDelete": {
+      "description": "Anhang löschen"
+    },
+    "attachmentGet": {
+      "description": "Anhang abrufen"
+    },
+    "attachmentGetAll": {
+      "description": "Mehrere Anhänge abrufen"
+    },
+    "attachmentGetSummary": {
+      "description": "Anhangszusammenfassung abrufen"
+    },
+    "attachmentUpdate": {
+      "description": "Anhang aktualisieren"
+    },
+    "caseAddComment": {
+      "description": "Kommentar zu Case hinzufügen"
+    },
+    "caseCreate": {
+      "description": "Case erstellen"
+    },
+    "caseDelete": {
+      "description": "Case löschen"
+    },
+    "caseGet": {
+      "description": "Case abrufen"
+    },
+    "caseGetAll": {
+      "description": "Mehrere Cases abrufen"
+    },
+    "caseGetSummary": {
+      "description": "Case-Zusammenfassung abrufen"
+    },
+    "caseUpdate": {
+      "description": "Case aktualisieren"
+    },
+    "contactAddNote": {
+      "description": "Notiz zu Kontakt hinzufügen"
+    },
+    "contactAddToCampaign": {
+      "description": "Kontakt zu Kampagne hinzufügen"
+    },
+    "contactCreate": {
+      "description": "Kontakt erstellen"
+    },
+    "contactDelete": {
+      "description": "Kontakt löschen"
+    },
+    "contactGet": {
+      "description": "Kontakt abrufen"
+    },
+    "contactGetAll": {
+      "description": "Mehrere Kontakte abrufen"
+    },
+    "contactGetSummary": {
+      "description": "Kontaktzusammenfassung abrufen"
+    },
+    "contactUpdate": {
+      "description": "Kontakt aktualisieren"
+    },
+    "contactUpsert": {
+      "description": "Kontakt erstellen oder aktualisieren"
+    },
+    "customObjectCreate": {
+      "description": "Benutzerdefiniertes Objekt erstellen"
+    },
+    "customObjectDelete": {
+      "description": "Benutzerdefiniertes Objekt löschen"
+    },
+    "customObjectGet": {
+      "description": "Benutzerdefiniertes Objekt abrufen"
+    },
+    "customObjectGetAll": {
+      "description": "Mehrere benutzerdefinierte Objekte abrufen"
+    },
+    "customObjectUpdate": {
+      "description": "Benutzerdefiniertes Objekt aktualisieren"
+    },
+    "customObjectUpsert": {
+      "description": "Benutzerdefiniertes Objekt erstellen oder aktualisieren"
+    },
+    "documentUpload": {
+      "description": "Dokument hochladen"
+    },
+    "flowGetAll": {
+      "description": "Mehrere Flows abrufen"
+    },
+    "flowInvoke": {
+      "description": "Flow aufrufen"
+    },
+    "leadAddNote": {
+      "description": "Notiz zu Lead hinzufügen"
+    },
+    "leadAddToCampaign": {
+      "description": "Lead zu Kampagne hinzufügen"
+    },
+    "leadCreate": {
+      "description": "Lead erstellen"
+    },
+    "leadDelete": {
+      "description": "Lead löschen"
+    },
+    "leadGet": {
+      "description": "Lead abrufen"
+    },
+    "leadGetAll": {
+      "description": "Mehrere Leads abrufen"
+    },
+    "leadGetSummary": {
+      "description": "Lead-Zusammenfassung abrufen"
+    },
+    "leadUpdate": {
+      "description": "Lead aktualisieren"
+    },
+    "leadUpsert": {
+      "description": "Lead erstellen oder aktualisieren"
+    },
+    "opportunityAddNote": {
+      "description": "Notiz zu Opportunity hinzufügen"
+    },
+    "opportunityCreate": {
+      "description": "Opportunity erstellen"
+    },
+    "opportunityDelete": {
+      "description": "Opportunity löschen"
+    },
+    "opportunityGet": {
+      "description": "Opportunity abrufen"
+    },
+    "opportunityGetAll": {
+      "description": "Mehrere Opportunities abrufen"
+    },
+    "opportunityGetSummary": {
+      "description": "Opportunity-Zusammenfassung abrufen"
+    },
+    "opportunityUpdate": {
+      "description": "Opportunity aktualisieren"
+    },
+    "opportunityUpsert": {
+      "description": "Opportunity erstellen oder aktualisieren"
+    },
+    "searchQuery": {
+      "description": "Datensätze suchen"
+    },
+    "taskCreate": {
+      "description": "Aufgabe erstellen"
+    },
+    "taskDelete": {
+      "description": "Aufgabe löschen"
+    },
+    "taskGet": {
+      "description": "Aufgabe abrufen"
+    },
+    "taskGetAll": {
+      "description": "Mehrere Aufgaben abrufen"
+    },
+    "taskGetSummary": {
+      "description": "Aufgabenzusammenfassung abrufen"
+    },
+    "taskUpdate": {
+      "description": "Aufgabe aktualisieren"
+    },
+    "userGet": {
+      "description": "Benutzer abrufen"
+    },
+    "userGetAll": {
+      "description": "Mehrere Benutzer abrufen"
+    }
+  },
+  "secret": {
+    "salesforceApp": {
+      "displayName": "Salesforce OAuth-App",
+      "description": "OAuth2-App-Client-ID und -Secret für Salesforce."
+    }
+  },
+  "variable": {
+    "SALESFORCE_BASE_URL": {
+      "displayName": "Salesforce-Basis-URL",
+      "description": "Die Basis-URL der Salesforce-API."
+    }
+  },
+  "credential": {
+    "salesforce": {
+      "displayName": "Salesforce",
+      "description": "Salesforce-CRM-API"
+    }
+  }
+}

@@ -1,0 +1,409 @@
+{
+  "function": {
+    "authTokenFromOauth1": {
+      "description": "Erstellt aus dem übergebenen OAuth-1.0-Zugriffstoken ein OAuth-2.0-Zugriffstoken."
+    },
+    "authTokenRevoke": {
+      "description": "Deaktiviert das Zugriffstoken, mit dem der Aufruf authentifiziert wurde."
+    },
+    "filePropertiesPropertiesAdd": {
+      "description": "Fügt einer Dropbox-Datei Property-Gruppen hinzu. Neue Vorlagen erstellen Sie mit :route:`templates/add_for_user` oder :route:`templates/add_for_team`."
+    },
+    "filePropertiesPropertiesOverwrite": {
+      "description": "Überschreibt die mit einer Datei verknüpften Property-Gruppen. Dieser Endpunkt sollte anstelle von :route:`properties/update` verwendet werden, wenn Property-Gruppen per „Snapshot“ statt per „Delta“ aktualisiert werden. Dieser Endpunkt löscht also alle ausgelassenen Felder einer Property-Gruppe, während :route:`properties/update` nur Felder löscht, die ausdrücklich zum Löschen markiert sind."
+    },
+    "filePropertiesPropertiesRemove": {
+      "description": "Entfernt die angegebene Property-Gruppe dauerhaft aus der Datei. Um einzelne Schlüssel-Wert-Paare von Property-Feldern zu entfernen, siehe :route:`properties/update`. Um eine Vorlage zu aktualisieren, siehe :route:`templates/update_for_user` oder :route:`templates/update_for_team`. Um eine Vorlage zu entfernen, siehe :route:`templates/remove_for_user` oder :route:`templates/remove_for_team`."
+    },
+    "filePropertiesPropertiesSearch": {
+      "description": "Durchsucht Property-Vorlagen nach bestimmten Werten von Property-Feldern."
+    },
+    "filePropertiesPropertiesSearchContinue": {
+      "description": "Sobald von :route:`properties/search` ein Cursor abgerufen wurde, können Sie damit alle Suchergebnisse seitenweise durchlaufen."
+    },
+    "filePropertiesPropertiesUpdate": {
+      "description": "Fügt den übergebenen Datei- und Vorlagen-Properties hinzu, aktualisiert oder entfernt sie. Dieser Endpunkt sollte anstelle von :route:`properties/overwrite` verwendet werden, wenn Property-Gruppen per „Delta“ statt per „Snapshot“ aktualisiert werden. Dieser Endpunkt löscht also keine ausgelassenen Felder einer Property-Gruppe, während :route:`properties/overwrite` alle ausgelassenen Felder einer Property-Gruppe löscht."
+    },
+    "filePropertiesTemplatesAddForTeam": {
+      "description": "Fügt eine Vorlage hinzu, die einem Team zugeordnet ist. Siehe :route:`properties/add`, um Properties zu einer Datei oder einem Ordner hinzuzufügen.\nHinweis: Dieser Endpunkt erstellt Vorlagen im Besitz des Teams."
+    },
+    "filePropertiesTemplatesAddForUser": {
+      "description": "Fügt eine Vorlage hinzu, die einem Benutzer zugeordnet ist. Siehe :route:`properties/add`, um Properties zu einer Datei hinzuzufügen. Dieser Endpunkt kann nicht im Namen eines Teammitglieds oder Administrators aufgerufen werden."
+    },
+    "filePropertiesTemplatesGetForTeam": {
+      "description": "Ruft das Schema einer bestimmten Vorlage ab."
+    },
+    "filePropertiesTemplatesGetForUser": {
+      "description": "Ruft das Schema einer bestimmten Vorlage ab. Dieser Endpunkt kann nicht im Namen eines Teammitglieds oder Administrators aufgerufen werden."
+    },
+    "filePropertiesTemplatesListForTeam": {
+      "description": "Ruft die Vorlagenkennungen eines Teams ab. Das Schema jeder Vorlage erhalten Sie mit :route:`templates/get_for_team`."
+    },
+    "filePropertiesTemplatesListForUser": {
+      "description": "Ruft die Vorlagenkennungen eines Teams ab. Das Schema jeder Vorlage erhalten Sie mit :route:`templates/get_for_user`. Dieser Endpunkt kann nicht im Namen eines Teammitglieds oder Administrators aufgerufen werden."
+    },
+    "filePropertiesTemplatesRemoveForTeam": {
+      "description": "Entfernt die mit :route:`templates/add_for_user` erstellte Vorlage dauerhaft. Alle mit der Vorlage verknüpften Properties werden ebenfalls entfernt. Diese Aktion kann nicht rückgängig gemacht werden."
+    },
+    "filePropertiesTemplatesRemoveForUser": {
+      "description": "Entfernt die mit :route:`templates/add_for_user` erstellte Vorlage dauerhaft. Alle mit der Vorlage verknüpften Properties werden ebenfalls entfernt. Diese Aktion kann nicht rückgängig gemacht werden."
+    },
+    "filePropertiesTemplatesUpdateForTeam": {
+      "description": "Aktualisiert eine Vorlage, die einem Team zugeordnet ist. Mit diesem Endpunkt können Sie den Vorlagennamen und die Vorlagenbeschreibung ändern sowie optionale Properties zu Vorlagen hinzufügen."
+    },
+    "filePropertiesTemplatesUpdateForUser": {
+      "description": "Aktualisiert eine Vorlage, die einem Benutzer zugeordnet ist. Mit diesem Endpunkt können Sie den Vorlagennamen und die Vorlagenbeschreibung ändern sowie optionale Properties zu Vorlagen hinzufügen. Dieser Endpunkt kann nicht im Namen eines Teammitglieds oder Administrators aufgerufen werden."
+    },
+    "fileRequestsCreate": {
+      "description": "Erstellt eine Dateianfrage für diesen Benutzer."
+    },
+    "fileRequestsGet": {
+      "description": "Gibt die angegebene Dateianfrage zurück."
+    },
+    "fileRequestsList": {
+      "description": "Gibt eine Liste der Dateianfragen dieses Benutzers zurück. Bei Apps mit der Berechtigung für den App-Ordner werden nur Dateianfragen mit Zielen im App-Ordner zurückgegeben."
+    },
+    "fileRequestsUpdate": {
+      "description": "Aktualisiert eine Dateianfrage."
+    },
+    "filesAlphaGetMetadata": {
+      "description": "Gibt die Metadaten einer Datei oder eines Ordners zurück. Dies ist ein Alpha-Endpunkt, der mit der Properties-API kompatibel ist.\nHinweis: Metadaten für den Stammordner werden nicht unterstützt."
+    },
+    "filesAlphaUpload": {
+      "description": "Erstellt eine neue Datei mit dem in der Anfrage übergebenen Inhalt. Beachten Sie, dass dieser Endpunkt Teil der Alpha-Version der Properties-API ist und sich geringfügig von :route:`upload` unterscheidet.\nVerwenden Sie ihn nicht, um Dateien über 150 MB hochzuladen. Erstellen Sie stattdessen eine Upload-Sitzung mit :route:`upload_session/start`."
+    },
+    "filesCopy": {
+      "description": "Kopiert eine Datei oder einen Ordner an einen anderen Ort in der Dropbox des Benutzers.\nIst der Quellpfad ein Ordner, wird sein gesamter Inhalt kopiert."
+    },
+    "filesCopyBatch": {
+      "description": "Kopiert mehrere Dateien oder Ordner gleichzeitig an unterschiedliche Orte in der Dropbox des Benutzers.\nIst :field:`RelocationBatchArg.allow_shared_folder` false, ist dieser Endpunkt atomar. Schlägt ein Eintrag fehl, wird die gesamte Transaktion abgebrochen. Ist :field:`RelocationBatchArg.allow_shared_folder` true, wird keine Atomarität garantiert, dafür können Sie den Inhalt freigegebener Ordner an neue Orte kopieren.\nDieser Endpunkt gibt sofort eine Job-ID zurück und führt den Kopiervorgang asynchron im Hintergrund aus. Den Job-Status prüfen Sie mit :route:`copy_batch/check`."
+    },
+    "filesCopyBatchCheck": {
+      "description": "Gibt den Status eines asynchronen Jobs für :route:`copy_batch` zurück. Bei Erfolg wird eine Liste mit den Ergebnissen je Eintrag zurückgegeben."
+    },
+    "filesCopyReferenceGet": {
+      "description": "Ruft eine Kopierreferenz für eine Datei oder einen Ordner ab. Diese Referenz-Zeichenfolge kann verwendet werden, um die Datei oder den Ordner im Dropbox eines anderen Benutzers zu speichern, indem sie an :route:`copy_reference/save` übergeben wird."
+    },
+    "filesCopyReferenceSave": {
+      "description": "Speichert eine von :route:`copy_reference/get` zurückgegebene Kopierreferenz in der Dropbox des Benutzers."
+    },
+    "filesCopyV2": {
+      "description": "Kopiert eine Datei oder einen Ordner an einen anderen Ort in der Dropbox des Benutzers.\nIst der Quellpfad ein Ordner, wird sein gesamter Inhalt kopiert."
+    },
+    "filesCreateFolder": {
+      "description": "Erstellt einen Ordner im angegebenen Pfad."
+    },
+    "filesCreateFolderBatch": {
+      "description": "Erstellt mehrere Ordner gleichzeitig.\nBei großen Batches arbeitet dieser Endpunkt asynchron: Er gibt sofort eine Job-ID zurück und erstellt die Ordner im Hintergrund. Bei kleineren Eingaben werden die Ordner synchron erstellt und das Ergebnis direkt zurückgegeben. Asynchrones Verhalten können Sie mit dem Flag :field:`CreateFolderBatchArg.force_async` erzwingen. Den Job-Status prüfen Sie mit :route:`create_folder_batch/check`."
+    },
+    "filesCreateFolderBatchCheck": {
+      "description": "Gibt den Status eines asynchronen Jobs für :route:`create_folder_batch` zurück. Bei Erfolg wird eine Liste mit den Ergebnissen je Eintrag zurückgegeben."
+    },
+    "filesCreateFolderV2": {
+      "description": "Erstellt einen Ordner im angegebenen Pfad."
+    },
+    "filesDelete": {
+      "description": "Löscht die Datei oder den Ordner im angegebenen Pfad.\nIst der Pfad ein Ordner, wird auch sein gesamter Inhalt gelöscht.\nEine erfolgreiche Antwort zeigt an, dass die Datei oder der Ordner gelöscht wurde. Die zurückgegebenen Metadaten sind die entsprechenden :type:`FileMetadata` oder :type:`FolderMetadata` des Elements zum Zeitpunkt des Löschens und kein :type:`DeletedMetadata`-Objekt."
+    },
+    "filesDeleteBatch": {
+      "description": "Löscht mehrere Dateien/Ordner gleichzeitig.\nDieser Endpunkt arbeitet asynchron: Er gibt sofort eine Job-ID zurück und führt den Löschvorgang im Hintergrund aus. Den Job-Status prüfen Sie mit :route:`delete_batch/check`."
+    },
+    "filesDeleteBatchCheck": {
+      "description": "Gibt den Status eines asynchronen Jobs für :route:`delete_batch` zurück. Bei Erfolg wird eine Liste mit den Ergebnissen je Eintrag zurückgegeben."
+    },
+    "filesDeleteV2": {
+      "description": "Löscht die Datei oder den Ordner im angegebenen Pfad.\nIst der Pfad ein Ordner, wird auch sein gesamter Inhalt gelöscht.\nEine erfolgreiche Antwort zeigt an, dass die Datei oder der Ordner gelöscht wurde. Die zurückgegebenen Metadaten sind die entsprechenden :type:`FileMetadata` oder :type:`FolderMetadata` des Elements zum Zeitpunkt des Löschens und kein :type:`DeletedMetadata`-Objekt."
+    },
+    "filesDownload": {
+      "description": "Lädt eine Datei aus der Dropbox eines Benutzers herunter."
+    },
+    "filesDownloadZip": {
+      "description": "Lädt einen Ordner aus der Dropbox des Benutzers als ZIP-Datei herunter. Der Ordner muss kleiner als 1 GB sein und weniger als 10.000 Dateien enthalten. Die Eingabe darf keine einzelne Datei sein."
+    },
+    "filesGetMetadata": {
+      "description": "Gibt die Metadaten einer Datei oder eines Ordners zurück.\nHinweis: Metadaten für den Stammordner werden nicht unterstützt."
+    },
+    "filesGetPreview": {
+      "description": "Ruft eine Vorschau einer Datei ab.\nDerzeit werden PDF-Vorschauen für Dateien mit den folgenden Endungen erzeugt: .ai, .doc, .docm, .docx, .eps, .odp, .odt, .pps, .ppsm, .ppsx, .ppt, .pptm, .pptx, .rtf.\nHTML-Vorschauen werden für Dateien mit den folgenden Endungen erzeugt: .csv, .ods, .xls, .xlsm, .xlsx.\nBei anderen Formaten wird ein Fehler wegen nicht unterstützter Dateiendung zurückgegeben."
+    },
+    "filesGetTemporaryLink": {
+      "description": "Ruft einen temporären Link zum Streamen des Dateiinhalts ab. Der Link läuft nach vier Stunden ab; danach erhalten Sie 410 Gone. Der Content-Type des Links wird automatisch anhand des MIME-Typs der Datei bestimmt."
+    },
+    "filesGetThumbnail": {
+      "description": "Ruft eine Miniaturansicht eines Bildes ab.\nDiese Methode unterstützt derzeit Dateien mit den Endungen jpg, jpeg, png, tiff, tif, gif und bmp. Fotos über 20 MB werden nicht in eine Miniaturansicht umgewandelt."
+    },
+    "filesGetThumbnailBatch": {
+      "description": "Ruft Miniaturansichten für eine Liste von Bildern ab. Pro Batch sind bis zu 25 Miniaturansichten erlaubt.\nDiese Methode unterstützt derzeit Dateien mit den Endungen jpg, jpeg, png, tiff, tif, gif und bmp. Fotos über 20 MB werden nicht in eine Miniaturansicht umgewandelt."
+    },
+    "filesListFolder": {
+      "description": "Beginnt mit der Rückgabe des Ordnerinhalts. Ist das Feld :field:`ListFolderResult.has_more` des Ergebnisses :val:`true`, rufen Sie :route:`list_folder/continue` mit dem zurückgegebenen :field:`ListFolderResult.cursor` auf, um weitere Einträge abzurufen.\nWenn Sie :field:`ListFolderArg.recursive` auf :val:`true` setzen, um einen lokalen Cache des Inhalts eines Dropbox-Kontos zu pflegen, durchlaufen Sie die Einträge der Reihe nach und verarbeiten sie wie folgt, damit Ihr lokaler Zustand synchron bleibt:\nSpeichern Sie für jeden :type:`FileMetadata` den neuen Eintrag am angegebenen Pfad in Ihrem lokalen Zustand. Legen Sie fehlende übergeordnete Ordner an. Befindet sich bereits etwas anderes am angegebenen Pfad, ersetzen Sie es und entfernen Sie alle zugehörigen untergeordneten Elemente.\nSpeichern Sie für jeden :type:`FolderMetadata` den neuen Eintrag am angegebenen Pfad in Ihrem lokalen Zustand. Legen Sie fehlende übergeordnete Ordner an. Befindet sich bereits etwas anderes am angegebenen Pfad, ersetzen Sie es, lassen aber die untergeordneten Elemente unverändert. Prüfen Sie :field:`FolderSharingInfo.read_only` des neuen Eintrags und setzen Sie den Schreibschutzstatus aller untergeordneten Elemente entsprechend.\nEntfernen Sie für jeden :type:`DeletedMetadata` alles, was Ihr lokaler Zustand am angegebenen Pfad enthält, samt aller untergeordneten Elemente. Ist am angegebenen Pfad nichts vorhanden, ignorieren Sie den Eintrag.\nHinweis: :type:`auth.RateLimitError` kann zurückgegeben werden, wenn dieselbe API-App für denselben Benutzer mehrere Aufrufe von :route:`list_folder` oder :route:`list_folder/continue` mit identischen Parametern gleichzeitig ausführt. Wenn Ihre App eine Wiederholungslogik implementiert, warten Sie mit dem erneuten Versuch, bis die vorherige Anfrage abgeschlossen ist."
+    },
+    "filesListFolderContinue": {
+      "description": "Sobald von :route:`list_folder` ein Cursor abgerufen wurde, können Sie damit alle Dateien seitenweise durchlaufen und Änderungen am Ordner abrufen, nach denselben Regeln wie bei :route:`list_folder`."
+    },
+    "filesListFolderGetLatestCursor": {
+      "description": "Eine Möglichkeit, schnell einen Cursor für den Zustand des Ordners zu erhalten. Anders als :route:`list_folder` gibt :route:`list_folder/get_latest_cursor` keine Einträge zurück. Dieser Endpunkt ist für Apps gedacht, die nur neue und geänderte Dateien kennen müssen, nicht aber bereits in Dropbox vorhandene."
+    },
+    "filesListFolderLongpoll": {
+      "description": "Ein Longpoll-Endpunkt, der auf Änderungen an einem Konto wartet. Zusammen mit :route:`list_folder/continue` ermöglicht dieser Aufruf eine latenzarme Überwachung eines Kontos auf Dateiänderungen. Die Verbindung blockiert, bis Änderungen vorliegen oder ein Timeout eintritt. Dieser Endpunkt eignet sich vor allem für clientseitige Apps. Für serverseitige Benachrichtigungen siehe unsere :link:`Webhooks-Dokumentation https://www.dropbox.com/developers/reference/webhooks`."
+    },
+    "filesListRevisions": {
+      "description": "Gibt Revisionen von Dateien anhand eines Dateipfads oder einer Datei-ID zurück. Der Dateipfad bzw. die Datei-ID wird aus dem neuesten Dateieintrag am angegebenen Pfad oder unter der angegebenen ID ermittelt. Mit dem Parameter mode legen Sie fest, ob Ihre App nach Dateipfad oder Datei-ID abfragt.\nIm (standardmäßigen) Modus :field:`ListRevisionsMode.path` werden alle Revisionen am selben Dateipfad wie der neueste Dateieintrag zurückgegeben. Sollen Revisionen mit derselben Datei-ID zurückgegeben werden, muss mode auf :field:`ListRevisionsMode.id` gesetzt werden. Der Modus :field:`ListRevisionsMode.id` ist nützlich, um Revisionen einer Datei über Verschiebungen oder Umbenennungen hinweg abzurufen."
+    },
+    "filesMove": {
+      "description": "Verschiebt eine Datei oder einen Ordner an einen anderen Ort in der Dropbox des Benutzers.\nIst der Quellpfad ein Ordner, wird sein gesamter Inhalt verschoben."
+    },
+    "filesMoveBatch": {
+      "description": "Verschiebt mehrere Dateien oder Ordner gleichzeitig an unterschiedliche Orte in der Dropbox des Benutzers.\nDieser Endpunkt arbeitet nach dem Prinzip „alles oder nichts“: Schlägt ein Eintrag fehl, wird die gesamte Transaktion abgebrochen.\nDieser Endpunkt gibt sofort eine Job-ID zurück und führt den Verschiebevorgang asynchron im Hintergrund aus. Den Job-Status prüfen Sie mit :route:`move_batch/check`."
+    },
+    "filesMoveBatchCheck": {
+      "description": "Gibt den Status eines asynchronen Jobs für :route:`move_batch` zurück. Bei Erfolg wird eine Liste mit den Ergebnissen je Eintrag zurückgegeben."
+    },
+    "filesMoveV2": {
+      "description": "Verschiebt eine Datei oder einen Ordner an einen anderen Ort in der Dropbox des Benutzers.\nIst der Quellpfad ein Ordner, wird sein gesamter Inhalt verschoben."
+    },
+    "filesPermanentlyDelete": {
+      "description": "Löscht die Datei oder den Ordner im angegebenen Pfad dauerhaft (siehe https://www.dropbox.com/en/help/40).\nHinweis: Dieser Endpunkt ist nur für Dropbox-Business-Apps verfügbar."
+    },
+    "filesRestore": {
+      "description": "Stellt eine Datei auf eine bestimmte Revision zurück."
+    },
+    "filesSaveUrl": {
+      "description": "Speichert eine angegebene URL als Datei in der Dropbox des Benutzers. Existiert der angegebene Pfad bereits, wird die Datei umbenannt, um den Konflikt zu vermeiden (z. B. myfile (1).txt)."
+    },
+    "filesSaveUrlCheckJobStatus": {
+      "description": "Prüft den Status eines :route:`save_url`-Jobs."
+    },
+    "filesSearch": {
+      "description": "Durchsucht Dateien und Ordner.\nHinweis: Aufgrund einer kurzen Indexierungsverzögerung werden aktuelle Änderungen möglicherweise nicht sofort in den Suchergebnissen angezeigt."
+    },
+    "filesUpload": {
+      "description": "Erstellt eine neue Datei mit dem in der Anfrage übergebenen Inhalt.\nVerwenden Sie ihn nicht, um Dateien über 150 MB hochzuladen. Erstellen Sie stattdessen eine Upload-Sitzung mit :route:`upload_session/start`."
+    },
+    "filesUploadSessionAppend": {
+      "description": "Hängt weitere Daten an eine Upload-Sitzung an.\nEine einzelne Anfrage sollte nicht mehr als 150 MB hochladen. Die maximale Größe einer Datei, die in eine Upload-Sitzung hochgeladen werden kann, beträgt 350 GB."
+    },
+    "filesUploadSessionAppendV2": {
+      "description": "Hängt weitere Daten an eine Upload-Sitzung an.\nIst der Parameter close gesetzt, schließt dieser Aufruf die Sitzung.\nEine einzelne Anfrage sollte nicht mehr als 150 MB hochladen. Die maximale Größe einer Datei, die in eine Upload-Sitzung hochgeladen werden kann, beträgt 350 GB."
+    },
+    "filesUploadSessionFinish": {
+      "description": "Beendet eine Upload-Sitzung und speichert die hochgeladenen Daten im angegebenen Dateipfad.\nEine einzelne Anfrage sollte nicht mehr als 150 MB hochladen. Die maximale Größe einer Datei, die in eine Upload-Sitzung hochgeladen werden kann, beträgt 350 GB."
+    },
+    "filesUploadSessionFinishBatch": {
+      "description": "Mit diesem Endpunkt können Sie viele Dateien auf einmal in die Dropbox eines Benutzers übernehmen. Verwenden Sie :route:`upload_session/start` und :route:`upload_session/append_v2`, um Dateiinhalte hochzuladen. Wir empfehlen, viele Dateien parallel hochzuladen, um den Durchsatz zu erhöhen. Nach dem Hochladen der Dateiinhalte beenden Sie alle Upload-Sitzungen mit diesem Endpunkt in einer einzigen Anfrage, statt :route:`upload_session/finish` aufzurufen.\n:field:`UploadSessionStartArg.close` oder :field:`UploadSessionAppendArg.close` muss beim letzten Aufruf von :route:`upload_session/start` oder :route:`upload_session/append_v2` true sein. Die maximale Größe einer Datei, die in eine Upload-Sitzung hochgeladen werden kann, beträgt 350 GB.\nDieser Endpunkt gibt sofort eine job_id zurück und führt den Commit-Job asynchron im Hintergrund aus. Den Job-Status prüfen Sie mit :route:`upload_session/finish_batch/check`.\nFür dasselbe Konto sollte dieser Endpunkt seriell ausgeführt werden. Das bedeutet, dass Sie den nächsten Job erst starten sollten, wenn der aktuelle abgeschlossen ist. Pro Anfrage sind bis zu 1000 Einträge erlaubt."
+    },
+    "filesUploadSessionFinishBatchCheck": {
+      "description": "Gibt den Status eines asynchronen Jobs für :route:`upload_session/finish_batch` zurück. Bei Erfolg wird eine Liste mit den Ergebnissen je Eintrag zurückgegeben."
+    },
+    "filesUploadSessionStart": {
+      "description": "Mit Upload-Sitzungen können Sie eine einzelne Datei in einer oder mehreren Anfragen hochladen, etwa wenn die Datei größer als 150 MB ist. Dieser Aufruf startet eine neue Upload-Sitzung mit den angegebenen Daten. Anschließend können Sie mit :route:`upload_session/append_v2` weitere Daten hinzufügen und mit :route:`upload_session/finish` alle Daten in einer Datei in Dropbox speichern.\nEine einzelne Anfrage sollte nicht mehr als 150 MB hochladen. Die maximale Größe einer Datei, die in eine Upload-Sitzung hochgeladen werden kann, beträgt 350 GB.\nEine Upload-Sitzung kann maximal 48 Stunden verwendet werden. Wird eine :field:`UploadSessionStartResult.session_id` später als 48 Stunden nach ihrer Erstellung mit :route:`upload_session/append_v2` oder :route:`upload_session/finish` verwendet, wird :field:`UploadSessionLookupError.not_found` zurückgegeben."
+    },
+    "paperDocsArchive": {
+      "description": "Markiert das angegebene Paper-Dokument als archiviert.\nHinweis: Diese Aktion kann von jedem mit Bearbeitungsrechten für das Dokument ausgeführt oder rückgängig gemacht werden."
+    },
+    "paperDocsCreate": {
+      "description": "Erstellt ein neues Paper-Dokument mit dem angegebenen Inhalt."
+    },
+    "paperDocsDownload": {
+      "description": "Exportiert und lädt ein Paper-Dokument entweder als HTML oder als Markdown herunter."
+    },
+    "paperDocsFolderUsersList": {
+      "description": "Listet die Benutzer auf, die ausdrücklich in den Paper-Ordner eingeladen wurden, der das Paper-Dokument enthält. Bei privaten Ordnern werden alle für den Ordner freigegebenen Benutzer (einschließlich des Eigentümers) aufgelistet, bei Team-Ordnern alle für den Ordner freigegebenen Nicht-Team-Benutzer."
+    },
+    "paperDocsFolderUsersListContinue": {
+      "description": "Sobald von :route:`docs/folder_users/list` ein Cursor abgerufen wurde, können Sie damit alle Benutzer des Paper-Ordners seitenweise durchlaufen."
+    },
+    "paperDocsGetFolderInfo": {
+      "description": "Ruft die Ordnerinformationen für das angegebene Paper-Dokument ab. Dazu gehören:\n  - Freigaberichtlinie des Ordners; Berechtigungen für Unterordner werden vom Ordner der obersten Ebene festgelegt.\n  - vollständiger „filepath“, d. h. die Liste der Ordner (jeweils folderId und folderName) vom Stammordner bis zum Ordner, der das Paper-Dokument direkt enthält.\n\nHinweis: Befindet sich das Paper-Dokument in keinem Ordner (nicht abgelegt), ist die Antwort leer."
+    },
+    "paperDocsList": {
+      "description": "Gibt die Liste aller Paper-Dokumente gemäß den angegebenen Argumenten zurück. Um die gesamte Paginierung zu durchlaufen, übergeben Sie den Cursor an :route:`docs/list/continue`."
+    },
+    "paperDocsListContinue": {
+      "description": "Sobald von :route:`docs/list` ein Cursor abgerufen wurde, können Sie damit alle Paper-Dokumente seitenweise durchlaufen."
+    },
+    "paperDocsPermanentlyDelete": {
+      "description": "Löscht das angegebene Paper-Dokument dauerhaft. Dieser Vorgang ist endgültig, das Dokument kann nicht wiederhergestellt werden.\n\nHinweis: Diese Aktion kann nur vom Eigentümer des Dokuments ausgeführt werden."
+    },
+    "paperDocsSharingPolicyGet": {
+      "description": "Ruft die Standard-Freigaberichtlinie für das angegebene Paper-Dokument ab."
+    },
+    "paperDocsSharingPolicySet": {
+      "description": "Legt die Standard-Freigaberichtlinie für das angegebene Paper-Dokument fest. Die Standardrichtlinie „team_sharing_policy“ kann nur von Teams geändert werden; lassen Sie dieses Feld bei persönlichen Konten weg.\n\nHinweis: „public_sharing_policy“ kann nicht auf den Wert „disabled“ gesetzt werden, da diese Einstellung nur über die Admin-Konsole des Teams geändert werden kann."
+    },
+    "paperDocsUpdate": {
+      "description": "Aktualisiert ein bestehendes Paper-Dokument mit dem angegebenen Inhalt."
+    },
+    "paperDocsUsersAdd": {
+      "description": "Ermöglicht es einem Eigentümer oder Bearbeiter, Benutzer anhand ihrer E-Mail-Adresse oder Dropbox-Konto-ID zu einem Paper-Dokument hinzuzufügen oder deren Berechtigungen zu ändern.\n\nHinweis: Die Berechtigungen des Dokumenteigentümers können nicht geändert werden."
+    },
+    "paperDocsUsersList": {
+      "description": "Listet alle Benutzer auf, die das Paper-Dokument besucht haben oder ausdrücklich Zugriff besitzen. Entfernte Benutzer sind ausgeschlossen. Die Liste ist nach Besuchs- bzw. Freigabedatum sortiert.\nDie Liste enthält sowohl ausdrücklich freigegebene Benutzer als auch Benutzer, die über den Paper-Link gekommen sind."
+    },
+    "paperDocsUsersListContinue": {
+      "description": "Sobald von :route:`docs/users/list` ein Cursor abgerufen wurde, können Sie damit alle Benutzer des Paper-Dokuments seitenweise durchlaufen."
+    },
+    "paperDocsUsersRemove": {
+      "description": "Ermöglicht es einem Eigentümer oder Bearbeiter, Benutzer anhand ihrer E-Mail-Adresse oder Dropbox-Konto-ID aus einem Paper-Dokument zu entfernen.\n\nHinweis: Der Dokumenteigentümer kann nicht entfernt werden."
+    },
+    "sharingAddFileMember": {
+      "description": "Fügt einer Datei die angegebenen Mitglieder hinzu."
+    },
+    "sharingAddFolderMember": {
+      "description": "Ermöglicht es einem Eigentümer oder Bearbeiter (sofern die ACL-Update-Richtlinie dies zulässt) eines freigegebenen Ordners, ein weiteres Mitglied hinzuzufügen.\nDamit das neue Mitglied auf alle Funktionen dieses Ordners zugreifen kann, müssen Sie in seinem Namen :route:`mount_folder` aufrufen.\nApps benötigen vollen Dropbox-Zugriff, um diesen Endpunkt zu verwenden."
+    },
+    "sharingChangeFileMemberAccess": {
+      "description": "Identisch mit update_file_member, gibt aber weniger Informationen zurück."
+    },
+    "sharingCheckJobStatus": {
+      "description": "Gibt den Status eines asynchronen Jobs zurück.\nApps benötigen vollen Dropbox-Zugriff, um diesen Endpunkt zu verwenden."
+    },
+    "sharingCheckRemoveMemberJobStatus": {
+      "description": "Gibt den Status eines asynchronen Jobs zum Freigeben eines Ordners zurück.\nApps benötigen vollen Dropbox-Zugriff, um diesen Endpunkt zu verwenden."
+    },
+    "sharingCheckShareJobStatus": {
+      "description": "Gibt den Status eines asynchronen Jobs zum Freigeben eines Ordners zurück.\nApps benötigen vollen Dropbox-Zugriff, um diesen Endpunkt zu verwenden."
+    },
+    "sharingCreateSharedLink": {
+      "description": "Erstellt einen geteilten Link.\nExistiert für den angegebenen Pfad bereits ein geteilter Link, wird dieser zurückgegeben.\nBeachten Sie, dass im zurückgegebenen :type:`PathLinkMetadata` das Feld :field:`PathLinkMetadata.url` die verkürzte URL enthält, wenn das Argument :field:`CreateSharedLinkArg.short_url` auf :val:`true` gesetzt ist.\nFrüher war es technisch möglich, einen geteilten Link durch Verschieben oder Umbenennen der zugehörigen Datei oder des Ordners zu beschädigen. Künftig wird das nicht mehr der Fall sein, daher sollte sich Ihre App nicht auf dieses Verhalten verlassen. Wenn Ihre App einen geteilten Link widerrufen muss, verwenden Sie stattdessen :route:`revoke_shared_link`."
+    },
+    "sharingCreateSharedLinkWithSettings": {
+      "description": "Erstellt einen geteilten Link mit benutzerdefinierten Einstellungen. Werden keine Einstellungen angegeben, ist die Standardsichtbarkeit :field:`RequestedVisibility.public` (die tatsächlich aufgelöste Sichtbarkeit kann jedoch von weiteren Faktoren wie Team- und Ordnerfreigabeeinstellungen abhängen)."
+    },
+    "sharingGetFileMetadata": {
+      "description": "Gibt die Metadaten einer freigegebenen Datei zurück."
+    },
+    "sharingGetFileMetadataBatch": {
+      "description": "Gibt die Metadaten einer freigegebenen Datei zurück."
+    },
+    "sharingGetFolderMetadata": {
+      "description": "Gibt die Metadaten eines freigegebenen Ordners anhand seiner Ordner-ID zurück.\nApps benötigen vollen Dropbox-Zugriff, um diesen Endpunkt zu verwenden."
+    },
+    "sharingGetSharedLinkFile": {
+      "description": "Lädt die Datei des geteilten Links aus der Dropbox eines Benutzers herunter."
+    },
+    "sharingGetSharedLinkMetadata": {
+      "description": "Ruft die Metadaten des geteilten Links ab."
+    },
+    "sharingGetSharedLinks": {
+      "description": "Gibt eine Liste von :type:`LinkMetadata`-Objekten für diesen Benutzer zurück, einschließlich Sammlungslinks.\nWird kein Pfad angegeben, wird eine Liste aller geteilten Links des aktuellen Benutzers einschließlich Sammlungslinks zurückgegeben, höchstens jedoch 1000 Links.\nWird ein nicht leerer Pfad angegeben, wird eine Liste aller geteilten Links zurückgegeben, die Zugriff auf den angegebenen Pfad gewähren. Sammlungslinks werden in diesem Fall nie zurückgegeben.\nBeachten Sie, dass das Feld url in der Antwort nie die verkürzte URL ist."
+    },
+    "sharingListFileMembers": {
+      "description": "Ruft die Mitglieder ab, die zu einer Datei eingeladen wurden, sowohl geerbte als auch nicht geerbte Mitglieder."
+    },
+    "sharingListFileMembersBatch": {
+      "description": "Ruft die Mitglieder mehrerer Dateien gleichzeitig ab. Die Argumente dieses Endpunkts sind stärker eingeschränkt, und das Limit für die Ergebnisgröße je Datei ist strenger. Für mehr Anpassungsmöglichkeiten verwenden Sie den Endpunkt für einzelne Dateien.\nGeerbte Benutzer und Gruppen sind im Ergebnis nicht enthalten, und für diesen Endpunkt werden keine Berechtigungen zurückgegeben."
+    },
+    "sharingListFileMembersContinue": {
+      "description": "Sobald von :route:`list_file_members` oder :route:`list_file_members/batch` ein Cursor abgerufen wurde, können Sie damit alle Mitglieder der freigegebenen Datei seitenweise durchlaufen."
+    },
+    "sharingListFolderMembers": {
+      "description": "Gibt die Mitgliedschaften eines freigegebenen Ordners anhand seiner Ordner-ID zurück.\nApps benötigen vollen Dropbox-Zugriff, um diesen Endpunkt zu verwenden."
+    },
+    "sharingListFolderMembersContinue": {
+      "description": "Sobald von :route:`list_folder_members` ein Cursor abgerufen wurde, können Sie damit alle Mitglieder des freigegebenen Ordners seitenweise durchlaufen.\nApps benötigen vollen Dropbox-Zugriff, um diesen Endpunkt zu verwenden."
+    },
+    "sharingListFolders": {
+      "description": "Gibt die Liste aller freigegebenen Ordner zurück, auf die der aktuelle Benutzer Zugriff hat.\nApps benötigen vollen Dropbox-Zugriff, um diesen Endpunkt zu verwenden."
+    },
+    "sharingListFoldersContinue": {
+      "description": "Sobald von :route:`list_folders` ein Cursor abgerufen wurde, können Sie damit alle freigegebenen Ordner seitenweise durchlaufen. Der Cursor muss aus einem vorherigen Aufruf von :route:`list_folders` oder :route:`list_folders/continue` stammen.\nApps benötigen vollen Dropbox-Zugriff, um diesen Endpunkt zu verwenden."
+    },
+    "sharingListMountableFolders": {
+      "description": "Gibt die Liste aller freigegebenen Ordner zurück, die der aktuelle Benutzer einbinden oder trennen kann.\nApps benötigen vollen Dropbox-Zugriff, um diesen Endpunkt zu verwenden."
+    },
+    "sharingListMountableFoldersContinue": {
+      "description": "Sobald von :route:`list_mountable_folders` ein Cursor abgerufen wurde, können Sie damit alle einbindbaren freigegebenen Ordner seitenweise durchlaufen. Der Cursor muss aus einem vorherigen Aufruf von :route:`list_mountable_folders` oder :route:`list_mountable_folders/continue` stammen.\nApps benötigen vollen Dropbox-Zugriff, um diesen Endpunkt zu verwenden."
+    },
+    "sharingListReceivedFiles": {
+      "description": "Gibt eine Liste aller Dateien zurück, die für den aktuellen Benutzer freigegeben wurden.\n Dateien, die der Benutzer über freigegebene Ordner erhalten hat, sowie nicht angenommene Einladungen sind nicht enthalten."
+    },
+    "sharingListReceivedFilesContinue": {
+      "description": "Ruft mit einem Cursor von :route:`list_received_files` weitere Ergebnisse ab."
+    },
+    "sharingListSharedLinks": {
+      "description": "Listet die geteilten Links dieses Benutzers auf.\nWird kein Pfad angegeben, wird eine Liste aller geteilten Links des aktuellen Benutzers zurückgegeben.\nWird ein nicht leerer Pfad angegeben, wird eine Liste aller geteilten Links zurückgegeben, die Zugriff auf den angegebenen Pfad gewähren, also direkte Links auf den Pfad und Links auf übergeordnete Ordner des Pfads. Links auf übergeordnete Ordner lassen sich durch direct_only = true ausblenden."
+    },
+    "sharingModifySharedLinkSettings": {
+      "description": "Ändert die Einstellungen des geteilten Links.\nWiderspricht die angeforderte Sichtbarkeit der Richtlinie für geteilte Links des Teams oder des freigegebenen Ordners (falls die verlinkte Datei Teil eines freigegebenen Ordners ist), spiegelt :field:`LinkPermissions.resolved_visibility` des zurückgegebenen :type:`SharedLinkMetadata` die tatsächliche Sichtbarkeit des geteilten Links wider, und :field:`LinkPermissions.requested_visibility` die angeforderte Sichtbarkeit."
+    },
+    "sharingMountFolder": {
+      "description": "Der aktuelle Benutzer bindet den angegebenen Ordner ein.\nBindet einen freigegebenen Ordner für einen Benutzer ein, nachdem dieser als Mitglied hinzugefügt wurde. Nach dem Einbinden erscheint der freigegebene Ordner in seiner Dropbox.\nApps benötigen vollen Dropbox-Zugriff, um diesen Endpunkt zu verwenden."
+    },
+    "sharingRelinquishFileMembership": {
+      "description": "Der aktuelle Benutzer gibt seine Mitgliedschaft in der angegebenen Datei auf. Beachten Sie, dass der aktuelle Benutzer über den übergeordneten Ordner weiterhin geerbten Zugriff auf diese Datei haben kann.\nApps benötigen vollen Dropbox-Zugriff, um diesen Endpunkt zu verwenden."
+    },
+    "sharingRelinquishFolderMembership": {
+      "description": "Der aktuelle Benutzer gibt seine Mitgliedschaft im angegebenen freigegebenen Ordner auf und hat danach keinen Zugriff mehr auf den Ordner. Der Eigentümer eines Ordners kann seine Mitgliedschaft in seinem eigenen Ordner nicht aufgeben.\nDer Vorgang läuft synchron, wenn leave_a_copy false ist, und asynchron, wenn leave_a_copy true ist. Apps benötigen vollen Dropbox-Zugriff, um diesen Endpunkt zu verwenden."
+    },
+    "sharingRemoveFileMember": {
+      "description": "Identisch mit remove_file_member_2, gibt aber weniger Informationen zurück."
+    },
+    "sharingRemoveFileMember2": {
+      "description": "Entfernt ein angegebenes Mitglied aus der Datei."
+    },
+    "sharingRemoveFolderMember": {
+      "description": "Ermöglicht es einem Eigentümer oder Bearbeiter (sofern die ACL-Update-Richtlinie dies zulässt) eines freigegebenen Ordners, ein anderes Mitglied zu entfernen.\nApps benötigen vollen Dropbox-Zugriff, um diesen Endpunkt zu verwenden."
+    },
+    "sharingRevokeSharedLink": {
+      "description": "Widerruft einen geteilten Link.\nBeachten Sie, dass eine Datei auch nach dem Widerruf eines geteilten Links weiterhin zugänglich sein kann, wenn geteilte Links auf einen der übergeordneten Ordner der Datei existieren. Um alle geteilten Links aufzulisten, die Zugriff auf eine bestimmte Datei gewähren, können Sie :route:`list_shared_links` mit der Datei als Argument :field:`ListSharedLinksArg.path` verwenden."
+    },
+    "sharingSetAccessInheritance": {
+      "description": "Ändert die Vererbungsrichtlinie eines bestehenden freigegebenen Ordners. Nur für freigegebene Ordner in einem freigegebenen Team-Stammordner zulässig.\nWird eine :field:`ShareFolderLaunch.async_job_id` zurückgegeben, müssen Sie :route:`check_share_job_status` so lange aufrufen, bis die Aktion abgeschlossen ist, um die Metadaten des Ordners zu erhalten."
+    },
+    "sharingShareFolder": {
+      "description": "Gibt einen Ordner für Mitwirkende frei.\nDie meisten Freigaben werden synchron abgeschlossen. Große Ordner werden asynchron abgeschlossen. Um den asynchronen Fall reproduzierbar zu testen, setzen Sie `ShareFolderArg.force_async`.\nWird eine :field:`ShareFolderLaunch.async_job_id` zurückgegeben, müssen Sie :route:`check_share_job_status` so lange aufrufen, bis die Aktion abgeschlossen ist, um die Metadaten des Ordners zu erhalten.\nApps benötigen vollen Dropbox-Zugriff, um diesen Endpunkt zu verwenden."
+    },
+    "sharingTransferFolder": {
+      "description": "Überträgt das Eigentum an einem freigegebenen Ordner auf ein Mitglied des freigegebenen Ordners.\nDer Benutzer benötigt für die Übertragung den Zugriff :field:`AccessLevel.owner` auf den freigegebenen Ordner.\nApps benötigen vollen Dropbox-Zugriff, um diesen Endpunkt zu verwenden."
+    },
+    "sharingUnmountFolder": {
+      "description": "Der aktuelle Benutzer trennt den angegebenen Ordner. Er kann den Ordner später mit :route:`mount_folder` erneut einbinden.\nApps benötigen vollen Dropbox-Zugriff, um diesen Endpunkt zu verwenden."
+    },
+    "sharingUnshareFile": {
+      "description": "Entfernt alle Mitglieder aus dieser Datei. Geerbte Mitglieder werden nicht entfernt."
+    },
+    "sharingUnshareFolder": {
+      "description": "Ermöglicht dem Eigentümer eines freigegebenen Ordners, die Freigabe des Ordners aufzuheben.\nMit :route:`check_job_status` müssen Sie prüfen, ob die Aktion erfolgreich abgeschlossen wurde.\nApps benötigen vollen Dropbox-Zugriff, um diesen Endpunkt zu verwenden."
+    },
+    "sharingUpdateFileMember": {
+      "description": "Ändert den Zugriff eines Mitglieds auf eine freigegebene Datei."
+    },
+    "sharingUpdateFolderMember": {
+      "description": "Ermöglicht es einem Eigentümer oder Bearbeiter eines freigegebenen Ordners, die Berechtigungen eines anderen Mitglieds zu aktualisieren.\nApps benötigen vollen Dropbox-Zugriff, um diesen Endpunkt zu verwenden."
+    },
+    "sharingUpdateFolderPolicy": {
+      "description": "Aktualisiert die Freigaberichtlinien eines freigegebenen Ordners.\nDer Benutzer benötigt den Zugriff :field:`AccessLevel.owner` auf den freigegebenen Ordner, um dessen Richtlinien zu aktualisieren.\nApps benötigen vollen Dropbox-Zugriff, um diesen Endpunkt zu verwenden."
+    },
+    "usersGetAccount": {
+      "description": "Ruft Informationen über das Konto eines Benutzers ab."
+    },
+    "usersGetAccountBatch": {
+      "description": "Ruft Informationen über mehrere Benutzerkonten ab. Pro Anfrage können höchstens 300 Konten abgefragt werden."
+    },
+    "usersGetCurrentAccount": {
+      "description": "Ruft Informationen über das Konto des aktuellen Benutzers ab."
+    },
+    "usersGetSpaceUsage": {
+      "description": "Ruft die Speichernutzung des Kontos des aktuellen Benutzers ab."
+    }
+  },
+  "secret": {
+    "dropboxApp": {
+      "displayName": "Dropbox OAuth-App",
+      "description": "OAuth2-App-Client-ID und -Secret für Dropbox."
+    }
+  },
+  "variable": {
+    "DROPBOX_BASE_URL": {
+      "displayName": "Dropbox-Basis-URL",
+      "description": "Die Basis-URL der Dropbox-API."
+    }
+  },
+  "credential": {
+    "dropbox": {
+      "displayName": "Dropbox",
+      "description": "Dropbox-Integration für Pikku"
+    }
+  }
+}

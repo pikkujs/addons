@@ -1,0 +1,74 @@
+{
+  "function.groupCreate.description": {
+    "en": "e3c4877576de",
+    "by": "machine"
+  },
+  "function.groupDelete.description": {
+    "en": "bb05eb503fa1",
+    "by": "machine"
+  },
+  "function.groupGet.description": {
+    "en": "f4224ede4048",
+    "by": "machine"
+  },
+  "function.groupGetAll.description": {
+    "en": "46253657bfc6",
+    "by": "machine"
+  },
+  "function.groupUpdate.description": {
+    "en": "3d2e2a682739",
+    "by": "machine"
+  },
+  "function.userAddToGroup.description": {
+    "en": "9215ed29ad4f",
+    "by": "machine"
+  },
+  "function.userCreate.description": {
+    "en": "f69e90ff4735",
+    "by": "machine"
+  },
+  "function.userDelete.description": {
+    "en": "a8467e359283",
+    "by": "machine"
+  },
+  "function.userGet.description": {
+    "en": "7503ffcbf8a5",
+    "by": "machine"
+  },
+  "function.userGetAll.description": {
+    "en": "9029730603e0",
+    "by": "machine"
+  },
+  "function.userRemoveFromGroup.description": {
+    "en": "8abf66c0239b",
+    "by": "machine"
+  },
+  "function.userUpdate.description": {
+    "en": "8fb997acb7af",
+    "by": "machine"
+  },
+  "secret.gSuiteAdminApp.displayName": {
+    "en": "a9f44c04396f",
+    "by": "machine"
+  },
+  "secret.gSuiteAdminApp.description": {
+    "en": "d1e36a93bc9c",
+    "by": "machine"
+  },
+  "variable.G_SUITE_ADMIN_BASE_URL.displayName": {
+    "en": "406f61ca3a4d",
+    "by": "machine"
+  },
+  "variable.G_SUITE_ADMIN_BASE_URL.description": {
+    "en": "a9b2f3711cc0",
+    "by": "machine"
+  },
+  "credential.gSuiteAdmin.displayName": {
+    "en": "4d90c58f1fad",
+    "by": "machine"
+  },
+  "credential.gSuiteAdmin.description": {
+    "en": "79abf09dd13c",
+    "by": "machine"
+  }
+}

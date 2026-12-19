@@ -1,0 +1,28 @@
+{
+  "function": {
+    "webhookTriggerNamed": {
+      "description": "Löst einen benannten Zapier-Webhook über eine vorkonfigurierte Webhook-URL aus den Secrets aus"
+    },
+    "webhookTrigger": {
+      "description": "Sendet eine JSON-Payload an eine Zapier-Webhook-URL, um einen Zap auszulösen"
+    }
+  },
+  "node": {
+    "webhookTriggerNamed": {
+      "displayName": "Benannten Webhook auslösen",
+      "category": "Webhooks",
+      "description": "Löst einen benannten Zapier-Webhook über eine vorkonfigurierte Webhook-URL aus den Secrets aus"
+    },
+    "webhookTrigger": {
+      "displayName": "Webhook auslösen",
+      "category": "Webhooks",
+      "description": "Sendet eine JSON-Payload an eine Zapier-Webhook-URL, um einen Zap auszulösen"
+    }
+  },
+  "secret": {
+    "zapier": {
+      "displayName": "Zapier-Webhooks",
+      "description": "Zapier-Webhook-URLs für Automatisierungs-Trigger"
+    }
+  }
+}

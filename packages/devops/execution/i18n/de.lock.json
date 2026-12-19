@@ -1,0 +1,34 @@
+{
+  "function.execute.description": {
+    "en": "73f0967bb9df",
+    "by": "machine"
+  },
+  "function.spawnCommand.description": {
+    "en": "ced36a59f353",
+    "by": "machine"
+  },
+  "node.execute.displayName": {
+    "en": "0c1c8441af71",
+    "by": "machine"
+  },
+  "node.execute.category": {
+    "en": "e491b4631422",
+    "by": "machine"
+  },
+  "node.execute.description": {
+    "en": "73f0967bb9df",
+    "by": "machine"
+  },
+  "node.spawnCommand.displayName": {
+    "en": "0b2cb67f96fd",
+    "by": "machine"
+  },
+  "node.spawnCommand.category": {
+    "en": "e491b4631422",
+    "by": "machine"
+  },
+  "node.spawnCommand.description": {
+    "en": "ced36a59f353",
+    "by": "machine"
+  }
+}

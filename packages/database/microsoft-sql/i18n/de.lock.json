@@ -1,0 +1,34 @@
+{
+  "function.deleteRows.description": {
+    "en": "94dc56ed7023",
+    "by": "machine"
+  },
+  "function.executeQuery.description": {
+    "en": "3c2445c4b77d",
+    "by": "machine"
+  },
+  "function.insert.description": {
+    "en": "8aa318eb7eaa",
+    "by": "machine"
+  },
+  "function.update.description": {
+    "en": "c1c1009d3f37",
+    "by": "machine"
+  },
+  "variable.MICROSOFT_SQL_BASE_URL.displayName": {
+    "en": "8391f307716b",
+    "by": "machine"
+  },
+  "variable.MICROSOFT_SQL_BASE_URL.description": {
+    "en": "c02aad9ebaf2",
+    "by": "machine"
+  },
+  "credential.microsoftSql.displayName": {
+    "en": "0e32df3361f7",
+    "by": "machine"
+  },
+  "credential.microsoftSql.description": {
+    "en": "2b3554db67a4",
+    "by": "machine"
+  }
+}

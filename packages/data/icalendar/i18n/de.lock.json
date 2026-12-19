@@ -1,0 +1,26 @@
+{
+  "function.icalendarCreate.description": {
+    "en": "252baf83d757",
+    "by": "machine"
+  },
+  "node.icalendarCreate.displayName": {
+    "en": "0f20b7ca5c53",
+    "by": "machine"
+  },
+  "node.icalendarCreate.category": {
+    "en": "cec3a9b89b2e",
+    "by": "machine"
+  },
+  "node.icalendarCreate.description": {
+    "en": "252baf83d757",
+    "by": "machine"
+  },
+  "variable.icalendar_variable.displayName": {
+    "en": "3fe4de27ddfc",
+    "by": "machine"
+  },
+  "variable.icalendar_variable.description": {
+    "en": "945c3ac10292",
+    "by": "machine"
+  }
+}

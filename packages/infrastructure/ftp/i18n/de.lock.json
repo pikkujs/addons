@@ -1,0 +1,38 @@
+{
+  "function.fileDelete.description": {
+    "en": "80bf8f4bed1e",
+    "by": "machine"
+  },
+  "function.fileDownload.description": {
+    "en": "fd0202f39afc",
+    "by": "machine"
+  },
+  "function.fileList.description": {
+    "en": "881789af761e",
+    "by": "machine"
+  },
+  "function.fileRename.description": {
+    "en": "0e7d4570a06b",
+    "by": "machine"
+  },
+  "function.fileUpload.description": {
+    "en": "e44f3a85acf5",
+    "by": "machine"
+  },
+  "variable.FTP_BASE_URL.displayName": {
+    "en": "7b31c00ce201",
+    "by": "machine"
+  },
+  "variable.FTP_BASE_URL.description": {
+    "en": "163dc0c1a418",
+    "by": "machine"
+  },
+  "credential.ftp.displayName": {
+    "en": "e3a3425dc9db",
+    "by": "machine"
+  },
+  "credential.ftp.description": {
+    "en": "2ecdd739cd63",
+    "by": "machine"
+  }
+}

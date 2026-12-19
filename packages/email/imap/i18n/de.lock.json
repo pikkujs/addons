@@ -1,0 +1,122 @@
+{
+  "function.deleteEmail.description": {
+    "en": "25565b0c701f",
+    "by": "machine"
+  },
+  "function.getEmail.description": {
+    "en": "8120aabdd786",
+    "by": "machine"
+  },
+  "function.listMailboxes.description": {
+    "en": "4d1108db4d7a",
+    "by": "machine"
+  },
+  "function.markAsRead.description": {
+    "en": "1b768f2281d1",
+    "by": "machine"
+  },
+  "function.markAsUnread.description": {
+    "en": "edee1cb519d5",
+    "by": "machine"
+  },
+  "function.moveEmail.description": {
+    "en": "423efcb34d23",
+    "by": "machine"
+  },
+  "function.searchEmails.description": {
+    "en": "516f7feb0353",
+    "by": "machine"
+  },
+  "node.deleteEmail.displayName": {
+    "en": "04709dd01d33",
+    "by": "machine"
+  },
+  "node.deleteEmail.category": {
+    "en": "969ccbd3cf63",
+    "by": "machine"
+  },
+  "node.deleteEmail.description": {
+    "en": "25565b0c701f",
+    "by": "machine"
+  },
+  "node.getEmail.displayName": {
+    "en": "5a936ae4e561",
+    "by": "machine"
+  },
+  "node.getEmail.category": {
+    "en": "969ccbd3cf63",
+    "by": "machine"
+  },
+  "node.getEmail.description": {
+    "en": "8120aabdd786",
+    "by": "machine"
+  },
+  "node.listMailboxes.displayName": {
+    "en": "f3e56da482dc",
+    "by": "machine"
+  },
+  "node.listMailboxes.category": {
+    "en": "969ccbd3cf63",
+    "by": "machine"
+  },
+  "node.listMailboxes.description": {
+    "en": "4d1108db4d7a",
+    "by": "machine"
+  },
+  "node.markAsRead.displayName": {
+    "en": "75c4ef2817e0",
+    "by": "machine"
+  },
+  "node.markAsRead.category": {
+    "en": "969ccbd3cf63",
+    "by": "machine"
+  },
+  "node.markAsRead.description": {
+    "en": "1b768f2281d1",
+    "by": "machine"
+  },
+  "node.markAsUnread.displayName": {
+    "en": "1a9220e4be1c",
+    "by": "machine"
+  },
+  "node.markAsUnread.category": {
+    "en": "969ccbd3cf63",
+    "by": "machine"
+  },
+  "node.markAsUnread.description": {
+    "en": "edee1cb519d5",
+    "by": "machine"
+  },
+  "node.moveEmail.displayName": {
+    "en": "b9ce1f969aca",
+    "by": "machine"
+  },
+  "node.moveEmail.category": {
+    "en": "969ccbd3cf63",
+    "by": "machine"
+  },
+  "node.moveEmail.description": {
+    "en": "423efcb34d23",
+    "by": "machine"
+  },
+  "node.searchEmails.displayName": {
+    "en": "60d83e15e7e4",
+    "by": "machine"
+  },
+  "node.searchEmails.category": {
+    "en": "969ccbd3cf63",
+    "by": "machine"
+  },
+  "node.searchEmails.description": {
+    "en": "516f7feb0353",
+    "by": "machine"
+  },
+  "secret.imap.displayName": {
+    "en": "b2ed7e306f2f",
+    "by": "machine"
+  },
+  "secret.imap.description": {
+    "en": "ea5859524e08",
+    "by": "machine"
+  }
+}

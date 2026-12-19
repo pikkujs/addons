@@ -1,0 +1,37 @@
+{
+  "function": {
+    "messagesSendTemplate": {
+      "description": "Sendet eine Vorlagennachricht über WhatsApp"
+    },
+    "messagesSend": {
+      "description": "Sendet eine Textnachricht über WhatsApp"
+    },
+    "whatsappWebhookReceive": {
+      "description": "Liest einen WhatsApp-Webhook in Trigger-Ereignisse ein"
+    }
+  },
+  "node": {
+    "messagesSendTemplate": {
+      "displayName": "Vorlagennachricht senden",
+      "category": "Kommunikation",
+      "description": "Sendet eine Vorlagennachricht über WhatsApp"
+    },
+    "messagesSend": {
+      "displayName": "Nachricht senden",
+      "category": "Kommunikation",
+      "description": "Sendet eine Textnachricht über WhatsApp"
+    }
+  },
+  "secret": {
+    "whatsapp": {
+      "displayName": "WhatsApp Cloud API",
+      "description": "WhatsApp-Business-Messaging-Plattform"
+    }
+  },
+  "credential": {
+    "whatsappWebhookSecret": {
+      "displayName": "WhatsApp Webhook-Secret",
+      "description": "Das Secret der Meta-App, mit dem Webhook-Zustellungen signiert werden"
+    }
+  }
+}

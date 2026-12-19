@@ -1,0 +1,170 @@
+{
+  "function.channelCreate.description": {
+    "en": "01b25740a7f0",
+    "by": "machine"
+  },
+  "function.channelDelete.description": {
+    "en": "1467a52d7817",
+    "by": "machine"
+  },
+  "function.channelGet.description": {
+    "en": "f91bf13ff9ba",
+    "by": "machine"
+  },
+  "function.memberList.description": {
+    "en": "5e398b8ded50",
+    "by": "machine"
+  },
+  "function.memberRoleAdd.description": {
+    "en": "c6a38db709e1",
+    "by": "machine"
+  },
+  "function.memberRoleRemove.description": {
+    "en": "1624d3d99e45",
+    "by": "machine"
+  },
+  "function.messageDelete.description": {
+    "en": "b853699daffe",
+    "by": "machine"
+  },
+  "function.messageGet.description": {
+    "en": "421df761e157",
+    "by": "machine"
+  },
+  "function.messageReact.description": {
+    "en": "9494708386de",
+    "by": "machine"
+  },
+  "function.messageSend.description": {
+    "en": "be17d594c613",
+    "by": "machine"
+  },
+  "node.channelCreate.displayName": {
+    "en": "68b7c2475837",
+    "by": "machine"
+  },
+  "node.channelCreate.category": {
+    "en": "ce4683e7013a",
+    "by": "machine"
+  },
+  "node.channelCreate.description": {
+    "en": "01b25740a7f0",
+    "by": "machine"
+  },
+  "node.channelDelete.displayName": {
+    "en": "cfe20aa921ce",
+    "by": "machine"
+  },
+  "node.channelDelete.category": {
+    "en": "ce4683e7013a",
+    "by": "machine"
+  },
+  "node.channelDelete.description": {
+    "en": "1467a52d7817",
+    "by": "machine"
+  },
+  "node.channelGet.displayName": {
+    "en": "12d4f098ed52",
+    "by": "machine"
+  },
+  "node.channelGet.category": {
+    "en": "ce4683e7013a",
+    "by": "machine"
+  },
+  "node.channelGet.description": {
+    "en": "f91bf13ff9ba",
+    "by": "machine"
+  },
+  "node.memberList.displayName": {
+    "en": "94346efc6548",
+    "by": "machine"
+  },
+  "node.memberList.category": {
+    "en": "7c968fb71f50",
+    "by": "machine"
+  },
+  "node.memberList.description": {
+    "en": "5e398b8ded50",
+    "by": "machine"
+  },
+  "node.memberRoleAdd.displayName": {
+    "en": "00dbb7314c14",
+    "by": "machine"
+  },
+  "node.memberRoleAdd.category": {
+    "en": "7c968fb71f50",
+    "by": "machine"
+  },
+  "node.memberRoleAdd.description": {
+    "en": "c6a38db709e1",
+    "by": "machine"
+  },
+  "node.memberRoleRemove.displayName": {
+    "en": "a0b99a550c1f",
+    "by": "machine"
+  },
+  "node.memberRoleRemove.category": {
+    "en": "7c968fb71f50",
+    "by": "machine"
+  },
+  "node.memberRoleRemove.description": {
+    "en": "1624d3d99e45",
+    "by": "machine"
+  },
+  "node.messageDelete.displayName": {
+    "en": "43e94c3cb95e",
+    "by": "machine"
+  },
+  "node.messageDelete.category": {
+    "en": "2f77668a9dfb",
+    "by": "machine"
+  },
+  "node.messageDelete.description": {
+    "en": "b853699daffe",
+    "by": "machine"
+  },
+  "node.messageGet.displayName": {
+    "en": "9cfad034c567",
+    "by": "machine"
+  },
+  "node.messageGet.category": {
+    "en": "2f77668a9dfb",
+    "by": "machine"
+  },
+  "node.messageGet.description": {
+    "en": "421df761e157",
+    "by": "machine"
+  },
+  "node.messageReact.displayName": {
+    "en": "06e4f3b6a15f",
+    "by": "machine"
+  },
+  "node.messageReact.category": {
+    "en": "2f77668a9dfb",
+    "by": "machine"
+  },
+  "node.messageReact.description": {
+    "en": "9494708386de",
+    "by": "machine"
+  },
+  "node.messageSend.displayName": {
+    "en": "0fe0571facd9",
+    "by": "machine"
+  },
+  "node.messageSend.category": {
+    "en": "2f77668a9dfb",
+    "by": "machine"
+  },
+  "node.messageSend.description": {
+    "en": "be17d594c613",
+    "by": "machine"
+  },
+  "secret.bot_token.displayName": {
+    "en": "2fbb8f072057",
+    "by": "machine"
+  },
+  "secret.bot_token.description": {
+    "en": "d64c2c3e456e",
+    "by": "machine"
+  }
+}

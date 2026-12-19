@@ -1,0 +1,42 @@
+{
+  "function.emailSendHtml.description": {
+    "en": "0e950f16991a",
+    "by": "machine"
+  },
+  "function.emailSend.description": {
+    "en": "52187758707c",
+    "by": "machine"
+  },
+  "node.emailSendHtml.displayName": {
+    "en": "dfe6bf199ae3",
+    "by": "machine"
+  },
+  "node.emailSendHtml.category": {
+    "en": "969ccbd3cf63",
+    "by": "machine"
+  },
+  "node.emailSendHtml.description": {
+    "en": "0e950f16991a",
+    "by": "machine"
+  },
+  "node.emailSend.displayName": {
+    "en": "5908bccf2211",
+    "by": "machine"
+  },
+  "node.emailSend.category": {
+    "en": "969ccbd3cf63",
+    "by": "machine"
+  },
+  "node.emailSend.description": {
+    "en": "52187758707c",
+    "by": "machine"
+  },
+  "secret.secrets.displayName": {
+    "en": "3b9cb0c26630",
+    "by": "machine"
+  },
+  "secret.secrets.description": {
+    "en": "2a4d3a0d7f9f",
+    "by": "machine"
+  }
+}

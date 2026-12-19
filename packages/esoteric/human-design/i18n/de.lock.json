@@ -1,0 +1,34 @@
+{
+  "function.getBodygraph.description": {
+    "en": "68e62c04e49b",
+    "by": "machine"
+  },
+  "function.getTransitChart.description": {
+    "en": "1c4d20203891",
+    "by": "machine"
+  },
+  "node.getBodygraph.displayName": {
+    "en": "5628abde7431",
+    "by": "machine"
+  },
+  "node.getBodygraph.category": {
+    "en": "fd05f63b2dd2",
+    "by": "machine"
+  },
+  "node.getBodygraph.description": {
+    "en": "68e62c04e49b",
+    "by": "machine"
+  },
+  "node.getTransitChart.displayName": {
+    "en": "b3d37270aa6c",
+    "by": "machine"
+  },
+  "node.getTransitChart.category": {
+    "en": "fd05f63b2dd2",
+    "by": "machine"
+  },
+  "node.getTransitChart.description": {
+    "en": "1c4d20203891",
+    "by": "machine"
+  }
+}

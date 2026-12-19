@@ -1,0 +1,179 @@
+{
+  "function": {
+    "hashDelete": {
+      "description": "Löscht ein Feld aus einem Hash"
+    },
+    "hashGet": {
+      "description": "Ruft den Wert eines Feldes in einem Hash ab"
+    },
+    "hashGetAll": {
+      "description": "Ruft alle Felder und Werte eines Hashs ab"
+    },
+    "hashSet": {
+      "description": "Setzt den Wert eines Feldes in einem Hash"
+    },
+    "keyDelete": {
+      "description": "Löscht einen Schlüssel aus Redis"
+    },
+    "keyGet": {
+      "description": "Ruft den Wert eines Schlüssels aus Redis ab"
+    },
+    "keyIncr": {
+      "description": "Erhöht einen Schlüssel atomar um 1"
+    },
+    "info": {
+      "description": "Gibt Informationen über den Redis-Server zurück"
+    },
+    "keys": {
+      "description": "Gibt alle Schlüssel zurück, die einem Muster entsprechen"
+    },
+    "keySet": {
+      "description": "Setzt den Wert eines Schlüssels in Redis"
+    },
+    "listLength": {
+      "description": "Gibt die Länge einer Redis-Liste zurück"
+    },
+    "listPop": {
+      "description": "Entnimmt einen Wert aus einer Redis-Liste"
+    },
+    "listPush": {
+      "description": "Fügt einer Redis-Liste einen Wert hinzu"
+    },
+    "listRange": {
+      "description": "Gibt einen Bereich von Elementen einer Redis-Liste zurück"
+    },
+    "publish": {
+      "description": "Veröffentlicht eine Nachricht in einem Redis-Channel"
+    },
+    "subscribe": {
+      "title": "Redis-Subscribe",
+      "description": "Abonniert Redis-Pub/Sub-Channels und löst bei neuen Nachrichten aus"
+    },
+    "setAdd": {
+      "description": "Fügt einem Set einen Wert hinzu"
+    },
+    "setIsMember": {
+      "description": "Prüft, ob ein Wert Mitglied eines Sets ist"
+    },
+    "setMembers": {
+      "description": "Ruft alle Mitglieder eines Sets ab"
+    },
+    "setRemove": {
+      "description": "Entfernt einen Wert aus einem Set"
+    }
+  },
+  "node": {
+    "hashDelete": {
+      "displayName": "Hash-Feld löschen",
+      "category": "Hashes",
+      "description": "Löscht ein Feld aus einem Hash"
+    },
+    "hashGet": {
+      "displayName": "Hash-Feld abrufen",
+      "category": "Hashes",
+      "description": "Ruft den Wert eines Feldes in einem Hash ab"
+    },
+    "hashGetAll": {
+      "displayName": "Alle Hash-Felder abrufen",
+      "category": "Hashes",
+      "description": "Ruft alle Felder und Werte eines Hashs ab"
+    },
+    "hashSet": {
+      "displayName": "Hash-Feld setzen",
+      "category": "Hashes",
+      "description": "Setzt den Wert eines Feldes in einem Hash"
+    },
+    "keyDelete": {
+      "displayName": "Schlüssel löschen",
+      "category": "Schlüssel",
+      "description": "Löscht einen Schlüssel aus Redis"
+    },
+    "keyGet": {
+      "displayName": "Schlüssel abrufen",
+      "category": "Schlüssel",
+      "description": "Ruft den Wert eines Schlüssels aus Redis ab"
+    },
+    "keyIncr": {
+      "displayName": "Schlüssel erhöhen",
+      "category": "Schlüssel",
+      "description": "Erhöht einen Schlüssel atomar um 1"
+    },
+    "info": {
+      "displayName": "Server-Info",
+      "category": "Schlüssel",
+      "description": "Gibt Informationen über den Redis-Server zurück"
+    },
+    "keys": {
+      "displayName": "Schlüssel suchen",
+      "category": "Schlüssel",
+      "description": "Gibt alle Schlüssel zurück, die einem Muster entsprechen"
+    },
+    "keySet": {
+      "displayName": "Schlüssel setzen",
+      "category": "Schlüssel",
+      "description": "Setzt den Wert eines Schlüssels in Redis"
+    },
+    "listLength": {
+      "displayName": "Listenlänge",
+      "category": "Listen",
+      "description": "Gibt die Länge einer Redis-Liste zurück"
+    },
+    "listPop": {
+      "displayName": "Aus Liste entnehmen",
+      "category": "Listen",
+      "description": "Entnimmt einen Wert aus einer Redis-Liste"
+    },
+    "listPush": {
+      "displayName": "An Liste anhängen",
+      "category": "Listen",
+      "description": "Fügt einer Redis-Liste einen Wert hinzu"
+    },
+    "listRange": {
+      "displayName": "Listenbereich",
+      "category": "Listen",
+      "description": "Gibt einen Bereich von Elementen einer Redis-Liste zurück"
+    },
+    "publish": {
+      "displayName": "Nachricht veröffentlichen",
+      "category": "PubSub",
+      "description": "Veröffentlicht eine Nachricht in einem Redis-Channel"
+    },
+    "subscribe": {
+      "displayName": "Redis-Trigger",
+      "category": "PubSub",
+      "description": "Abonniert Redis-Pub/Sub-Channels und löst bei neuen Nachrichten aus"
+    },
+    "setAdd": {
+      "displayName": "Zu Set hinzufügen",
+      "category": "Sets",
+      "description": "Fügt einem Set einen Wert hinzu"
+    },
+    "setIsMember": {
+      "displayName": "Set-Mitgliedschaft prüfen",
+      "category": "Sets",
+      "description": "Prüft, ob ein Wert Mitglied eines Sets ist"
+    },
+    "setMembers": {
+      "displayName": "Set-Mitglieder abrufen",
+      "category": "Sets",
+      "description": "Ruft alle Mitglieder eines Sets ab"
+    },
+    "setRemove": {
+      "displayName": "Aus Set entfernen",
+      "category": "Sets",
+      "description": "Entfernt einen Wert aus einem Set"
+    }
+  },
+  "secret": {
+    "password": {
+      "displayName": "Redis-Passwort",
+      "description": "Redis-Authentifizierungspasswort"
+    }
+  },
+  "variable": {
+    "redis_params": {
+      "displayName": "Redis-Parameter",
+      "description": "Redis-Verbindungsparameter"
+    }
+  }
+}

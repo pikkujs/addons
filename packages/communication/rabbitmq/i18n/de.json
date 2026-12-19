@@ -1,0 +1,22 @@
+{
+  "function": {
+    "deleteMessage": {
+      "description": "Nachricht löschen"
+    },
+    "sendMessage": {
+      "description": "Nachricht senden"
+    }
+  },
+  "variable": {
+    "RABBITMQ_BASE_URL": {
+      "displayName": "rabbitmq-Basis-URL",
+      "description": "Die Basis-URL der rabbitmq-API."
+    }
+  },
+  "credential": {
+    "rabbitmq": {
+      "displayName": "rabbitmq",
+      "description": "rabbitmq-Addon"
+    }
+  }
+}

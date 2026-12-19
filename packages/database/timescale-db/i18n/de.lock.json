@@ -1,0 +1,30 @@
+{
+  "function.executeQuery.description": {
+    "en": "3c2445c4b77d",
+    "by": "machine"
+  },
+  "function.insert.description": {
+    "en": "8aa318eb7eaa",
+    "by": "machine"
+  },
+  "function.update.description": {
+    "en": "c1c1009d3f37",
+    "by": "machine"
+  },
+  "variable.TIMESCALE_DB_BASE_URL.displayName": {
+    "en": "7d6313c173a4",
+    "by": "machine"
+  },
+  "variable.TIMESCALE_DB_BASE_URL.description": {
+    "en": "2d09f9f82f44",
+    "by": "machine"
+  },
+  "credential.timescaleDb.displayName": {
+    "en": "6ffe9bce28cd",
+    "by": "machine"
+  },
+  "credential.timescaleDb.description": {
+    "en": "c609f11743e5",
+    "by": "machine"
+  }
+}

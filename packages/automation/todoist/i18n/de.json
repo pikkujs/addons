@@ -1,0 +1,100 @@
+{
+  "function": {
+    "closeTask": {
+      "description": "Schließt eine Aufgabe. Reguläre Aufgaben werden samt ihren Unteraufgaben als erledigt markiert und in den Verlauf verschoben. Aufgaben mit wiederkehrendem Fälligkeitsdatum werden auf ihr nächstes Auftreten terminiert.\n\nEine erfolgreiche Antwort hat den Status 204 No Content und einen leeren Body."
+    },
+    "createComment": {
+      "description": "Erstellt einen neuen Kommentar zu einem Projekt oder einer Aufgabe und gibt ihn als JSON-Objekt zurück. Beachten Sie, dass entweder das Argument task_id oder project_id erforderlich ist.\n\nEine erfolgreiche Antwort hat den Status 200 OK und den Content-Type application/json."
+    },
+    "createPersonalLabel": {
+      "description": "Erstellt ein neues persönliches Label und gibt dessen Objekt als JSON zurück.\n\nEine erfolgreiche Antwort hat den Status 200 OK und den Content-Type application/json."
+    },
+    "createProject": {
+      "description": "Erstellt ein neues Projekt und gibt es als JSON-Objekt zurück.\n\nEine erfolgreiche Antwort hat den Status 200 OK und den Content-Type application/json."
+    },
+    "createSection": {
+      "description": "Erstellt einen neuen Abschnitt und gibt ihn als JSON-Objekt zurück.\n\nEine erfolgreiche Antwort hat den Status 200 OK und den Content-Type application/json."
+    },
+    "createTask": {
+      "description": "Erstellt eine neue Aufgabe und gibt sie als JSON-Objekt zurück."
+    },
+    "deleteComment": {
+      "description": "Löscht einen Kommentar.\n\nEine erfolgreiche Antwort hat den Status 204 No Content und einen leeren Body."
+    },
+    "deletePersonalLabel": {
+      "description": "Löscht ein persönliches Label; alle Vorkommen des Labels werden von den Aufgaben entfernt.\n\nEine erfolgreiche Antwort hat den Status 204 No Content und einen leeren Body."
+    },
+    "deleteProject": {
+      "description": "Löscht ein Projekt.\n\nEine erfolgreiche Antwort hat den Status 204 No Content und einen leeren Body."
+    },
+    "deleteSection": {
+      "description": "Löscht einen Abschnitt.\n\nEine erfolgreiche Antwort hat den Status 204 No Content und einen leeren Body."
+    },
+    "deleteTask": {
+      "description": "Löscht eine Aufgabe.\n\nEine erfolgreiche Antwort hat den Status 204 No Content und einen leeren Body."
+    },
+    "getActiveTask": {
+      "description": "Gibt eine einzelne aktive (nicht abgeschlossene) Aufgabe anhand der ID als JSON-Objekt zurück.\n\nEine erfolgreiche Antwort hat den Status 200 OK und den Content-Type application/json."
+    },
+    "getActiveTasks": {
+      "description": "Gibt ein JSON-kodiertes Array mit allen aktiven Aufgaben zurück.\n\nEine erfolgreiche Antwort hat den Status 200 OK und den Content-Type application/json."
+    },
+    "getAllCollaborators": {
+      "description": "Gibt ein JSON-kodiertes Array mit allen Mitarbeitenden eines geteilten Projekts zurück.\n\nEine erfolgreiche Antwort hat den Status 200 OK und den Content-Type application/json."
+    },
+    "getAllComments": {
+      "description": "Gibt ein JSON-kodiertes Array aller Kommentare zu einer bestimmten task_id oder project_id zurück. Beachten Sie, dass entweder das Argument task_id oder project_id erforderlich ist.\n\nEine erfolgreiche Antwort hat den Status 200 OK und den Content-Type application/json."
+    },
+    "getAllPersonalLabels": {
+      "description": "Gibt ein JSON-kodiertes Array mit allen Benutzer-Labels zurück.\n\nEine erfolgreiche Antwort hat den Status 200 OK und den Content-Type application/json."
+    },
+    "getAllProjects": {
+      "description": "Gibt ein JSON-kodiertes Array mit allen Projekten des Benutzers zurück.\n\nEine erfolgreiche Antwort hat den Status 200 OK und den Content-Type application/json."
+    },
+    "getAllSections": {
+      "description": "Gibt ein JSON-Array aller Abschnitte zurück.\n\nEine erfolgreiche Antwort hat den Status 200 OK und den Content-Type application/json."
+    },
+    "getComment": {
+      "description": "Gibt einen einzelnen Kommentar als JSON-Objekt zurück.\n\nEine erfolgreiche Antwort hat den Status 200 OK und den Content-Type application/json."
+    },
+    "getPersonalLabel": {
+      "description": "Gibt ein persönliches Label anhand der ID zurück.\n\nEine erfolgreiche Antwort hat den Status 200 OK und den Content-Type application/json."
+    },
+    "getProject": {
+      "description": "Gibt ein JSON-Objekt mit dem Projektobjekt zur angegebenen ID zurück.\n\nEine erfolgreiche Antwort hat den Status 200 OK und den Content-Type application/json."
+    },
+    "getSingleSection": {
+      "description": "Gibt einen einzelnen Abschnitt als JSON-Objekt zurück.\n\nEine erfolgreiche Antwort hat den Status 200 OK und den Content-Type application/json."
+    },
+    "reopenTask": {
+      "description": "Öffnet eine Aufgabe erneut. Alle übergeordneten Elemente oder Abschnitte werden ebenfalls als nicht erledigt markiert und aus dem Verlauf wiederhergestellt. Die wiederhergestellten Elemente und Abschnitte erscheinen am Ende der Liste innerhalb ihres übergeordneten Elements, nach allen zuvor aktiven Elementen.\n\nEine erfolgreiche Antwort hat den Status 204 No Content..."
+    },
+    "updateComment": {
+      "description": "Aktualisiert einen Kommentar und gibt ihn als JSON-Objekt zurück.\n\nEine erfolgreiche Antwort hat den Status 200 OK und den Content-Type application/json."
+    },
+    "updatePersonalLabel": {
+      "description": "Gibt das aktualisierte Label zurück.\n\nEine erfolgreiche Antwort hat den Status 200 OK und den Content-Type application/json."
+    },
+    "updateProject": {
+      "description": "Gibt ein JSON-Objekt mit dem aktualisierten Projektobjekt zurück.\n\nEine erfolgreiche Antwort hat den Status 200 OK und den Content-Type application/json."
+    },
+    "updateSection": {
+      "description": "Gibt den aktualisierten Abschnitt als JSON-Objekt zurück.\n\nEine erfolgreiche Antwort hat den Status 200 OK und den Content-Type application/json."
+    },
+    "updateTask": {
+      "description": "Aktualisiert eine bestimmte Aufgabe und gibt sie als JSON-Objekt zurück."
+    }
+  },
+  "variable": {
+    "TODOIST_BASE_URL": {
+      "displayName": "Todoist-Basis-URL",
+      "description": "Die Basis-URL der Todoist-API."
+    }
+  },
+  "credential": {
+    "todoist": {
+      "displayName": "Todoist",
+      "description": "Todoist-Integration für Pikku"
+    }
+  }
+}

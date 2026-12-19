@@ -1,0 +1,28 @@
+{
+  "function": {
+    "languagesList": {
+      "description": "Listet die von DeepL unterstützten Sprachen auf"
+    },
+    "translateText": {
+      "description": "Übersetzt Text mit DeepL in eine andere Sprache"
+    }
+  },
+  "node": {
+    "languagesList": {
+      "displayName": "Sprachen auflisten",
+      "category": "Übersetzungen",
+      "description": "Listet die von DeepL unterstützten Sprachen auf"
+    },
+    "translateText": {
+      "displayName": "Text übersetzen",
+      "category": "Übersetzungen",
+      "description": "Übersetzt Text mit DeepL in eine andere Sprache"
+    }
+  },
+  "secret": {
+    "deepl": {
+      "displayName": "DeepL-API",
+      "description": "KI-Übersetzungsdienst"
+    }
+  }
+}

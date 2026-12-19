@@ -1,0 +1,28 @@
+{
+  "function": {
+    "eventsCapture": {
+      "description": "Erfasst ein Ereignis in PostHog"
+    },
+    "personsList": {
+      "description": "Listet Personen in PostHog auf"
+    }
+  },
+  "node": {
+    "eventsCapture": {
+      "displayName": "Ereignis erfassen",
+      "category": "Analytics",
+      "description": "Erfasst ein Ereignis in PostHog"
+    },
+    "personsList": {
+      "displayName": "Personen auflisten",
+      "category": "Analytics",
+      "description": "Listet Personen in PostHog auf"
+    }
+  },
+  "secret": {
+    "posthog": {
+      "displayName": "PostHog-API",
+      "description": "Produkt-Analytics"
+    }
+  }
+}

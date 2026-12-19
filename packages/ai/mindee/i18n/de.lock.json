@@ -1,0 +1,26 @@
+{
+  "function.invoicePredict.description": {
+    "en": "8ef31611de25",
+    "by": "machine"
+  },
+  "function.receiptPredict.description": {
+    "en": "c73bf57fc652",
+    "by": "machine"
+  },
+  "variable.MINDEE_BASE_URL.displayName": {
+    "en": "d388271fb32f",
+    "by": "machine"
+  },
+  "variable.MINDEE_BASE_URL.description": {
+    "en": "16c40ae3105f",
+    "by": "machine"
+  },
+  "credential.mindee.displayName": {
+    "en": "16ece429d29c",
+    "by": "machine"
+  },
+  "credential.mindee.description": {
+    "en": "819f121c2c47",
+    "by": "machine"
+  }
+}

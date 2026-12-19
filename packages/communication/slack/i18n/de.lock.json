@@ -1,0 +1,722 @@
+{
+  "function.adminAppsApprove.description": {
+    "en": "cb5e3e8d1531",
+    "by": "machine"
+  },
+  "function.adminAppsApprovedList.description": {
+    "en": "9345f2d8a2a4",
+    "by": "machine"
+  },
+  "function.adminAppsRequestsList.description": {
+    "en": "d4677a3347f4",
+    "by": "machine"
+  },
+  "function.adminAppsRestrict.description": {
+    "en": "eef14f4ca890",
+    "by": "machine"
+  },
+  "function.adminAppsRestrictedList.description": {
+    "en": "8be7d1eae225",
+    "by": "machine"
+  },
+  "function.adminConversationsArchive.description": {
+    "en": "98015df58545",
+    "by": "machine"
+  },
+  "function.adminConversationsConvertToPrivate.description": {
+    "en": "4145a73a7797",
+    "by": "machine"
+  },
+  "function.adminConversationsCreate.description": {
+    "en": "e372a0a71491",
+    "by": "machine"
+  },
+  "function.adminConversationsDelete.description": {
+    "en": "3bf8d6f6e770",
+    "by": "machine"
+  },
+  "function.adminConversationsDisconnectShared.description": {
+    "en": "005c1df7bc94",
+    "by": "machine"
+  },
+  "function.adminConversationsEkmListOriginalConnectedChannelInfo.description": {
+    "en": "3cea9ce675fd",
+    "by": "machine"
+  },
+  "function.adminConversationsGetConversationPrefs.description": {
+    "en": "e7b394778640",
+    "by": "machine"
+  },
+  "function.adminConversationsGetTeams.description": {
+    "en": "d45d80621bb0",
+    "by": "machine"
+  },
+  "function.adminConversationsInvite.description": {
+    "en": "5c47576caf4a",
+    "by": "machine"
+  },
+  "function.adminConversationsRename.description": {
+    "en": "bd304987990b",
+    "by": "machine"
+  },
+  "function.adminConversationsRestrictAccessAddGroup.description": {
+    "en": "04ad83c1fe54",
+    "by": "machine"
+  },
+  "function.adminConversationsRestrictAccessListGroups.description": {
+    "en": "f7ad87f9068b",
+    "by": "machine"
+  },
+  "function.adminConversationsRestrictAccessRemoveGroup.description": {
+    "en": "621e3c4ed391",
+    "by": "machine"
+  },
+  "function.adminConversationsSearch.description": {
+    "en": "df0e1d1baefc",
+    "by": "machine"
+  },
+  "function.adminConversationsSetConversationPrefs.description": {
+    "en": "370592b10140",
+    "by": "machine"
+  },
+  "function.adminConversationsSetTeams.description": {
+    "en": "df7534c1c932",
+    "by": "machine"
+  },
+  "function.adminConversationsUnarchive.description": {
+    "en": "e6ce3d7d2db9",
+    "by": "machine"
+  },
+  "function.adminEmojiAdd.description": {
+    "en": "191e51b187a7",
+    "by": "machine"
+  },
+  "function.adminEmojiAddAlias.description": {
+    "en": "3541681a7608",
+    "by": "machine"
+  },
+  "function.adminEmojiList.description": {
+    "en": "483849d0a6e9",
+    "by": "machine"
+  },
+  "function.adminEmojiRemove.description": {
+    "en": "f6094a8c9759",
+    "by": "machine"
+  },
+  "function.adminEmojiRename.description": {
+    "en": "99c73af444f0",
+    "by": "machine"
+  },
+  "function.adminInviteRequestsApprove.description": {
+    "en": "c48694d0082b",
+    "by": "machine"
+  },
+  "function.adminInviteRequestsApprovedList.description": {
+    "en": "a1d7dd4c9795",
+    "by": "machine"
+  },
+  "function.adminInviteRequestsDeniedList.description": {
+    "en": "5341339eee97",
+    "by": "machine"
+  },
+  "function.adminInviteRequestsDeny.description": {
+    "en": "68e3886d5aba",
+    "by": "machine"
+  },
+  "function.adminInviteRequestsList.description": {
+    "en": "a3cce7615a1e",
+    "by": "machine"
+  },
+  "function.adminTeamsAdminsList.description": {
+    "en": "6b3c9afd92b1",
+    "by": "machine"
+  },
+  "function.adminTeamsCreate.description": {
+    "en": "2aa63a39e313",
+    "by": "machine"
+  },
+  "function.adminTeamsList.description": {
+    "en": "3935dccbeb92",
+    "by": "machine"
+  },
+  "function.adminTeamsOwnersList.description": {
+    "en": "61a307d317ec",
+    "by": "machine"
+  },
+  "function.adminTeamsSettingsInfo.description": {
+    "en": "8de535e60ab6",
+    "by": "machine"
+  },
+  "function.adminTeamsSettingsSetDefaultChannels.description": {
+    "en": "66b1f5babf86",
+    "by": "machine"
+  },
+  "function.adminTeamsSettingsSetDescription.description": {
+    "en": "64068d8990d0",
+    "by": "machine"
+  },
+  "function.adminTeamsSettingsSetDiscoverability.description": {
+    "en": "1af5b78a47ad",
+    "by": "machine"
+  },
+  "function.adminTeamsSettingsSetIcon.description": {
+    "en": "e9f18da1a5e6",
+    "by": "machine"
+  },
+  "function.adminTeamsSettingsSetName.description": {
+    "en": "be3a2efecdaa",
+    "by": "machine"
+  },
+  "function.adminUsergroupsAddChannels.description": {
+    "en": "68b065d7d534",
+    "by": "machine"
+  },
+  "function.adminUsergroupsAddTeams.description": {
+    "en": "f7d141ff601f",
+    "by": "machine"
+  },
+  "function.adminUsergroupsListChannels.description": {
+    "en": "3a797f3f5d94",
+    "by": "machine"
+  },
+  "function.adminUsergroupsRemoveChannels.description": {
+    "en": "4ef49fe24b5b",
+    "by": "machine"
+  },
+  "function.adminUsersAssign.description": {
+    "en": "c8f87ce99b69",
+    "by": "machine"
+  },
+  "function.adminUsersInvite.description": {
+    "en": "17662b14d557",
+    "by": "machine"
+  },
+  "function.adminUsersList.description": {
+    "en": "4a2244e278d9",
+    "by": "machine"
+  },
+  "function.adminUsersRemove.description": {
+    "en": "04f06b9e2ab7",
+    "by": "machine"
+  },
+  "function.adminUsersSessionInvalidate.description": {
+    "en": "8c5061cac34d",
+    "by": "machine"
+  },
+  "function.adminUsersSessionReset.description": {
+    "en": "252920e78f92",
+    "by": "machine"
+  },
+  "function.adminUsersSetAdmin.description": {
+    "en": "1597d1f173c0",
+    "by": "machine"
+  },
+  "function.adminUsersSetExpiration.description": {
+    "en": "a4c798577723",
+    "by": "machine"
+  },
+  "function.adminUsersSetOwner.description": {
+    "en": "5c96d3e657eb",
+    "by": "machine"
+  },
+  "function.adminUsersSetRegular.description": {
+    "en": "7049e9ca6a8a",
+    "by": "machine"
+  },
+  "function.apiTest.description": {
+    "en": "165bb7651fdc",
+    "by": "machine"
+  },
+  "function.appsEventAuthorizationsList.description": {
+    "en": "cae9e68b69bc",
+    "by": "machine"
+  },
+  "function.appsPermissionsInfo.description": {
+    "en": "c5a793ced41b",
+    "by": "machine"
+  },
+  "function.appsPermissionsRequest.description": {
+    "en": "7be6c4ad4795",
+    "by": "machine"
+  },
+  "function.appsPermissionsResourcesList.description": {
+    "en": "b81f46085fef",
+    "by": "machine"
+  },
+  "function.appsPermissionsScopesList.description": {
+    "en": "f7e2d7e5d2fa",
+    "by": "machine"
+  },
+  "function.appsPermissionsUsersList.description": {
+    "en": "7e696324bb20",
+    "by": "machine"
+  },
+  "function.appsPermissionsUsersRequest.description": {
+    "en": "3c80450b6c25",
+    "by": "machine"
+  },
+  "function.appsUninstall.description": {
+    "en": "daf501f64271",
+    "by": "machine"
+  },
+  "function.authRevoke.description": {
+    "en": "dfcecf0936ea",
+    "by": "machine"
+  },
+  "function.authTest.description": {
+    "en": "a6140f2a5c1e",
+    "by": "machine"
+  },
+  "function.botsInfo.description": {
+    "en": "3685d31cf4f8",
+    "by": "machine"
+  },
+  "function.callsAdd.description": {
+    "en": "5a303d8bf8f6",
+    "by": "machine"
+  },
+  "function.callsEnd.description": {
+    "en": "256acb127b13",
+    "by": "machine"
+  },
+  "function.callsInfo.description": {
+    "en": "f48dba16f191",
+    "by": "machine"
+  },
+  "function.callsParticipantsAdd.description": {
+    "en": "847b134ab998",
+    "by": "machine"
+  },
+  "function.callsParticipantsRemove.description": {
+    "en": "46569f749af3",
+    "by": "machine"
+  },
+  "function.callsUpdate.description": {
+    "en": "f51a4eeecbc5",
+    "by": "machine"
+  },
+  "function.chatDelete.description": {
+    "en": "2ba6dc7d3365",
+    "by": "machine"
+  },
+  "function.chatDeleteScheduledMessage.description": {
+    "en": "ee06e6cd9f1d",
+    "by": "machine"
+  },
+  "function.chatGetPermalink.description": {
+    "en": "5e8f4c1dd5e7",
+    "by": "machine"
+  },
+  "function.chatMeMessage.description": {
+    "en": "602aba3cc715",
+    "by": "machine"
+  },
+  "function.chatPostEphemeral.description": {
+    "en": "d26a819c6890",
+    "by": "machine"
+  },
+  "function.chatPostMessage.description": {
+    "en": "8518e091204e",
+    "by": "machine"
+  },
+  "function.chatScheduleMessage.description": {
+    "en": "7e5687c9e2c9",
+    "by": "machine"
+  },
+  "function.chatScheduledMessagesList.description": {
+    "en": "207b0d0cf67f",
+    "by": "machine"
+  },
+  "function.chatUnfurl.description": {
+    "en": "f203c3256921",
+    "by": "machine"
+  },
+  "function.chatUpdate.description": {
+    "en": "f34d06729dd9",
+    "by": "machine"
+  },
+  "function.conversationsArchive.description": {
+    "en": "5d0efd25b4d3",
+    "by": "machine"
+  },
+  "function.conversationsClose.description": {
+    "en": "9e3723df1dba",
+    "by": "machine"
+  },
+  "function.conversationsCreate.description": {
+    "en": "afbfd33eaa3f",
+    "by": "machine"
+  },
+  "function.conversationsHistory.description": {
+    "en": "75d23e4499a4",
+    "by": "machine"
+  },
+  "function.conversationsInfo.description": {
+    "en": "613619b94f0e",
+    "by": "machine"
+  },
+  "function.conversationsInvite.description": {
+    "en": "d85d4c3c14bb",
+    "by": "machine"
+  },
+  "function.conversationsJoin.description": {
+    "en": "300aea327c03",
+    "by": "machine"
+  },
+  "function.conversationsKick.description": {
+    "en": "560893b69cb1",
+    "by": "machine"
+  },
+  "function.conversationsLeave.description": {
+    "en": "5ceb65263daf",
+    "by": "machine"
+  },
+  "function.conversationsList.description": {
+    "en": "9371dfd08c44",
+    "by": "machine"
+  },
+  "function.conversationsMark.description": {
+    "en": "bc82c48f9cc1",
+    "by": "machine"
+  },
+  "function.conversationsMembers.description": {
+    "en": "548e55a88c2c",
+    "by": "machine"
+  },
+  "function.conversationsOpen.description": {
+    "en": "62cccdf66d40",
+    "by": "machine"
+  },
+  "function.conversationsRename.description": {
+    "en": "84c05cec4e3e",
+    "by": "machine"
+  },
+  "function.conversationsReplies.description": {
+    "en": "ef9c0b8e7fff",
+    "by": "machine"
+  },
+  "function.conversationsSetPurpose.description": {
+    "en": "9ec2caf7871f",
+    "by": "machine"
+  },
+  "function.conversationsSetTopic.description": {
+    "en": "6fb8dfc310d3",
+    "by": "machine"
+  },
+  "function.conversationsUnarchive.description": {
+    "en": "32f15b08421e",
+    "by": "machine"
+  },
+  "function.dialogOpen.description": {
+    "en": "d44d6b7db016",
+    "by": "machine"
+  },
+  "function.dndEndDnd.description": {
+    "en": "06ee7eff1717",
+    "by": "machine"
+  },
+  "function.dndEndSnooze.description": {
+    "en": "9cb180f0ce56",
+    "by": "machine"
+  },
+  "function.dndInfo.description": {
+    "en": "2714b3f88e10",
+    "by": "machine"
+  },
+  "function.dndSetSnooze.description": {
+    "en": "04174b535d21",
+    "by": "machine"
+  },
+  "function.dndTeamInfo.description": {
+    "en": "8e8fdef4ff35",
+    "by": "machine"
+  },
+  "function.emojiList.description": {
+    "en": "b25d132f6e39",
+    "by": "machine"
+  },
+  "function.filesCommentsDelete.description": {
+    "en": "f6d9dbbbd9cc",
+    "by": "machine"
+  },
+  "function.filesDelete.description": {
+    "en": "63dc0e1468af",
+    "by": "machine"
+  },
+  "function.filesInfo.description": {
+    "en": "0a64dda0e86a",
+    "by": "machine"
+  },
+  "function.filesList.description": {
+    "en": "e4d024dc8fca",
+    "by": "machine"
+  },
+  "function.filesRemoteAdd.description": {
+    "en": "a2e9be1edf03",
+    "by": "machine"
+  },
+  "function.filesRemoteInfo.description": {
+    "en": "b879cd0e4732",
+    "by": "machine"
+  },
+  "function.filesRemoteList.description": {
+    "en": "b879cd0e4732",
+    "by": "machine"
+  },
+  "function.filesRemoteRemove.description": {
+    "en": "2edd4e22a1d3",
+    "by": "machine"
+  },
+  "function.filesRemoteShare.description": {
+    "en": "87e09287daba",
+    "by": "machine"
+  },
+  "function.filesRemoteUpdate.description": {
+    "en": "db613e3d4951",
+    "by": "machine"
+  },
+  "function.filesRevokePublicURL.description": {
+    "en": "2a50daa6ab33",
+    "by": "machine"
+  },
+  "function.filesSharedPublicURL.description": {
+    "en": "b1746c059d31",
+    "by": "machine"
+  },
+  "function.filesUpload.description": {
+    "en": "d8dd1da3e8ff",
+    "by": "machine"
+  },
+  "function.migrationExchange.description": {
+    "en": "a35261e6b8a9",
+    "by": "machine"
+  },
+  "function.oauthAccess.description": {
+    "en": "b2bcee95f653",
+    "by": "machine"
+  },
+  "function.oauthToken.description": {
+    "en": "31de8b8cc5c9",
+    "by": "machine"
+  },
+  "function.oauthV2Access.description": {
+    "en": "b2bcee95f653",
+    "by": "machine"
+  },
+  "function.pinsAdd.description": {
+    "en": "38a1ca79222c",
+    "by": "machine"
+  },
+  "function.pinsList.description": {
+    "en": "b9e08dfc3d1e",
+    "by": "machine"
+  },
+  "function.pinsRemove.description": {
+    "en": "d627d3d4d869",
+    "by": "machine"
+  },
+  "function.reactionsAdd.description": {
+    "en": "ba85a2026c43",
+    "by": "machine"
+  },
+  "function.reactionsGet.description": {
+    "en": "4d7142b2b1f7",
+    "by": "machine"
+  },
+  "function.reactionsList.description": {
+    "en": "d09a5ab65532",
+    "by": "machine"
+  },
+  "function.reactionsRemove.description": {
+    "en": "afc9a6d6e318",
+    "by": "machine"
+  },
+  "function.remindersAdd.description": {
+    "en": "081bcecb7f25",
+    "by": "machine"
+  },
+  "function.remindersComplete.description": {
+    "en": "1b15caf4633e",
+    "by": "machine"
+  },
+  "function.remindersDelete.description": {
+    "en": "9510c8cfdad6",
+    "by": "machine"
+  },
+  "function.remindersInfo.description": {
+    "en": "58ba13033df3",
+    "by": "machine"
+  },
+  "function.remindersList.description": {
+    "en": "5161d319f926",
+    "by": "machine"
+  },
+  "function.rtmConnect.description": {
+    "en": "190413891931",
+    "by": "machine"
+  },
+  "function.searchMessages.description": {
+    "en": "bb1de2d2cebb",
+    "by": "machine"
+  },
+  "function.starsAdd.description": {
+    "en": "414403e08b82",
+    "by": "machine"
+  },
+  "function.starsList.description": {
+    "en": "ff19e952065d",
+    "by": "machine"
+  },
+  "function.starsRemove.description": {
+    "en": "7f5c9ab67208",
+    "by": "machine"
+  },
+  "function.teamAccessLogs.description": {
+    "en": "c520340b8bf9",
+    "by": "machine"
+  },
+  "function.teamBillableInfo.description": {
+    "en": "55d3d38d2e62",
+    "by": "machine"
+  },
+  "function.teamInfo.description": {
+    "en": "37c986cd85bc",
+    "by": "machine"
+  },
+  "function.teamIntegrationLogs.description": {
+    "en": "e51e0409be2d",
+    "by": "machine"
+  },
+  "function.teamProfileGet.description": {
+    "en": "85f4d30efdec",
+    "by": "machine"
+  },
+  "function.usergroupsCreate.description": {
+    "en": "7dfd988abdc2",
+    "by": "machine"
+  },
+  "function.usergroupsDisable.description": {
+    "en": "837f8926f36e",
+    "by": "machine"
+  },
+  "function.usergroupsEnable.description": {
+    "en": "542a4ed8f55e",
+    "by": "machine"
+  },
+  "function.usergroupsList.description": {
+    "en": "527ffa75d147",
+    "by": "machine"
+  },
+  "function.usergroupsUpdate.description": {
+    "en": "0f60c6ad9ce2",
+    "by": "machine"
+  },
+  "function.usergroupsUsersList.description": {
+    "en": "b94e765fc8be",
+    "by": "machine"
+  },
+  "function.usergroupsUsersUpdate.description": {
+    "en": "c3bd7970f60a",
+    "by": "machine"
+  },
+  "function.usersConversations.description": {
+    "en": "ddd68ddd11ca",
+    "by": "machine"
+  },
+  "function.usersDeletePhoto.description": {
+    "en": "5268d7543a57",
+    "by": "machine"
+  },
+  "function.usersGetPresence.description": {
+    "en": "1c60f9376fc5",
+    "by": "machine"
+  },
+  "function.usersIdentity.description": {
+    "en": "175e3cfe6700",
+    "by": "machine"
+  },
+  "function.usersInfo.description": {
+    "en": "1dd532d1fa1b",
+    "by": "machine"
+  },
+  "function.usersList.description": {
+    "en": "090fe9cc7077",
+    "by": "machine"
+  },
+  "function.usersLookupByEmail.description": {
+    "en": "299d85eb1786",
+    "by": "machine"
+  },
+  "function.usersProfileGet.description": {
+    "en": "0fe72d04a3f5",
+    "by": "machine"
+  },
+  "function.usersProfileSet.description": {
+    "en": "d32c627aa307",
+    "by": "machine"
+  },
+  "function.usersSetActive.description": {
+    "en": "3256ce19dcdc",
+    "by": "machine"
+  },
+  "function.usersSetPhoto.description": {
+    "en": "9f50106dad95",
+    "by": "machine"
+  },
+  "function.usersSetPresence.description": {
+    "en": "f5bf4f364ff9",
+    "by": "machine"
+  },
+  "function.viewsOpen.description": {
+    "en": "8c58e23c7d49",
+    "by": "machine"
+  },
+  "function.viewsPublish.description": {
+    "en": "878eb9a85a25",
+    "by": "machine"
+  },
+  "function.viewsPush.description": {
+    "en": "1b37ec125a92",
+    "by": "machine"
+  },
+  "function.viewsUpdate.description": {
+    "en": "2cd0b8ce4155",
+    "by": "machine"
+  },
+  "function.workflowsStepCompleted.description": {
+    "en": "031ebee8fbbe",
+    "by": "machine"
+  },
+  "function.workflowsStepFailed.description": {
+    "en": "dfed95e23009",
+    "by": "machine"
+  },
+  "function.workflowsUpdateStep.description": {
+    "en": "c1d2a7d09303",
+    "by": "machine"
+  },
+  "secret.slackApp.displayName": {
+    "en": "b3ce1689be01",
+    "by": "machine"
+  },
+  "secret.slackApp.description": {
+    "en": "511ec367d6b7",
+    "by": "machine"
+  },
+  "variable.SLACK_BASE_URL.displayName": {
+    "en": "207c5de41611",
+    "by": "machine"
+  },
+  "variable.SLACK_BASE_URL.description": {
+    "en": "7d89fbd0e7c6",
+    "by": "machine"
+  },
+  "credential.slack.displayName": {
+    "en": "b27fb38ba323",
+    "by": "machine"
+  },
+  "credential.slack.description": {
+    "en": "365596ae9f57",
+    "by": "machine"
+  }
+}

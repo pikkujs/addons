@@ -1,0 +1,30 @@
+{
+  "function.executeQuery.description": {
+    "en": "75250b0cbf3a",
+    "by": "machine"
+  },
+  "function.insert.description": {
+    "en": "3ceec66bca2e",
+    "by": "machine"
+  },
+  "function.update.description": {
+    "en": "51d00a1c4ee7",
+    "by": "machine"
+  },
+  "variable.CRATEDB_BASE_URL.displayName": {
+    "en": "ab6a865d382e",
+    "by": "machine"
+  },
+  "variable.CRATEDB_BASE_URL.description": {
+    "en": "cbc0b9e68b5f",
+    "by": "machine"
+  },
+  "credential.cratedb.displayName": {
+    "en": "0de374ac6633",
+    "by": "machine"
+  },
+  "credential.cratedb.description": {
+    "en": "d7d27e3395f1",
+    "by": "machine"
+  }
+}

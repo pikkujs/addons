@@ -1,0 +1,28 @@
+{
+  "function": {
+    "pushCreate": {
+      "description": "Push erstellen"
+    },
+    "pushDelete": {
+      "description": "Push löschen"
+    },
+    "pushGetAll": {
+      "description": "Alle Pushes abrufen"
+    },
+    "pushUpdate": {
+      "description": "Push aktualisieren"
+    }
+  },
+  "variable": {
+    "PUSHBULLET_BASE_URL": {
+      "displayName": "Pushbullet-Basis-URL",
+      "description": "Die Basis-URL der Pushbullet-API."
+    }
+  },
+  "credential": {
+    "pushbullet": {
+      "displayName": "Pushbullet",
+      "description": "Pushbullet-Addon"
+    }
+  }
+}

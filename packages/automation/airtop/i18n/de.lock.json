@@ -1,0 +1,98 @@
+{
+  "function.agentRun.description": {
+    "en": "72f2aec168bc",
+    "by": "machine"
+  },
+  "function.extractionGetPaginated.description": {
+    "en": "17dc5d37dd72",
+    "by": "machine"
+  },
+  "function.extractionQuery.description": {
+    "en": "938869531503",
+    "by": "machine"
+  },
+  "function.extractionScrape.description": {
+    "en": "56f44515c577",
+    "by": "machine"
+  },
+  "function.fileDelete.description": {
+    "en": "53d0a1b27aa9",
+    "by": "machine"
+  },
+  "function.fileGet.description": {
+    "en": "ed7fdcde8781",
+    "by": "machine"
+  },
+  "function.fileGetMany.description": {
+    "en": "fc7f20ac40fe",
+    "by": "machine"
+  },
+  "function.fileLoad.description": {
+    "en": "b46bf038b074",
+    "by": "machine"
+  },
+  "function.fileUpload.description": {
+    "en": "e44f3a85acf5",
+    "by": "machine"
+  },
+  "function.interactionClick.description": {
+    "en": "d621be8bc9fa",
+    "by": "machine"
+  },
+  "function.interactionFill.description": {
+    "en": "b94bf103d97c",
+    "by": "machine"
+  },
+  "function.interactionHover.description": {
+    "en": "4424c2288e2b",
+    "by": "machine"
+  },
+  "function.interactionType.description": {
+    "en": "9cd8fb996ff4",
+    "by": "machine"
+  },
+  "function.sessionCreate.description": {
+    "en": "5d2bfde1ef96",
+    "by": "machine"
+  },
+  "function.sessionSave.description": {
+    "en": "2e7ffbd1e6a6",
+    "by": "machine"
+  },
+  "function.sessionTerminate.description": {
+    "en": "a58104e9a86e",
+    "by": "machine"
+  },
+  "function.windowClose.description": {
+    "en": "46c37ec5b898",
+    "by": "machine"
+  },
+  "function.windowCreate.description": {
+    "en": "332e247804b1",
+    "by": "machine"
+  },
+  "function.windowLoad.description": {
+    "en": "b376cba92688",
+    "by": "machine"
+  },
+  "function.windowTakeScreenshot.description": {
+    "en": "bff65eac25b2",
+    "by": "machine"
+  },
+  "variable.AIRTOP_BASE_URL.displayName": {
+    "en": "6881142696ea",
+    "by": "machine"
+  },
+  "variable.AIRTOP_BASE_URL.description": {
+    "en": "429ddf3ffd3c",
+    "by": "machine"
+  },
+  "credential.airtop.displayName": {
+    "en": "d43d763069d5",
+    "by": "machine"
+  },
+  "credential.airtop.description": {
+    "en": "be3ad1c38f9f",
+    "by": "machine"
+  }
+}

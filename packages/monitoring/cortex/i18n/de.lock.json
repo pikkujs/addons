@@ -1,0 +1,34 @@
+{
+  "function.analyzerExecute.description": {
+    "en": "e810dc539fc1",
+    "by": "machine"
+  },
+  "function.jobGet.description": {
+    "en": "18c320227c73",
+    "by": "machine"
+  },
+  "function.jobReport.description": {
+    "en": "377a3a1b00a1",
+    "by": "machine"
+  },
+  "function.responderExecute.description": {
+    "en": "3dd0ba59ca18",
+    "by": "machine"
+  },
+  "variable.CORTEX_BASE_URL.displayName": {
+    "en": "4be6591c8668",
+    "by": "machine"
+  },
+  "variable.CORTEX_BASE_URL.description": {
+    "en": "562b0bb35ef3",
+    "by": "machine"
+  },
+  "credential.cortex.displayName": {
+    "en": "6693426190cb",
+    "by": "machine"
+  },
+  "credential.cortex.description": {
+    "en": "a9d4f87a23e6",
+    "by": "machine"
+  }
+}

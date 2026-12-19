@@ -1,0 +1,65 @@
+{
+  "function": {
+    "accountGetBalances": {
+      "description": "Kontostände abrufen"
+    },
+    "accountGetCurrencies": {
+      "description": "Verfügbare Währungen abrufen"
+    },
+    "accountGetStatement": {
+      "description": "Kontoauszug abrufen"
+    },
+    "exchangeRateGet": {
+      "description": "Wechselkurse abrufen"
+    },
+    "profileGet": {
+      "description": "Profil anhand der ID abrufen"
+    },
+    "profileGetAll": {
+      "description": "Profile auflisten"
+    },
+    "quoteCreate": {
+      "description": "Angebot erstellen"
+    },
+    "quoteGet": {
+      "description": "Angebot anhand der ID abrufen"
+    },
+    "recipientGetAll": {
+      "description": "Empfängerkonten auflisten"
+    },
+    "transferCreate": {
+      "description": "Überweisung erstellen"
+    },
+    "transferDelete": {
+      "description": "Überweisung stornieren"
+    },
+    "transferExecute": {
+      "description": "Überweisung finanzieren"
+    },
+    "transferGet": {
+      "description": "Überweisung anhand der ID abrufen"
+    },
+    "transferGetAll": {
+      "description": "Überweisungen auflisten"
+    },
+    "wiseWebhookReceive": {
+      "description": "Liest einen Wise-Webhook in Trigger-Ereignisse ein"
+    }
+  },
+  "variable": {
+    "WISE_BASE_URL": {
+      "displayName": "Wise-Basis-URL",
+      "description": "Die Basis-URL der Wise-API."
+    }
+  },
+  "credential": {
+    "wise": {
+      "displayName": "Wise",
+      "description": "Nutzt die Wise-Zahlungs-API (TransferWise)"
+    },
+    "wiseWebhookSecret": {
+      "displayName": "Wise Webhook-Secret",
+      "description": "Der öffentliche Signaturschlüssel des Wise-Webhooks im PEM-Format"
+    }
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "function.mongoAggregate.description": {
+    "en": "15844343f69c",
+    "by": "machine"
+  },
+  "function.mongoListCollections.description": {
+    "en": "ae19908267db",
+    "by": "machine"
+  },
+  "function.mongoCount.description": {
+    "en": "666216e22022",
+    "by": "machine"
+  },
+  "function.mongoDeleteOne.description": {
+    "en": "5d2d88864706",
+    "by": "machine"
+  },
+  "function.mongoDeleteMany.description": {
+    "en": "48d6d3db58a1",
+    "by": "machine"
+  },
+  "function.mongoFind.description": {
+    "en": "8fcab7a3c08b",
+    "by": "machine"
+  },
+  "function.mongoInsertOne.description": {
+    "en": "a4ce73197444",
+    "by": "machine"
+  },
+  "function.mongoInsertMany.description": {
+    "en": "53a669d3ca81",
+    "by": "machine"
+  },
+  "function.mongoUpdateOne.description": {
+    "en": "3a4cdd0494cd",
+    "by": "machine"
+  },
+  "function.mongoUpdateMany.description": {
+    "en": "60a1946c3f39",
+    "by": "machine"
+  },
+  "function.mongoFindOneAndUpdate.description": {
+    "en": "789cc5a728ee",
+    "by": "machine"
+  },
+  "node.mongoAggregate.displayName": {
+    "en": "3c9193d0b2a4",
+    "by": "machine"
+  },
+  "node.mongoAggregate.category": {
+    "en": "fa7fe67124e9",
+    "by": "machine"
+  },
+  "node.mongoAggregate.description": {
+    "en": "15844343f69c",
+    "by": "machine"
+  },
+  "node.mongoListCollections.displayName": {
+    "en": "3e38b102146f",
+    "by": "machine"
+  },
+  "node.mongoListCollections.category": {
+    "en": "fa7fe67124e9",
+    "by": "machine"
+  },
+  "node.mongoListCollections.description": {
+    "en": "ae19908267db",
+    "by": "machine"
+  },
+  "node.mongoCount.displayName": {
+    "en": "b3aa4f301dc8",
+    "by": "machine"
+  },
+  "node.mongoCount.category": {
+    "en": "fa7fe67124e9",
+    "by": "machine"
+  },
+  "node.mongoCount.description": {
+    "en": "666216e22022",
+    "by": "machine"
+  },
+  "node.mongoDeleteOne.displayName": {
+    "en": "f0216aa819a9",
+    "by": "machine"
+  },
+  "node.mongoDeleteOne.category": {
+    "en": "fa7fe67124e9",
+    "by": "machine"
+  },
+  "node.mongoDeleteOne.description": {
+    "en": "5d2d88864706",
+    "by": "machine"
+  },
+  "node.mongoDeleteMany.displayName": {
+    "en": "652b56943d6a",
+    "by": "machine"
+  },
+  "node.mongoDeleteMany.category": {
+    "en": "fa7fe67124e9",
+    "by": "machine"
+  },
+  "node.mongoDeleteMany.description": {
+    "en": "48d6d3db58a1",
+    "by": "machine"
+  },
+  "node.mongoFind.displayName": {
+    "en": "c684feb2ccb5",
+    "by": "machine"
+  },
+  "node.mongoFind.category": {
+    "en": "fa7fe67124e9",
+    "by": "machine"
+  },
+  "node.mongoFind.description": {
+    "en": "8fcab7a3c08b",
+    "by": "machine"
+  },
+  "node.mongoInsertOne.displayName": {
+    "en": "3bd5c32ced26",
+    "by": "machine"
+  },
+  "node.mongoInsertOne.category": {
+    "en": "fa7fe67124e9",
+    "by": "machine"
+  },
+  "node.mongoInsertOne.description": {
+    "en": "a4ce73197444",
+    "by": "machine"
+  },
+  "node.mongoInsertMany.displayName": {
+    "en": "53481b6b2c27",
+    "by": "machine"
+  },
+  "node.mongoInsertMany.category": {
+    "en": "fa7fe67124e9",
+    "by": "machine"
+  },
+  "node.mongoInsertMany.description": {
+    "en": "53a669d3ca81",
+    "by": "machine"
+  },
+  "node.mongoUpdateOne.displayName": {
+    "en": "e0c05eac9ca0",
+    "by": "machine"
+  },
+  "node.mongoUpdateOne.category": {
+    "en": "fa7fe67124e9",
+    "by": "machine"
+  },
+  "node.mongoUpdateOne.description": {
+    "en": "3a4cdd0494cd",
+    "by": "machine"
+  },
+  "node.mongoUpdateMany.displayName": {
+    "en": "27a8c067756c",
+    "by": "machine"
+  },
+  "node.mongoUpdateMany.category": {
+    "en": "fa7fe67124e9",
+    "by": "machine"
+  },
+  "node.mongoUpdateMany.description": {
+    "en": "60a1946c3f39",
+    "by": "machine"
+  },
+  "node.mongoFindOneAndUpdate.displayName": {
+    "en": "66a1da49628b",
+    "by": "machine"
+  },
+  "node.mongoFindOneAndUpdate.category": {
+    "en": "fa7fe67124e9",
+    "by": "machine"
+  },
+  "node.mongoFindOneAndUpdate.description": {
+    "en": "789cc5a728ee",
+    "by": "machine"
+  },
+  "secret.secrets.displayName": {
+    "en": "ce1a292df196",
+    "by": "machine"
+  },
+  "secret.secrets.description": {
+    "en": "61c3380f1a26",
+    "by": "machine"
+  }
+}

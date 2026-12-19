@@ -1,0 +1,82 @@
+{
+  "function.messageDelete.description": {
+    "en": "96b04997bf9d",
+    "by": "machine"
+  },
+  "function.messageGet.description": {
+    "en": "c7c4d2c035dc",
+    "by": "machine"
+  },
+  "function.messageSendPrivate.description": {
+    "en": "06d6ad694a9f",
+    "by": "machine"
+  },
+  "function.messageSendStream.description": {
+    "en": "39f7c9847359",
+    "by": "machine"
+  },
+  "function.messageUpdate.description": {
+    "en": "f3edd806872b",
+    "by": "machine"
+  },
+  "function.messageUploadFile.description": {
+    "en": "e44f3a85acf5",
+    "by": "machine"
+  },
+  "function.streamCreate.description": {
+    "en": "d2b03854ea41",
+    "by": "machine"
+  },
+  "function.streamDelete.description": {
+    "en": "ca3eaa837749",
+    "by": "machine"
+  },
+  "function.streamGetAll.description": {
+    "en": "6efc8f347e91",
+    "by": "machine"
+  },
+  "function.streamGetSubscribed.description": {
+    "en": "5f820f78b07b",
+    "by": "machine"
+  },
+  "function.streamUpdate.description": {
+    "en": "4e60399b9317",
+    "by": "machine"
+  },
+  "function.userCreate.description": {
+    "en": "f69e90ff4735",
+    "by": "machine"
+  },
+  "function.userDeactivate.description": {
+    "en": "b8a81cb8e6da",
+    "by": "machine"
+  },
+  "function.userGet.description": {
+    "en": "7503ffcbf8a5",
+    "by": "machine"
+  },
+  "function.userGetAll.description": {
+    "en": "a0339ca60dc9",
+    "by": "machine"
+  },
+  "function.userUpdate.description": {
+    "en": "8fb997acb7af",
+    "by": "machine"
+  },
+  "variable.ZULIP_BASE_URL.displayName": {
+    "en": "dca9390c7a65",
+    "by": "machine"
+  },
+  "variable.ZULIP_BASE_URL.description": {
+    "en": "32049ae33166",
+    "by": "machine"
+  },
+  "credential.zulip.displayName": {
+    "en": "06ff0cb3ebfe",
+    "by": "machine"
+  },
+  "credential.zulip.description": {
+    "en": "d53f1a3872c3",
+    "by": "machine"
+  }
+}

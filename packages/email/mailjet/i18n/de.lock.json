@@ -1,0 +1,42 @@
+{
+  "function.emailSend.description": {
+    "en": "27ae627d4eaf",
+    "by": "machine"
+  },
+  "function.emailSendTemplate.description": {
+    "en": "3dc51009fa8a",
+    "by": "machine"
+  },
+  "function.smsSend.description": {
+    "en": "caa222eade51",
+    "by": "machine"
+  },
+  "function.mailjetWebhookReceive.description": {
+    "en": "afbaeb26223e",
+    "by": "machine"
+  },
+  "variable.MAILJET_BASE_URL.displayName": {
+    "en": "e4401e7a54c0",
+    "by": "machine"
+  },
+  "variable.MAILJET_BASE_URL.description": {
+    "en": "a82f9cd6bf3d",
+    "by": "machine"
+  },
+  "credential.mailjet.displayName": {
+    "en": "f5cc9354838d",
+    "by": "machine"
+  },
+  "credential.mailjet.description": {
+    "en": "aac653fd6fce",
+    "by": "machine"
+  },
+  "credential.mailjetWebhookSecret.displayName": {
+    "en": "b850a1dc004a",
+    "by": "machine"
+  },
+  "credential.mailjetWebhookSecret.description": {
+    "en": "373d1d4ea820",
+    "by": "machine"
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "function": {
+    "count": {
+      "description": "Zählt Zeilen in einer PostgreSQL-Tabelle mit optionaler Filterung"
+    },
+    "deleteRows": {
+      "description": "Löscht Zeilen aus einer PostgreSQL-Tabelle"
+    },
+    "describeTable": {
+      "description": "Ruft das Schema bzw. die Struktur einer PostgreSQL-Tabelle ab"
+    },
+    "dropTable": {
+      "description": "Löscht eine PostgreSQL-Tabelle (Drop)"
+    },
+    "executeQuery": {
+      "description": "Führt eine rohe SQL-Abfrage auf der PostgreSQL-Datenbank aus"
+    },
+    "insertMany": {
+      "description": "Fügt mehrere Zeilen in eine PostgreSQL-Tabelle ein"
+    },
+    "insert": {
+      "description": "Fügt eine Zeile in eine PostgreSQL-Tabelle ein"
+    },
+    "listTables": {
+      "description": "Listet alle Tabellen in der PostgreSQL-Datenbank auf"
+    },
+    "onChanges": {
+      "title": "Postgres-Trigger",
+      "description": "Löst aus, wenn Zeilen in einer PostgreSQL-Tabelle eingefügt, aktualisiert oder gelöscht werden"
+    },
+    "select": {
+      "description": "Wählt Zeilen aus einer PostgreSQL-Tabelle mit erweiterter Filterung aus"
+    },
+    "transaction": {
+      "description": "Führt mehrere Abfragen in einer Transaktion mit automatischem Rollback bei Fehlern aus"
+    },
+    "truncate": {
+      "description": "Leert eine PostgreSQL-Tabelle (Truncate)"
+    },
+    "update": {
+      "description": "Aktualisiert Zeilen in einer PostgreSQL-Tabelle"
+    },
+    "upsert": {
+      "description": "Fügt eine Zeile ein oder aktualisiert sie, falls sie bereits existiert (ON CONFLICT)"
+    }
+  },
+  "node": {
+    "count": {
+      "displayName": "Zeilen zählen",
+      "category": "Datenbank",
+      "description": "Zählt Zeilen in einer PostgreSQL-Tabelle mit optionaler Filterung"
+    },
+    "deleteRows": {
+      "displayName": "Zeilen löschen",
+      "category": "Datenbank",
+      "description": "Löscht Zeilen aus einer PostgreSQL-Tabelle"
+    },
+    "describeTable": {
+      "displayName": "Tabelle beschreiben",
+      "category": "Datenbank",
+      "description": "Ruft das Schema bzw. die Struktur einer PostgreSQL-Tabelle ab"
+    },
+    "dropTable": {
+      "displayName": "Tabelle löschen (Drop)",
+      "category": "Datenbank",
+      "description": "Löscht eine PostgreSQL-Tabelle (Drop)"
+    },
+    "executeQuery": {
+      "displayName": "Abfrage ausführen",
+      "category": "Datenbank",
+      "description": "Führt eine rohe SQL-Abfrage auf der PostgreSQL-Datenbank aus"
+    },
+    "insertMany": {
+      "displayName": "Mehrere Zeilen einfügen",
+      "category": "Datenbank",
+      "description": "Fügt mehrere Zeilen in eine PostgreSQL-Tabelle ein"
+    },
+    "insert": {
+      "displayName": "Zeile einfügen",
+      "category": "Datenbank",
+      "description": "Fügt eine Zeile in eine PostgreSQL-Tabelle ein"
+    },
+    "listTables": {
+      "displayName": "Tabellen auflisten",
+      "category": "Datenbank",
+      "description": "Listet alle Tabellen in der PostgreSQL-Datenbank auf"
+    },
+    "onChanges": {
+      "displayName": "Postgres-Trigger",
+      "category": "Datenbank",
+      "description": "Löst aus, wenn Zeilen in einer PostgreSQL-Tabelle eingefügt, aktualisiert oder gelöscht werden"
+    },
+    "select": {
+      "displayName": "Zeilen auswählen",
+      "category": "Datenbank",
+      "description": "Wählt Zeilen aus einer PostgreSQL-Tabelle mit erweiterter Filterung aus"
+    },
+    "transaction": {
+      "displayName": "Transaktion ausführen",
+      "category": "Datenbank",
+      "description": "Führt mehrere Abfragen in einer Transaktion mit automatischem Rollback bei Fehlern aus"
+    },
+    "truncate": {
+      "displayName": "Tabelle leeren (Truncate)",
+      "category": "Datenbank",
+      "description": "Leert eine PostgreSQL-Tabelle (Truncate)"
+    },
+    "update": {
+      "displayName": "Zeilen aktualisieren",
+      "category": "Datenbank",
+      "description": "Aktualisiert Zeilen in einer PostgreSQL-Tabelle"
+    },
+    "upsert": {
+      "displayName": "Zeile per Upsert schreiben",
+      "category": "Datenbank",
+      "description": "Fügt eine Zeile ein oder aktualisiert sie, falls sie bereits existiert (ON CONFLICT)"
+    }
+  },
+  "secret": {
+    "secrets": {
+      "displayName": "PostgreSQL-Secrets",
+      "description": "PostgreSQL-Authentifizierungs-Secrets"
+    }
+  },
+  "variable": {
+    "postgres_params": {
+      "displayName": "PostgreSQL-Parameter",
+      "description": "PostgreSQL-Verbindungsparameter"
+    }
+  }
+}

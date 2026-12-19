@@ -43,7 +43,8 @@
   },
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "i18n"
   ],
   "scripts": {
     "prebuild": "rm -rf .pikku dist && pikku all && pikku db export",

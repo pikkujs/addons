@@ -1,0 +1,25 @@
+{
+  "function": {
+    "companyAutocomplete": {
+      "description": "Unternehmen automatisch vervollständigen"
+    },
+    "companyEnrich": {
+      "description": "Unternehmen anreichern"
+    },
+    "personEnrich": {
+      "description": "Person anreichern"
+    }
+  },
+  "variable": {
+    "CLEARBIT_BASE_URL": {
+      "displayName": "Clearbit-Basis-URL",
+      "description": "Die Basis-URL der Clearbit-API."
+    }
+  },
+  "credential": {
+    "clearbit": {
+      "displayName": "Clearbit",
+      "description": "Nutzt die Clearbit-API zur Anreicherung von Unternehmen und Personen"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "function": {
+    "ollamaEmbedMany": {
+      "description": "Erstellt Embedding-Vektoren aus mehreren Texten mit einem Ollama-Modell"
+    },
+    "ollamaEmbed": {
+      "description": "Erstellt einen Embedding-Vektor aus einem Text mit einem Ollama-Modell"
+    },
+    "ollamaGenerateObject": {
+      "description": "Erzeugt ein strukturiertes JSON-Objekt mit einem Ollama-Modell"
+    },
+    "ollamaGenerateText": {
+      "description": "Erzeugt Text mit einem Ollama-Modell"
+    }
+  },
+  "node": {
+    "ollamaEmbedMany": {
+      "displayName": "Mehrere Texte einbetten",
+      "category": "Embeddings",
+      "description": "Erstellt Embedding-Vektoren aus mehreren Texten mit einem Ollama-Modell"
+    },
+    "ollamaEmbed": {
+      "displayName": "Text einbetten",
+      "category": "Embeddings",
+      "description": "Erstellt einen Embedding-Vektor aus einem Text mit einem Ollama-Modell"
+    },
+    "ollamaGenerateObject": {
+      "displayName": "Objekt generieren",
+      "category": "Text",
+      "description": "Erzeugt ein strukturiertes JSON-Objekt mit einem Ollama-Modell"
+    },
+    "ollamaGenerateText": {
+      "displayName": "Text generieren",
+      "category": "Text",
+      "description": "Erzeugt Text mit einem Ollama-Modell"
+    }
+  },
+  "variable": {
+    "ollama_base_url": {
+      "displayName": "Ollama-Basis-URL",
+      "description": "Basis-URL der Ollama-API"
+    }
+  }
+}

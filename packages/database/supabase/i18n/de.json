@@ -1,0 +1,84 @@
+{
+  "function": {
+    "deleteRows": {
+      "description": "Löscht Zeilen aus einer Supabase-Tabelle"
+    },
+    "insertRows": {
+      "description": "Fügt Zeilen in eine Supabase-Tabelle ein"
+    },
+    "rpc": {
+      "description": "Ruft eine PostgreSQL-Funktion über Supabase RPC auf"
+    },
+    "selectRows": {
+      "description": "Wählt Zeilen aus einer Supabase-Tabelle aus"
+    },
+    "updateRows": {
+      "description": "Aktualisiert Zeilen in einer Supabase-Tabelle"
+    },
+    "upsertRows": {
+      "description": "Fügt Zeilen in eine Supabase-Tabelle ein oder aktualisiert sie"
+    },
+    "ingest": {
+      "description": "Bettet Text-Chunks ein (über den aiEmbedding-Service) und fügt sie in eine Supabase-pgvector-Tabelle ein"
+    },
+    "query": {
+      "description": "Bettet eine Textabfrage ein (über den aiEmbedding-Service) und durchsucht einen Supabase-pgvector-Store in einem Aufruf"
+    },
+    "search": {
+      "description": "Durchsucht einen Supabase-pgvector-Store anhand eines vorberechneten Embedding-Vektors (über eine Match-Funktion)"
+    }
+  },
+  "node": {
+    "deleteRows": {
+      "displayName": "Zeilen löschen",
+      "category": "Datenbank",
+      "description": "Löscht Zeilen aus einer Supabase-Tabelle"
+    },
+    "insertRows": {
+      "displayName": "Zeilen einfügen",
+      "category": "Datenbank",
+      "description": "Fügt Zeilen in eine Supabase-Tabelle ein"
+    },
+    "rpc": {
+      "displayName": "RPC-Funktion aufrufen",
+      "category": "Datenbank",
+      "description": "Ruft eine PostgreSQL-Funktion über Supabase RPC auf"
+    },
+    "selectRows": {
+      "displayName": "Zeilen auswählen",
+      "category": "Datenbank",
+      "description": "Wählt Zeilen aus einer Supabase-Tabelle aus"
+    },
+    "updateRows": {
+      "displayName": "Zeilen aktualisieren",
+      "category": "Datenbank",
+      "description": "Aktualisiert Zeilen in einer Supabase-Tabelle"
+    },
+    "upsertRows": {
+      "displayName": "Zeilen per Upsert schreiben",
+      "category": "Datenbank",
+      "description": "Fügt Zeilen in eine Supabase-Tabelle ein oder aktualisiert sie"
+    },
+    "ingest": {
+      "displayName": "Einlesen",
+      "category": "Vektor",
+      "description": "Bettet Text-Chunks ein (über den aiEmbedding-Service) und fügt sie in eine Supabase-pgvector-Tabelle ein"
+    },
+    "query": {
+      "displayName": "Abfrage",
+      "category": "Vektor",
+      "description": "Bettet eine Textabfrage ein (über den aiEmbedding-Service) und durchsucht einen Supabase-pgvector-Store in einem Aufruf"
+    },
+    "search": {
+      "displayName": "Vektorsuche",
+      "category": "Vektor",
+      "description": "Durchsucht einen Supabase-pgvector-Store anhand eines vorberechneten Embedding-Vektors (über eine Match-Funktion)"
+    }
+  },
+  "secret": {
+    "secrets": {
+      "displayName": "Supabase-Secrets",
+      "description": "Supabase-Projekt-URL und API-Schlüssel"
+    }
+  }
+}

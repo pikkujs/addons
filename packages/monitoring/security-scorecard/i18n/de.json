@@ -1,0 +1,73 @@
+{
+  "function": {
+    "companyGetFactor": {
+      "description": "Faktorbewertungen eines Unternehmens abrufen"
+    },
+    "companyGetFactorHistorical": {
+      "description": "Historische Faktorbewertungen eines Unternehmens abrufen"
+    },
+    "companyGetHistoricalScore": {
+      "description": "Historische Bewertung eines Unternehmens abrufen"
+    },
+    "companyGetScorePlan": {
+      "description": "Bewertungsplan eines Unternehmens nach Zielwert abrufen"
+    },
+    "companyGetScorecard": {
+      "description": "Scorecard eines Unternehmens abrufen"
+    },
+    "industryGetFactor": {
+      "description": "Faktorbewertungen einer Branche abrufen"
+    },
+    "industryGetFactorHistorical": {
+      "description": "Historische Faktorbewertungen einer Branche abrufen"
+    },
+    "industryGetScore": {
+      "description": "Bewertung einer Branche abrufen"
+    },
+    "inviteCreate": {
+      "description": "Einladung erstellen"
+    },
+    "portfolioCompanyAdd": {
+      "description": "Unternehmen zu einem Portfolio hinzufügen"
+    },
+    "portfolioCompanyGetAll": {
+      "description": "Alle Unternehmen eines Portfolios abrufen"
+    },
+    "portfolioCompanyRemove": {
+      "description": "Unternehmen aus einem Portfolio entfernen"
+    },
+    "portfolioCreate": {
+      "description": "Portfolio erstellen"
+    },
+    "portfolioDelete": {
+      "description": "Portfolio löschen"
+    },
+    "portfolioGetAll": {
+      "description": "Alle Portfolios abrufen"
+    },
+    "portfolioUpdate": {
+      "description": "Portfolio aktualisieren"
+    },
+    "reportDownload": {
+      "description": "Generierte Berichtsdatei herunterladen"
+    },
+    "reportGenerate": {
+      "description": "Bericht generieren"
+    },
+    "reportGetAll": {
+      "description": "Neueste Berichte abrufen"
+    }
+  },
+  "variable": {
+    "SECURITY_SCORECARD_BASE_URL": {
+      "displayName": "SecurityScorecard-Basis-URL",
+      "description": "Die Basis-URL der SecurityScorecard-API."
+    }
+  },
+  "credential": {
+    "securityScorecard": {
+      "displayName": "SecurityScorecard",
+      "description": "SecurityScorecard-Addon"
+    }
+  }
+}

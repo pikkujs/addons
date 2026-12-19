@@ -1,0 +1,55 @@
+{
+  "function": {
+    "customVerificationEmailCreate": {
+      "description": "Benutzerdefinierte Verifizierungs-E-Mail-Vorlage erstellen"
+    },
+    "customVerificationEmailDelete": {
+      "description": "Benutzerdefinierte Verifizierungs-E-Mail-Vorlage löschen"
+    },
+    "customVerificationEmailGet": {
+      "description": "Benutzerdefinierte Verifizierungs-E-Mail-Vorlage abrufen"
+    },
+    "customVerificationEmailGetAll": {
+      "description": "Mehrere benutzerdefinierte Verifizierungs-E-Mail-Vorlagen abrufen"
+    },
+    "customVerificationEmailSend": {
+      "description": "Benutzerdefinierte Verifizierungs-E-Mail senden"
+    },
+    "customVerificationEmailUpdate": {
+      "description": "Benutzerdefinierte Verifizierungs-E-Mail-Vorlage aktualisieren"
+    },
+    "emailSend": {
+      "description": "E-Mail senden"
+    },
+    "emailSendTemplate": {
+      "description": "E-Mail auf Basis einer Vorlage senden"
+    },
+    "templateCreate": {
+      "description": "Vorlage erstellen"
+    },
+    "templateDelete": {
+      "description": "Vorlage löschen"
+    },
+    "templateGet": {
+      "description": "Vorlage abrufen"
+    },
+    "templateGetAll": {
+      "description": "Mehrere Vorlagen abrufen"
+    },
+    "templateUpdate": {
+      "description": "Vorlage aktualisieren"
+    }
+  },
+  "variable": {
+    "AWS_SES_BASE_URL": {
+      "displayName": "AWS-SES-Basis-URL",
+      "description": "Die Basis-URL der AWS-SES-API."
+    }
+  },
+  "credential": {
+    "awsSes": {
+      "displayName": "AWS SES",
+      "description": "E-Mails senden und Vorlagen über AWS SES verwalten"
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "function": {
+    "epicCreate": {
+      "description": "Epic erstellen"
+    },
+    "epicDelete": {
+      "description": "Epic löschen"
+    },
+    "epicGet": {
+      "description": "Epic abrufen"
+    },
+    "epicGetAll": {
+      "description": "Alle Epics abrufen"
+    },
+    "epicUpdate": {
+      "description": "Epic aktualisieren"
+    },
+    "issueCreate": {
+      "description": "Issue erstellen"
+    },
+    "issueDelete": {
+      "description": "Issue löschen"
+    },
+    "issueGet": {
+      "description": "Issue abrufen"
+    },
+    "issueGetAll": {
+      "description": "Alle Issues abrufen"
+    },
+    "issueUpdate": {
+      "description": "Issue aktualisieren"
+    },
+    "taskCreate": {
+      "description": "Aufgabe erstellen"
+    },
+    "taskDelete": {
+      "description": "Aufgabe löschen"
+    },
+    "taskGet": {
+      "description": "Aufgabe abrufen"
+    },
+    "taskGetAll": {
+      "description": "Alle Aufgaben abrufen"
+    },
+    "taskUpdate": {
+      "description": "Aufgabe aktualisieren"
+    },
+    "userStoryCreate": {
+      "description": "User Story erstellen"
+    },
+    "userStoryDelete": {
+      "description": "User Story löschen"
+    },
+    "userStoryGet": {
+      "description": "User Story abrufen"
+    },
+    "userStoryGetAll": {
+      "description": "Alle User Stories abrufen"
+    },
+    "userStoryUpdate": {
+      "description": "User Story aktualisieren"
+    },
+    "taigaWebhookReceive": {
+      "description": "Liest einen Taiga-Webhook in Trigger-Ereignisse ein"
+    }
+  },
+  "variable": {
+    "TAIGA_BASE_URL": {
+      "displayName": "Taiga-Basis-URL",
+      "description": "Die Basis-URL der Taiga-API."
+    }
+  },
+  "credential": {
+    "taiga": {
+      "displayName": "Taiga",
+      "description": "Nutzt die Taiga-API"
+    },
+    "taigaWebhookSecret": {
+      "displayName": "Taiga Webhook-Secret",
+      "description": "Der geheime Schlüssel des Webhooks"
+    }
+  }
+}

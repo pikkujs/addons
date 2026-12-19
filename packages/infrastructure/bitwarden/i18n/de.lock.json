@@ -1,0 +1,94 @@
+{
+  "function.collectionDelete.description": {
+    "en": "620f0473ab60",
+    "by": "machine"
+  },
+  "function.collectionGet.description": {
+    "en": "8c32d203e37c",
+    "by": "machine"
+  },
+  "function.collectionGetAll.description": {
+    "en": "a91673572d15",
+    "by": "machine"
+  },
+  "function.collectionUpdate.description": {
+    "en": "30ed116cfcba",
+    "by": "machine"
+  },
+  "function.eventGetAll.description": {
+    "en": "ba6b6914d491",
+    "by": "machine"
+  },
+  "function.groupCreate.description": {
+    "en": "e3c4877576de",
+    "by": "machine"
+  },
+  "function.groupDelete.description": {
+    "en": "bb05eb503fa1",
+    "by": "machine"
+  },
+  "function.groupGet.description": {
+    "en": "f4224ede4048",
+    "by": "machine"
+  },
+  "function.groupGetAll.description": {
+    "en": "46253657bfc6",
+    "by": "machine"
+  },
+  "function.groupGetMembers.description": {
+    "en": "57fd32026c61",
+    "by": "machine"
+  },
+  "function.groupUpdate.description": {
+    "en": "3d2e2a682739",
+    "by": "machine"
+  },
+  "function.groupUpdateMembers.description": {
+    "en": "529bec2ebc3f",
+    "by": "machine"
+  },
+  "function.memberCreate.description": {
+    "en": "60518f1d5278",
+    "by": "machine"
+  },
+  "function.memberDelete.description": {
+    "en": "30de0a001edb",
+    "by": "machine"
+  },
+  "function.memberGet.description": {
+    "en": "f68c30934517",
+    "by": "machine"
+  },
+  "function.memberGetAll.description": {
+    "en": "fe9ce44f4f93",
+    "by": "machine"
+  },
+  "function.memberGetGroups.description": {
+    "en": "96c937d76665",
+    "by": "machine"
+  },
+  "function.memberUpdate.description": {
+    "en": "4fc4d3c62195",
+    "by": "machine"
+  },
+  "function.memberUpdateGroups.description": {
+    "en": "0e4827bc555a",
+    "by": "machine"
+  },
+  "variable.BITWARDEN_BASE_URL.displayName": {
+    "en": "fe8021fd6723",
+    "by": "machine"
+  },
+  "variable.BITWARDEN_BASE_URL.description": {
+    "en": "54916f4fda0a",
+    "by": "machine"
+  },
+  "credential.bitwarden.displayName": {
+    "en": "fb54e0f95e21",
+    "by": "machine"
+  },
+  "credential.bitwarden.description": {
+    "en": "774dcbaeed6f",
+    "by": "machine"
+  }
+}

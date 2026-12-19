@@ -1,0 +1,110 @@
+{
+  "function.epicCreate.description": {
+    "en": "0ccc9184cdc4",
+    "by": "machine"
+  },
+  "function.epicDelete.description": {
+    "en": "bc6a14cdbd6d",
+    "by": "machine"
+  },
+  "function.epicGet.description": {
+    "en": "25b705dd7eae",
+    "by": "machine"
+  },
+  "function.epicGetAll.description": {
+    "en": "be45ac8239f0",
+    "by": "machine"
+  },
+  "function.epicUpdate.description": {
+    "en": "a0cee8944425",
+    "by": "machine"
+  },
+  "function.issueCreate.description": {
+    "en": "98bab772e589",
+    "by": "machine"
+  },
+  "function.issueDelete.description": {
+    "en": "f26751527bd3",
+    "by": "machine"
+  },
+  "function.issueGet.description": {
+    "en": "4f80e00bded7",
+    "by": "machine"
+  },
+  "function.issueGetAll.description": {
+    "en": "21f54ec459f7",
+    "by": "machine"
+  },
+  "function.issueUpdate.description": {
+    "en": "e3095e5a92cf",
+    "by": "machine"
+  },
+  "function.taskCreate.description": {
+    "en": "a9e4f7e6c2bd",
+    "by": "machine"
+  },
+  "function.taskDelete.description": {
+    "en": "dc21667574f8",
+    "by": "machine"
+  },
+  "function.taskGet.description": {
+    "en": "0c149a351439",
+    "by": "machine"
+  },
+  "function.taskGetAll.description": {
+    "en": "a377471cb4b5",
+    "by": "machine"
+  },
+  "function.taskUpdate.description": {
+    "en": "f13c2711aead",
+    "by": "machine"
+  },
+  "function.userStoryCreate.description": {
+    "en": "62ebdfbfd130",
+    "by": "machine"
+  },
+  "function.userStoryDelete.description": {
+    "en": "0c915d084a0a",
+    "by": "machine"
+  },
+  "function.userStoryGet.description": {
+    "en": "0996022a1ddc",
+    "by": "machine"
+  },
+  "function.userStoryGetAll.description": {
+    "en": "c3df1cebba8d",
+    "by": "machine"
+  },
+  "function.userStoryUpdate.description": {
+    "en": "465ef1a76166",
+    "by": "machine"
+  },
+  "function.taigaWebhookReceive.description": {
+    "en": "e9040f1e6083",
+    "by": "machine"
+  },
+  "variable.TAIGA_BASE_URL.displayName": {
+    "en": "5997993759db",
+    "by": "machine"
+  },
+  "variable.TAIGA_BASE_URL.description": {
+    "en": "e2f409ab26a0",
+    "by": "machine"
+  },
+  "credential.taiga.displayName": {
+    "en": "796a5feb9a84",
+    "by": "machine"
+  },
+  "credential.taiga.description": {
+    "en": "5bdb8474477b",
+    "by": "machine"
+  },
+  "credential.taigaWebhookSecret.displayName": {
+    "en": "69f8b3c4768d",
+    "by": "machine"
+  },
+  "credential.taigaWebhookSecret.description": {
+    "en": "a2166f415b77",
+    "by": "machine"
+  }
+}

@@ -1,0 +1,454 @@
+{
+  "function.draftCreate.description": {
+    "en": "fede0328c09e",
+    "by": "machine"
+  },
+  "function.draftDelete.description": {
+    "en": "cca19ba29599",
+    "by": "machine"
+  },
+  "function.draftGet.description": {
+    "en": "d725c730fc63",
+    "by": "machine"
+  },
+  "function.draftList.description": {
+    "en": "0c73bf67c1af",
+    "by": "machine"
+  },
+  "function.labelCreate.description": {
+    "en": "7a074c234dbe",
+    "by": "machine"
+  },
+  "function.labelDelete.description": {
+    "en": "2d4d5499d975",
+    "by": "machine"
+  },
+  "function.labelGet.description": {
+    "en": "ff0c0c170474",
+    "by": "machine"
+  },
+  "function.labelList.description": {
+    "en": "1c9916aca72b",
+    "by": "machine"
+  },
+  "function.messageAddLabel.description": {
+    "en": "1bd684bee205",
+    "by": "machine"
+  },
+  "function.messageDelete.description": {
+    "en": "b4e6bb856983",
+    "by": "machine"
+  },
+  "function.messageGetAttachment.description": {
+    "en": "ded1c0b53ce1",
+    "by": "machine"
+  },
+  "function.messageGet.description": {
+    "en": "b9b31ce45f5e",
+    "by": "machine"
+  },
+  "function.messageList.description": {
+    "en": "a342a864fc21",
+    "by": "machine"
+  },
+  "function.messageMarkRead.description": {
+    "en": "8281d3e95dfa",
+    "by": "machine"
+  },
+  "function.messageMarkUnread.description": {
+    "en": "b65ff6fa1ba3",
+    "by": "machine"
+  },
+  "function.onMessage.title": {
+    "en": "a784d81bbdf9",
+    "by": "machine"
+  },
+  "function.onMessage.description": {
+    "en": "617bdcbfa399",
+    "by": "machine"
+  },
+  "function.messageRemoveLabel.description": {
+    "en": "9e03cf1fb668",
+    "by": "machine"
+  },
+  "function.messageReply.description": {
+    "en": "639683979e08",
+    "by": "machine"
+  },
+  "function.messageSend.description": {
+    "en": "19a165a56083",
+    "by": "machine"
+  },
+  "function.threadAddLabel.description": {
+    "en": "1a100eaaf9d8",
+    "by": "machine"
+  },
+  "function.threadDelete.description": {
+    "en": "9500e2ec0ebe",
+    "by": "machine"
+  },
+  "function.threadGet.description": {
+    "en": "6a24696da796",
+    "by": "machine"
+  },
+  "function.threadList.description": {
+    "en": "b7c7c8c8b0b8",
+    "by": "machine"
+  },
+  "function.threadRemoveLabel.description": {
+    "en": "5b70b0334937",
+    "by": "machine"
+  },
+  "function.threadReply.description": {
+    "en": "5a6e4b08d0a6",
+    "by": "machine"
+  },
+  "function.threadTrash.description": {
+    "en": "0748e50b2854",
+    "by": "machine"
+  },
+  "function.threadUntrash.description": {
+    "en": "018f0f950aaa",
+    "by": "machine"
+  },
+  "node.draftCreate.displayName": {
+    "en": "0f3960b0d6d6",
+    "by": "machine"
+  },
+  "node.draftCreate.category": {
+    "en": "f592e6a4db3c",
+    "by": "machine"
+  },
+  "node.draftCreate.description": {
+    "en": "fede0328c09e",
+    "by": "machine"
+  },
+  "node.draftDelete.displayName": {
+    "en": "790d573e6e4c",
+    "by": "machine"
+  },
+  "node.draftDelete.category": {
+    "en": "f592e6a4db3c",
+    "by": "machine"
+  },
+  "node.draftDelete.description": {
+    "en": "cca19ba29599",
+    "by": "machine"
+  },
+  "node.draftGet.displayName": {
+    "en": "ce102ee6e69f",
+    "by": "machine"
+  },
+  "node.draftGet.category": {
+    "en": "f592e6a4db3c",
+    "by": "machine"
+  },
+  "node.draftGet.description": {
+    "en": "d725c730fc63",
+    "by": "machine"
+  },
+  "node.draftList.displayName": {
+    "en": "0a9b6fce7335",
+    "by": "machine"
+  },
+  "node.draftList.category": {
+    "en": "f592e6a4db3c",
+    "by": "machine"
+  },
+  "node.draftList.description": {
+    "en": "0c73bf67c1af",
+    "by": "machine"
+  },
+  "node.labelCreate.displayName": {
+    "en": "41214a701cd6",
+    "by": "machine"
+  },
+  "node.labelCreate.category": {
+    "en": "934b8899c3d9",
+    "by": "machine"
+  },
+  "node.labelCreate.description": {
+    "en": "7a074c234dbe",
+    "by": "machine"
+  },
+  "node.labelDelete.displayName": {
+    "en": "373f2cd50597",
+    "by": "machine"
+  },
+  "node.labelDelete.category": {
+    "en": "934b8899c3d9",
+    "by": "machine"
+  },
+  "node.labelDelete.description": {
+    "en": "2d4d5499d975",
+    "by": "machine"
+  },
+  "node.labelGet.displayName": {
+    "en": "2c4087261bc0",
+    "by": "machine"
+  },
+  "node.labelGet.category": {
+    "en": "934b8899c3d9",
+    "by": "machine"
+  },
+  "node.labelGet.description": {
+    "en": "ff0c0c170474",
+    "by": "machine"
+  },
+  "node.labelList.displayName": {
+    "en": "bcb270aa1a1b",
+    "by": "machine"
+  },
+  "node.labelList.category": {
+    "en": "934b8899c3d9",
+    "by": "machine"
+  },
+  "node.labelList.description": {
+    "en": "1c9916aca72b",
+    "by": "machine"
+  },
+  "node.messageAddLabel.displayName": {
+    "en": "40c52faed66f",
+    "by": "machine"
+  },
+  "node.messageAddLabel.category": {
+    "en": "04d7b4833927",
+    "by": "machine"
+  },
+  "node.messageAddLabel.description": {
+    "en": "1bd684bee205",
+    "by": "machine"
+  },
+  "node.messageDelete.displayName": {
+    "en": "43e94c3cb95e",
+    "by": "machine"
+  },
+  "node.messageDelete.category": {
+    "en": "04d7b4833927",
+    "by": "machine"
+  },
+  "node.messageDelete.description": {
+    "en": "b4e6bb856983",
+    "by": "machine"
+  },
+  "node.messageGetAttachment.displayName": {
+    "en": "f9fb2009d852",
+    "by": "machine"
+  },
+  "node.messageGetAttachment.category": {
+    "en": "04d7b4833927",
+    "by": "machine"
+  },
+  "node.messageGetAttachment.description": {
+    "en": "ded1c0b53ce1",
+    "by": "machine"
+  },
+  "node.messageGet.displayName": {
+    "en": "9cfad034c567",
+    "by": "machine"
+  },
+  "node.messageGet.category": {
+    "en": "04d7b4833927",
+    "by": "machine"
+  },
+  "node.messageGet.description": {
+    "en": "b9b31ce45f5e",
+    "by": "machine"
+  },
+  "node.messageList.displayName": {
+    "en": "ddf17647674a",
+    "by": "machine"
+  },
+  "node.messageList.category": {
+    "en": "04d7b4833927",
+    "by": "machine"
+  },
+  "node.messageList.description": {
+    "en": "a342a864fc21",
+    "by": "machine"
+  },
+  "node.messageMarkRead.displayName": {
+    "en": "2ca87d66c926",
+    "by": "machine"
+  },
+  "node.messageMarkRead.category": {
+    "en": "04d7b4833927",
+    "by": "machine"
+  },
+  "node.messageMarkRead.description": {
+    "en": "8281d3e95dfa",
+    "by": "machine"
+  },
+  "node.messageMarkUnread.displayName": {
+    "en": "dc17ccc260d9",
+    "by": "machine"
+  },
+  "node.messageMarkUnread.category": {
+    "en": "04d7b4833927",
+    "by": "machine"
+  },
+  "node.messageMarkUnread.description": {
+    "en": "b65ff6fa1ba3",
+    "by": "machine"
+  },
+  "node.onMessage.displayName": {
+    "en": "13a58c30eb18",
+    "by": "machine"
+  },
+  "node.onMessage.category": {
+    "en": "04d7b4833927",
+    "by": "machine"
+  },
+  "node.onMessage.description": {
+    "en": "617bdcbfa399",
+    "by": "machine"
+  },
+  "node.messageRemoveLabel.displayName": {
+    "en": "8036bc60f130",
+    "by": "machine"
+  },
+  "node.messageRemoveLabel.category": {
+    "en": "04d7b4833927",
+    "by": "machine"
+  },
+  "node.messageRemoveLabel.description": {
+    "en": "9e03cf1fb668",
+    "by": "machine"
+  },
+  "node.messageReply.displayName": {
+    "en": "7a2b4a49fd3d",
+    "by": "machine"
+  },
+  "node.messageReply.category": {
+    "en": "04d7b4833927",
+    "by": "machine"
+  },
+  "node.messageReply.description": {
+    "en": "639683979e08",
+    "by": "machine"
+  },
+  "node.messageSend.displayName": {
+    "en": "5908bccf2211",
+    "by": "machine"
+  },
+  "node.messageSend.category": {
+    "en": "04d7b4833927",
+    "by": "machine"
+  },
+  "node.messageSend.description": {
+    "en": "19a165a56083",
+    "by": "machine"
+  },
+  "node.threadAddLabel.displayName": {
+    "en": "68f006e50a99",
+    "by": "machine"
+  },
+  "node.threadAddLabel.category": {
+    "en": "3e42e385075b",
+    "by": "machine"
+  },
+  "node.threadAddLabel.description": {
+    "en": "1a100eaaf9d8",
+    "by": "machine"
+  },
+  "node.threadDelete.displayName": {
+    "en": "99aeef5d6340",
+    "by": "machine"
+  },
+  "node.threadDelete.category": {
+    "en": "3e42e385075b",
+    "by": "machine"
+  },
+  "node.threadDelete.description": {
+    "en": "9500e2ec0ebe",
+    "by": "machine"
+  },
+  "node.threadGet.displayName": {
+    "en": "53c2d3e36590",
+    "by": "machine"
+  },
+  "node.threadGet.category": {
+    "en": "3e42e385075b",
+    "by": "machine"
+  },
+  "node.threadGet.description": {
+    "en": "6a24696da796",
+    "by": "machine"
+  },
+  "node.threadList.displayName": {
+    "en": "c75cfa2d5826",
+    "by": "machine"
+  },
+  "node.threadList.category": {
+    "en": "3e42e385075b",
+    "by": "machine"
+  },
+  "node.threadList.description": {
+    "en": "b7c7c8c8b0b8",
+    "by": "machine"
+  },
+  "node.threadRemoveLabel.displayName": {
+    "en": "72fc47d04203",
+    "by": "machine"
+  },
+  "node.threadRemoveLabel.category": {
+    "en": "3e42e385075b",
+    "by": "machine"
+  },
+  "node.threadRemoveLabel.description": {
+    "en": "5b70b0334937",
+    "by": "machine"
+  },
+  "node.threadReply.displayName": {
+    "en": "7bd73bfa5c8b",
+    "by": "machine"
+  },
+  "node.threadReply.category": {
+    "en": "3e42e385075b",
+    "by": "machine"
+  },
+  "node.threadReply.description": {
+    "en": "5a6e4b08d0a6",
+    "by": "machine"
+  },
+  "node.threadTrash.displayName": {
+    "en": "0cbd9c68c547",
+    "by": "machine"
+  },
+  "node.threadTrash.category": {
+    "en": "3e42e385075b",
+    "by": "machine"
+  },
+  "node.threadTrash.description": {
+    "en": "0748e50b2854",
+    "by": "machine"
+  },
+  "node.threadUntrash.displayName": {
+    "en": "614054d59120",
+    "by": "machine"
+  },
+  "node.threadUntrash.category": {
+    "en": "3e42e385075b",
+    "by": "machine"
+  },
+  "node.threadUntrash.description": {
+    "en": "018f0f950aaa",
+    "by": "machine"
+  },
+  "secret.gmailOAuthApp.displayName": {
+    "en": "11d0423cf8f2",
+    "by": "machine"
+  },
+  "secret.gmailOAuthApp.description": {
+    "en": "2e34f75c8e17",
+    "by": "machine"
+  },
+  "credential.gmailOAuth.displayName": {
+    "en": "d19a15c70437",
+    "by": "machine"
+  },
+  "credential.gmailOAuth.description": {
+    "en": "b65b21b4fbc6",
+    "by": "machine"
+  }
+}

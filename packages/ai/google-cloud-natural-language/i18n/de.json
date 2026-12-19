@@ -1,0 +1,25 @@
+{
+  "function": {
+    "analyzeSentiment": {
+      "description": "Analysiert die Stimmung eines Dokuments"
+    }
+  },
+  "secret": {
+    "googleCloudNaturalLanguageApp": {
+      "displayName": "Google Cloud Natural Language OAuth-App",
+      "description": "OAuth2-App-Client-ID und -Secret für Google Cloud Natural Language."
+    }
+  },
+  "variable": {
+    "GOOGLE_CLOUD_NATURAL_LANGUAGE_BASE_URL": {
+      "displayName": "Google-Cloud-Natural-Language-Basis-URL",
+      "description": "Die Basis-URL der Google Cloud Natural Language API."
+    }
+  },
+  "credential": {
+    "googleCloudNaturalLanguage": {
+      "displayName": "Google Cloud Natural Language",
+      "description": "Nutzt die Google Cloud Natural Language API"
+    }
+  }
+}

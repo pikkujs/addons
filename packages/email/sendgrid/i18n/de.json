@@ -1,0 +1,110 @@
+{
+  "function": {
+    "contactDelete": {
+      "description": "Löscht Kontakte anhand der ID"
+    },
+    "contactGet": {
+      "description": "Ruft einen Kontakt anhand der ID ab"
+    },
+    "contactList": {
+      "description": "Ruft Kontakte ab, optional gefiltert per Abfrage"
+    },
+    "contactUpsert": {
+      "description": "Fügt Kontakte in SendGrid hinzu oder aktualisiert sie"
+    },
+    "listCreate": {
+      "description": "Erstellt eine neue Marketingliste"
+    },
+    "listDelete": {
+      "description": "Löscht eine Marketingliste"
+    },
+    "listGet": {
+      "description": "Ruft eine Marketingliste anhand der ID ab"
+    },
+    "listList": {
+      "description": "Ruft alle Marketinglisten ab"
+    },
+    "listUpdate": {
+      "description": "Aktualisiert eine Marketingliste"
+    },
+    "mailSend": {
+      "description": "Sendet eine E-Mail über SendGrid"
+    },
+    "sendgridWebhookCheck": {
+      "description": "Prüft den SendGrid-Event-Webhook dieses Deployments"
+    },
+    "sendgridWebhookSetup": {
+      "description": "Erstellt oder aktualisiert den SendGrid-Event-Webhook dieses Deployments"
+    },
+    "sendgridWebhookTeardown": {
+      "description": "Löscht den SendGrid-Event-Webhook dieses Deployments"
+    },
+    "sendgridWebhookReceive": {
+      "description": "Liest einen SendGrid-Webhook in Trigger-Ereignisse ein"
+    }
+  },
+  "node": {
+    "contactDelete": {
+      "displayName": "Kontakte löschen",
+      "category": "Kontakte",
+      "description": "Löscht Kontakte anhand der ID"
+    },
+    "contactGet": {
+      "displayName": "Kontakt abrufen",
+      "category": "Kontakte",
+      "description": "Ruft einen Kontakt anhand der ID ab"
+    },
+    "contactList": {
+      "displayName": "Kontakte auflisten",
+      "category": "Kontakte",
+      "description": "Ruft Kontakte ab, optional gefiltert per Abfrage"
+    },
+    "contactUpsert": {
+      "displayName": "Kontakte per Upsert schreiben",
+      "category": "Kontakte",
+      "description": "Fügt Kontakte in SendGrid hinzu oder aktualisiert sie"
+    },
+    "listCreate": {
+      "displayName": "Liste erstellen",
+      "category": "Listen",
+      "description": "Erstellt eine neue Marketingliste"
+    },
+    "listDelete": {
+      "displayName": "Liste löschen",
+      "category": "Listen",
+      "description": "Löscht eine Marketingliste"
+    },
+    "listGet": {
+      "displayName": "Liste abrufen",
+      "category": "Listen",
+      "description": "Ruft eine Marketingliste anhand der ID ab"
+    },
+    "listList": {
+      "displayName": "Alle Listen auflisten",
+      "category": "Listen",
+      "description": "Ruft alle Marketinglisten ab"
+    },
+    "listUpdate": {
+      "displayName": "Liste aktualisieren",
+      "category": "Listen",
+      "description": "Aktualisiert eine Marketingliste"
+    },
+    "mailSend": {
+      "displayName": "E-Mail senden",
+      "category": "E-Mail",
+      "description": "Sendet eine E-Mail über SendGrid"
+    }
+  },
+  "secret": {
+    "api_key": {
+      "displayName": "SendGrid-API-Schlüssel",
+      "description": "SendGrid-API-Schlüssel"
+    }
+  },
+  "credential": {
+    "sendgridWebhookSecret": {
+      "displayName": "SendGrid Webhook-Secret",
+      "description": "Der Verifizierungsschlüssel des Event-Webhooks, wie ihn SendGrid anzeigt"
+    }
+  }
+}

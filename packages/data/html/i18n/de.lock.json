@@ -1,0 +1,58 @@
+{
+  "function.htmlToMarkdown.description": {
+    "en": "17e8fefd4e05",
+    "by": "machine"
+  },
+  "function.htmlToTable.description": {
+    "en": "ac44236b26ac",
+    "by": "machine"
+  },
+  "function.htmlToText.description": {
+    "en": "9ba0b4850332",
+    "by": "machine"
+  },
+  "node.htmlToMarkdown.displayName": {
+    "en": "f749931a4f5b",
+    "by": "machine"
+  },
+  "node.htmlToMarkdown.category": {
+    "en": "cec3a9b89b2e",
+    "by": "machine"
+  },
+  "node.htmlToMarkdown.description": {
+    "en": "17e8fefd4e05",
+    "by": "machine"
+  },
+  "node.htmlToTable.displayName": {
+    "en": "ff695d3c5c39",
+    "by": "machine"
+  },
+  "node.htmlToTable.category": {
+    "en": "cec3a9b89b2e",
+    "by": "machine"
+  },
+  "node.htmlToTable.description": {
+    "en": "ac44236b26ac",
+    "by": "machine"
+  },
+  "node.htmlToText.displayName": {
+    "en": "16027df19684",
+    "by": "machine"
+  },
+  "node.htmlToText.category": {
+    "en": "cec3a9b89b2e",
+    "by": "machine"
+  },
+  "node.htmlToText.description": {
+    "en": "9ba0b4850332",
+    "by": "machine"
+  },
+  "variable.html_variable.displayName": {
+    "en": "edc56128161e",
+    "by": "machine"
+  },
+  "variable.html_variable.description": {
+    "en": "945c3ac10292",
+    "by": "machine"
+  }
+}

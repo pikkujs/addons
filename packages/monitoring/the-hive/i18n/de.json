@@ -1,0 +1,121 @@
+{
+  "function": {
+    "alertCount": {
+      "description": "Alerts zählen"
+    },
+    "alertCreate": {
+      "description": "Alert erstellen"
+    },
+    "alertExecuteResponder": {
+      "description": "Responder auf einem Alert ausführen"
+    },
+    "alertGet": {
+      "description": "Alert abrufen"
+    },
+    "alertGetAll": {
+      "description": "Mehrere Alerts abrufen"
+    },
+    "alertMarkAsRead": {
+      "description": "Alert als gelesen markieren"
+    },
+    "alertMarkAsUnread": {
+      "description": "Alert als ungelesen markieren"
+    },
+    "alertMerge": {
+      "description": "Alert in einen bestehenden Case mergen"
+    },
+    "alertPromote": {
+      "description": "Alert zu einem Case hochstufen"
+    },
+    "alertUpdate": {
+      "description": "Alert aktualisieren"
+    },
+    "caseCount": {
+      "description": "Cases zählen"
+    },
+    "caseCreate": {
+      "description": "Case erstellen"
+    },
+    "caseExecuteResponder": {
+      "description": "Responder auf einem Case ausführen"
+    },
+    "caseGet": {
+      "description": "Case abrufen"
+    },
+    "caseGetAll": {
+      "description": "Mehrere Cases abrufen"
+    },
+    "caseUpdate": {
+      "description": "Case aktualisieren"
+    },
+    "logCreate": {
+      "description": "Log erstellen"
+    },
+    "logExecuteResponder": {
+      "description": "Responder auf einem Log ausführen"
+    },
+    "logGet": {
+      "description": "Log abrufen"
+    },
+    "logGetAll": {
+      "description": "Mehrere Logs abrufen"
+    },
+    "observableCount": {
+      "description": "Observables zählen"
+    },
+    "observableCreate": {
+      "description": "Observable erstellen"
+    },
+    "observableExecuteAnalyzer": {
+      "description": "Analyzer auf einem Observable ausführen"
+    },
+    "observableExecuteResponder": {
+      "description": "Responder auf einem Observable ausführen"
+    },
+    "observableGet": {
+      "description": "Observable abrufen"
+    },
+    "observableGetAll": {
+      "description": "Mehrere Observables abrufen"
+    },
+    "observableSearch": {
+      "description": "Observables suchen"
+    },
+    "observableUpdate": {
+      "description": "Observable aktualisieren"
+    },
+    "taskCount": {
+      "description": "Aufgaben zählen"
+    },
+    "taskCreate": {
+      "description": "Aufgabe erstellen"
+    },
+    "taskExecuteResponder": {
+      "description": "Responder auf einer Aufgabe ausführen"
+    },
+    "taskGet": {
+      "description": "Aufgabe abrufen"
+    },
+    "taskGetAll": {
+      "description": "Mehrere Aufgaben abrufen"
+    },
+    "taskSearch": {
+      "description": "Aufgaben suchen"
+    },
+    "taskUpdate": {
+      "description": "Aufgabe aktualisieren"
+    }
+  },
+  "variable": {
+    "THE_HIVE_BASE_URL": {
+      "displayName": "TheHive-Basis-URL",
+      "description": "Die Basis-URL der TheHive-API."
+    }
+  },
+  "credential": {
+    "theHive": {
+      "displayName": "TheHive",
+      "description": "Nutzt die TheHive-API für Security Incident Response"
+    }
+  }
+}

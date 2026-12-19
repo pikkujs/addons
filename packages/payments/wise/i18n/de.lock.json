@@ -1,0 +1,86 @@
+{
+  "function.accountGetBalances.description": {
+    "en": "864d9c2fbdb9",
+    "by": "machine"
+  },
+  "function.accountGetCurrencies.description": {
+    "en": "ff0e07b17bde",
+    "by": "machine"
+  },
+  "function.accountGetStatement.description": {
+    "en": "98b6e8b9f5bb",
+    "by": "machine"
+  },
+  "function.exchangeRateGet.description": {
+    "en": "56cffb6efc87",
+    "by": "machine"
+  },
+  "function.profileGet.description": {
+    "en": "29ff23667e9a",
+    "by": "machine"
+  },
+  "function.profileGetAll.description": {
+    "en": "c2acee1a9db7",
+    "by": "machine"
+  },
+  "function.quoteCreate.description": {
+    "en": "e053f5c3b63b",
+    "by": "machine"
+  },
+  "function.quoteGet.description": {
+    "en": "19343ab2aa94",
+    "by": "machine"
+  },
+  "function.recipientGetAll.description": {
+    "en": "d43a832b2306",
+    "by": "machine"
+  },
+  "function.transferCreate.description": {
+    "en": "dba4b821b719",
+    "by": "machine"
+  },
+  "function.transferDelete.description": {
+    "en": "8bf4b9746301",
+    "by": "machine"
+  },
+  "function.transferExecute.description": {
+    "en": "e1319fb58638",
+    "by": "machine"
+  },
+  "function.transferGet.description": {
+    "en": "e7f485b076cb",
+    "by": "machine"
+  },
+  "function.transferGetAll.description": {
+    "en": "f89ab418519a",
+    "by": "machine"
+  },
+  "function.wiseWebhookReceive.description": {
+    "en": "d4ad85d376bb",
+    "by": "machine"
+  },
+  "variable.WISE_BASE_URL.displayName": {
+    "en": "1a753068f3cf",
+    "by": "machine"
+  },
+  "variable.WISE_BASE_URL.description": {
+    "en": "e45ad5c41bac",
+    "by": "machine"
+  },
+  "credential.wise.displayName": {
+    "en": "e3fcf621116d",
+    "by": "machine"
+  },
+  "credential.wise.description": {
+    "en": "3321013411df",
+    "by": "machine"
+  },
+  "credential.wiseWebhookSecret.displayName": {
+    "en": "e659acab368d",
+    "by": "machine"
+  },
+  "credential.wiseWebhookSecret.description": {
+    "en": "413b3300c6cb",
+    "by": "machine"
+  }
+}

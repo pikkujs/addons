@@ -1,0 +1,22 @@
+{
+  "function.getSynonyms.description": {
+    "en": "ffd5400f627b",
+    "by": "machine"
+  },
+  "variable.OPEN_THESAURUS_BASE_URL.displayName": {
+    "en": "a36d04081d0e",
+    "by": "machine"
+  },
+  "variable.OPEN_THESAURUS_BASE_URL.description": {
+    "en": "d5dca3e328c0",
+    "by": "machine"
+  },
+  "credential.openThesaurus.displayName": {
+    "en": "fe387c47d92f",
+    "by": "machine"
+  },
+  "credential.openThesaurus.description": {
+    "en": "98cef26a75cd",
+    "by": "machine"
+  }
+}

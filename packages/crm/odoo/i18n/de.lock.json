@@ -1,0 +1,118 @@
+{
+  "function.activityCreate.description": {
+    "en": "4c56818f557c",
+    "by": "machine"
+  },
+  "function.activityDelete.description": {
+    "en": "8f93209cf26a",
+    "by": "machine"
+  },
+  "function.activityGet.description": {
+    "en": "560b6a74b849",
+    "by": "machine"
+  },
+  "function.activityGetAll.description": {
+    "en": "33aaaa664faf",
+    "by": "machine"
+  },
+  "function.activityUpdate.description": {
+    "en": "63140aeb33f3",
+    "by": "machine"
+  },
+  "function.contactCreate.description": {
+    "en": "82b32c0052d2",
+    "by": "machine"
+  },
+  "function.contactDelete.description": {
+    "en": "f5fed436f9d6",
+    "by": "machine"
+  },
+  "function.contactGet.description": {
+    "en": "83f85aa3ab6b",
+    "by": "machine"
+  },
+  "function.contactGetAll.description": {
+    "en": "467ad4b81872",
+    "by": "machine"
+  },
+  "function.contactUpdate.description": {
+    "en": "8a0664cd1c70",
+    "by": "machine"
+  },
+  "function.customCreate.description": {
+    "en": "00c862b67b23",
+    "by": "machine"
+  },
+  "function.customDelete.description": {
+    "en": "aa0c38a55e40",
+    "by": "machine"
+  },
+  "function.customGet.description": {
+    "en": "bf9ec09de35c",
+    "by": "machine"
+  },
+  "function.customGetAll.description": {
+    "en": "812b492a6a8d",
+    "by": "machine"
+  },
+  "function.customUpdate.description": {
+    "en": "26052c5023f6",
+    "by": "machine"
+  },
+  "function.noteCreate.description": {
+    "en": "27ecd163ae19",
+    "by": "machine"
+  },
+  "function.noteDelete.description": {
+    "en": "b80e4f44233e",
+    "by": "machine"
+  },
+  "function.noteGet.description": {
+    "en": "f7017e81a4d7",
+    "by": "machine"
+  },
+  "function.noteGetAll.description": {
+    "en": "8951ca385cbf",
+    "by": "machine"
+  },
+  "function.noteUpdate.description": {
+    "en": "275a66b6dc4c",
+    "by": "machine"
+  },
+  "function.opportunityCreate.description": {
+    "en": "09241e8ec1d3",
+    "by": "machine"
+  },
+  "function.opportunityDelete.description": {
+    "en": "c9733068d364",
+    "by": "machine"
+  },
+  "function.opportunityGet.description": {
+    "en": "071d7fb6c9f0",
+    "by": "machine"
+  },
+  "function.opportunityGetAll.description": {
+    "en": "bd46d18f1493",
+    "by": "machine"
+  },
+  "function.opportunityUpdate.description": {
+    "en": "f88e81a82758",
+    "by": "machine"
+  },
+  "variable.ODOO_BASE_URL.displayName": {
+    "en": "c2c288485e57",
+    "by": "machine"
+  },
+  "variable.ODOO_BASE_URL.description": {
+    "en": "4d662cd34cc8",
+    "by": "machine"
+  },
+  "credential.odoo.displayName": {
+    "en": "d7922173a2b3",
+    "by": "machine"
+  },
+  "credential.odoo.description": {
+    "en": "5f9eadd5650d",
+    "by": "machine"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "function.categoryCreate.description": {
+    "en": "842307c2381d",
+    "by": "machine"
+  },
+  "function.categoryGetAll.description": {
+    "en": "e02c832f66c5",
+    "by": "machine"
+  },
+  "function.categoryUpdate.description": {
+    "en": "1aceea18941f",
+    "by": "machine"
+  },
+  "function.groupCreate.description": {
+    "en": "e3c4877576de",
+    "by": "machine"
+  },
+  "function.groupGet.description": {
+    "en": "397f0009acb8",
+    "by": "machine"
+  },
+  "function.groupGetAll.description": {
+    "en": "8782d3154d25",
+    "by": "machine"
+  },
+  "function.groupUpdate.description": {
+    "en": "3d2e2a682739",
+    "by": "machine"
+  },
+  "function.postCreate.description": {
+    "en": "2530702b87b0",
+    "by": "machine"
+  },
+  "function.postGet.description": {
+    "en": "b050cd5c391d",
+    "by": "machine"
+  },
+  "function.postGetAll.description": {
+    "en": "98567f88e65b",
+    "by": "machine"
+  },
+  "function.postUpdate.description": {
+    "en": "345292d8f30c",
+    "by": "machine"
+  },
+  "function.userCreate.description": {
+    "en": "f69e90ff4735",
+    "by": "machine"
+  },
+  "function.userGet.description": {
+    "en": "a070fa4e24ac",
+    "by": "machine"
+  },
+  "function.userGetAll.description": {
+    "en": "a0339ca60dc9",
+    "by": "machine"
+  },
+  "function.userGroupAdd.description": {
+    "en": "9071fc2ec2b7",
+    "by": "machine"
+  },
+  "function.userGroupRemove.description": {
+    "en": "4394c5a1c7ea",
+    "by": "machine"
+  },
+  "variable.DISCOURSE_BASE_URL.displayName": {
+    "en": "3f452d9935ec",
+    "by": "machine"
+  },
+  "variable.DISCOURSE_BASE_URL.description": {
+    "en": "caf74fb17a27",
+    "by": "machine"
+  },
+  "credential.discourse.displayName": {
+    "en": "a81106b298ee",
+    "by": "machine"
+  },
+  "credential.discourse.description": {
+    "en": "4cdcdb1764b0",
+    "by": "machine"
+  }
+}

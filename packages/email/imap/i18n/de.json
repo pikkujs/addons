@@ -1,0 +1,68 @@
+{
+  "function": {
+    "deleteEmail": {
+      "description": "Löscht eine oder mehrere E-Mails aus einem Postfach"
+    },
+    "getEmail": {
+      "description": "Ruft eine einzelne E-Mail anhand ihrer UID mit vollständigem Inhalt und Anhangsinformationen ab"
+    },
+    "listMailboxes": {
+      "description": "Listet alle Postfächer (Ordner) des E-Mail-Kontos auf"
+    },
+    "markAsRead": {
+      "description": "Markiert eine oder mehrere E-Mails als gelesen"
+    },
+    "markAsUnread": {
+      "description": "Markiert eine oder mehrere E-Mails als ungelesen"
+    },
+    "moveEmail": {
+      "description": "Verschiebt eine oder mehrere E-Mails in ein anderes Postfach"
+    },
+    "searchEmails": {
+      "description": "Durchsucht E-Mails in einem Postfach"
+    }
+  },
+  "node": {
+    "deleteEmail": {
+      "displayName": "E-Mail löschen",
+      "category": "E-Mail",
+      "description": "Löscht eine oder mehrere E-Mails aus einem Postfach"
+    },
+    "getEmail": {
+      "displayName": "E-Mail abrufen",
+      "category": "E-Mail",
+      "description": "Ruft eine einzelne E-Mail anhand ihrer UID mit vollständigem Inhalt und Anhangsinformationen ab"
+    },
+    "listMailboxes": {
+      "displayName": "Postfächer auflisten",
+      "category": "E-Mail",
+      "description": "Listet alle Postfächer (Ordner) des E-Mail-Kontos auf"
+    },
+    "markAsRead": {
+      "displayName": "Als gelesen markieren",
+      "category": "E-Mail",
+      "description": "Markiert eine oder mehrere E-Mails als gelesen"
+    },
+    "markAsUnread": {
+      "displayName": "Als ungelesen markieren",
+      "category": "E-Mail",
+      "description": "Markiert eine oder mehrere E-Mails als ungelesen"
+    },
+    "moveEmail": {
+      "displayName": "E-Mail verschieben",
+      "category": "E-Mail",
+      "description": "Verschiebt eine oder mehrere E-Mails in ein anderes Postfach"
+    },
+    "searchEmails": {
+      "displayName": "E-Mails suchen",
+      "category": "E-Mail",
+      "description": "Durchsucht E-Mails in einem Postfach"
+    }
+  },
+  "secret": {
+    "imap": {
+      "displayName": "IMAP-E-Mail",
+      "description": "Über das IMAP-Protokoll mit E-Mail-Servern verbinden"
+    }
+  }
+}

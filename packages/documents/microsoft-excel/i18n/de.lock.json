@@ -1,0 +1,94 @@
+{
+  "function.tableAppend.description": {
+    "en": "c891dbb5fca8",
+    "by": "machine"
+  },
+  "function.tableConvertToRange.description": {
+    "en": "ee3636969ed9",
+    "by": "machine"
+  },
+  "function.tableCreate.description": {
+    "en": "adb26f07d046",
+    "by": "machine"
+  },
+  "function.tableDelete.description": {
+    "en": "44a987f32bb8",
+    "by": "machine"
+  },
+  "function.tableGetColumns.description": {
+    "en": "dd6654f9832f",
+    "by": "machine"
+  },
+  "function.tableGetRows.description": {
+    "en": "b42b4aff8018",
+    "by": "machine"
+  },
+  "function.tableLookup.description": {
+    "en": "d5b1be411eda",
+    "by": "machine"
+  },
+  "function.workbookAddWorksheet.description": {
+    "en": "88afafa2e10c",
+    "by": "machine"
+  },
+  "function.workbookDelete.description": {
+    "en": "e3cfbef65356",
+    "by": "machine"
+  },
+  "function.workbookGetAll.description": {
+    "en": "73d8f1661d66",
+    "by": "machine"
+  },
+  "function.worksheetAppend.description": {
+    "en": "b27176a333fb",
+    "by": "machine"
+  },
+  "function.worksheetClear.description": {
+    "en": "e8eb421c6a88",
+    "by": "machine"
+  },
+  "function.worksheetDelete.description": {
+    "en": "ffa3ffc977ac",
+    "by": "machine"
+  },
+  "function.worksheetGetAll.description": {
+    "en": "c07bba9181b2",
+    "by": "machine"
+  },
+  "function.worksheetReadRows.description": {
+    "en": "a810bde924e0",
+    "by": "machine"
+  },
+  "function.worksheetUpdate.description": {
+    "en": "8ad3672dac08",
+    "by": "machine"
+  },
+  "function.worksheetUpsert.description": {
+    "en": "d5f5615336f0",
+    "by": "machine"
+  },
+  "secret.microsoftExcelApp.displayName": {
+    "en": "e219ce427e47",
+    "by": "machine"
+  },
+  "secret.microsoftExcelApp.description": {
+    "en": "39b3eccf682a",
+    "by": "machine"
+  },
+  "variable.MICROSOFT_EXCEL_BASE_URL.displayName": {
+    "en": "133e4a4b1e80",
+    "by": "machine"
+  },
+  "variable.MICROSOFT_EXCEL_BASE_URL.description": {
+    "en": "1a466c6533ee",
+    "by": "machine"
+  },
+  "credential.microsoftExcel.displayName": {
+    "en": "47f46c74ab78",
+    "by": "machine"
+  },
+  "credential.microsoftExcel.description": {
+    "en": "0436295fb9f4",
+    "by": "machine"
+  }
+}

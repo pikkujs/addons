@@ -1,0 +1,29 @@
+{
+  "function": {
+    "resendSend": {
+      "description": "Sendet eine E-Mail über Resend"
+    },
+    "resendWebhookReceive": {
+      "description": "Liest einen Resend-Webhook in Trigger-Ereignisse ein"
+    }
+  },
+  "node": {
+    "resendSend": {
+      "displayName": "E-Mail senden",
+      "category": "E-Mail",
+      "description": "Sendet eine E-Mail über Resend"
+    }
+  },
+  "secret": {
+    "resend": {
+      "displayName": "Resend-API",
+      "description": "E-Mail-API für Entwickler"
+    }
+  },
+  "credential": {
+    "resendWebhookSecret": {
+      "displayName": "Resend Webhook-Secret",
+      "description": "Das Signatur-Secret des Webhooks (whsec_...)"
+    }
+  }
+}
