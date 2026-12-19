@@ -1,5 +1,12 @@
 # @pikku/addon-baserow
 
+## 0.1.2
+
+### Patch Changes
+
+- 9ab77c6: Ships German (`de`) translations of the addon's titles, descriptions and secret, variable and credential names in `i18n/de.json`.
+- 6c007fc: Build with the latest @pikku/cli and @pikku/core; drop the removed `outDir` config key.
+
 ## 0.1.1
 
 ### Patch Changes
