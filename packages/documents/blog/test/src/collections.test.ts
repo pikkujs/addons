@@ -1,17 +1,17 @@
 import { after, before, describe, test } from 'node:test'
 import assert from 'node:assert/strict'
-import type { CrudListCondition, CrudListQuery, CrudRecord } from '@pikku/core/crud'
-import { crudHandlers } from '@pikku/addon-blog/crud'
-import { crud } from '../../db/crud.js'
+import type { CollectionListCondition, CollectionListQuery, CollectionRecord } from '@pikku/core/collections'
+import { collectionHandlers } from '@pikku/addon-blog/collections'
+import { collections } from '../../db/collections.js'
 import { createTestDb, startPostgres, type Db } from './harness.js'
 
-const posts = crudHandlers.blogPost!
-const comments = crudHandlers.blogComment!
+const posts = collectionHandlers.blogPost!
+const comments = collectionHandlers.blogComment!
 const EDITOR = { userId: 'editor-1' }
 
-const query = (extra: Partial<CrudListQuery> = {}): CrudListQuery => ({ limit: 20, offset: 0, conditions: [], sort: [], ...extra })
-const where = (column: string, value: unknown, operator: CrudListCondition['operator'] = 'equals'): CrudListQuery =>
-  query({ conditions: [{ column, operator, value }] })
+const query = (extra: Partial<CollectionListQuery> = {}): CollectionListQuery => ({ limit: 20, offset: 0, sort: [], ...extra })
+const where = (column: string, value: unknown, operator: CollectionListCondition['operator'] = 'equals'): CollectionListQuery =>
+  query({ filter: { column, operator, value } })
 
 const engines: [string, () => Promise<{ db: Db; stop: () => Promise<void> }>][] = [
   ['SQLite', async () => ({ db: await createTestDb(), stop: async () => {} })],
@@ -25,24 +25,24 @@ const engines: [string, () => Promise<{ db: Db; stop: () => Promise<void> }>][] 
 ]
 
 for (const [engine, open] of engines) {
-  describe(`CRUD handlers (${engine})`, () => {
+  describe(`collection handlers (${engine})`, () => {
     let db: Db
     let stop: () => Promise<void>
     before(async () => ({ db, stop } = await open()))
     after(async () => await stop())
 
     const services = () => ({ kysely: db })
-    const create = async (slug: string, extra: CrudRecord = {}) =>
-      (await posts.create!(services(), { values: { language: 'en', slug, title: `Title ${slug}`, body: 'Body', ...extra } }, EDITOR)).row as CrudRecord
-    const change = async (id: unknown, patch: CrudRecord, expectedUpdatedAt?: string) =>
-      (await posts.update!(services(), { id: String(id), patch, expectedUpdatedAt }, EDITOR)).row as CrudRecord
-    const act = async (name: string, id: unknown, input: CrudRecord = {}) =>
-      (await posts.actions![name]!(services(), { id: String(id), input }, EDITOR)).row as CrudRecord
-    const ids = async (request: CrudListQuery) => ((await posts.list(services(), request, EDITOR)).rows as CrudRecord[]).map((row) => row.id)
+    const create = async (slug: string, extra: CollectionRecord = {}) =>
+      (await posts.create!(services(), { values: { language: 'en', slug, title: `Title ${slug}`, body: 'Body', ...extra } }, EDITOR)).row as CollectionRecord
+    const change = async (id: unknown, patch: CollectionRecord, expectedUpdatedAt?: string) =>
+      (await posts.update!(services(), { id: String(id), patch, expectedUpdatedAt }, EDITOR)).row as CollectionRecord
+    const act = async (name: string, id: unknown, input: CollectionRecord = {}) =>
+      (await posts.actions![name]!(services(), { id: String(id), input }, EDITOR)).row as CollectionRecord
+    const ids = async (request: CollectionListQuery) => ((await posts.list(services(), request, EDITOR)).rows as CollectionRecord[]).map((row) => row.id)
 
     test('there is a handler for every operation and action the collections declare', () => {
-      for (const [name, collection] of Object.entries(crud as Record<string, any>)) {
-        const handlers = crudHandlers[name] as any
+      for (const [name, collection] of Object.entries(collections as Record<string, any>)) {
+        const handlers = collectionHandlers[name] as any
         for (const needed of ['list', 'get', ...(collection.create ? ['create'] : []), ...(collection.edit ? ['update'] : []), ...(collection.delete ? ['delete'] : [])]) {
           assert.equal(typeof handlers[needed], 'function', `${name}.${needed}`)
         }
@@ -84,7 +84,7 @@ for (const [engine, open] of engines) {
       const first = await change(row.id, { title: 'First editor' }, String(row.updatedAt))
       await assert.rejects(change(row.id, { title: 'Second editor', tags: ['b'] }, String(row.updatedAt)), /POST_CHANGED/)
       const { row: stored } = await posts.get(services(), { id: String(row.id) }, EDITOR)
-      assert.deepEqual([(stored as CrudRecord).title, (stored as CrudRecord).tags, (stored as CrudRecord).updatedAt], ['First editor', ['a'], first.updatedAt])
+      assert.deepEqual([(stored as CollectionRecord).title, (stored as CollectionRecord).tags, (stored as CollectionRecord).updatedAt], ['First editor', ['a'], first.updatedAt])
       await assert.rejects(change('missing', { title: 'x' }), /POST_NOT_FOUND/)
       await assert.rejects(change('missing', { title: 'x' }, 'v'), /POST_NOT_FOUND/)
     })
@@ -100,7 +100,11 @@ for (const [engine, open] of engines) {
       assert.ok((await ids(where('status', 'published'))).includes(row.id))
       assert.ok(!(await ids(where('status', 'scheduled'))).includes(row.id))
       assert.ok((await ids(where('status', ['published', 'draft'], 'in'))).includes(row.id))
-      const listed = ((await posts.list(services(), query({ search: 'scheduled' }), EDITOR)).rows as CrudRecord[])[0]!
+      const either = (await ids(query({ filter: { or: [{ column: 'status', operator: 'equals', value: 'draft' }, { column: 'status', operator: 'equals', value: 'published' }] } }))) as unknown[]
+      assert.ok(either.includes(row.id))
+      const neither = await ids(query({ filter: { not: { column: 'status', operator: 'equals', value: 'published' } } }))
+      assert.ok(!neither.includes(row.id))
+      const listed = ((await posts.list(services(), query({ search: 'scheduled' }), EDITOR)).rows as CollectionRecord[])[0]!
       assert.equal(listed.status, 'published')
 
       const draft = await act('unpublish', row.id)
@@ -113,7 +117,7 @@ for (const [engine, open] of engines) {
       await create('percent', { title: '100% soil' })
       await create('plain', { title: '100 soil' })
       assert.equal((await ids(query({ search: '100%' }))).length, 1)
-      const sorted = (await posts.list(services(), query({ search: 'soil', sort: [{ column: 'title', direction: 'desc' }] }), EDITOR)).rows as CrudRecord[]
+      const sorted = (await posts.list(services(), query({ search: 'soil', sort: [{ column: 'title', direction: 'desc' }] }), EDITOR)).rows as CollectionRecord[]
       assert.deepEqual(
         sorted.map((row) => row.title),
         [...sorted.map((row) => row.title as string)].sort().reverse()
@@ -132,9 +136,9 @@ for (const [engine, open] of engines) {
           .execute()
       }
       assert.equal((await comments.list(services(), where('postId', id), EDITOR)).rows.length, 2)
-      const approved = (await comments.actions!.approve!(services(), { id: 'c1', input: {} }, EDITOR)).row as CrudRecord
+      const approved = (await comments.actions!.approve!(services(), { id: 'c1', input: {} }, EDITOR)).row as CollectionRecord
       assert.equal(approved.status, 'approved')
-      const rejected = (await comments.actions!.reject!(services(), { id: 'c2', input: {} }, EDITOR)).row as CrudRecord
+      const rejected = (await comments.actions!.reject!(services(), { id: 'c2', input: {} }, EDITOR)).row as CollectionRecord
       assert.equal(rejected.status, 'rejected')
       assert.deepEqual(await comments.delete!(services(), { id: 'c2' }, EDITOR), { removed: true })
       assert.deepEqual(await comments.delete!(services(), { id: 'c2' }, EDITOR), { removed: false })

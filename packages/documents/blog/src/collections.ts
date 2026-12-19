@@ -1,11 +1,11 @@
 /**
- * The blog's side of its CRUD collections (`db/crud.ts`). The application
+ * The blog's side of its collections (`db/collections.ts`). The application
  * generates the functions in front of these: they check the input against the
  * collection, its scopes and the application's own checks, and audit each
  * change. The blog's rules apply here, as in the authoring functions.
  */
-import type { CrudCollectionHandlers, CrudHandlers, CrudListQuery } from '@pikku/core/crud'
-import { sql, type SelectQueryBuilder } from 'kysely'
+import type { CollectionFilterTree, CollectionHandlers, CollectionListCondition, CollectionListQuery, CollectionsHandlers } from '@pikku/core/collections'
+import { sql, type Expression, type ExpressionBuilder, type SelectQueryBuilder, type SqlBool } from 'kysely'
 import type { SingletonServices } from '../types/application-types.js'
 import { changePost, createDraft, publish, removePost, unpublish, type DraftFields } from './lib/authoring.js'
 import { moderate, removeComment } from './lib/comments.js'
@@ -18,10 +18,22 @@ type Services = Pick<SingletonServices, 'kysely'>
 
 const OPERATORS = { equals: '=', in: 'in', gt: '>', gte: '>=', lt: '<', lte: '<=' } as const
 
+/** A filter tree of a list request as one condition on the table. */
+const filtered = (
+  eb: ExpressionBuilder<any, any>,
+  tree: CollectionFilterTree<CollectionListCondition>,
+  status: (eb: ExpressionBuilder<any, any>, value: unknown) => Expression<SqlBool> | undefined
+): Expression<SqlBool> => {
+  if ('and' in tree) return eb.and(tree.and.map((child) => filtered(eb, child, status)))
+  if ('or' in tree) return eb.or(tree.or.map((child) => filtered(eb, child, status)))
+  if ('not' in tree) return eb.not(filtered(eb, tree.not, status))
+  return (tree.column === 'status' ? status(eb, tree.value) : undefined) ?? eb(sql.ref(tree.column), OPERATORS[tree.operator], tree.value)
+}
+
 /** The search, the sort and the page of a list request, and one row more to tell whether others follow. */
 const paged = async <Table extends 'blogPost' | 'blogComment', Row>(
   query: SelectQueryBuilder<any, Table, Row>,
-  { search, sort, limit, offset }: CrudListQuery,
+  { search, sort, limit, offset }: CollectionListQuery,
   searched: string[],
   fallback: { column: string; direction: 'asc' | 'desc' }
 ): Promise<{ rows: Row[]; hasMore: boolean }> => {
@@ -48,7 +60,7 @@ const record = async (db: Db, id: string) => {
   return { ...row, status: statusAt(row, new Date().toISOString()), tags: (await tagsOf(db, [id])).get(id) ?? [] }
 }
 
-/** The CRUD functions hold the two flags as the columns do, 0 or 1. */
+/** The collection functions hold the two flags as the columns do, 0 or 1. */
 const written = (values: Record<string, unknown>): WrittenFields & { tags?: string[] } => {
   const { commentsEnabled, commentsModerated, ...fields } = values
   if (typeof fields.language === 'string' && !Language.safeParse(fields.language).success) {
@@ -61,16 +73,17 @@ const written = (values: Record<string, unknown>): WrittenFields & { tags?: stri
   }
 }
 
-const blogPost: CrudCollectionHandlers<Services> = {
+const blogPost: CollectionHandlers<Services> = {
   list: async ({ kysely }, request) => {
     const now = new Date().toISOString()
     let query = kysely.selectFrom('blogPost').selectAll()
-    for (const { column, operator, value } of request.conditions) {
-      query =
-        column === 'status'
-          ? // Not the stored status: a scheduled post whose time has passed is published.
-            query.where((eb) => eb.or(([value].flat() as PostRow['status'][]).map((status) => ofStatus(eb, status, now))))
-          : query.where(sql.ref(column), OPERATORS[operator], value)
+    const { filter } = request
+    if (filter) {
+      query = query.where((eb) =>
+        filtered(eb, filter, (eb, value) =>
+          eb.or(([value].flat() as PostRow['status'][]).map((status) => ofStatus(eb as ExpressionBuilder<any, 'blogPost'>, status, now)))
+        )
+      )
     }
     const { rows, hasMore } = await paged(query, request, ['title', 'slug'], { column: 'updatedAt', direction: 'desc' })
     return { rows: rows.map((row) => ({ ...row, status: statusAt(row, now) })), hasMore }
@@ -104,13 +117,12 @@ const comment = async (db: Db, id: string) => {
   return row
 }
 
-const blogComment: CrudCollectionHandlers<Services> = {
+const blogComment: CollectionHandlers<Services> = {
   list: async ({ kysely }, request) => {
     let query = kysely.selectFrom('blogComment').selectAll()
-    for (const { column, operator, value } of request.conditions) {
-      query = query.where(sql.ref(column), OPERATORS[operator], value)
-    }
-    return await paged(query, request, ['authorName', 'body'], { column: 'createdAt', direction: 'asc' })
+    const { filter } = request
+    if (filter) query = query.where((eb) => filtered(eb, filter, () => undefined))
+    return await paged(query, request, ['body'], { column: 'createdAt', direction: 'asc' })
   },
   get: async ({ kysely }, { id }) => ({ row: await comment(kysely, String(id)) }),
   delete: async ({ kysely }, { id }) => ({ removed: await removeComment(kysely, String(id)) }),
@@ -126,4 +138,4 @@ const blogComment: CrudCollectionHandlers<Services> = {
   },
 }
 
-export const crudHandlers: CrudHandlers<Services> = { blogPost, blogComment }
+export const collectionHandlers: CollectionsHandlers<Services> = { blogPost, blogComment }

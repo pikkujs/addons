@@ -1,13 +1,13 @@
-import { defineCrud } from '@pikku/core/crud'
+import { defineCollections } from '@pikku/core/collections'
 import type { tables } from './tables.js'
 
 /**
- * What the CRUD backend may show and change of the blog. An app switches a
- * collection on in its own `db/crud.ts` with `{ from: 'blog' }`, and can only
+ * What the collection backend may show and change of the blog. An app switches a
+ * collection on in its own `db/collections.ts` with `{ from: 'blog' }`, and can only
  * switch parts of it off or add checks. Every read and write goes through the
  * handlers in `src/crud.ts`: publication changes through actions only.
  */
-export const crud = defineCrud<typeof tables>()({
+export const collections = defineCollections<typeof tables>()({
   blogPost: {
     label: 'Posts',
     title: 'title',
@@ -47,7 +47,7 @@ export const crud = defineCrud<typeof tables>()({
       columns: ['authorName', 'body', 'status', 'createdAt', 'postId'],
       filter: ['status', 'postId'],
       sort: ['createdAt'],
-      search: ['authorName', 'body'],
+      search: ['body'],
     },
     detail: ['moderatedAt'],
     submitted: ['authorName', 'authorEmail', 'body'],
