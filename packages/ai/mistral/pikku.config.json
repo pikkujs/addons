@@ -5,7 +5,6 @@
     "src",
     "types"
   ],
-  "outDir": "./.pikku",
   "addon": {
     "displayName": "Mistral AI",
     "description": "Mistral document OCR, structured extraction, embeddings and speech-to-text",
