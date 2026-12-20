@@ -227,6 +227,8 @@ test('rootSpans preserves the HTTP outcome, operation and hosted tenant', async 
     span_name: 'checkout',
     span_status_code: 'STATUS_CODE_OK',
     'span_attributes.http.response.status_code': 503,
+    'span_attributes.pikku.outcome.producer': 'boot-a',
+    'span_attributes.pikku.outcome.sequence': 28,
     'span_attributes.pikku.function.id': 'checkout',
     'span_attributes.pikku.wire.type': 'http',
     'span_attributes.pikku.org.id': 'shop',
@@ -252,6 +254,8 @@ test('rootSpans preserves the HTTP outcome, operation and hosted tenant', async 
   assert.equal(span?.parentSpanId, undefined)
   assert.equal(span?.endAt, 1003)
   assert.equal(span?.attributes['http.response.status_code'], 503)
+  assert.equal(span?.attributes['pikku.outcome.producer'], 'boot-a')
+  assert.equal(span?.attributes['pikku.outcome.sequence'], 28)
   assert.equal(span?.attributes['pikku.org.id'], 'shop')
   assert.equal(span?.attributes['pikku.function.id'], 'checkout')
 })
