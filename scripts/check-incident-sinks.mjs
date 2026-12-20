@@ -138,7 +138,7 @@ assert.equal(calls.length, 2)
 assert.deepEqual(calls[0], calls[1])
 const [incident] = await restarted.inbox()
 await restarted.incidents.resolve(incident.id, {
-  actor: 'ops',
+  principalId: 'ops',
   commandId: 'close',
   expectedVersion: incident.version,
   reason: 'checked',

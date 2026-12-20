@@ -7,7 +7,7 @@ export const event = {
   severity: 'high',
   version: 2,
   at: 1_700_000_000_000,
-  actor: 'private-actor',
+  principalId: 'private-principal',
   reason: 'private-reason',
   subject: 'private-subject',
   type: 'runtime.degraded',
