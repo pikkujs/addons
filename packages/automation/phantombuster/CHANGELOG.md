@@ -1,5 +1,12 @@
 # @pikku/addon-phantombuster
 
+## 0.0.9
+
+### Patch Changes
+
+- 9ab77c6: Ships German (`de`) translations of the addon's titles, descriptions and secret, variable and credential names in `i18n/de.json`.
+- 6c007fc: Build with the latest @pikku/cli and @pikku/core; drop the removed `outDir` config key.
+
 ## 0.0.8
 
 ### Patch Changes

@@ -1,5 +1,15 @@
 # @pikku/addon-mysql
 
+## 0.1.8
+
+### Patch Changes
+
+- 6c007fc: - mysql: optional `allowPublicKeyRetrieval` in `MYSQL_PARAMS` for `caching_sha2_password` servers without TLS (mysql2 3.27).
+  - stripe: declares the `STRIPE_API_URL`, `ENVIRONMENT_ID` and `FABRIC_STAGE_ID` variables it already read, which scoped variables now require.
+  - ollama: ported to AI SDK 7 (`maxOutputTokens`; usage mapped from `inputTokens`/`outputTokens`). `mode` on generate-object is accepted but ignored, since the SDK dropped it.
+- 9ab77c6: Ships German (`de`) translations of the addon's titles, descriptions and secret, variable and credential names in `i18n/de.json`.
+- 6c007fc: Build with the latest @pikku/cli and @pikku/core; drop the removed `outDir` config key.
+
 ## 0.1.7
 
 ### Patch Changes

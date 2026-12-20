@@ -1,5 +1,16 @@
 # @pikku/addon-stripe
 
+## 0.3.3
+
+### Patch Changes
+
+- 6c007fc: - mysql: optional `allowPublicKeyRetrieval` in `MYSQL_PARAMS` for `caching_sha2_password` servers without TLS (mysql2 3.27).
+  - stripe: declares the `STRIPE_API_URL`, `ENVIRONMENT_ID` and `FABRIC_STAGE_ID` variables it already read, which scoped variables now require.
+  - ollama: ported to AI SDK 7 (`maxOutputTokens`; usage mapped from `inputTokens`/`outputTokens`). `mode` on generate-object is accepted but ignored, since the SDK dropped it.
+- 9ab77c6: Ships German (`de`) translations of the addon's titles, descriptions and secret, variable and credential names in `i18n/de.json`.
+- 4f33dc7: Each secret and credential now says what it is in plain words and links to where to get it (for example Stripe's API keys page for the secret key, its webhooks page for the signing secret, and the Google Cloud credentials page for the Google add-ons), so a console can show a 'get it from' link.
+- 6c007fc: Build with the latest @pikku/cli and @pikku/core; drop the removed `outDir` config key.
+
 ## 0.3.2
 
 ### Patch Changes
