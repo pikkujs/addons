@@ -14,3 +14,5 @@ export { sentryOrgGetMany } from './functions/org-get-many.function.js'
 export { sentryOrgCreate } from './functions/org-create.function.js'
 export { sentryOrgUpdate } from './functions/org-update.function.js'
 export { sentryWebhookReceive } from './functions/webhooks/receive.function.js'
+
+export * from './incident-sink.js'
