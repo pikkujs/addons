@@ -2,6 +2,11 @@ import { BadRequestError, ConflictError, ForbiddenError, InternalServerError, Me
 import type { TypedVariablesService } from '#pikku/addon/variables/pikku-variables.gen.js'
 
 const ROUTES: Record<string, { path: string[], query: string[], headers: string[], errors?: Record<number, string> }> = {
+  'PUT /{indexId}/_doc/{documentId}': {
+    path: ['indexId', 'documentId'],
+    query: [],
+    headers: [],
+  },
   "POST /{indexId}/_doc": {
     "path": [
       "indexId"
@@ -73,7 +78,7 @@ const ROUTES: Record<string, { path: string[], query: string[], headers: string[
 export class ElasticsearchService {
   private baseUrl: string
 
-  constructor(private creds: { apiKey: string }, variables: TypedVariablesService) {
+  constructor(private creds: { apiKey: string; scheme?: 'ApiKey' | 'Bearer' }, variables: TypedVariablesService) {
     this.baseUrl = variables.get('ELASTICSEARCH_BASE_URL') as string
   }
 
@@ -124,7 +129,7 @@ export class ElasticsearchService {
       url.searchParams.set(key, value)
     }
 
-    headers.Authorization = `Bearer ${this.creds.apiKey}`
+    headers.Authorization = `${this.creds.scheme ?? 'Bearer'} ${this.creds.apiKey}`
 
     const response = await fetch(url.toString(), {
       method,
