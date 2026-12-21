@@ -58,11 +58,9 @@ export function createGateway(db: DB, options: Installation) {
         keyRevision: key.revision,
       })
       sessions.set(ai, grants.allowModels)
-      return Object.freeze({
-        userId: subjectId,
-        ai,
-        scopes: [...grants.scopes],
-      })
+      const session = { userId: subjectId, ai, scopes: [...grants.scopes] }
+      Object.freeze(session.scopes)
+      return Object.freeze(session)
     })
   }
   function forSession(session: Partial<GatewaySession> | undefined) {

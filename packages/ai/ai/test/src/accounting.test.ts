@@ -131,7 +131,7 @@ for (const dialect of targets) {
         expectedRevision: 0,
       })
       const call = await account.admit(request, intent)
-      await account.beforeDispatch(call)
+      await account.beforeDispatch(call, 100)
       await assert.rejects(account.beforeDispatch(call), {
         code: 'attempt_exists',
       })
@@ -202,7 +202,7 @@ for (const dialect of targets) {
         route: alias,
       })
       const call = await account.admit({ ...request, model: alias.id }, {})
-      await account.beforeDispatch(call)
+      await account.beforeDispatch(call, 100)
       await account.commit(call, terminal)
       await account.createBudget(command)
       await assert.rejects(account.admit(request, {}), {
@@ -251,7 +251,7 @@ for (const dialect of targets) {
         0
       )
       const ambiguous = await account.admit(request, {})
-      await account.beforeDispatch(ambiguous)
+      await account.beforeDispatch(ambiguous, 100)
       const incomplete = await account.commit(ambiguous, {
         outcome: 'cancelled',
         dispatched: true,
@@ -307,7 +307,7 @@ for (const dialect of targets) {
       await assert.rejects(other.beforeDispatch(call), {
         code: 'attempt_fenced',
       })
-      await account.beforeDispatch(call)
+      await account.beforeDispatch(call, 100)
       await assert.rejects(other.commit(call, terminal), {
         code: 'attempt_fenced',
       })

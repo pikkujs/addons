@@ -63,19 +63,30 @@ export async function record(
   const price: PriceLock = JSON.parse(intent.priceLock)
   const decision = priceAttempt(price, evidence)
   const settledMicros = decision.providerCostMicros
-  if (settledMicros !== null && settledMicros > checked(intent.ceilingMicros)) {
+  if (
+    (settledMicros !== null && settledMicros > checked(intent.ceilingMicros)) ||
+    (evidence.usage?.inputTokens ?? 0) > intent.inputBound ||
+    (evidence.usage?.outputTokens ?? 0) > intent.maxOutputTokens
+  ) {
     const budgets = trx
       .selectFrom('aiAllocation')
       .select('budgetId')
       .where('tenantId', '=', tenant.id)
       .where('attemptId', '=', intent.id)
-    await trx
+    const suspended = await trx
       .updateTable('aiBudget')
       .set({ state: 'suspended' })
       .where('tenantId', '=', tenant.id)
       .where('state', '=', 'active')
       .where('id', 'in', budgets)
-      .execute()
+      .executeTakeFirst()
+    // Invalidate admitted work before another dispatch can use a suspended limit.
+    if (suspended.numUpdatedRows > 0n)
+      await trx
+        .updateTable('aiTenant')
+        .set({ revision: checked(tenant.revision + 1) })
+        .where('id', '=', tenant.id)
+        .execute()
   }
   await trx
     .updateTable('aiAttempt')
@@ -205,7 +216,7 @@ export function accounting(
         return { id: attemptId, price, fence, maxOutputTokens }
       })
     },
-    beforeDispatch(attempt) {
+    beforeDispatch(attempt, verifiedInputBound) {
       return context.run('gateway:inference:invoke', async (ctx) => {
         const { tenant, trx, now } = ctx
         const row = await ownIntent(ctx, attempt)
@@ -215,6 +226,20 @@ export function accounting(
           checked(row.policyRevision) !== tenant.revision
         )
           deny('attempt_fenced')
+        const price: PriceLock = JSON.parse(row.priceLock)
+        if (verifiedInputBound !== undefined) {
+          if (
+            !Number.isSafeInteger(verifiedInputBound) ||
+            verifiedInputBound < 0 ||
+            verifiedInputBound > row.inputBound
+          )
+            deny('invalid_request')
+        } else if (
+          checked(row.heldMicros) > 0 ||
+          row.inputBound < price.route.maxInputTokens
+        ) {
+          deny('invalid_request')
+        }
         await trx
           .updateTable('aiAttempt')
           .set({ state: 'dispatched', dispatchedAt: now })

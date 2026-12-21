@@ -142,6 +142,8 @@ export function scoped(
   installation: Installation,
   session: GatewaySession
 ): AccountContext {
+  Object.freeze(session.scopes)
+  Object.freeze(session)
   const run = <T>(
     scope: GatewayScope | undefined,
     operation: (ctx: Context) => Promise<T>

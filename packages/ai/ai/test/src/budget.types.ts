@@ -1,4 +1,4 @@
-import type { FlattenedRPCMap } from '../.pikku/rpc/pikku-rpc-wirings-map.internal.gen.d.js'
+import type { FlattenedRPCMap } from '#pikku/rpc/pikku-rpc-wirings-map.internal.gen.d.js'
 import type { BudgetStatus } from '@pikku/addon-ai'
 
 type Assert<T extends true> = T

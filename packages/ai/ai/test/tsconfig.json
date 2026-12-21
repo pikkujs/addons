@@ -6,6 +6,8 @@
     "declaration": true,
     "strict": true,
     "noEmit": true,
+    "checkJs": true,
+    "allowJs": true,
     "skipLibCheck": true,
     "resolveJsonModule": true,
     "types": [

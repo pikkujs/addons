@@ -22,7 +22,7 @@ export interface BudgetAdmission {
   admit(request: ModelRequest, options: AttemptOptions): Promise<Attempt>
 }
 export interface SettlementCoordinator {
-  beforeDispatch(attempt: Attempt): Promise<void>
+  beforeDispatch(attempt: Attempt, verifiedInputBound?: number): Promise<void>
   /** One transaction for evidence, price decision, holds, feed position and outbox rows. */
   commit(attempt: Attempt, evidence: Evidence): Promise<CostDecision>
 }

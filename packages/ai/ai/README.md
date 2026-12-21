@@ -103,7 +103,10 @@ await account.createBudget({
   rule: { id: 'daily', period: '1d', enforcement: 'reserved',
           limitMicros: 5000000, maxConcurrent: 4, model: route.id },
 })
-const metered = runner.withMetering(languageModelMeter(account))
+// The host supplies a verified upper bound for the selected provider.
+const metered = runner.withMetering(
+  languageModelMeter(account, undefined, measureProviderInput)
+)
 ```
 
 `kysely` uses the host's camel-case mapping and an existing SQLite or
@@ -123,7 +126,13 @@ only `{ model }` and requires `gateway:budgets:read`. See
 
 Periods `1d`, `7d` and `30d` roll by hours. `1mo` follows UTC calendar
 months. Reserved limits use the largest feasible charge up front and
-release the difference on settlement. Settled limits admit while committed
+release the difference on settlement. A reserved paid dispatch needs a
+verified input bound. In the Vercel runner, pass a trusted provider counter as
+the third argument to `languageModelMeter`. It receives the final prompt,
+tool schemas, tool choice and response format, plus the approved route.
+Include provider formatting overhead and refuse any input you cannot bound.
+Only the count reaches the database service. Other trusted transports provide
+the bound directly to `account.beforeDispatch(attempt, upperBound)`. Settled limits admit while committed
 spend plus holds is below the limit. Accepted concurrent calls may overshoot.
 Unknown outcomes retain reservations and count against concurrency even
 after rollover. A rules edit counts historical matching usage. Aliases using
