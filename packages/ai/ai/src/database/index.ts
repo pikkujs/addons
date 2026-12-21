@@ -1,3 +1,4 @@
+import { verifyDelegation } from './delegation.js'
 import { identifier } from '../catalog.js'
 import {
   deny,
@@ -6,9 +7,20 @@ import {
   type GatewaySession,
   type Installation,
 } from './contracts.js'
+import { keys } from './keys.js'
+import { policies } from './policies.js'
+import { discovery } from './discovery.js'
 import { management } from './management.js'
 import { accounting } from './accounting.js'
-import { bootstrap, checked, digest, guard, scoped, type DB } from './store.js'
+import {
+  bootstrap,
+  checked,
+  digest,
+  guard,
+  scoped,
+  activeLease,
+  type DB,
+} from './store.js'
 export type { GatewayTables } from '../../db/tables.js'
 export * from './contracts.js'
 
@@ -20,6 +32,7 @@ export function createGateway(db: DB, options: Installation) {
     writerId: identifier.parse(options.writerId),
   })
   const sessions = new WeakMap<GatewaySession['ai'], string[] | null>()
+  const administrators = new WeakSet<GatewaySession['ai']>()
   async function authenticate(token: string): Promise<GatewaySession> {
     if (typeof token !== 'string' || !/^pkai_[a-f0-9]{64}$/.test(token))
       deny('unauthorized')
@@ -28,7 +41,6 @@ export function createGateway(db: DB, options: Installation) {
       .selectFrom('aiLease')
       .select(['tenantId', 'keyId', 'id', 'subjectId'])
       .where('verifier', '=', verifier)
-      .where('revokedAt', 'is', null)
       .executeTakeFirst()
     if (!lease) deny('unauthorized')
     const { tenantId, keyId, subjectId } = lease
@@ -39,17 +51,24 @@ export function createGateway(db: DB, options: Installation) {
         .selectAll()
         .where('tenantId', '=', tenantId)
         .where('id', '=', keyId)
-        .where('leaseId', '=', lease.id)
         .where('subjectId', '=', subjectId)
         .executeTakeFirst()
       if (
         tenant.state !== 'active' ||
         !key ||
         key.state !== 'active' ||
+        !(await activeLease(trx, key, lease.id, now)) ||
         (key.expiresAt !== null && checked(key.expiresAt) <= now)
       )
         deny('unauthorized')
       const grants = GrantsSchema.parse(JSON.parse(key.grants))
+      await verifyDelegation(
+        trx,
+        tenantId,
+        grants,
+        key.expiresAt === null ? null : checked(key.expiresAt),
+        now
+      )
       const ai = Object.freeze({
         tenantId,
         keyId,
@@ -58,6 +77,7 @@ export function createGateway(db: DB, options: Installation) {
         keyRevision: key.revision,
       })
       sessions.set(ai, grants.allowModels)
+      if (grants.owner) administrators.add(ai)
       const session = { userId: subjectId, ai, scopes: [...grants.scopes] }
       Object.freeze(session.scopes)
       return Object.freeze(session)
@@ -79,6 +99,9 @@ export function createGateway(db: DB, options: Installation) {
     return {
       session: context.session,
       ...management(context),
+      ...keys(context),
+      ...policies(context),
+      ...discovery(context),
       ...accounting(context),
     }
   }
@@ -86,12 +109,28 @@ export function createGateway(db: DB, options: Installation) {
     bootstrap: bootstrap(db, installation, {
       subjects: [],
       owner: true,
+      delegatedBy: [],
+      requirePolicies: [],
       maxConcurrent: 16,
       allowModels: null,
       scopes: [...gatewayScopes],
     }),
     authenticate,
     forSession,
+    isMember(session: Partial<GatewaySession> | undefined) {
+      return (
+        !!session?.ai &&
+        session.userId === session.ai.subjectId &&
+        sessions.has(session.ai)
+      )
+    },
+    isAdministrator(session: Partial<GatewaySession> | undefined) {
+      return (
+        !!session?.ai &&
+        session.userId === session.ai.subjectId &&
+        administrators.has(session.ai)
+      )
+    },
     canInspectModel(
       session: Partial<GatewaySession> | undefined,
       model: string

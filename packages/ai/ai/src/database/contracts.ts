@@ -61,6 +61,8 @@ export const GrantsSchema = z.strictObject({
   agentId: identifier.optional(),
   runId: identifier.optional(),
   owner: z.boolean(),
+  delegatedBy: z.array(identifier).max(8),
+  requirePolicies: z.array(identifier).max(64),
 })
 export type Grants = z.infer<typeof GrantsSchema>
 export type GatewaySession = {
@@ -105,4 +107,23 @@ export class GatewayError extends Error {
 }
 export function deny(code: Failure): never {
   throw new GatewayError(code)
+}
+
+export const PageSchema = z.strictObject({
+  after: identifier.optional(),
+  limit: positive.max(100).default(50),
+})
+export const ByIdSchema = z.strictObject({ id: identifier })
+export const reason = z.string().trim().min(1).max(256)
+export const revisionCommand = {
+  id: identifier,
+  expectedRevision: positive,
+  idempotencyKey,
+  reason: reason.optional(),
+}
+export function page<T extends { id: string }>(values: T[], limit: number) {
+  return {
+    items: values.slice(0, limit),
+    next: values.length > limit ? values[limit - 1]!.id : null,
+  }
 }

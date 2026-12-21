@@ -72,6 +72,28 @@ for (const dialect of targets) {
       await assert.rejects(account.admit(request, {}), {
         code: 'policy_suspended',
       })
+      const edit = {
+        id: rule.id,
+        rule: { ...rule, maxConcurrent: 3 },
+        idempotencyKey: 'queued-edit',
+        expectedRevision: 1,
+      }
+      await assert.rejects(account.updateBudget(edit), {
+        code: 'version_conflict',
+      })
+      assert.equal((await account.getBudget({ id: rule.id })).revision, 2)
+      await account.updateBudget({
+        ...edit,
+        expectedRevision: 2,
+        idempotencyKey: 'after-suspension',
+      })
+      assert.equal(
+        (await account.getBudget({ id: rule.id })).state,
+        'suspended'
+      )
+      await assert.rejects(account.admit(request, {}), {
+        code: 'policy_suspended',
+      })
       await account.commit(b, { outcome: 'failed', dispatched: false })
       assert.equal(
         (await account.getBudgetStatus(model)).limits[0]?.heldMicros,

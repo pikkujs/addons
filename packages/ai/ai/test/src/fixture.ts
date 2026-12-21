@@ -52,6 +52,9 @@ export const installation = { installationId: 'test', writerId: 'primary' }
 
 export async function database(t: TestContext, dialect: 'sqlite' | 'postgres') {
   let db: Kysely<GatewayTables>
+  // Schema introspection enumerates namespaces. Never drop one while another
+  // fixture is resolving metadata. The workers under test take no such lock.
+  let published = async () => {}
   if (dialect === 'postgres') {
     // Use a private, disposable schema. Never read a host's default DATABASE_URL.
     const url = process.env.PIKKU_AI_TEST_PG!
@@ -59,6 +62,10 @@ export async function database(t: TestContext, dialect: 'sqlite' | 'postgres') {
       throw new Error('Tests require loopback')
     const schema = 'gateway_' + crypto.randomUUID().replaceAll('-', '')
     const admin = postgres(url, { max: 1, onnotice: () => {} })
+    await admin`select pg_advisory_lock(813, 1)`
+    published = async () => {
+      await admin`select pg_advisory_unlock(813, 1)`
+    }
     await admin`create schema ${admin(schema)}`
     const client = postgres(url, {
       max: 8,
@@ -71,6 +78,7 @@ export async function database(t: TestContext, dialect: 'sqlite' | 'postgres') {
     t.after(async () => {
       try {
         await db.destroy()
+        await admin`select pg_advisory_lock(813, 1)`
         await admin`drop schema ${admin(schema)} cascade`
       } finally {
         await admin.end()
@@ -88,7 +96,11 @@ export async function database(t: TestContext, dialect: 'sqlite' | 'postgres') {
       'utf8'
     )
   )
-  await applyPikkuSchemas(db, [{ name: 'ai', tables }])
+  try {
+    await applyPikkuSchemas(db, [{ name: 'ai', tables }])
+  } finally {
+    await published()
+  }
   const gateway = createGateway(db, installation)
   return { db, gateway }
 }

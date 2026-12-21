@@ -75,7 +75,7 @@ export async function record(
       .where('attemptId', '=', intent.id)
     const suspended = await trx
       .updateTable('aiBudget')
-      .set({ state: 'suspended' })
+      .set((eb) => ({ state: 'suspended', revision: eb('revision', '+', 1) }))
       .where('tenantId', '=', tenant.id)
       .where('state', '=', 'active')
       .where('id', 'in', budgets)
@@ -169,7 +169,7 @@ export function accounting(
             id: attemptId,
             keyId,
             subjectId: actor.key.subjectId,
-            leaseId: actor.key.leaseId,
+            leaseId: actor.session.ai.leaseId,
             keyRevision: actor.key.revision,
             requestId: id('req'),
             dedupe,

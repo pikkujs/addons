@@ -27,7 +27,10 @@ export const tables = defineTables({
   },
   aiSubject: { columns: { tenantId, id: key, createdAt: count }, primaryKey },
   aiKey: {
+    unique: [['tenantId', 'externalId']],
     columns: {
+      issuerId: optionalKey,
+      externalId: key,
       tenantId,
       id: key,
       subjectId: key,
@@ -80,8 +83,26 @@ export const tables = defineTables({
     primaryKey: ['tenantId', 'model', 'targetId'],
     indexes: [{ columns: ['tenantId', 'targetId'] }],
   },
+  aiPolicy: {
+    columns: {
+      tenantId,
+      id: key,
+      subjectId: key,
+      revision: integer,
+      allowModels: optionalText,
+    },
+    primaryKey,
+    indexes: [{ columns: ['tenantId', 'subjectId'] }],
+  },
   aiBudget: {
-    columns: { tenantId, id: key, revision: integer, rule: text, state: key },
+    columns: {
+      tenantId,
+      id: key,
+      policyId: optionalKey,
+      revision: integer,
+      rule: text,
+      state: key,
+    },
     primaryKey,
   },
   // Commands contain the redacted result. Identity and request digests survive retries.
@@ -95,6 +116,8 @@ export const tables = defineTables({
       dedupe: key,
       digest: key,
       result: text,
+      reason: optionalText,
+      change: optionalText,
       revision: count,
       occurredAt: count,
     },

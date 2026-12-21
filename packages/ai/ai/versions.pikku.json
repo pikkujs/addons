@@ -1,12 +1,228 @@
 {
   "manifestVersion": 1,
   "contracts": {
+    "activatePrices": {
+      "latest": 1,
+      "versions": {
+        "1": {
+          "inputHash": "975eeae2",
+          "outputHash": "c5bddc21"
+        }
+      }
+    },
+    "applyPolicy": {
+      "latest": 1,
+      "versions": {
+        "1": {
+          "inputHash": "5684ae71",
+          "outputHash": "8edb93ed"
+        }
+      }
+    },
+    "createBudget": {
+      "latest": 1,
+      "versions": {
+        "1": {
+          "inputHash": "e4e37d3a",
+          "outputHash": "d1c55af2"
+        }
+      }
+    },
+    "createKey": {
+      "latest": 1,
+      "versions": {
+        "1": {
+          "inputHash": "92f05121",
+          "outputHash": "6decd80b"
+        }
+      }
+    },
+    "disableRoute": {
+      "latest": 1,
+      "versions": {
+        "1": {
+          "inputHash": "cf76c280",
+          "outputHash": "493ed6e1"
+        }
+      }
+    },
+    "estimateCost": {
+      "latest": 1,
+      "versions": {
+        "1": {
+          "inputHash": "ef4a46df",
+          "outputHash": "f5208680"
+        }
+      }
+    },
+    "getBudget": {
+      "latest": 1,
+      "versions": {
+        "1": {
+          "inputHash": "11311fa6",
+          "outputHash": "edf9c9c6"
+        }
+      }
+    },
     "getBudgetStatus": {
       "latest": 1,
       "versions": {
         "1": {
           "inputHash": "c38c34cd",
           "outputHash": "403f20d5"
+        }
+      }
+    },
+    "getKey": {
+      "latest": 1,
+      "versions": {
+        "1": {
+          "inputHash": "3d2cb7c9",
+          "outputHash": "4c1c0d29"
+        }
+      }
+    },
+    "getModelCapabilities": {
+      "latest": 1,
+      "versions": {
+        "1": {
+          "inputHash": "89a1b001",
+          "outputHash": "10acff1f"
+        }
+      }
+    },
+    "getPrice": {
+      "latest": 1,
+      "versions": {
+        "1": {
+          "inputHash": "876ffc0a",
+          "outputHash": "52a6da86"
+        }
+      }
+    },
+    "getRoute": {
+      "latest": 1,
+      "versions": {
+        "1": {
+          "inputHash": "f20d6109",
+          "outputHash": "c9d0520a"
+        }
+      }
+    },
+    "getUsageSummary": {
+      "latest": 1,
+      "versions": {
+        "1": {
+          "inputHash": "5c143106",
+          "outputHash": "39bd8eb9"
+        }
+      }
+    },
+    "importPrices": {
+      "latest": 1,
+      "versions": {
+        "1": {
+          "inputHash": "c209bec0",
+          "outputHash": "766a9ce8"
+        }
+      }
+    },
+    "listBudgets": {
+      "latest": 1,
+      "versions": {
+        "1": {
+          "inputHash": "36e9008f",
+          "outputHash": "5d115439"
+        }
+      }
+    },
+    "listKeys": {
+      "latest": 1,
+      "versions": {
+        "1": {
+          "inputHash": "6f7653ba",
+          "outputHash": "76d39102"
+        }
+      }
+    },
+    "listModels": {
+      "latest": 1,
+      "versions": {
+        "1": {
+          "inputHash": "96219a24",
+          "outputHash": "27c49430"
+        }
+      }
+    },
+    "listPriceVersions": {
+      "latest": 1,
+      "versions": {
+        "1": {
+          "inputHash": "2ba6304f",
+          "outputHash": "72dd99e8"
+        }
+      }
+    },
+    "listRoutes": {
+      "latest": 1,
+      "versions": {
+        "1": {
+          "inputHash": "3ff8b7ba",
+          "outputHash": "b250da2f"
+        }
+      }
+    },
+    "putRoute": {
+      "latest": 1,
+      "versions": {
+        "1": {
+          "inputHash": "1ddb639f",
+          "outputHash": "917a681b"
+        }
+      }
+    },
+    "retireBudget": {
+      "latest": 1,
+      "versions": {
+        "1": {
+          "inputHash": "45dd372f",
+          "outputHash": "f2b03f6e"
+        }
+      }
+    },
+    "revokeKey": {
+      "latest": 1,
+      "versions": {
+        "1": {
+          "inputHash": "249ad028",
+          "outputHash": "1d595b65"
+        }
+      }
+    },
+    "rotateKey": {
+      "latest": 1,
+      "versions": {
+        "1": {
+          "inputHash": "aec72f54",
+          "outputHash": "069b1641"
+        }
+      }
+    },
+    "updateBudget": {
+      "latest": 1,
+      "versions": {
+        "1": {
+          "inputHash": "492a03f7",
+          "outputHash": "7014e54d"
+        }
+      }
+    },
+    "updateKey": {
+      "latest": 1,
+      "versions": {
+        "1": {
+          "inputHash": "fbd8b849",
+          "outputHash": "4f36a5ca"
         }
       }
     }

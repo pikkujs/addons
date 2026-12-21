@@ -138,6 +138,58 @@ Unknown outcomes retain reservations and count against concurrency even
 after rollover. A rules edit counts historical matching usage. Aliases using
 the same billing target share its model limits.
 
+## Provision a shared allowance
+
+Use a tenant operator account with `gateway:policies:manage`. This policy
+counts earlier matching spend and stays in force across key rotations.
+The revision is zero on creation. Replace only this policy's desired
+state with its last observed revision on each subsequent change.
+
+```ts
+const policy = await operator.applyPolicy({
+  externalId: 'project-support', subject: 'project:42',
+  expectedRevision: 0, idempotencyKey: 'support-v1',
+  allowModels: ['demo'],
+  budgets: [
+    { id: 'daily', period: '1d', enforcement: 'settled', limitMicros: 5000000 },
+  ],
+})
+const key = await issuer.createKey({
+  externalId: 'support-worker', idempotencyKey: 'support-worker-v1',
+  subjects: ['project:42'], requirePolicies: ['project:42'],
+  allowModels: ['demo'],
+  scopes: ['gateway:inference:invoke', 'gateway:models:read', 'gateway:budgets:read'],
+})
+```
+
+An issued secret is returned once. On a lost response use the same
+idempotency key to recover the ID, then rotate. Overlap is optional and
+limited to five minutes. Revocation is terminal. Admissions and new reads
+recheck the current revision, issuer grants and required policies in the
+database. Already dispatched work can still settle.
+
+Only the bootstrap identity can assign tenant authority. A delegated
+issuer can grant a subset of its session, with the same subjects and
+agent identity, within its lifetime. Share allowances through subjects.
+A key with an individual spending cap cannot use delegated credentials
+to bypass the cap. A policy's model list intersects other applicable lists.
+An empty list forbids all models.
+
+## Choose a transport
+
+With a compatible Pikku CLI, `pikku enable ai` generates the embedded
+binding. Select `scaffold.ai.http`, `rpc`, `mcp` or `cli` to enable read
+bindings. The five read operations are `listModels`, `getModelCapabilities`,
+`estimateCost`, `getBudgetStatus` and `getUsageSummary`. `budgets: false`
+omits the budget read from these bindings. All applicable limits still
+govern admission. Management functions stay private to authorized local
+RPC callers. Edits take an idempotency key. A repeat with different input
+is a conflict.
+
+A remote consumer sets `scaffold.ai` to `{ "remote": true }` and configures
+`PIKKU_AI_URL` and the `PIKKU_AI_TOKEN` secret. Its server-side RPC calls
+use that credential. The remote host owns accounting and delivery.
+
 ## Verify
 
 From this package run `bun run build`, `bun run test` and

@@ -1,3 +1,4 @@
+import { verifyDelegation } from './delegation.js'
 import { sql, type Kysely, type Transaction } from 'kysely'
 import type { GatewayTables } from '../../db/tables.js'
 import { asInteger } from '../money.js'
@@ -101,6 +102,24 @@ export async function guard(
   return { tenant, now: await timestamp(trx, installation) }
 }
 
+export async function activeLease(
+  trx: Tx,
+  key: GatewayTables['aiKey'],
+  leaseId: string,
+  now: number
+) {
+  if (key.leaseId === leaseId) return true
+  const previous = await trx
+    .selectFrom('aiLease')
+    .select('revokedAt')
+    .where('tenantId', '=', key.tenantId)
+    .where('keyId', '=', key.id)
+    .where('id', '=', leaseId)
+    .where('revokedAt', '>', now)
+    .executeTakeFirst()
+  return !!previous
+}
+
 export async function verify(
   trx: Tx,
   tenant: Tenant,
@@ -126,11 +145,18 @@ export async function verify(
     if (
       tenant.state !== 'active' ||
       key.state !== 'active' ||
-      key.leaseId !== leaseId ||
+      !(await activeLease(trx, key, leaseId, now)) ||
       key.revision !== keyRevision ||
       (key.expiresAt !== null && checked(key.expiresAt) <= now)
     )
       deny('unauthorized')
+    await verifyDelegation(
+      trx,
+      tenantId,
+      grants,
+      key.expiresAt === null ? null : checked(key.expiresAt),
+      now
+    )
     if (!grants.scopes.includes(scope) || !session.scopes.includes(scope))
       deny('forbidden')
   }
@@ -205,9 +231,12 @@ export function bootstrap(db: DB, installation: Installation, grants: Grants) {
           createdAt: now,
         })
         .execute()
+      if (subjectId === 'tenant') deny('invalid_request')
       await trx
         .insertInto('aiSubject')
-        .values({ tenantId, id: subjectId, createdAt: now })
+        .values(
+          [subjectId, 'tenant'].map((id) => ({ tenantId, id, createdAt: now }))
+        )
         .execute()
       const keyId = id('key')
       const { token, leaseId } = await issue(
@@ -222,10 +251,15 @@ export function bootstrap(db: DB, installation: Installation, grants: Grants) {
         .values({
           tenantId,
           id: keyId,
+          issuerId: null,
+          externalId: 'bootstrap',
           subjectId,
           revision: 1,
           leaseId,
-          grants: JSON.stringify({ ...grants, subjects: [subjectId] }),
+          grants: JSON.stringify({
+            ...grants,
+            subjects: [subjectId, 'tenant'],
+          }),
           state: 'active',
           expiresAt: null,
           createdAt: now,
@@ -233,7 +267,13 @@ export function bootstrap(db: DB, installation: Installation, grants: Grants) {
         .execute()
       await trx
         .insertInto('aiMember')
-        .values({ tenantId, keyId, subjectId })
+        .values(
+          [subjectId, 'tenant'].map((subjectId) => ({
+            tenantId,
+            keyId,
+            subjectId,
+          }))
+        )
         .execute()
       return { token, keyId }
     })
@@ -248,7 +288,7 @@ export function command<T>(
   context: AccountContext,
   scope: GatewayScope,
   operation: string,
-  input: { idempotencyKey: string },
+  input: { idempotencyKey: string; reason?: string },
   mutate: (ctx: Context) => Promise<T>,
   safe: (result: T) => T = (value) => value
 ) {
@@ -282,12 +322,17 @@ export function command<T>(
       .values({
         tenantId,
         keyId,
-        leaseId: actor.key.leaseId,
+        leaseId: actor.session.ai.leaseId,
         actorId: actor.key.subjectId,
         operation,
         dedupe,
         digest: identity,
         result: JSON.stringify(safe(result)),
+        reason: input.reason ?? null,
+        change:
+          operation === 'importPrices'
+            ? null
+            : JSON.stringify({ ...input, idempotencyKey: undefined }),
         revision,
         occurredAt: now,
       })

@@ -181,6 +181,7 @@ export function management(context: AccountContext) {
               id,
               revision: 1,
               rule: JSON.stringify(input.rule),
+              policyId: null,
               state: 'active',
             })
             .execute()

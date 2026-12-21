@@ -6,7 +6,7 @@
 import './.pikku/pikku-bootstrap.gen.js'
 import { rpcService } from '@pikku/core/rpc'
 import { stopSingletonServices } from '@pikku/core/utils'
-import { runMCPTool } from '@pikku/core/mcp'
+import { runMCPTool, getMCPToolsMeta } from '@pikku/core/mcp'
 import { runCLICommand } from '@pikku/core/cli'
 import {
   fetch as pikkuFetch,
@@ -33,7 +33,7 @@ export async function startHost(test, aiGateway) {
       request: new PikkuFetchHTTPRequest(request),
       response: new PikkuFetchHTTPResponse(),
     }),
-    tool: runMCPTool,
+    tools: getMCPToolsMeta, tool: runMCPTool,
     /** @param {Omit<Parameters<typeof runCLICommand>[0],'singletonServices'>} options */
     cli: (options) =>
       runCLICommand({ ...options, singletonServices: services }),

@@ -1,3 +1,4 @@
+import { requireActivePolicies } from './policies.js'
 import { sql } from 'kysely'
 import {
   identifier,
@@ -53,13 +54,11 @@ export function matches(
   )
 }
 
-export async function resolveRoute(
-  { trx, tenant, actor }: Context,
-  model: string
-) {
+export async function resolveRoute(ctx: Context, model: string) {
+  const { trx, tenant, actor } = ctx
   identifier.parse(model)
-  const allowed = actor.grants.allowModels
-  if (allowed && !allowed.includes(model)) deny('forbidden')
+  const allows = await requireActivePolicies(ctx, actor.grants)
+  if (allows !== null && !allows.includes(model)) deny('forbidden')
   const row = await trx
     .selectFrom('aiRoute')
     .selectAll()
@@ -72,14 +71,17 @@ export async function resolveRoute(
   return { route, revision: row.revision }
 }
 
+// A model listing can inspect hundreds of routes. Decode and verify a single immutable
+// snapshot per guarded transaction. Never reuse a previous transaction's active version.
+const transactionCatalogs = new WeakMap<Context, OfflineCatalog>()
 export async function priceFor(
   ctx: Context,
   route: ModelRoute,
   request?: ModelRequest
 ) {
   const { tenant, trx, now } = ctx
-  let catalog: OfflineCatalog | undefined
-  if (tenant.activePriceVersion && route.mode === 'metered') {
+  let catalog = transactionCatalogs.get(ctx)
+  if (!catalog && tenant.activePriceVersion && route.mode === 'metered') {
     const row = await trx
       .selectFrom('aiPrice')
       .selectAll()
@@ -93,6 +95,7 @@ export async function priceFor(
         (await digest(catalog.snapshot)) !== row.digest
       )
         deny('unavailable')
+      transactionCatalogs.set(ctx, catalog)
     }
   }
   return lockRoute(
