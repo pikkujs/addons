@@ -153,36 +153,44 @@ now++
 await boot().flush()
 assert.equal(calls.length, 2)
 assert.deepEqual(calls[0], calls[1])
-const pending = (await restarted.deliveries()).find(
+now += 900000
+const afterUncertainSend = boot()
+await afterUncertainSend.flush()
+assert.equal(calls.length, 2)
+assert.equal(signl4Calls, 1)
+assert.deepEqual(await afterUncertainSend.due(), [])
+const pending = (await afterUncertainSend.deliveries()).find(
   (d) => d.destination === 'pd'
 )
+assert.equal(pending.id, waiting.id)
 assert.equal(pending.status, 'failed')
 assert.equal(pending.ambiguous, true)
 await assert.rejects(
-  restarted.retry(pending.id),
+  afterUncertainSend.retry(pending.id),
   /Confirm the provider outcome/
 )
-await restarted.retry(pending.id, {
+await afterUncertainSend.retry(pending.id, {
   principalId: 'ops',
   reason: 'Confirmed no trigger reached the provider',
 })
-await restarted.flush()
+await afterUncertainSend.flush()
 assert.equal(calls.length, 3)
 assert.deepEqual(calls[0], calls[2])
-const [incident] = await restarted.inbox()
-await restarted.incidents.resolve(incident.id, {
+const [incident] = await afterUncertainSend.inbox()
+await afterUncertainSend.incidents.resolve(incident.id, {
   principalId: 'ops',
   commandId: 'close',
   expectedVersion: incident.version,
   reason: 'checked',
 })
-await restarted.flush()
+await afterUncertainSend.flush()
 assert.equal(calls[3].event_action, 'resolve')
 assert.equal(calls[3].dedup_key, calls[0].dedup_key)
-assert.equal((await restarted.deliveries())[0].status, 'failed')
+assert.equal((await afterUncertainSend.deliveries())[0].status, 'failed')
 assert.equal(
-  (await restarted.deliveryHistory()).filter((r) => r.status === 'delivered')
-    .length,
+  (await afterUncertainSend.deliveryHistory()).filter(
+    (r) => r.status === 'delivered'
+  ).length,
   2
 )
 now += 1000
