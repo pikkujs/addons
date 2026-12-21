@@ -1,8 +1,16 @@
 import type { PriceLock } from '../catalog.js'
 import type { CostDecision, Evidence } from '../pricing.js'
 import type { GatewayTables } from '../../db/tables.js'
+import { UsageEventSchema } from './usage-event.js'
 import { checked, id, type Context } from './store.js'
 
+export type Resolution = {
+  action: 'settle' | 'adjust' | 'write_off'
+  evidenceRef: string
+  reason: string
+  settlementId?: string
+  deltaMicros?: number
+}
 export type Intent = GatewayTables['aiAttempt']
 
 /** Commit order is the feed order. Queue/service calls are prohibited inside this function. */
@@ -10,7 +18,8 @@ export async function publish(
   ctx: Context,
   intent: Intent,
   evidence: Evidence,
-  decision: CostDecision
+  decision: CostDecision,
+  resolution?: Resolution
 ) {
   const { tenant, trx, now } = ctx
   const tenantId = tenant.id
@@ -27,10 +36,16 @@ export async function publish(
     upstreamModel,
   } = intent
   const type =
-    decision.status === 'settled' ? 'usage.settled' : 'usage.unresolved'
+    resolution?.action === 'adjust'
+      ? 'usage.adjusted'
+      : resolution?.action === 'write_off'
+        ? 'usage.written_off'
+        : decision.status === 'settled'
+          ? 'usage.settled'
+          : 'usage.unresolved'
   const admittedAt = checked(intent.admittedAt)
   const usage = evidence.usage
-  const payload = {
+  const payload = UsageEventSchema.parse({
     schemaVersion: 1,
     id: eventId,
     type,
@@ -68,7 +83,16 @@ export async function publish(
       verified: true,
     },
     ...decision,
-  }
+    ...(resolution && {
+      reason: resolution.reason,
+      evidenceRef: resolution.evidenceRef,
+      ...(resolution.action === 'write_off' && { status: 'written_off' }),
+      ...(resolution.action === 'adjust' && {
+        settlementId: resolution.settlementId,
+        deltaMicros: resolution.deltaMicros,
+      }),
+    }),
+  })
   await trx
     .updateTable('aiTenant')
     .set({ position })
@@ -99,12 +123,14 @@ export async function publish(
     .where('state', '=', 'active')
     .execute()
   for (const sub of subscriptions) {
-    if (!JSON.parse(sub.events).includes(type)) continue
+    if (!Object.hasOwn(JSON.parse(sub.events), type)) continue
     await trx
       .insertInto('aiPublication')
       .values({
         tenantId,
         eventId,
+        id: id('pub'),
+        failures: 0,
         subscriptionId: sub.id,
         subscriptionRevision: sub.revision,
         destinationRef: sub.destinationRef,
@@ -116,5 +142,6 @@ export async function publish(
       })
       .execute()
   }
+  tenant.position = position
   return payload
 }

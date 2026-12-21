@@ -25,7 +25,7 @@ import {
   type AccountContext,
   type Context,
 } from './store.js'
-import { requireActivePolicies } from './policies.js'
+import { historicalModels, requireActivePolicies } from './policies.js'
 import { resolveRoute, priceFor } from './budgets.js'
 
 export const ModelInput = z.strictObject({ model: identifier })
@@ -107,10 +107,8 @@ async function routeById({ trx, tenant }: Context, id: string) {
   if (!row) deny('not_found')
   return routeDetail(row)
 }
-async function usage(
-  { trx, tenant, actor }: Context,
-  input: z.output<typeof UsageFilterSchema>
-) {
+async function usage(ctx: Context, input: z.output<typeof UsageFilterSchema>) {
+  const { trx, tenant, actor } = ctx
   const { from, until, groupBy } = input
   if (until <= from || until - from > 366 * 86400000) deny('invalid_request')
   if (!actor.grants.owner && input.keyId && input.keyId !== actor.key.id)
@@ -122,6 +120,11 @@ async function usage(
     .where('admittedAt', '>=', from)
     .where('admittedAt', '<', until)
     .where('state', 'in', ['settled', 'unresolved'])
+  const permitted = await historicalModels(ctx)
+  if (permitted)
+    query = permitted.length
+      ? query.where('model', 'in', permitted)
+      : query.where('model', '=', '')
   if (keyId) query = query.where('keyId', '=', keyId)
   if (input.provider) query = query.where('provider', '=', input.provider)
   if (input.agentId) query = query.where('agentId', '=', input.agentId)

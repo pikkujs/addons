@@ -290,7 +290,10 @@ export function command<T>(
   operation: string,
   input: { idempotencyKey: string; reason?: string },
   mutate: (ctx: Context) => Promise<T>,
-  safe: (result: T) => T = (value) => value
+  options: {
+    safe?: (result: T) => T
+    authorizeReplay?: (ctx: Context) => Promise<void>
+  } = {}
 ) {
   return context.run(scope, async (ctx) => {
     const { trx, tenant, actor, now } = ctx
@@ -306,6 +309,7 @@ export function command<T>(
       .where('dedupe', '=', dedupe)
       .executeTakeFirst()
     if (previous) {
+      await options.authorizeReplay?.(ctx)
       if (previous.digest !== identity || previous.operation !== operation)
         deny('idempotency_conflict')
       return JSON.parse(previous.result) as T
@@ -327,7 +331,7 @@ export function command<T>(
         operation,
         dedupe,
         digest: identity,
-        result: JSON.stringify(safe(result)),
+        result: JSON.stringify(options.safe ? options.safe(result) : result),
         reason: input.reason ?? null,
         change:
           operation === 'importPrices'

@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import type { UsageWebhooks } from './delivery.js'
 import { identifier } from '../catalog.js'
 
 export const gatewayScopes = [
@@ -45,12 +46,13 @@ export const UsageEventType = z.enum([
   'usage.settled',
   'usage.unresolved',
   'usage.adjusted',
+  'usage.written_off',
 ])
 export const PutWebhookSchema = z.strictObject({
   id: identifier,
   expectedRevision: revision,
-  destinationRef: identifier,
-  events: z.array(UsageEventType).min(1).max(3),
+  destinationRef: z.string().regex(/^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/),
+  events: z.array(UsageEventType).min(1).max(4),
   idempotencyKey,
 })
 export const GrantsSchema = z.strictObject({
@@ -79,6 +81,7 @@ export type GatewaySession = {
 export type Installation = {
   installationId: string
   writerId: string
+  webhooks?: UsageWebhooks
   /** Optional explicit database clock override for deterministic simulations. */
   now?: () => number
 }

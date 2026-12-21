@@ -198,3 +198,47 @@ run locally with no provider credentials. In `test` run `bun run test:schema`
 to verify host migrations. Set `PIKKU_AI_TEST_PG` to a disposable loopback
 PostgreSQL instance to include PostgreSQL. The migration verifier needs
 permission to create temporary databases. Both test paths use isolated names.
+
+Set `PIKKU_AI_TEST_WEBHOOK=1` to exercise the real queue worker against a
+loopback HTTP receiver. It returns 503 and then 204. The replica tests use
+independent Node processes, shared database state and real process termination.
+They check four concurrent workers, key changes, calendar rollover, late usage
+and five termination points. A pool of 1,000 micros admits three concurrent
+300-micro holds in reserved mode. In settled mode four calls already in flight
+can cost 1,200 micros in total when concurrency is four.
+
+## Operate the ledger
+
+The host schedules `sweepExpired({ limit: 50 })` for each tenant. Expiry before
+dispatch releases the hold. Ambiguous acceptance emits `usage.unresolved`
+and retains the hold. Match the attempt to provider evidence before calling
+`reconcileAttempt` with a revision, idempotency key, evidence reference and
+reason. The allowed actions are `settle`, `write_off` and `adjust`. Adjustments
+append `usage.adjusted` with a signed delta and a link to the original event.
+A write-off is explicit and has no payable amount. Keep the event history.
+Use one stable `evidenceRef` per immutable report line revision. Reusing an
+upstream request ID on a different attempt flags the conflict for review.
+Only the bootstrap principal retains recovery access to historic work after
+a tenant-wide model restriction. The restriction applies to all new calls.
+
+Read `listUsageEvents({ after, limit })` with `gateway:usage:export`. Process
+a full page before advancing `nextCursor`. The next page stays within the
+snapshot until `hasMore` becomes false. The saved cursor then picks up new
+commits. A cursor expires after seven days. Restart with the same filters and
+deduplicate on installation ID and event ID. Reject a conflicting duplicate.
+
+For callbacks enable `scaffold.webhook`. Supply `webhooks.service` with the
+host’s Pikku webhook singleton and `webhooks.resolve(tenantId, ref)` with a
+trusted lookup returning `{ id, url, secret }` or `undefined`. Resolve a
+high-entropy signing key of at least 32 characters from the host secret store
+and restrict outbound destinations. Configure `putWebhook` with the destination
+reference, event names and expected revision. The addon persists event and
+handoff in one transaction. Run `drainPublications({ limit: 50 })` on a worker.
+Pikku signs the envelope and owns queue delivery and HTTP retries. Use
+`KyselyWebhookService` for delivery history. Monitor `accountingHealth()`
+and `listDeliveries`. Replay a quarantined handoff after fixing its cause.
+
+Verify the original bytes with `verifyUsageWebhook` before consuming the
+event. Allow old and current keys during rotation. A replay signs a new
+timestamp for the same event. Use the same durable receipt path for callbacks
+and feed reads. Only acknowledge after the event or inbox entry commits.

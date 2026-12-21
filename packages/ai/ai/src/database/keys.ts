@@ -255,7 +255,7 @@ export function keys(context: AccountContext) {
             .execute()
           return { id: keyId, revision: 1, secret: token, state: 'active' }
         },
-        safeReceipt
+        { safe: safeReceipt }
       )
     },
     rotateKey(data: z.input<typeof RotateKeySchema>) {
@@ -311,7 +311,7 @@ export function keys(context: AccountContext) {
             .execute()
           return { id: key.id, state: 'active', revision, secret: token }
         },
-        safeReceipt
+        { safe: safeReceipt }
       )
     },
     updateKey(data: z.input<typeof UpdateKeySchema>) {

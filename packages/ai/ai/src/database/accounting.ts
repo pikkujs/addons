@@ -1,15 +1,11 @@
 import { z } from 'zod'
 import { identifier, type PriceLock } from '../catalog.js'
-import {
-  priceAttempt,
-  EvidenceSchema,
-  type CostDecision,
-  type Evidence,
-} from '../pricing.js'
+import { EvidenceSchema, type CostDecision, type Evidence } from '../pricing.js'
 import type { Attempt, AttemptAuthority, BudgetReader } from '../ports.js'
+import { resolveEvidence } from './evidence.js'
 import { evaluate } from './budgets.js'
 import { deny, idempotencyKey, positive } from './contracts.js'
-import { publish, type Intent } from './events.js'
+import { publish, type Intent, type Resolution } from './events.js'
 import {
   checked,
   digest,
@@ -57,11 +53,18 @@ export async function record(
   ctx: Context,
   intent: Intent,
   evidence: Evidence,
-  terminalHash: string
+  terminalHash: string,
+  resolution?: Resolution
 ) {
   const { tenant, trx } = ctx
   const price: PriceLock = JSON.parse(intent.priceLock)
-  const decision = priceAttempt(price, evidence)
+  const decision = await resolveEvidence(
+    ctx,
+    intent,
+    price,
+    evidence,
+    resolution
+  )
   const settledMicros = decision.providerCostMicros
   if (
     (settledMicros !== null && settledMicros > checked(intent.ceilingMicros)) ||
@@ -91,10 +94,13 @@ export async function record(
   await trx
     .updateTable('aiAttempt')
     .set({
-      state: decision.status,
+      state:
+        resolution?.action === 'write_off' ? 'written_off' : decision.status,
       revision: intent.revision + 1,
       heldMicros:
-        decision.status === 'unresolved' ? checked(intent.heldMicros) : 0,
+        decision.status === 'unresolved' && !resolution
+          ? checked(intent.heldMicros)
+          : 0,
       settledMicros,
       inputTokens: evidence.usage?.inputTokens ?? null,
       outputTokens: evidence.usage?.outputTokens ?? null,
@@ -109,7 +115,7 @@ export async function record(
     .returning('id')
     .executeTakeFirstOrThrow()
   if (decision.status !== 'not_dispatched')
-    await publish(ctx, intent, evidence, decision)
+    await publish(ctx, intent, evidence, decision, resolution)
   return decision
 }
 

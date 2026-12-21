@@ -46,6 +46,15 @@
         }
       }
     },
+    "disableWebhook": {
+      "latest": 1,
+      "versions": {
+        "1": {
+          "inputHash": "f27c2f96",
+          "outputHash": "7a076c4e"
+        }
+      }
+    },
     "estimateCost": {
       "latest": 1,
       "versions": {
@@ -109,6 +118,15 @@
         }
       }
     },
+    "getUsageEvent": {
+      "latest": 1,
+      "versions": {
+        "1": {
+          "inputHash": "d3a35b79",
+          "outputHash": "6ac07d8c"
+        }
+      }
+    },
     "getUsageSummary": {
       "latest": 1,
       "versions": {
@@ -133,6 +151,15 @@
         "1": {
           "inputHash": "36e9008f",
           "outputHash": "5d115439"
+        }
+      }
+    },
+    "listDeliveries": {
+      "latest": 1,
+      "versions": {
+        "1": {
+          "inputHash": "bbc93a04",
+          "outputHash": "c7e2aab5"
         }
       }
     },
@@ -172,12 +199,57 @@
         }
       }
     },
+    "listUnresolvedAttempts": {
+      "latest": 1,
+      "versions": {
+        "1": {
+          "inputHash": "633ed6c7",
+          "outputHash": "c3c1995c"
+        }
+      }
+    },
+    "listUsageEvents": {
+      "latest": 1,
+      "versions": {
+        "1": {
+          "inputHash": "c15a9c27",
+          "outputHash": "3c707039"
+        }
+      }
+    },
     "putRoute": {
       "latest": 1,
       "versions": {
         "1": {
           "inputHash": "1ddb639f",
           "outputHash": "917a681b"
+        }
+      }
+    },
+    "putWebhook": {
+      "latest": 1,
+      "versions": {
+        "1": {
+          "inputHash": "1f865642",
+          "outputHash": "ce2c1f9d"
+        }
+      }
+    },
+    "reconcileAttempt": {
+      "latest": 1,
+      "versions": {
+        "1": {
+          "inputHash": "4e904336",
+          "outputHash": "8d628fb6"
+        }
+      }
+    },
+    "replayDelivery": {
+      "latest": 1,
+      "versions": {
+        "1": {
+          "inputHash": "17904d2e",
+          "outputHash": "b6f4ce30"
         }
       }
     },

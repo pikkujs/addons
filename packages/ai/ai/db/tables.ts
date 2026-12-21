@@ -184,6 +184,18 @@ export const tables = defineTables({
     primaryKey: ['tenantId', 'attemptId', 'budgetId'],
     indexes: [{ columns: ['tenantId', 'budgetId'] }],
   },
+  aiEvidence: {
+    columns: {
+      tenantId,
+      id: key,
+      kind: key,
+      attemptId: key,
+      revision: integer,
+      recordedAt: count,
+    },
+    primaryKey,
+    indexes: [{ columns: ['tenantId', 'attemptId'] }],
+  },
   aiEvent: {
     columns: {
       tenantId,
@@ -210,6 +222,19 @@ export const tables = defineTables({
       { columns: ['tenantId', 'admittedAt'] },
     ],
   },
+  // Checkpoints carry no credentials. Keep a fixed upper bound through a multi-page read.
+  aiCursor: {
+    columns: {
+      tenantId,
+      id: key,
+      binding: key,
+      position: count,
+      through: count,
+      expiresAt: count,
+    },
+    primaryKey,
+    indexes: [{ columns: ['tenantId', 'expiresAt'] }],
+  },
   aiSubscription: {
     columns: {
       tenantId,
@@ -224,6 +249,8 @@ export const tables = defineTables({
   // A durable handoff to Pikku's WebhookService, which owns delivery and attempt history.
   aiPublication: {
     columns: {
+      id: key,
+      failures: integer,
       tenantId,
       eventId: key,
       subscriptionId: key,
@@ -235,7 +262,8 @@ export const tables = defineTables({
       availableAt: count,
       fence: integer,
     },
-    primaryKey: ['tenantId', 'eventId', 'subscriptionId'],
+    primaryKey,
+    unique: [['tenantId', 'eventId', 'subscriptionId']],
     indexes: [{ columns: ['tenantId', 'state', 'availableAt'] }],
   },
 })

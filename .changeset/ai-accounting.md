@@ -7,3 +7,5 @@ Introduce a provider-neutral AI addon with explicit route and payer checks, immu
 Use the host's Pikku database migrations on SQLite and PostgreSQL. Add tenant-scoped admissions, reservations, immutable usage events, durable webhook handoffs and a scoped budget status function.
 
 Add bounded virtual keys, issuer checks, policy revisions, usage summaries and capability discovery. The optional MCP and remote interfaces offer five scoped read operations.
+
+Add bounded usage exports, fenced expiry, audited settlement and correction, and signed event delivery through Pikku's webhook service. Verify concurrent workers and recovery on SQLite and PostgreSQL.

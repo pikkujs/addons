@@ -1,8 +1,10 @@
-import { readFile } from 'node:fs/promises'
+import { mkdtemp, readFile, rm } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import type { TestContext } from 'node:test'
 import { applyPikkuSchemas } from '@pikku/kysely'
 import { createNodeSqliteKysely } from '@pikku/kysely-node-sqlite'
-import { CamelCasePlugin, Kysely } from 'kysely'
+import { CamelCasePlugin, Kysely, sql } from 'kysely'
 import postgres from 'postgres'
 import { PostgresJSDialect } from 'kysely-postgres-js'
 import { fixtureCatalog, type ModelRoute, type Evidence } from '@pikku/addon-ai'
@@ -39,7 +41,6 @@ export const route: ModelRoute = {
 export const terminal: Evidence = {
   outcome: 'completed',
   dispatched: true,
-  providerRequestId: 'upstream-123',
   usage: {
     inputTokens: 100,
     cacheReadTokens: 60,
@@ -50,7 +51,41 @@ export const terminal: Evidence = {
 }
 export const installation = { installationId: 'test', writerId: 'primary' }
 
-export async function database(t: TestContext, dialect: 'sqlite' | 'postgres') {
+export type SharedDatabase =
+  | { dialect: 'sqlite'; filename: string }
+  | { dialect: 'postgres'; schema: string }
+export async function openFixture(info: SharedDatabase) {
+  if (info.dialect === 'sqlite') {
+    const db = createNodeSqliteKysely<GatewayTables>({
+      filename: info.filename,
+    })
+    await sql`pragma busy_timeout=10000`.execute(db)
+    if (info.filename !== ':memory:')
+      await sql`pragma journal_mode=wal`.execute(db)
+    return db
+  }
+  const url = process.env.PIKKU_AI_TEST_PG!
+  if (
+    !['127.0.0.1', 'localhost', '[::1]'].includes(new URL(url).hostname) ||
+    !/^gateway_[0-9a-f]{32}$/.test(info.schema)
+  )
+    throw new Error('Tests require loopback and an isolated schema')
+  const client = postgres(url, {
+    max: 8,
+    connection: { search_path: info.schema },
+  })
+  return new Kysely<GatewayTables>({
+    dialect: new PostgresJSDialect({ postgres: client }),
+    plugins: [new CamelCasePlugin()],
+  })
+}
+
+export async function database(
+  t: TestContext,
+  dialect: 'sqlite' | 'postgres',
+  shared = false
+) {
+  let info: SharedDatabase
   let db: Kysely<GatewayTables>
   // Schema introspection enumerates namespaces. Never drop one while another
   // fixture is resolving metadata. The workers under test take no such lock.
@@ -67,14 +102,8 @@ export async function database(t: TestContext, dialect: 'sqlite' | 'postgres') {
       await admin`select pg_advisory_unlock(813, 1)`
     }
     await admin`create schema ${admin(schema)}`
-    const client = postgres(url, {
-      max: 8,
-      connection: { search_path: schema },
-    })
-    db = new Kysely<GatewayTables>({
-      dialect: new PostgresJSDialect({ postgres: client }),
-      plugins: [new CamelCasePlugin()],
-    })
+    info = { dialect, schema }
+    db = await openFixture(info)
     t.after(async () => {
       try {
         await db.destroy()
@@ -85,8 +114,15 @@ export async function database(t: TestContext, dialect: 'sqlite' | 'postgres') {
       }
     })
   } else {
-    db = createNodeSqliteKysely<GatewayTables>({ filename: ':memory:' })
-    t.after(() => db.destroy())
+    const dir = shared
+      ? await mkdtemp(join(tmpdir(), 'pikku-ai-replicas-'))
+      : undefined
+    info = { dialect, filename: dir ? join(dir, 'ai.db') : ':memory:' }
+    db = await openFixture(info)
+    t.after(async () => {
+      await db.destroy()
+      if (dir) await rm(dir, { recursive: true, force: true })
+    })
   }
   const tables = JSON.parse(
     await readFile(
@@ -102,11 +138,15 @@ export async function database(t: TestContext, dialect: 'sqlite' | 'postgres') {
     await published()
   }
   const gateway = createGateway(db, installation)
-  return { db, gateway }
+  return { db, gateway, info }
 }
 
-export async function configure(gateway: Gateway, tenantId = 'a') {
-  const { token } = await gateway.bootstrap({ tenantId, subjectId: 'owner' })
+export async function configure(
+  gateway: Gateway,
+  tenantId = 'a',
+  subjectId = 'owner'
+) {
+  const { token } = await gateway.bootstrap({ tenantId, subjectId })
   const account = await gateway.connect(token)
   await account.importPrices({
     idempotencyKey: 'prices',

@@ -69,6 +69,20 @@ export async function requireActivePolicies(
     : null
 }
 
+// Tenant provisioning can recover previously admitted calls even after all inference
+// is disabled. This never changes the model list used for new admissions.
+export async function historicalModels(ctx: Context) {
+  return ctx.actor.key.issuerId === null && ctx.actor.grants.owner
+    ? null
+    : requireActivePolicies(ctx, ctx.actor.grants)
+}
+
+// Subscriptions cover a full tenant. A bounded export grant must not fan out all models.
+export async function requireDeliveryAdmin(ctx: Context) {
+  ownerOnly(ctx)
+  if ((await historicalModels(ctx)) !== null) deny('forbidden')
+}
+
 function details(row: GatewayTables['aiBudget']) {
   return BudgetDetailsSchema.parse({
     id: row.id,

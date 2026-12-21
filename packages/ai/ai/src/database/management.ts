@@ -1,3 +1,4 @@
+import { requireDeliveryAdmin } from './policies.js'
 import { targetIdentity } from './budgets.js'
 import { z } from 'zod'
 import {
@@ -197,22 +198,32 @@ export function management(context: AccountContext) {
         'putWebhook',
         input,
         async (ctx) => {
-          ownerOnly(ctx)
+          await requireDeliveryAdmin(ctx)
           const { trx, tenant } = ctx
           const { id, destinationRef } = input
           const current = await trx
             .selectFrom('aiSubscription')
-            .select('revision')
+            .select(['revision', 'events', 'destinationRef', 'state'])
             .where('tenantId', '=', tenant.id)
             .where('id', '=', id)
             .executeTakeFirst()
           if ((current?.revision ?? 0) !== input.expectedRevision)
             deny('version_conflict')
           const revision = input.expectedRevision + 1
+          // Keep the first continuously subscribed revision for each event type.
+          const previous: Record<string, number> =
+            current?.state === 'active' &&
+            current.destinationRef === destinationRef
+              ? JSON.parse(current.events)
+              : {}
           const fields = {
             revision,
             destinationRef,
-            events: JSON.stringify(input.events),
+            events: JSON.stringify(
+              Object.fromEntries(
+                input.events.map((type) => [type, previous[type] ?? revision])
+              )
+            ),
             state: 'active',
           }
           if (current)
@@ -228,7 +239,8 @@ export function management(context: AccountContext) {
               .values({ tenantId: tenant.id, id, ...fields })
               .execute()
           return { id, revision }
-        }
+        },
+        { authorizeReplay: requireDeliveryAdmin }
       )
     },
   }

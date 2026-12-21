@@ -11,6 +11,9 @@ import { keys } from './keys.js'
 import { policies } from './policies.js'
 import { discovery } from './discovery.js'
 import { management } from './management.js'
+import { recovery } from './recovery.js'
+import { delivery } from './delivery.js'
+import { feed } from './feed.js'
 import { accounting } from './accounting.js'
 import {
   bootstrap,
@@ -23,6 +26,8 @@ import {
 } from './store.js'
 export type { GatewayTables } from '../../db/tables.js'
 export * from './contracts.js'
+export * from './usage-event.js'
+export { verifyUsageWebhook, type UsageWebhooks } from './delivery.js'
 
 /** One instance per host database. Use the same writer identity on all active replicas. */
 export function createGateway(db: DB, options: Installation) {
@@ -103,6 +108,9 @@ export function createGateway(db: DB, options: Installation) {
       ...policies(context),
       ...discovery(context),
       ...accounting(context),
+      ...recovery(context),
+      ...feed(context),
+      ...delivery(context, installation.webhooks),
     }
   }
   return {
