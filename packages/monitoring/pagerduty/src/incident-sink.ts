@@ -13,6 +13,19 @@ export interface PagerDutyIncidentOptions {
   fetch?: typeof globalThis.fetch
 }
 
+function retryDelay(headers: Headers) {
+  const value = headers.get('retry-after')?.trim()
+  const minimum = 120000
+  if (!value) return minimum
+  const delay = /^\d+$/.test(value)
+    ? Number(value) * 1000
+    : Date.parse(value) - Date.now()
+  if (Number.isNaN(delay)) return minimum
+  if (!Number.isSafeInteger(delay + Date.now()))
+    throw Error('Invalid PagerDuty retry interval')
+  return Math.max(minimum, delay)
+}
+
 export function createPagerDutyIncidentSink(options: PagerDutyIncidentOptions) {
   const { id, routingKey, source } = options
   if (!routingKey.trim() || !source.trim())
@@ -64,6 +77,14 @@ export function createPagerDutyIncidentSink(options: PagerDutyIncidentOptions) {
               : undefined,
         }),
       })
+      if (response.status === 429)
+        return {
+          status: 'rejected',
+          retryable: true,
+          retryAfterMs: retryDelay(response.headers),
+        } as const
+      if (response.status === 400)
+        return { status: 'rejected', retryable: false } as const
       if (response.status !== 202)
         throw Error('PagerDuty rejected the event (' + response.status + ')')
       const receipt = (await response.json()) as {

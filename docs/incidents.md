@@ -47,6 +47,8 @@ Register a tracker on a single event if one ticket per problem is required. Regi
 
 ## Reconcile a failed delivery
 
+The [PagerDuty Events API](https://docs.pagerduty.com/developer/events-api-v2-overview) documents HTTP 429 as retryable. The adapter reports a confirmed refusal to Pikku and waits at least two minutes, extending that delay for a longer Retry-After header. HTTP 400 is a permanent refusal. The adapter keeps timeouts, 5xx responses and malformed success receipts in the uncertain category because a second trigger can reopen a resolved page. Use a core version with `IncidentRejection` support.
+
 Each successful write returns a provider reference. A provider receipt means the provider accepted the request. Human acknowledgement is a separate action. Elasticsearch uses a distinct document ID per delivery. Use a stable concrete index for replay. For all other sinks an uncertain send stops automatic retries. PagerDuty uses the same incident key for all transitions. [PagerDuty deduplicates alerts while the incident remains unresolved](https://docs.pagerduty.com/incident-management/incidents/alerts). Retrying a trigger after an operator resolves the provider incident can page the team again. Check the destination using its reference or correlation ID. Only replay after confirming the original operation did not succeed. Keep the reviewer identity and reason with the replay command.
 
 Use a separate test account for vendor acceptance. Check permissions, instance-specific workflow states and an actual receipt before enabling a live route. No vendor account is needed for the local suite.

@@ -75,7 +75,12 @@ sinks.add(
     fetch: async (_, init) => {
       const body = JSON.parse(init.body)
       calls.push(body)
-      return calls.length === 1
+      if (calls.length === 1)
+        return Response.json(
+          { message: 'private-reply' },
+          { status: 429, headers: { 'Retry-After': '240' } }
+        )
+      return calls.length === 2
         ? Response.json({}, { status: 503 })
         : Response.json(
             { status: 'success', dedup_key: body.dedup_key },
@@ -135,17 +140,35 @@ const restarted = boot()
 await restarted.flush()
 assert.equal(signl4Calls, 1)
 assert.equal(calls.length, 1)
-const pending = (await restarted.deliveries()).find((d) => d.destination === 'pd')
+const waiting = (await restarted.deliveries()).find(
+  (d) => d.destination === 'pd'
+)
+assert.equal(waiting.status, 'pending')
+assert.equal(waiting.retryNotBefore, 241000)
+assert(waiting.nextAt >= waiting.retryNotBefore)
+now = waiting.nextAt - 1
+await boot().flush()
+assert.equal(calls.length, 1)
+now++
+await boot().flush()
+assert.equal(calls.length, 2)
+assert.deepEqual(calls[0], calls[1])
+const pending = (await restarted.deliveries()).find(
+  (d) => d.destination === 'pd'
+)
 assert.equal(pending.status, 'failed')
 assert.equal(pending.ambiguous, true)
-await assert.rejects(restarted.retry(pending.id), /Confirm the provider outcome/)
+await assert.rejects(
+  restarted.retry(pending.id),
+  /Confirm the provider outcome/
+)
 await restarted.retry(pending.id, {
   principalId: 'ops',
   reason: 'Confirmed no trigger reached the provider',
 })
 await restarted.flush()
-assert.equal(calls.length, 2)
-assert.deepEqual(calls[0], calls[1])
+assert.equal(calls.length, 3)
+assert.deepEqual(calls[0], calls[2])
 const [incident] = await restarted.inbox()
 await restarted.incidents.resolve(incident.id, {
   principalId: 'ops',
@@ -154,8 +177,8 @@ await restarted.incidents.resolve(incident.id, {
   reason: 'checked',
 })
 await restarted.flush()
-assert.equal(calls[2].event_action, 'resolve')
-assert.equal(calls[2].dedup_key, calls[0].dedup_key)
+assert.equal(calls[3].event_action, 'resolve')
+assert.equal(calls[3].dedup_key, calls[0].dedup_key)
 assert.equal((await restarted.deliveries())[0].status, 'failed')
 assert.equal(
   (await restarted.deliveryHistory()).filter((r) => r.status === 'delivered')
@@ -163,5 +186,5 @@ assert.equal(
   2
 )
 console.log(
-  'Nine public factories satisfy IncidentSink. Restart, reviewed replay, ambiguous receipt and resolution passed.'
+  'Nine public factories satisfy IncidentSink. Rate limit, restart, reviewed replay, ambiguous receipt and resolution passed.'
 )
