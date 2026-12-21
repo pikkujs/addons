@@ -12,6 +12,7 @@ export function createSignl4IncidentSink(options: Signl4IncidentOptions) {
   return {
     id,
     idempotent: false,
+    paging: true,
     async write(
       event: { event: string; incidentId?: string },
       deliveryId: string

@@ -37,6 +37,7 @@ export function createPagerDutyIncidentSink(options: PagerDutyIncidentOptions) {
   return {
     id,
     idempotent: false,
+    paging: true,
     async write(event: PagerDutyEvent, deliveryId: string) {
       const action =
         event.event === 'incident.acknowledged'

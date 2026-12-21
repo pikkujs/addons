@@ -185,6 +185,33 @@ assert.equal(
     .length,
   2
 )
+now += 1000
+await boot().reportBatch(
+  ['c', 'd'].map((id) => ({
+    eventId: id,
+    operationId: id,
+    outcome: 'fault',
+    at: now,
+  }))
+)
+const [next] = await boot().inbox()
+assert.notEqual(next.id, incident.id)
+await boot().incidents.acknowledge(next.id, {
+  principalId: 'ops',
+  commandId: 'ack',
+  expectedVersion: next.version,
+  reason: 'investigating',
+})
+await boot().flush()
+assert.equal(calls.length, 4)
+assert.equal(signl4Calls, 1)
+assert.deepEqual(
+  (await boot().deliveryHistory())
+    .filter((r) => r.status === 'obsolete')
+    .map((r) => r.destination)
+    .sort(),
+  ['pd', 'signl']
+)
 console.log(
-  'Nine public factories satisfy IncidentSink. Rate limit, restart, reviewed replay, ambiguous receipt and resolution passed.'
+  'Nine public factories satisfy IncidentSink. Rate limit, restart, reviewed replay, ambiguous receipt, resolution and stale page checks passed.'
 )
