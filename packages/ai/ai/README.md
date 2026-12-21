@@ -70,8 +70,70 @@ recoverable by attempt ID. The optional second argument to
 `languageModelMeter` produces a fresh idempotency key and fingerprint per
 step. Reusing the same key across an agent tool loop prevents the next step.
 
+## Persist usage in the host
+
+Wire the addon as `ai`, then run `pikku all`, `pikku db generate` and
+`pikku db migrate` in the host. The addon exports the declaration in
+`db/tables.ts`. A remote consumer uses `wireRemoteAddon` and installs
+the package as a development dependency. It owns no gateway tables.
+
+```ts
+import { createGateway } from '@pikku/addon-ai/database'
+import { languageModelMeter } from '@pikku/addon-ai'
+
+const aiGateway = createGateway(kysely, {
+  installationId: 'primary',
+  writerId: 'deployment-1',
+})
+// In trusted local setup, once per tenant
+const { token } = await aiGateway.bootstrap({
+  tenantId: 'example',
+  subjectId: 'operator',
+})
+const account = await aiGateway.connect(token)
+await account.importPrices({ idempotencyKey: 'import-1', snapshot })
+await account.activatePrices({
+  idempotencyKey: 'activate-1',
+  version: snapshot.version,
+  expectedVersion: null,
+})
+await account.putRoute({ idempotencyKey: 'route-1', route, expectedRevision: 0 })
+await account.createBudget({
+  idempotencyKey: 'limit-1',
+  rule: { id: 'daily', period: '1d', enforcement: 'reserved',
+          limitMicros: 5000000, maxConcurrent: 4, model: route.id },
+})
+const metered = runner.withMetering(languageModelMeter(account))
+```
+
+`kysely` uses the host's camel-case mapping and an existing SQLite or
+PostgreSQL connection. Use one stable installation ID. Replicas of the active
+deployment share a writer ID. Changing the ID in configuration alone fences
+that replica. Store the bootstrap token securely and issue narrow keys for
+inference. Use a fresh account per authenticated request. The model ID,
+provider and upstream model must match the SDK selection. The host resolves
+the credential reference to a trusted provider factory.
+
+Return `aiGateway` from the host singleton factory. In authentication
+middleware set the request's initial session from
+`await aiGateway.authenticate(bearer)`. The binding is process-local.
+Authenticate again on each request. The `ai:getBudgetStatus` function takes
+only `{ model }` and requires `gateway:budgets:read`. See
+`test/src/budget.wiring.ts` for HTTP and CLI bindings. MCP exposure is opt-in.
+
+Periods `1d`, `7d` and `30d` roll by hours. `1mo` follows UTC calendar
+months. Reserved limits use the largest feasible charge up front and
+release the difference on settlement. Settled limits admit while committed
+spend plus holds is below the limit. Accepted concurrent calls may overshoot.
+Unknown outcomes retain reservations and count against concurrency even
+after rollover. A rules edit counts historical matching usage. Aliases using
+the same billing target share its model limits.
+
 ## Verify
 
 From this package run `bun run build`, `bun run test` and
 `cd test && bun run test`. All price fixtures and the generated RPC application
-run locally with no provider credentials.
+run locally with no provider credentials. In `test` run `bun run test:schema`
+to verify host migrations. Set `PIKKU_AI_TEST_PG` to a disposable loopback
+PostgreSQL instance to include PostgreSQL. The migration verifier needs
+permission to create temporary databases. Both test paths use isolated names.

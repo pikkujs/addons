@@ -14,19 +14,36 @@ export const UsageSchema = z.strictObject({
   reasoningTokens: counter.optional(),
 })
 export type Usage = z.infer<typeof UsageSchema>
-export const EvidenceSchema = z.strictObject({
-  outcome: z.enum(['completed', 'cancelled', 'failed', 'unresolved']),
-  dispatched: z.boolean(),
-  providerRequestId: z
-    .string()
-    .regex(/^[A-Za-z0-9._:/-]{1,256}$/)
-    .optional(),
-  usage: UsageSchema.optional(),
-  reportedCost: z.string().max(48).optional(),
-  error: z
-    .enum(['conflicting_usage', 'invalid_cost', 'invalid_usage'])
-    .optional(),
-})
+export const EvidenceSchema = z
+  .strictObject({
+    outcome: z.enum(['completed', 'cancelled', 'failed', 'unresolved']),
+    dispatched: z.boolean(),
+    providerRequestId: z
+      .string()
+      .regex(/^[A-Za-z0-9._:/-]{1,256}$/)
+      .optional(),
+    usage: UsageSchema.optional(),
+    reportedCost: z
+      .string()
+      .max(48)
+      .refine((value) => {
+        try {
+          decimal(value)
+          return true
+        } catch {
+          return false
+        }
+      })
+      .optional(),
+    error: z
+      .enum(['conflicting_usage', 'invalid_cost', 'invalid_usage'])
+      .optional(),
+  })
+  .refine(
+    (value) =>
+      !value.usage ||
+      Number.isSafeInteger(value.usage.inputTokens + value.usage.outputTokens)
+  )
 export type Evidence = z.infer<typeof EvidenceSchema>
 type EvidenceAmounts = {
   calculatedCostMicros: number | null

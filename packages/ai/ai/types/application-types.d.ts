@@ -1,3 +1,4 @@
+import type { Gateway, GatewaySession } from '../src/database/index.js'
 import type {
   CoreConfig,
   CoreServices,
@@ -7,8 +8,12 @@ import type {
 
 export interface Config extends CoreConfig {}
 
-export interface UserSession extends CoreUserSession {}
+export interface UserSession extends CoreUserSession {
+  ai?: GatewaySession['ai']
+}
 
-export interface SingletonServices extends CoreSingletonServices<Config> {}
+export interface SingletonServices extends CoreSingletonServices<Config> {
+  aiGateway: Gateway
+}
 
 export interface Services extends CoreServices<SingletonServices> {}

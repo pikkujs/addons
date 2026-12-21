@@ -14,14 +14,19 @@
     "packages/ai/ai": {
       "name": "@pikku/addon-ai",
       "version": "0.0.1",
+      "dependencies": {
+        "@pikku/kysely": "^0.13.51",
+      },
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
         "@standard-schema/spec": "^1.1.0",
+        "kysely": "^0.29.10",
         "typescript": "7.1.2",
       },
       "peerDependencies": {
         "@pikku/core": "^0.12.171",
+        "kysely": "^0.29.10",
         "zod": "^4",
       },
     },
@@ -30,6 +35,13 @@
       "dependencies": {
         "@pikku/addon-ai": "workspace:*",
         "@pikku/core": "^0.12.171",
+        "@pikku/kysely": "^0.13.51",
+        "@pikku/kysely-node-sqlite": "^0.12.13",
+        "@pikku/kysely-postgres": "^0.12.34",
+        "@pikku/kysely-sqlite": "^0.12.21",
+        "kysely": "^0.29.10",
+        "kysely-postgres-js": "^5.1.0",
+        "postgres": "^4.3.0",
       },
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
@@ -7038,9 +7050,11 @@
 
     "@pikku/knowledge": ["@pikku/knowledge@0.12.25", "", { "dependencies": { "zod": "^4.6.7" } }, "sha512-RBFhEd/yTdR1WjwttxjBgW3e0N9wUk8FkH/P5MpHZcnYp1DMnnCiFqF2rfmIANIpqSdiE/EXlp6u0Z1TNmjb5Q=="],
 
-    "@pikku/kysely": ["@pikku/kysely@0.13.51", "", { "dependencies": { "kysely": "^0.29.9" }, "peerDependencies": { "@pikku/core": "^0.12.170" }, "bin": { "pikku-kysely-pure": "dist/bin/pikku-kysely-pure.js" } }, "sha512-MdXFUviuaBzS4K7vAObHO3uKUvESUaz7ioy0vy21vKmfFMMT9pker+odAoPoALP5z6YqJInkpbhxr/5p2WVd3Q=="],
+    "@pikku/kysely": ["@pikku/kysely@0.13.52", "", { "dependencies": { "kysely": "^0.29.10" }, "peerDependencies": { "@pikku/core": "^0.12.171" }, "bin": { "pikku-kysely-pure": "dist/bin/pikku-kysely-pure.js" } }, "sha512-UUYw3ezsP8OsVdLEkqff01IndsFElV9a3gC/iqOXygGJny1xrisP/IQkMlu8H85ZOUGQrPkAWnCylG1zPQPm/Q=="],
 
     "@pikku/kysely-mysql": ["@pikku/kysely-mysql@0.12.32", "", { "dependencies": { "@pikku/kysely": "^0.13.49", "kysely": "^0.29.9" }, "peerDependencies": { "@pikku/core": "^0.12.167" } }, "sha512-aDeMBYN2jj96MuzZUspy6MyeWlS6+cxMCtkrjIqeTVgMnBqUF08HvP4HSjRQDYjnzNmcF3fRuxkUu/zF1NrKOA=="],
+
+    "@pikku/kysely-node-sqlite": ["@pikku/kysely-node-sqlite@0.12.14", "", { "dependencies": { "@pikku/kysely": "^0.13.52", "@pikku/kysely-sqlite": "^0.12.22", "kysely": "^0.29.10" }, "peerDependencies": { "@pikku/core": "^0.12.171" } }, "sha512-X8c4ebq1Hm5o+C/lS5PqV9xlpMsbeaTHkc6GK291jLRtM3OUMsLJ2YtuB7C1YRXcuU6e/oZJl3HQoMqGav4Tww=="],
 
     "@pikku/kysely-postgres": ["@pikku/kysely-postgres@0.12.34", "", { "dependencies": { "@pikku/kysely": "^0.13.49", "kysely": "^0.29.9", "kysely-postgres-js": "^5.1.0", "postgres": "^4.2.0" }, "peerDependencies": { "@pikku/core": "^0.12.167" } }, "sha512-CI5uK7GWin4Mz9MMlf46N1kkoXWadB7zneLjQj1utAt8g5ru/Ey7nPsNaGF+QunLbzvYuufLN0HzBBSbf695qg=="],
 
@@ -8904,13 +8918,21 @@
 
     "@openapi-contrib/json-schema-to-openapi-schema/yargs": ["yargs@18.2.0", "", { "dependencies": { "cliui": "^9.0.1", "escalade": "^3.1.1", "get-caller-file": "^2.0.5", "string-width": "^8.2.1", "y18n": "^5.0.5", "yargs-parser": "^22.0.0" } }, "sha512-9OpKOLeaoNFecEp7P6iYbzze/5CqWoH7N3SMs/6y1XF4nMvFMspEGZzJ6uFi9MmQwXhyzqYoSEKO3tvA3Z/o2w=="],
 
+    "@pikku/addon-blog/@pikku/kysely": ["@pikku/kysely@0.13.51", "", { "dependencies": { "kysely": "^0.29.9" }, "peerDependencies": { "@pikku/core": "^0.12.170" }, "bin": { "pikku-kysely-pure": "dist/bin/pikku-kysely-pure.js" } }, "sha512-MdXFUviuaBzS4K7vAObHO3uKUvESUaz7ioy0vy21vKmfFMMT9pker+odAoPoALP5z6YqJInkpbhxr/5p2WVd3Q=="],
+
     "@pikku/addon-blog/zod": ["zod@4.6.7", "", {}, "sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg=="],
 
+    "@pikku/addon-commerce-stripe/@pikku/kysely": ["@pikku/kysely@0.13.51", "", { "dependencies": { "kysely": "^0.29.9" }, "peerDependencies": { "@pikku/core": "^0.12.170" }, "bin": { "pikku-kysely-pure": "dist/bin/pikku-kysely-pure.js" } }, "sha512-MdXFUviuaBzS4K7vAObHO3uKUvESUaz7ioy0vy21vKmfFMMT9pker+odAoPoALP5z6YqJInkpbhxr/5p2WVd3Q=="],
+
     "@pikku/addon-mistral/zod": ["zod@4.6.7", "", {}, "sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg=="],
+
+    "@pikku/addon-scheduler/@pikku/kysely": ["@pikku/kysely@0.13.51", "", { "dependencies": { "kysely": "^0.29.9" }, "peerDependencies": { "@pikku/core": "^0.12.170" }, "bin": { "pikku-kysely-pure": "dist/bin/pikku-kysely-pure.js" } }, "sha512-MdXFUviuaBzS4K7vAObHO3uKUvESUaz7ioy0vy21vKmfFMMT9pker+odAoPoALP5z6YqJInkpbhxr/5p2WVd3Q=="],
 
     "@pikku/addon-scheduler/zod": ["zod@4.6.7", "", {}, "sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg=="],
 
     "@pikku/addon-unleash/zod": ["zod@4.6.7", "", {}, "sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg=="],
+
+    "@pikku/cli/@pikku/kysely": ["@pikku/kysely@0.13.51", "", { "dependencies": { "kysely": "^0.29.9" }, "peerDependencies": { "@pikku/core": "^0.12.170" }, "bin": { "pikku-kysely-pure": "dist/bin/pikku-kysely-pure.js" } }, "sha512-MdXFUviuaBzS4K7vAObHO3uKUvESUaz7ioy0vy21vKmfFMMT9pker+odAoPoALP5z6YqJInkpbhxr/5p2WVd3Q=="],
 
     "@pikku/cli/zod": ["zod@4.6.7", "", {}, "sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg=="],
 
@@ -8918,11 +8940,25 @@
 
     "@pikku/knowledge/zod": ["zod@4.6.7", "", {}, "sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg=="],
 
+    "@pikku/kysely-mysql/@pikku/kysely": ["@pikku/kysely@0.13.51", "", { "dependencies": { "kysely": "^0.29.9" }, "peerDependencies": { "@pikku/core": "^0.12.170" }, "bin": { "pikku-kysely-pure": "dist/bin/pikku-kysely-pure.js" } }, "sha512-MdXFUviuaBzS4K7vAObHO3uKUvESUaz7ioy0vy21vKmfFMMT9pker+odAoPoALP5z6YqJInkpbhxr/5p2WVd3Q=="],
+
+    "@pikku/kysely-node-sqlite/@pikku/kysely-sqlite": ["@pikku/kysely-sqlite@0.12.22", "", { "dependencies": { "@pikku/kysely": "^0.13.52", "kysely": "^0.29.10" }, "peerDependencies": { "@pikku/core": "^0.12.171" } }, "sha512-x9Rk6hbLXOMb1X4NgWdHXQE91pUUkcRHqcLkWu1OdhcRDjrROlVo0JsbZpnAm9sszBzFo+R7C/2I5NLi2kEYwQ=="],
+
+    "@pikku/kysely-postgres/@pikku/kysely": ["@pikku/kysely@0.13.51", "", { "dependencies": { "kysely": "^0.29.9" }, "peerDependencies": { "@pikku/core": "^0.12.170" }, "bin": { "pikku-kysely-pure": "dist/bin/pikku-kysely-pure.js" } }, "sha512-MdXFUviuaBzS4K7vAObHO3uKUvESUaz7ioy0vy21vKmfFMMT9pker+odAoPoALP5z6YqJInkpbhxr/5p2WVd3Q=="],
+
+    "@pikku/kysely-sqlite/@pikku/kysely": ["@pikku/kysely@0.13.51", "", { "dependencies": { "kysely": "^0.29.9" }, "peerDependencies": { "@pikku/core": "^0.12.170" }, "bin": { "pikku-kysely-pure": "dist/bin/pikku-kysely-pure.js" } }, "sha512-MdXFUviuaBzS4K7vAObHO3uKUvESUaz7ioy0vy21vKmfFMMT9pker+odAoPoALP5z6YqJInkpbhxr/5p2WVd3Q=="],
+
     "@pikku/openapi-parser/zod": ["zod@4.6.7", "", {}, "sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg=="],
+
+    "@pikku/test-ai/@pikku/kysely": ["@pikku/kysely@0.13.51", "", { "dependencies": { "kysely": "^0.29.9" }, "peerDependencies": { "@pikku/core": "^0.12.170" }, "bin": { "pikku-kysely-pure": "dist/bin/pikku-kysely-pure.js" } }, "sha512-MdXFUviuaBzS4K7vAObHO3uKUvESUaz7ioy0vy21vKmfFMMT9pker+odAoPoALP5z6YqJInkpbhxr/5p2WVd3Q=="],
+
+    "@pikku/test-blog/@pikku/kysely": ["@pikku/kysely@0.13.51", "", { "dependencies": { "kysely": "^0.29.9" }, "peerDependencies": { "@pikku/core": "^0.12.170" }, "bin": { "pikku-kysely-pure": "dist/bin/pikku-kysely-pure.js" } }, "sha512-MdXFUviuaBzS4K7vAObHO3uKUvESUaz7ioy0vy21vKmfFMMT9pker+odAoPoALP5z6YqJInkpbhxr/5p2WVd3Q=="],
 
     "@pikku/test-blog/zod": ["zod@4.6.7", "", {}, "sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg=="],
 
     "@pikku/test-postgres/@testcontainers/postgresql": ["@testcontainers/postgresql@12.2.3", "", { "dependencies": { "testcontainers": "^12.2.3" } }, "sha512-Tv1Vu9zK5oagQ9oszzS2qrsNsdmNvPoyVWGbe95U3bqw8aM+hRW86k9nn00JOQi2dZ/BjRC4NoFW774kLLWgWg=="],
+
+    "@pikku/test-scheduler/@pikku/kysely": ["@pikku/kysely@0.13.51", "", { "dependencies": { "kysely": "^0.29.9" }, "peerDependencies": { "@pikku/core": "^0.12.170" }, "bin": { "pikku-kysely-pure": "dist/bin/pikku-kysely-pure.js" } }, "sha512-MdXFUviuaBzS4K7vAObHO3uKUvESUaz7ioy0vy21vKmfFMMT9pker+odAoPoALP5z6YqJInkpbhxr/5p2WVd3Q=="],
 
     "@pikku/test-scheduler/zod": ["zod@4.6.7", "", {}, "sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg=="],
 

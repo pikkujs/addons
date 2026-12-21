@@ -1,0 +1,295 @@
+import { sql, type Kysely, type Transaction } from 'kysely'
+import type { GatewayTables } from '../../db/tables.js'
+import { asInteger } from '../money.js'
+import { identifier } from '../catalog.js'
+import {
+  deny,
+  GrantsSchema,
+  type Grants,
+  type GatewayScope,
+  type GatewaySession,
+  type Installation,
+} from './contracts.js'
+
+export type DB = Kysely<GatewayTables>
+export type Tx = Transaction<GatewayTables>
+export type Tenant = GatewayTables['aiTenant']
+export type Actor = {
+  key: GatewayTables['aiKey']
+  grants: Grants
+  session: GatewaySession
+}
+export type Context = { trx: Tx; tenant: Tenant; now: number; actor: Actor }
+export type AccountContext = {
+  session: GatewaySession
+  run: <T>(
+    scope: GatewayScope,
+    operation: (ctx: Context) => Promise<T>
+  ) => Promise<T>
+  finish: <T>(operation: (ctx: Context) => Promise<T>) => Promise<T>
+}
+export const schemaVersion = 1
+export const id = (prefix: string) => prefix + '_' + crypto.randomUUID()
+const hex = (bytes: Uint8Array) =>
+  Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('')
+export const newToken = () =>
+  'pkai_' + hex(crypto.getRandomValues(new Uint8Array(32)))
+
+// Canonicalize only validated data. A prompt or a raw command is never used as a storage key.
+export async function digest(data: unknown) {
+  const json = JSON.stringify(data, (_, v: unknown) =>
+    v && typeof v === 'object' && !Array.isArray(v)
+      ? Object.fromEntries(
+          Object.entries(v).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+        )
+      : v
+  )
+  return hex(
+    new Uint8Array(
+      await crypto.subtle.digest('SHA-256', new TextEncoder().encode(json))
+    )
+  )
+}
+
+export function checked(value: unknown) {
+  if (typeof value === 'string' && !/^[0-9]+$/.test(value)) deny('unavailable')
+  if (!['number', 'string', 'bigint'].includes(typeof value))
+    deny('unavailable')
+  return asInteger(Number(value))
+}
+
+export async function timestamp(trx: Tx, installation: Installation) {
+  if (installation.now) return checked(installation.now())
+  const engine = trx.getExecutor().adapter
+  if (!engine.supportsReturning) deny('unavailable')
+  const query = engine.supportsTransactionalDdl
+    ? sql<{
+        ms: number
+      }>`select floor(extract(epoch from clock_timestamp())*1000)::bigint as ms`
+    : sql<{ ms: number }>`select round(unixepoch('subsec')*1000) as ms`
+  return checked((await query.execute(trx)).rows[0]?.ms)
+}
+
+/**
+ * Acquire the tenant policy guard before reading mutable state. This is the first
+ * statement of a write transaction, so SQLite starts as a writer. PostgreSQL
+ * holds the tenant row through commit. The same guard orders publication.
+ */
+export async function guard(
+  trx: Tx,
+  installation: Installation,
+  tenantId: string
+) {
+  const q = trx.selectFrom('aiTenant').selectAll().where('id', '=', tenantId)
+  const tenant = trx.getExecutor().adapter.supportsTransactionalDdl
+    ? await q.forUpdate().executeTakeFirst()
+    : await trx
+        .updateTable('aiTenant')
+        .set((eb) => ({ revision: eb.ref('revision') }))
+        .where('id', '=', tenantId)
+        .returningAll()
+        .executeTakeFirst()
+  if (
+    !tenant ||
+    tenant.installationId !== installation.installationId ||
+    tenant.writerId !== installation.writerId
+  )
+    deny('writer_fenced')
+  if (tenant.schemaVersion !== schemaVersion) deny('schema_incompatible')
+  tenant.position = checked(tenant.position)
+  tenant.revision = checked(tenant.revision)
+  return { tenant, now: await timestamp(trx, installation) }
+}
+
+export async function verify(
+  trx: Tx,
+  tenant: Tenant,
+  now: number,
+  session: GatewaySession,
+  scope: GatewayScope | undefined
+) {
+  const { tenantId, keyId, subjectId, leaseId, keyRevision } = session.ai
+  if (tenant.id !== tenantId || session.userId !== subjectId)
+    deny('unauthorized')
+  const key = await trx
+    .selectFrom('aiKey')
+    .selectAll()
+    .where('tenantId', '=', tenantId)
+    .where('id', '=', keyId)
+    .where('subjectId', '=', subjectId)
+    .executeTakeFirst()
+  if (!key) deny('unauthorized')
+  const grants = GrantsSchema.parse(JSON.parse(key.grants))
+  // A previously dispatched call must still settle if access has since been revoked.
+  // No other operation can use this path. Settlement also checks the historical lease and fence.
+  if (scope) {
+    if (
+      tenant.state !== 'active' ||
+      key.state !== 'active' ||
+      key.leaseId !== leaseId ||
+      key.revision !== keyRevision ||
+      (key.expiresAt !== null && checked(key.expiresAt) <= now)
+    )
+      deny('unauthorized')
+    if (!grants.scopes.includes(scope) || !session.scopes.includes(scope))
+      deny('forbidden')
+  }
+  return { key, session, grants }
+}
+
+export function scoped(
+  db: DB,
+  installation: Installation,
+  session: GatewaySession
+): AccountContext {
+  const run = <T>(
+    scope: GatewayScope | undefined,
+    operation: (ctx: Context) => Promise<T>
+  ) =>
+    db.transaction().execute(async (trx) => {
+      const { tenant, now } = await guard(
+        trx,
+        installation,
+        session.ai.tenantId
+      )
+      const actor = await verify(trx, tenant, now, session, scope)
+      return operation({ tenant, actor, now, trx })
+    })
+  return { session, run, finish: (operation) => run(undefined, operation) }
+}
+
+export async function issue(
+  trx: Tx,
+  tenantId: string,
+  keyId: string,
+  subjectId: string,
+  issuedAt: number
+) {
+  const token = newToken()
+  const leaseId = id('lease')
+  await trx
+    .insertInto('aiLease')
+    .values({
+      tenantId,
+      id: leaseId,
+      keyId,
+      subjectId,
+      issuedAt,
+      verifier: await digest(token),
+      revokedAt: null,
+    })
+    .execute()
+  return { token, leaseId }
+}
+
+/** For the trusted local provisioning path only. Never exposed as an addon function. */
+export function bootstrap(db: DB, installation: Installation, grants: Grants) {
+  return async (input: { tenantId: string; subjectId: string }) => {
+    const tenantId = identifier.parse(input.tenantId)
+    const subjectId = identifier.parse(input.subjectId)
+    return db.transaction().execute(async (trx) => {
+      const now = await timestamp(trx, installation)
+      await trx
+        .insertInto('aiTenant')
+        .values({
+          id: tenantId,
+          installationId: installation.installationId,
+          writerId: installation.writerId,
+          schemaVersion,
+          state: 'active',
+          revision: 0,
+          position: 0,
+          activePriceVersion: null,
+          createdAt: now,
+        })
+        .execute()
+      await trx
+        .insertInto('aiSubject')
+        .values({ tenantId, id: subjectId, createdAt: now })
+        .execute()
+      const keyId = id('key')
+      const { token, leaseId } = await issue(
+        trx,
+        tenantId,
+        keyId,
+        subjectId,
+        now
+      )
+      await trx
+        .insertInto('aiKey')
+        .values({
+          tenantId,
+          id: keyId,
+          subjectId,
+          revision: 1,
+          leaseId,
+          grants: JSON.stringify({ ...grants, subjects: [subjectId] }),
+          state: 'active',
+          expiresAt: null,
+          createdAt: now,
+        })
+        .execute()
+      await trx
+        .insertInto('aiMember')
+        .values({ tenantId, keyId, subjectId })
+        .execute()
+      return { token, keyId }
+    })
+  }
+}
+
+export function ownerOnly({ actor }: Context) {
+  if (!actor.grants.owner) deny('forbidden')
+}
+
+export function command<T>(
+  context: AccountContext,
+  scope: GatewayScope,
+  operation: string,
+  input: { idempotencyKey: string },
+  mutate: (ctx: Context) => Promise<T>,
+  safe: (result: T) => T = (value) => value
+) {
+  return context.run(scope, async (ctx) => {
+    const { trx, tenant, actor, now } = ctx
+    const tenantId = tenant.id,
+      keyId = actor.key.id
+    const dedupe = await digest(input.idempotencyKey)
+    const identity = await digest({ operation, input })
+    const previous = await trx
+      .selectFrom('aiCommand')
+      .selectAll()
+      .where('tenantId', '=', tenantId)
+      .where('keyId', '=', keyId)
+      .where('dedupe', '=', dedupe)
+      .executeTakeFirst()
+    if (previous) {
+      if (previous.digest !== identity || previous.operation !== operation)
+        deny('idempotency_conflict')
+      return JSON.parse(previous.result) as T
+    }
+    const result = await mutate(ctx)
+    const revision = checked(tenant.revision + 1)
+    await trx
+      .updateTable('aiTenant')
+      .set({ revision })
+      .where('id', '=', tenantId)
+      .execute()
+    await trx
+      .insertInto('aiCommand')
+      .values({
+        tenantId,
+        keyId,
+        leaseId: actor.key.leaseId,
+        actorId: actor.key.subjectId,
+        operation,
+        dedupe,
+        digest: identity,
+        result: JSON.stringify(safe(result)),
+        revision,
+        occurredAt: now,
+      })
+      .execute()
+    return result
+  })
+}

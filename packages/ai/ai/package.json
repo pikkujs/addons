@@ -17,6 +17,11 @@
     "./.pikku/*": "./dist/.pikku/addon/*",
     "./.pikku/rpc/pikku-rpc-wirings-map.internal.gen.js": {
       "types": "./dist/.pikku/addon/rpc/pikku-rpc-wirings-map.internal.gen.d.ts"
+    },
+    "./.pikku/db/pikku-db-meta.gen.json": "./dist/.pikku/addon/db/pikku-db-meta.gen.json",
+    "./database": {
+      "types": "./dist/src/database/index.d.ts",
+      "import": "./dist/src/database/index.js"
     }
   },
   "files": [
@@ -26,20 +31,22 @@
   ],
   "scripts": {
     "prepublishOnly": "bun run build",
-    "prebuild": "pikku all",
+    "prebuild": "pikku all && pikku db export",
     "build": "tsc && pikku dist",
-    "pikku": "pikku all",
+    "pikku": "pikku all && pikku db export",
     "test": "bun test ./test/unit"
   },
   "peerDependencies": {
     "@pikku/core": "^0.12.171",
-    "zod": "^4"
+    "zod": "^4",
+    "kysely": "^0.29.10"
   },
   "devDependencies": {
     "@pikku/cli": "^0.12.225",
     "@pikku/core": "^0.12.171",
     "@standard-schema/spec": "^1.1.0",
-    "typescript": "7.1.2"
+    "typescript": "7.1.2",
+    "kysely": "^0.29.10"
   },
   "license": "MIT",
   "description": "Provider routing, versioned prices and durable AI accounting for Pikku",
@@ -47,5 +54,8 @@
     "type": "git",
     "url": "git+https://github.com/pikkujs/addons.git",
     "directory": "packages/ai/ai"
+  },
+  "dependencies": {
+    "@pikku/kysely": "^0.13.51"
   }
 }

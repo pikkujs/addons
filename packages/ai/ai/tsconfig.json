@@ -18,6 +18,6 @@
       "#pikku/*": ["./.pikku/*/index.ts", "./.pikku/*"]
     }
   },
-  "include": ["src/**/*", "types/**/*", ".pikku/**/*.ts"],
+  "include": ["db/**/*", "src/**/*", "types/**/*", ".pikku/**/*.ts"],
   "exclude": ["node_modules", "dist", ".pikku/**/*.d.ts"]
 }

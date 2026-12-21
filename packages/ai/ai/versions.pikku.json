@@ -1,4 +1,14 @@
 {
   "manifestVersion": 1,
-  "contracts": {}
+  "contracts": {
+    "getBudgetStatus": {
+      "latest": 1,
+      "versions": {
+        "1": {
+          "inputHash": "c38c34cd",
+          "outputHash": "403f20d5"
+        }
+      }
+    }
+  }
 }
