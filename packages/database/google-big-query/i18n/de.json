@@ -1,0 +1,27 @@
+{
+  "function": {
+    "executeQuery": {
+      "description": "SQL-Abfrage ausführen"
+    },
+    "insert": {
+      "description": "Zeilen in eine Tabelle einfügen"
+    }
+  },
+  "secret": {
+    "googleBigQueryApp": {
+      "displayName": "Google BigQuery OAuth-App",
+      "description": "OAuth2-App-Client-ID und -Secret für Google BigQuery."
+    }
+  },
+  "variable": {
+    "GOOGLE_BIG_QUERY_BASE_URL": {
+      "displayName": "Google-BigQuery-Basis-URL",
+      "description": "Die Basis-URL der Google-BigQuery-API."
+    }
+  },
+  "credential": {
+    "googleBigQuery": {
+      "displayName": "Google BigQuery"
+    }
+  }
+}

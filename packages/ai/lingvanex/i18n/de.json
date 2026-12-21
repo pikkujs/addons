@@ -1,0 +1,19 @@
+{
+  "function": {
+    "translate": {
+      "description": "Text übersetzen"
+    }
+  },
+  "variable": {
+    "LINGVANEX_BASE_URL": {
+      "displayName": "LingvaNex-Basis-URL",
+      "description": "Die Basis-URL der LingvaNex-API."
+    }
+  },
+  "credential": {
+    "lingvanex": {
+      "displayName": "LingvaNex",
+      "description": "Nutzt die LingvaNex-Übersetzungs-API"
+    }
+  }
+}

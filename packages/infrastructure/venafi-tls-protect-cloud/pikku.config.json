@@ -5,7 +5,6 @@
     "src",
     "types"
   ],
-  "outDir": "./.pikku",
   "addon": {
     "displayName": "Venafi TLS Protect Cloud",
     "description": "Consume the Venafi TLS Protect Cloud API",

@@ -1,0 +1,202 @@
+{
+  "function.appsCreate.description": {
+    "en": "0b0b5d713439",
+    "by": "machine"
+  },
+  "function.appsDelete.description": {
+    "en": "c64bc7530672",
+    "by": "machine"
+  },
+  "function.appsList.description": {
+    "en": "8a88d2beebfc",
+    "by": "machine"
+  },
+  "function.appsShow.description": {
+    "en": "00f37cc03446",
+    "by": "machine"
+  },
+  "function.createVolumeSnapshot.description": {
+    "en": "b3287f42c512",
+    "by": "machine"
+  },
+  "function.currentTokenShow.description": {
+    "en": "4d319bc8e1ac",
+    "by": "machine"
+  },
+  "function.machinesCordon.description": {
+    "en": "b1d51c9ed152",
+    "by": "machine"
+  },
+  "function.machinesCreate.description": {
+    "en": "5045571389b5",
+    "by": "machine"
+  },
+  "function.machinesCreateLease.description": {
+    "en": "e88f88c2c5f7",
+    "by": "machine"
+  },
+  "function.machinesDelete.description": {
+    "en": "fe22048667d9",
+    "by": "machine"
+  },
+  "function.machinesDeleteMetadata.description": {
+    "en": "8f70bd34a176",
+    "by": "machine"
+  },
+  "function.machinesExec.description": {
+    "en": "3258c487c698",
+    "by": "machine"
+  },
+  "function.machinesGetMemory.description": {
+    "en": "d29bfa4ba3b2",
+    "by": "machine"
+  },
+  "function.machinesGetMetadataKey.description": {
+    "en": "024f7dbf3b8d",
+    "by": "machine"
+  },
+  "function.machinesList.description": {
+    "en": "27549ad8e3da",
+    "by": "machine"
+  },
+  "function.machinesListEvents.description": {
+    "en": "dc17e85d27e8",
+    "by": "machine"
+  },
+  "function.machinesListProcesses.description": {
+    "en": "8c8e05391c33",
+    "by": "machine"
+  },
+  "function.machinesListVersions.description": {
+    "en": "4ea0c219d1cb",
+    "by": "machine"
+  },
+  "function.machinesOrgList.description": {
+    "en": "faed87f71d41",
+    "by": "machine"
+  },
+  "function.machinesReclaimMemory.description": {
+    "en": "6a146c4f0f71",
+    "by": "machine"
+  },
+  "function.machinesReleaseLease.description": {
+    "en": "0327dcb0eab3",
+    "by": "machine"
+  },
+  "function.machinesRestart.description": {
+    "en": "d90df378573d",
+    "by": "machine"
+  },
+  "function.machinesSetMemoryLimit.description": {
+    "en": "469198cf166a",
+    "by": "machine"
+  },
+  "function.machinesShow.description": {
+    "en": "5beb9f97595c",
+    "by": "machine"
+  },
+  "function.machinesShowLease.description": {
+    "en": "8ad0f187c58d",
+    "by": "machine"
+  },
+  "function.machinesShowMetadata.description": {
+    "en": "c372d2da197e",
+    "by": "machine"
+  },
+  "function.machinesSignal.description": {
+    "en": "6a568348ff22",
+    "by": "machine"
+  },
+  "function.machinesStart.description": {
+    "en": "ae9182e9f1cd",
+    "by": "machine"
+  },
+  "function.machinesStop.description": {
+    "en": "c87672de7c56",
+    "by": "machine"
+  },
+  "function.machinesSuspend.description": {
+    "en": "44d7ce1fd637",
+    "by": "machine"
+  },
+  "function.machinesUncordon.description": {
+    "en": "b1d51c9ed152",
+    "by": "machine"
+  },
+  "function.machinesUpdate.description": {
+    "en": "8f4855b2da48",
+    "by": "machine"
+  },
+  "function.machinesUpdateMetadata.description": {
+    "en": "f01eb5bda1f0",
+    "by": "machine"
+  },
+  "function.machinesUpsertMetadata.description": {
+    "en": "c19da69301ba",
+    "by": "machine"
+  },
+  "function.machinesWait.description": {
+    "en": "bfed26ba1be0",
+    "by": "machine"
+  },
+  "function.platformPlacementsPost.description": {
+    "en": "d6479d07148e",
+    "by": "machine"
+  },
+  "function.platformRegionsGet.description": {
+    "en": "0ce36c0c1f01",
+    "by": "machine"
+  },
+  "function.tokensRequestKms.description": {
+    "en": "a271ee25a5dd",
+    "by": "machine"
+  },
+  "function.tokensRequestOIDC.description": {
+    "en": "af50aad14a4f",
+    "by": "machine"
+  },
+  "function.volumeDelete.description": {
+    "en": "17fabf035077",
+    "by": "machine"
+  },
+  "function.volumesCreate.description": {
+    "en": "0cb902b0db85",
+    "by": "machine"
+  },
+  "function.volumesExtend.description": {
+    "en": "3a2edfce4c7b",
+    "by": "machine"
+  },
+  "function.volumesGetById.description": {
+    "en": "57604b3fc168",
+    "by": "machine"
+  },
+  "function.volumesList.description": {
+    "en": "79670da3512a",
+    "by": "machine"
+  },
+  "function.volumesListSnapshots.description": {
+    "en": "c420a9161357",
+    "by": "machine"
+  },
+  "function.volumesUpdate.description": {
+    "en": "9926cc4a5c61",
+    "by": "machine"
+  },
+  "secret.flyio.displayName": {
+    "en": "1b4568b845ac",
+    "by": "machine"
+  },
+  "secret.flyio.description": {
+    "en": "18469ba64858",
+    "by": "machine"
+  },
+  "variable.FLYIO_BASE_URL.displayName": {
+    "en": "1ed41e6c5beb",
+    "by": "machine"
+  },
+  "variable.FLYIO_BASE_URL.description": {
+    "en": "79fdabf21214",
+    "by": "machine"
+  }
+}

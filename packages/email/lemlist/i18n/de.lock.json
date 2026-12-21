@@ -1,0 +1,74 @@
+{
+  "function.activityGetAll.description": {
+    "en": "a02622f6cc4b",
+    "by": "machine"
+  },
+  "function.campaignGetAll.description": {
+    "en": "cc9a44c86796",
+    "by": "machine"
+  },
+  "function.campaignGetStats.description": {
+    "en": "31da01916161",
+    "by": "machine"
+  },
+  "function.enrichGet.description": {
+    "en": "b35eda11bb58",
+    "by": "machine"
+  },
+  "function.enrichLead.description": {
+    "en": "61e9a32dfa01",
+    "by": "machine"
+  },
+  "function.enrichPerson.description": {
+    "en": "d5159b656512",
+    "by": "machine"
+  },
+  "function.leadCreate.description": {
+    "en": "40d9066b6105",
+    "by": "machine"
+  },
+  "function.leadDelete.description": {
+    "en": "c60428c8a8ff",
+    "by": "machine"
+  },
+  "function.leadGet.description": {
+    "en": "4389a8909628",
+    "by": "machine"
+  },
+  "function.teamGet.description": {
+    "en": "d131d5d2d540",
+    "by": "machine"
+  },
+  "function.teamGetCredits.description": {
+    "en": "68aa67571004",
+    "by": "machine"
+  },
+  "function.unsubscribeAdd.description": {
+    "en": "ae2aa7af8031",
+    "by": "machine"
+  },
+  "function.unsubscribeDelete.description": {
+    "en": "f7819ffa2345",
+    "by": "machine"
+  },
+  "function.unsubscribeGetAll.description": {
+    "en": "2cbf8ba015a2",
+    "by": "machine"
+  },
+  "variable.LEMLIST_BASE_URL.displayName": {
+    "en": "9c3ca340161e",
+    "by": "machine"
+  },
+  "variable.LEMLIST_BASE_URL.description": {
+    "en": "4d2737c7be8d",
+    "by": "machine"
+  },
+  "credential.lemlist.displayName": {
+    "en": "a4393b730fd3",
+    "by": "machine"
+  },
+  "credential.lemlist.description": {
+    "en": "38f52e68f8cf",
+    "by": "machine"
+  }
+}

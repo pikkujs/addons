@@ -1,0 +1,36 @@
+{
+  "function": {
+    "alertsList": {
+      "description": "Listet Grafana-Alerts auf"
+    },
+    "dashboardsGet": {
+      "description": "Ruft ein Grafana-Dashboard anhand der UID ab"
+    },
+    "dashboardsList": {
+      "description": "Durchsucht Grafana-Dashboards"
+    }
+  },
+  "node": {
+    "alertsList": {
+      "displayName": "Alerts auflisten",
+      "category": "Alerts",
+      "description": "Listet Grafana-Alerts auf"
+    },
+    "dashboardsGet": {
+      "displayName": "Dashboard abrufen",
+      "category": "Dashboards",
+      "description": "Ruft ein Grafana-Dashboard anhand der UID ab"
+    },
+    "dashboardsList": {
+      "displayName": "Dashboards auflisten",
+      "category": "Dashboards",
+      "description": "Durchsucht Grafana-Dashboards"
+    }
+  },
+  "secret": {
+    "grafana": {
+      "displayName": "Grafana-API",
+      "description": "Observability-Plattform"
+    }
+  }
+}

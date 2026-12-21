@@ -1,0 +1,88 @@
+{
+  "function": {
+    "channelArchive": {
+      "description": "Channel archivieren"
+    },
+    "channelCreate": {
+      "description": "Channel hinzufügen"
+    },
+    "channelDelete": {
+      "description": "Channel entfernen"
+    },
+    "channelGet": {
+      "description": "Channel abrufen"
+    },
+    "channelGetAll": {
+      "description": "Alle Channels abrufen"
+    },
+    "channelUnarchive": {
+      "description": "Channel aus dem Archiv wiederherstellen"
+    },
+    "channelUpdate": {
+      "description": "Channel aktualisieren"
+    },
+    "commentCreate": {
+      "description": "Kommentar hinzufügen"
+    },
+    "commentDelete": {
+      "description": "Kommentar entfernen"
+    },
+    "commentGet": {
+      "description": "Kommentar abrufen"
+    },
+    "commentGetAll": {
+      "description": "Alle Kommentare abrufen"
+    },
+    "commentUpdate": {
+      "description": "Kommentar aktualisieren"
+    },
+    "messageCreate": {
+      "description": "Nachricht zu einer Konversation hinzufügen"
+    },
+    "messageDelete": {
+      "description": "Nachricht aus einer Konversation entfernen"
+    },
+    "messageGet": {
+      "description": "Konversationsnachricht abrufen"
+    },
+    "messageGetAll": {
+      "description": "Alle Konversationsnachrichten abrufen"
+    },
+    "messageUpdate": {
+      "description": "Nachricht in einer Konversation aktualisieren"
+    },
+    "threadCreate": {
+      "description": "Thread hinzufügen"
+    },
+    "threadDelete": {
+      "description": "Thread entfernen"
+    },
+    "threadGet": {
+      "description": "Thread abrufen"
+    },
+    "threadGetAll": {
+      "description": "Alle Threads abrufen"
+    },
+    "threadUpdate": {
+      "description": "Thread aktualisieren"
+    }
+  },
+  "secret": {
+    "twistApp": {
+      "displayName": "Twist OAuth-App",
+      "description": "OAuth2-App-Client-ID und -Secret für Twist."
+    }
+  },
+  "variable": {
+    "TWIST_BASE_URL": {
+      "displayName": "Twist-Basis-URL",
+      "description": "Die Basis-URL der Twist-API."
+    }
+  },
+  "credential": {
+    "twist": {
+      "displayName": "Twist",
+      "description": "Nutzt die Twist-Team-Messaging-API"
+    }
+  }
+}

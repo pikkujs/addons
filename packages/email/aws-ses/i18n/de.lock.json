@@ -1,0 +1,70 @@
+{
+  "function.customVerificationEmailCreate.description": {
+    "en": "cf24001e7b8e",
+    "by": "machine"
+  },
+  "function.customVerificationEmailDelete.description": {
+    "en": "ae5323f25d52",
+    "by": "machine"
+  },
+  "function.customVerificationEmailGet.description": {
+    "en": "03d81bf5d439",
+    "by": "machine"
+  },
+  "function.customVerificationEmailGetAll.description": {
+    "en": "4c495dbafc57",
+    "by": "machine"
+  },
+  "function.customVerificationEmailSend.description": {
+    "en": "82e955d3f370",
+    "by": "machine"
+  },
+  "function.customVerificationEmailUpdate.description": {
+    "en": "f9668d67fadc",
+    "by": "machine"
+  },
+  "function.emailSend.description": {
+    "en": "27ae627d4eaf",
+    "by": "machine"
+  },
+  "function.emailSendTemplate.description": {
+    "en": "103ed7209b7c",
+    "by": "machine"
+  },
+  "function.templateCreate.description": {
+    "en": "39b06be6ad71",
+    "by": "machine"
+  },
+  "function.templateDelete.description": {
+    "en": "585d2d286835",
+    "by": "machine"
+  },
+  "function.templateGet.description": {
+    "en": "29820c399e7c",
+    "by": "machine"
+  },
+  "function.templateGetAll.description": {
+    "en": "c1b318c8f26e",
+    "by": "machine"
+  },
+  "function.templateUpdate.description": {
+    "en": "a95459a4d01e",
+    "by": "machine"
+  },
+  "variable.AWS_SES_BASE_URL.displayName": {
+    "en": "c39d8bfe2e24",
+    "by": "machine"
+  },
+  "variable.AWS_SES_BASE_URL.description": {
+    "en": "3845f667c05e",
+    "by": "machine"
+  },
+  "credential.awsSes.displayName": {
+    "en": "5b6a3ea078f3",
+    "by": "machine"
+  },
+  "credential.awsSes.description": {
+    "en": "d0802fbaef13",
+    "by": "machine"
+  }
+}

@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import { pikkuSessionlessFunc } from '#pikku/addon/function'
-import sharp from 'sharp'
+import sharp, { type OverlayOptions } from 'sharp'
 import { Readable } from 'node:stream'
 
 export const CompositeInput = z.object({
@@ -32,7 +32,7 @@ export const imageComposite = pikkuSessionlessFunc({
     const baseBuffer = await content.readFileAsBuffer({ bucket, key: contentKey })
     const overlayBuffer = await content.readFileAsBuffer({ bucket, key: overlayContentKey })
 
-    const compositeOptions: sharp.OverlayOptions = { input: overlayBuffer }
+    const compositeOptions: OverlayOptions = { input: overlayBuffer }
     if (left !== undefined && top !== undefined) {
       compositeOptions.left = left
       compositeOptions.top = top

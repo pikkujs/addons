@@ -1,6 +1,6 @@
 {
   "name": "@pikku/addon-qrcode",
-  "version": "0.1.8",
+  "version": "0.1.9",
   "type": "module",
   "imports": {
     "#pikku/*.js": "./dist/.pikku/*.js",
@@ -21,7 +21,8 @@
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "i18n"
   ],
   "scripts": {
     "prebuild": "pikku all",
@@ -30,20 +31,20 @@
     "test": "cd test && bun run test"
   },
   "peerDependencies": {
-    "@pikku/core": "^0.12.142",
+    "@pikku/core": "^0.12.171",
     "zod": "^4"
   },
   "devDependencies": {
-    "@pikku/cli": "^0.12.190",
-    "@pikku/core": "^0.12.142",
-    "@types/node": "^24",
+    "@pikku/cli": "^0.12.225",
+    "@pikku/core": "^0.12.171",
+    "@types/node": "^26",
     "@types/qrcode": "^1.5.6",
-    "@typescript/native": "npm:typescript@^7.0.2",
+    "@typescript/native": "npm:typescript@^7.1.2",
     "zod": "^4"
   },
   "dependencies": {
     "jsqr": "^1.4.0",
     "qrcode": "^1.5.4",
-    "sharp": "^0.34.5"
+    "sharp": "^0.35.6"
   }
 }

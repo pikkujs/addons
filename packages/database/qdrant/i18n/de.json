@@ -1,0 +1,50 @@
+{
+  "function": {
+    "ingest": {
+      "description": "Bettet Text-Chunks ein (über den aiEmbedding-Service) und schreibt sie per Upsert in eine Qdrant-Collection"
+    },
+    "query": {
+      "description": "Bettet eine Textabfrage ein (über den aiEmbedding-Service) und durchsucht eine Qdrant-Collection in einem Aufruf"
+    },
+    "search": {
+      "description": "Durchsucht eine Qdrant-Collection anhand eines vorberechneten Embedding-Vektors"
+    },
+    "upsert": {
+      "description": "Schreibt Embedding-Punkte per Upsert in eine Qdrant-Collection"
+    }
+  },
+  "node": {
+    "ingest": {
+      "displayName": "Einlesen",
+      "category": "Schreiben",
+      "description": "Bettet Text-Chunks ein (über den aiEmbedding-Service) und schreibt sie per Upsert in eine Qdrant-Collection"
+    },
+    "query": {
+      "displayName": "Abfrage",
+      "category": "Suche",
+      "description": "Bettet eine Textabfrage ein (über den aiEmbedding-Service) und durchsucht eine Qdrant-Collection in einem Aufruf"
+    },
+    "search": {
+      "displayName": "Vektorsuche",
+      "category": "Suche",
+      "description": "Durchsucht eine Qdrant-Collection anhand eines vorberechneten Embedding-Vektors"
+    },
+    "upsert": {
+      "displayName": "Upsert",
+      "category": "Schreiben",
+      "description": "Schreibt Embedding-Punkte per Upsert in eine Qdrant-Collection"
+    }
+  },
+  "secret": {
+    "apiKey": {
+      "displayName": "Qdrant-API-Schlüssel",
+      "description": "API-Schlüssel für Qdrant Cloud"
+    }
+  },
+  "variable": {
+    "url": {
+      "displayName": "Qdrant-URL",
+      "description": "REST-Endpunkt des Qdrant-Servers"
+    }
+  }
+}

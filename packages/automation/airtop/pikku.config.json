@@ -5,7 +5,6 @@
     "src",
     "types"
   ],
-  "outDir": "./.pikku",
   "addon": {
     "displayName": "Airtop",
     "description": "Scrape and control any site with Airtop",

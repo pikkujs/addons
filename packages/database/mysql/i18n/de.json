@@ -1,0 +1,122 @@
+{
+  "function": {
+    "count": {
+      "description": "Zählt Zeilen in einer MySQL-Tabelle mit optionaler Filterung"
+    },
+    "deleteRows": {
+      "description": "Löscht Zeilen aus einer MySQL-Tabelle mit erweiterter Filterung"
+    },
+    "describeTable": {
+      "description": "Ruft das Schema bzw. die Struktur einer MySQL-Tabelle ab"
+    },
+    "dropTable": {
+      "description": "Löscht eine MySQL-Tabelle vollständig samt Struktur und Daten (Drop)"
+    },
+    "executeQuery": {
+      "description": "Führt eine rohe SQL-Abfrage auf der MySQL-Datenbank aus"
+    },
+    "insertMany": {
+      "description": "Fügt mehrere Zeilen in eine MySQL-Tabelle ein"
+    },
+    "insert": {
+      "description": "Fügt eine Zeile in eine MySQL-Tabelle ein"
+    },
+    "listTables": {
+      "description": "Listet alle Tabellen in der MySQL-Datenbank auf"
+    },
+    "select": {
+      "description": "Wählt Zeilen aus einer MySQL-Tabelle mit erweiterter Filterung aus"
+    },
+    "transaction": {
+      "description": "Führt mehrere Abfragen in einer Transaktion mit automatischem Rollback bei Fehlern aus"
+    },
+    "truncate": {
+      "description": "Leert eine MySQL-Tabelle (Truncate): Alle Daten werden entfernt, die Struktur bleibt erhalten"
+    },
+    "update": {
+      "description": "Aktualisiert Zeilen in einer MySQL-Tabelle mit erweiterter Filterung"
+    },
+    "upsert": {
+      "description": "Fügt eine Zeile ein oder aktualisiert sie, falls ein doppelter Schlüssel existiert"
+    }
+  },
+  "node": {
+    "count": {
+      "displayName": "Zeilen zählen",
+      "category": "Datenbank",
+      "description": "Zählt Zeilen in einer MySQL-Tabelle mit optionaler Filterung"
+    },
+    "deleteRows": {
+      "displayName": "Zeilen löschen",
+      "category": "Datenbank",
+      "description": "Löscht Zeilen aus einer MySQL-Tabelle mit erweiterter Filterung"
+    },
+    "describeTable": {
+      "displayName": "Tabelle beschreiben",
+      "category": "Datenbank",
+      "description": "Ruft das Schema bzw. die Struktur einer MySQL-Tabelle ab"
+    },
+    "dropTable": {
+      "displayName": "Tabelle löschen (Drop)",
+      "category": "Datenbank",
+      "description": "Löscht eine MySQL-Tabelle vollständig samt Struktur und Daten (Drop)"
+    },
+    "executeQuery": {
+      "displayName": "Abfrage ausführen",
+      "category": "Datenbank",
+      "description": "Führt eine rohe SQL-Abfrage auf der MySQL-Datenbank aus"
+    },
+    "insertMany": {
+      "displayName": "Mehrere Zeilen einfügen",
+      "category": "Datenbank",
+      "description": "Fügt mehrere Zeilen in eine MySQL-Tabelle ein"
+    },
+    "insert": {
+      "displayName": "Zeile einfügen",
+      "category": "Datenbank",
+      "description": "Fügt eine Zeile in eine MySQL-Tabelle ein"
+    },
+    "listTables": {
+      "displayName": "Tabellen auflisten",
+      "category": "Datenbank",
+      "description": "Listet alle Tabellen in der MySQL-Datenbank auf"
+    },
+    "select": {
+      "displayName": "Zeilen auswählen",
+      "category": "Datenbank",
+      "description": "Wählt Zeilen aus einer MySQL-Tabelle mit erweiterter Filterung aus"
+    },
+    "transaction": {
+      "displayName": "Transaktion ausführen",
+      "category": "Datenbank",
+      "description": "Führt mehrere Abfragen in einer Transaktion mit automatischem Rollback bei Fehlern aus"
+    },
+    "truncate": {
+      "displayName": "Tabelle leeren (Truncate)",
+      "category": "Datenbank",
+      "description": "Leert eine MySQL-Tabelle (Truncate): Alle Daten werden entfernt, die Struktur bleibt erhalten"
+    },
+    "update": {
+      "displayName": "Zeilen aktualisieren",
+      "category": "Datenbank",
+      "description": "Aktualisiert Zeilen in einer MySQL-Tabelle mit erweiterter Filterung"
+    },
+    "upsert": {
+      "displayName": "Zeile per Upsert schreiben",
+      "category": "Datenbank",
+      "description": "Fügt eine Zeile ein oder aktualisiert sie, falls ein doppelter Schlüssel existiert"
+    }
+  },
+  "secret": {
+    "secrets": {
+      "displayName": "MySQL-Secrets",
+      "description": "MySQL-Authentifizierungs-Secrets"
+    }
+  },
+  "variable": {
+    "mysql_params": {
+      "displayName": "MySQL-Parameter",
+      "description": "MySQL-Verbindungsparameter"
+    }
+  }
+}

@@ -1,6 +1,6 @@
 {
   "name": "@pikku/addon-barcode",
-  "version": "0.1.8",
+  "version": "0.1.9",
   "type": "module",
   "imports": {
     "#pikku/*.js": "./dist/.pikku/*.js",
@@ -21,7 +21,8 @@
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "i18n"
   ],
   "scripts": {
     "prebuild": "pikku all",
@@ -30,17 +31,17 @@
     "test": "cd test && bun run test"
   },
   "peerDependencies": {
-    "@pikku/core": "^0.12.142",
+    "@pikku/core": "^0.12.171",
     "zod": "^4"
   },
   "devDependencies": {
-    "@pikku/cli": "^0.12.190",
-    "@pikku/core": "^0.12.142",
-    "@types/node": "^24",
-    "@typescript/native": "npm:typescript@^7.0.2",
+    "@pikku/cli": "^0.12.225",
+    "@pikku/core": "^0.12.171",
+    "@types/node": "^26",
+    "@typescript/native": "npm:typescript@^7.1.2",
     "zod": "^4"
   },
   "dependencies": {
-    "bwip-js": "^4.8.0"
+    "bwip-js": "^4.11.4"
   }
 }

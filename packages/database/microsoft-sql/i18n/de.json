@@ -1,0 +1,28 @@
+{
+  "function": {
+    "deleteRows": {
+      "description": "Zeilen löschen"
+    },
+    "executeQuery": {
+      "description": "Abfrage ausführen"
+    },
+    "insert": {
+      "description": "Einfügen"
+    },
+    "update": {
+      "description": "Aktualisieren"
+    }
+  },
+  "variable": {
+    "MICROSOFT_SQL_BASE_URL": {
+      "displayName": "microsoftsql-Basis-URL",
+      "description": "Die Basis-URL der microsoftsql-API."
+    }
+  },
+  "credential": {
+    "microsoftSql": {
+      "displayName": "microsoftsql",
+      "description": "microsoftsql-Addon"
+    }
+  }
+}

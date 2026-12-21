@@ -1,0 +1,22 @@
+{
+  "function.sendMessage.description": {
+    "en": "d76f3eaf0c51",
+    "by": "machine"
+  },
+  "variable.AMQP_BASE_URL.displayName": {
+    "en": "1903c5eb569e",
+    "by": "machine"
+  },
+  "variable.AMQP_BASE_URL.description": {
+    "en": "a8077d149a04",
+    "by": "machine"
+  },
+  "credential.amqp.displayName": {
+    "en": "dbdad4b00207",
+    "by": "machine"
+  },
+  "credential.amqp.description": {
+    "en": "e79f90005f24",
+    "by": "machine"
+  }
+}

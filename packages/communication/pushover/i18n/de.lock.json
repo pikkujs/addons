@@ -1,0 +1,22 @@
+{
+  "function.messagePush.description": {
+    "en": "4976493afd63",
+    "by": "machine"
+  },
+  "variable.PUSHOVER_BASE_URL.displayName": {
+    "en": "f2e683d75eb9",
+    "by": "machine"
+  },
+  "variable.PUSHOVER_BASE_URL.description": {
+    "en": "821c2af4a8e2",
+    "by": "machine"
+  },
+  "credential.pushover.displayName": {
+    "en": "182d84066ed1",
+    "by": "machine"
+  },
+  "credential.pushover.description": {
+    "en": "3d5862d8c9d3",
+    "by": "machine"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "function.getPage.description": {
+    "en": "b7f6967bf0e2",
+    "by": "machine"
+  },
+  "function.search.description": {
+    "en": "ae8139e8377c",
+    "by": "machine"
+  },
+  "function.summary.description": {
+    "en": "26b402fbda98",
+    "by": "machine"
+  },
+  "node.getPage.displayName": {
+    "en": "05496ddd698e",
+    "by": "machine"
+  },
+  "node.getPage.category": {
+    "en": "dcb3e1c00e79",
+    "by": "machine"
+  },
+  "node.getPage.description": {
+    "en": "b7f6967bf0e2",
+    "by": "machine"
+  },
+  "node.search.displayName": {
+    "en": "3a261a43d156",
+    "by": "machine"
+  },
+  "node.search.category": {
+    "en": "49c266baaaa7",
+    "by": "machine"
+  },
+  "node.search.description": {
+    "en": "ae8139e8377c",
+    "by": "machine"
+  },
+  "node.summary.displayName": {
+    "en": "4e8dc180a5b0",
+    "by": "machine"
+  },
+  "node.summary.category": {
+    "en": "dcb3e1c00e79",
+    "by": "machine"
+  },
+  "node.summary.description": {
+    "en": "26b402fbda98",
+    "by": "machine"
+  }
+}

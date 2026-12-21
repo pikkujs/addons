@@ -1,0 +1,36 @@
+{
+  "function": {
+    "callMake": {
+      "description": "Tätigt einen Sprachanruf mit gesprochener Nachricht oder TwiML"
+    },
+    "smsSend": {
+      "description": "Sendet eine SMS, MMS oder WhatsApp-Nachricht"
+    },
+    "twilioWebhookReceive": {
+      "description": "Liest einen Twilio-Webhook in Trigger-Ereignisse ein"
+    }
+  },
+  "node": {
+    "callMake": {
+      "displayName": "Anruf tätigen",
+      "category": "Anruf",
+      "description": "Tätigt einen Sprachanruf mit gesprochener Nachricht oder TwiML"
+    },
+    "smsSend": {
+      "displayName": "SMS senden",
+      "category": "SMS",
+      "description": "Sendet eine SMS, MMS oder WhatsApp-Nachricht"
+    }
+  },
+  "secret": {
+    "secrets": {
+      "displayName": "Twilio-Secrets"
+    }
+  },
+  "credential": {
+    "twilioWebhookSecret": {
+      "displayName": "Twilio Webhook-Secret",
+      "description": "Das Auth-Token des Kontos, mit dem Twilio Anfragen signiert"
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "function.rowBatchCreate.description": {
+    "en": "d1563928fce5",
+    "by": "machine"
+  },
+  "function.rowBatchDelete.description": {
+    "en": "8246f76918d4",
+    "by": "machine"
+  },
+  "function.rowBatchUpdate.description": {
+    "en": "f834b251d861",
+    "by": "machine"
+  },
+  "function.rowCreate.description": {
+    "en": "23bbb5a76551",
+    "by": "machine"
+  },
+  "function.rowDelete.description": {
+    "en": "2d09cdd8b355",
+    "by": "machine"
+  },
+  "function.rowGet.description": {
+    "en": "160f76060a4b",
+    "by": "machine"
+  },
+  "function.rowGetAll.description": {
+    "en": "ef342295bac6",
+    "by": "machine"
+  },
+  "function.rowUpdate.description": {
+    "en": "9baa1fff21bd",
+    "by": "machine"
+  },
+  "function.baserowWebhookReceive.description": {
+    "en": "4badaad4b175",
+    "by": "machine"
+  },
+  "variable.BASEROW_BASE_URL.displayName": {
+    "en": "0dd70123b92b",
+    "by": "machine"
+  },
+  "variable.BASEROW_BASE_URL.description": {
+    "en": "486f90854e39",
+    "by": "machine"
+  },
+  "credential.baserow.displayName": {
+    "en": "5fe5c88256b4",
+    "by": "machine"
+  },
+  "credential.baserow.description": {
+    "en": "0946f30bc6c1",
+    "by": "machine"
+  },
+  "credential.baserowWebhookSecret.displayName": {
+    "en": "45a65e5106f8",
+    "by": "machine"
+  },
+  "credential.baserowWebhookSecret.description": {
+    "en": "cdbed41d9014",
+    "by": "machine"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "function": {
+    "activityCreate": {
+      "description": "Aktivität für ein Mitglied erstellen"
+    },
+    "activityGetAll": {
+      "description": "Mehrere Aktivitäten abrufen"
+    },
+    "memberDelete": {
+      "description": "Mitglied löschen"
+    },
+    "memberGet": {
+      "description": "Mitglied abrufen"
+    },
+    "memberGetAll": {
+      "description": "Mehrere Mitglieder eines Workspaces abrufen"
+    },
+    "memberLookup": {
+      "description": "Mitglied anhand der Identität nachschlagen"
+    },
+    "memberUpdate": {
+      "description": "Mitglied aktualisieren"
+    },
+    "memberUpsert": {
+      "description": "Mitglied erstellen oder aktualisieren"
+    },
+    "noteCreate": {
+      "description": "Notiz erstellen"
+    },
+    "noteGetAll": {
+      "description": "Mehrere Notizen eines Mitglieds abrufen"
+    },
+    "noteUpdate": {
+      "description": "Notiz aktualisieren"
+    },
+    "postCreate": {
+      "description": "Beitrag erstellen"
+    },
+    "postDelete": {
+      "description": "Beitrag löschen"
+    },
+    "postGetAll": {
+      "description": "Mehrere Beiträge abrufen"
+    }
+  },
+  "variable": {
+    "ORBIT_BASE_URL": {
+      "displayName": "Orbit-Basis-URL",
+      "description": "Die Basis-URL der Orbit-API."
+    }
+  },
+  "credential": {
+    "orbit": {
+      "displayName": "Orbit",
+      "description": "Nutzt die Orbit-API"
+    }
+  }
+}

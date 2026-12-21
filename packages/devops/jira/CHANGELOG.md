@@ -1,5 +1,11 @@
 # @pikku/addon-jira
 
+## 0.1.2
+
+### Patch Changes
+
+- 6c007fc: Build with the latest @pikku/cli and @pikku/core; drop the removed `outDir` config key.
+
 ## 0.1.1
 
 ### Patch Changes

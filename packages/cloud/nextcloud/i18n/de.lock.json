@@ -1,0 +1,86 @@
+{
+  "function.fileCopy.description": {
+    "en": "3a3a52d22bc4",
+    "by": "machine"
+  },
+  "function.fileDelete.description": {
+    "en": "53d0a1b27aa9",
+    "by": "machine"
+  },
+  "function.fileDownload.description": {
+    "en": "fd0202f39afc",
+    "by": "machine"
+  },
+  "function.fileMove.description": {
+    "en": "998aaa518107",
+    "by": "machine"
+  },
+  "function.fileShare.description": {
+    "en": "a28403a9f4d0",
+    "by": "machine"
+  },
+  "function.fileUpload.description": {
+    "en": "e44f3a85acf5",
+    "by": "machine"
+  },
+  "function.folderCopy.description": {
+    "en": "bd9c14eb8339",
+    "by": "machine"
+  },
+  "function.folderCreate.description": {
+    "en": "1eb7094d7b31",
+    "by": "machine"
+  },
+  "function.folderDelete.description": {
+    "en": "23ea98e3d449",
+    "by": "machine"
+  },
+  "function.folderList.description": {
+    "en": "706d494b59e1",
+    "by": "machine"
+  },
+  "function.folderMove.description": {
+    "en": "5233bc8231bf",
+    "by": "machine"
+  },
+  "function.folderShare.description": {
+    "en": "75462aa6ed31",
+    "by": "machine"
+  },
+  "function.userCreate.description": {
+    "en": "f69e90ff4735",
+    "by": "machine"
+  },
+  "function.userDelete.description": {
+    "en": "a8467e359283",
+    "by": "machine"
+  },
+  "function.userGet.description": {
+    "en": "7503ffcbf8a5",
+    "by": "machine"
+  },
+  "function.userGetAll.description": {
+    "en": "fd8bc5fc2207",
+    "by": "machine"
+  },
+  "function.userUpdate.description": {
+    "en": "8fb997acb7af",
+    "by": "machine"
+  },
+  "variable.NEXTCLOUD_BASE_URL.displayName": {
+    "en": "2a180d668f1a",
+    "by": "machine"
+  },
+  "variable.NEXTCLOUD_BASE_URL.description": {
+    "en": "bb8193a3b916",
+    "by": "machine"
+  },
+  "credential.nextcloud.displayName": {
+    "en": "337128aac2bf",
+    "by": "machine"
+  },
+  "credential.nextcloud.description": {
+    "en": "fc6ddbe63ed3",
+    "by": "machine"
+  }
+}

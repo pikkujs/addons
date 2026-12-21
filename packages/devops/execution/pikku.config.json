@@ -5,7 +5,6 @@
     "src",
     "types"
   ],
-  "outDir": "./.pikku",
   "addon": {
     "displayName": "Execution",
     "description": "Run shell commands and spawn processes, capturing stdout, stderr, and exit code",

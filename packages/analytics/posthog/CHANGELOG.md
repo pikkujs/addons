@@ -1,5 +1,13 @@
 # @pikku/addon-posthog
 
+## 0.1.8
+
+### Patch Changes
+
+- 9ab77c6: Ships German (`de`) translations of the addon's titles, descriptions and secret, variable and credential names in `i18n/de.json`.
+- 4f33dc7: Read feature flags from PostHog and Unleash. Each is a read-only `FeatureFlagSource` built on core's `CachedFlagSource`, so the operator surface stays in PostHog or Unleash and nothing is written back. The new `@pikku/addon-unleash` is the Unleash source; `@pikku/addon-posthog` gains a PostHog source. PostHog, Google Analytics 4, Meta Conversions and Segment also ship an analytics sink for core's `@pikku/core/analytics`, with unit tests.
+- 6c007fc: Build with the latest @pikku/cli and @pikku/core; drop the removed `outDir` config key.
+
 ## 0.1.7
 
 ### Patch Changes

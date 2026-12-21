@@ -1,0 +1,78 @@
+{
+  "function.postCommentCreate.description": {
+    "en": "bbbd6fdbbdbb",
+    "by": "machine"
+  },
+  "function.postCommentDelete.description": {
+    "en": "5fff61a6dead",
+    "by": "machine"
+  },
+  "function.postCommentGetAll.description": {
+    "en": "1a4824b8a1e8",
+    "by": "machine"
+  },
+  "function.postCommentReply.description": {
+    "en": "f983d4514149",
+    "by": "machine"
+  },
+  "function.postCreate.description": {
+    "en": "2530702b87b0",
+    "by": "machine"
+  },
+  "function.postDelete.description": {
+    "en": "556db278c31d",
+    "by": "machine"
+  },
+  "function.postGet.description": {
+    "en": "b050cd5c391d",
+    "by": "machine"
+  },
+  "function.postGetAll.description": {
+    "en": "31b8185396c8",
+    "by": "machine"
+  },
+  "function.postSearch.description": {
+    "en": "2f810cde244f",
+    "by": "machine"
+  },
+  "function.profileGet.description": {
+    "en": "5c3463134366",
+    "by": "machine"
+  },
+  "function.subredditGet.description": {
+    "en": "4ef4b645f3fc",
+    "by": "machine"
+  },
+  "function.subredditGetAll.description": {
+    "en": "7f6359ffe8e4",
+    "by": "machine"
+  },
+  "function.userGet.description": {
+    "en": "42fd00228ea6",
+    "by": "machine"
+  },
+  "secret.redditApp.displayName": {
+    "en": "0adee544687e",
+    "by": "machine"
+  },
+  "secret.redditApp.description": {
+    "en": "9e6f795d83d3",
+    "by": "machine"
+  },
+  "variable.REDDIT_BASE_URL.displayName": {
+    "en": "02cac084389a",
+    "by": "machine"
+  },
+  "variable.REDDIT_BASE_URL.description": {
+    "en": "5bcc33e4f766",
+    "by": "machine"
+  },
+  "credential.reddit.displayName": {
+    "en": "eb0050f72303",
+    "by": "machine"
+  },
+  "credential.reddit.description": {
+    "en": "938910f83b50",
+    "by": "machine"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "function": {
+    "jsonToXml": {
+      "description": "Konvertiert ein JSON-Objekt in eine XML-Zeichenfolge"
+    },
+    "xmlToJson": {
+      "description": "Parst eine XML-Zeichenfolge in ein JSON-Objekt"
+    }
+  },
+  "node": {
+    "jsonToXml": {
+      "displayName": "JSON zu XML",
+      "category": "Generieren",
+      "description": "Konvertiert ein JSON-Objekt in eine XML-Zeichenfolge"
+    },
+    "xmlToJson": {
+      "displayName": "XML zu JSON",
+      "category": "Parsen",
+      "description": "Parst eine XML-Zeichenfolge in ein JSON-Objekt"
+    }
+  }
+}

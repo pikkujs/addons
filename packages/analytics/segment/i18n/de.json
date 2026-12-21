@@ -1,0 +1,28 @@
+{
+  "function": {
+    "identifyUser": {
+      "description": "Identifiziert einen Benutzer in Segment"
+    },
+    "trackEvent": {
+      "description": "Verfolgt ein Ereignis in Segment"
+    }
+  },
+  "node": {
+    "identifyUser": {
+      "displayName": "Benutzer identifizieren",
+      "category": "Analytics",
+      "description": "Identifiziert einen Benutzer in Segment"
+    },
+    "trackEvent": {
+      "displayName": "Ereignis tracken",
+      "category": "Analytics",
+      "description": "Verfolgt ein Ereignis in Segment"
+    }
+  },
+  "secret": {
+    "segment": {
+      "displayName": "Segment-API",
+      "description": "Customer-Data-Plattform"
+    }
+  }
+}

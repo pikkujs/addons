@@ -1,0 +1,50 @@
+{
+  "function.hnGetItem.description": {
+    "en": "bed80b5070b6",
+    "by": "machine"
+  },
+  "function.hnGetUser.description": {
+    "en": "c508e7a3a18b",
+    "by": "machine"
+  },
+  "function.hnGetStories.description": {
+    "en": "844c176360ad",
+    "by": "machine"
+  },
+  "node.hnGetItem.displayName": {
+    "en": "5d7ff8410ea3",
+    "by": "machine"
+  },
+  "node.hnGetItem.category": {
+    "en": "cec3a9b89b2e",
+    "by": "machine"
+  },
+  "node.hnGetItem.description": {
+    "en": "bed80b5070b6",
+    "by": "machine"
+  },
+  "node.hnGetUser.displayName": {
+    "en": "dc028ef173f6",
+    "by": "machine"
+  },
+  "node.hnGetUser.category": {
+    "en": "cec3a9b89b2e",
+    "by": "machine"
+  },
+  "node.hnGetUser.description": {
+    "en": "c508e7a3a18b",
+    "by": "machine"
+  },
+  "node.hnGetStories.displayName": {
+    "en": "e3ccadf71d53",
+    "by": "machine"
+  },
+  "node.hnGetStories.category": {
+    "en": "cec3a9b89b2e",
+    "by": "machine"
+  },
+  "node.hnGetStories.description": {
+    "en": "844c176360ad",
+    "by": "machine"
+  }
+}

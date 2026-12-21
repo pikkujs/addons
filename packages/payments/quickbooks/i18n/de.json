@@ -1,0 +1,122 @@
+{
+  "function": {
+    "billCreate": {
+      "description": "Eingangsrechnung erstellen"
+    },
+    "billGet": {
+      "description": "Eingangsrechnung abrufen"
+    },
+    "billGetAll": {
+      "description": "Alle Eingangsrechnungen abrufen"
+    },
+    "billUpdate": {
+      "description": "Eingangsrechnung aktualisieren"
+    },
+    "customerCreate": {
+      "description": "Kunden erstellen"
+    },
+    "customerGet": {
+      "description": "Kunden abrufen"
+    },
+    "customerGetAll": {
+      "description": "Alle Kunden abrufen"
+    },
+    "customerUpdate": {
+      "description": "Kunden aktualisieren"
+    },
+    "employeeCreate": {
+      "description": "Mitarbeiter erstellen"
+    },
+    "employeeGet": {
+      "description": "Mitarbeiter abrufen"
+    },
+    "employeeGetAll": {
+      "description": "Alle Mitarbeiter abrufen"
+    },
+    "employeeUpdate": {
+      "description": "Mitarbeiter aktualisieren"
+    },
+    "estimateCreate": {
+      "description": "Angebot erstellen"
+    },
+    "estimateGet": {
+      "description": "Angebot abrufen"
+    },
+    "estimateGetAll": {
+      "description": "Alle Angebote abrufen"
+    },
+    "estimateUpdate": {
+      "description": "Angebot aktualisieren"
+    },
+    "invoiceCreate": {
+      "description": "Rechnung erstellen"
+    },
+    "invoiceGet": {
+      "description": "Rechnung abrufen"
+    },
+    "invoiceGetAll": {
+      "description": "Alle Rechnungen abrufen"
+    },
+    "invoiceUpdate": {
+      "description": "Rechnung aktualisieren"
+    },
+    "itemGet": {
+      "description": "Artikel abrufen"
+    },
+    "itemGetAll": {
+      "description": "Alle Artikel abrufen"
+    },
+    "paymentCreate": {
+      "description": "Zahlung erstellen"
+    },
+    "paymentGet": {
+      "description": "Zahlung abrufen"
+    },
+    "paymentGetAll": {
+      "description": "Alle Zahlungen abrufen"
+    },
+    "paymentUpdate": {
+      "description": "Zahlung aktualisieren"
+    },
+    "transactionGetReport": {
+      "description": "Transaktionsbericht abrufen"
+    },
+    "vendorCreate": {
+      "description": "Lieferanten erstellen"
+    },
+    "vendorGet": {
+      "description": "Lieferanten abrufen"
+    },
+    "vendorGetAll": {
+      "description": "Alle Lieferanten abrufen"
+    },
+    "vendorUpdate": {
+      "description": "Lieferanten aktualisieren"
+    },
+    "quickbooksWebhookReceive": {
+      "description": "Liest einen QuickBooks-Webhook in Trigger-Ereignisse ein"
+    }
+  },
+  "secret": {
+    "quickbooksApp": {
+      "displayName": "QuickBooks Online OAuth-App",
+      "description": "OAuth2-App-Client-ID und -Secret für QuickBooks Online."
+    }
+  },
+  "variable": {
+    "QUICKBOOKS_BASE_URL": {
+      "displayName": "QuickBooks-Online-Basis-URL",
+      "description": "Die Basis-URL der QuickBooks-Online-API."
+    }
+  },
+  "credential": {
+    "quickbooks": {
+      "displayName": "QuickBooks Online",
+      "description": "Nutzt die QuickBooks-Online-Buchhaltungs-API"
+    },
+    "quickbooksWebhookSecret": {
+      "displayName": "QuickBooks Webhook-Secret",
+      "description": "Das Verifizierungstoken des Webhooks der App"
+    }
+  }
+}

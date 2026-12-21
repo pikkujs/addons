@@ -1,0 +1,25 @@
+{
+  "function": {
+    "postCreate": {
+      "description": "Neuen Beitrag erstellen"
+    }
+  },
+  "secret": {
+    "linkedinApp": {
+      "displayName": "LinkedIn OAuth-App",
+      "description": "OAuth2-App-Client-ID und -Secret für LinkedIn."
+    }
+  },
+  "variable": {
+    "LINKEDIN_BASE_URL": {
+      "displayName": "LinkedIn-Basis-URL",
+      "description": "Die Basis-URL der LinkedIn-API."
+    }
+  },
+  "credential": {
+    "linkedin": {
+      "displayName": "LinkedIn",
+      "description": "Nutzt die LinkedIn-API"
+    }
+  }
+}

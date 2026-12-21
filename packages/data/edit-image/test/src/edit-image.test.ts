@@ -5,7 +5,7 @@ import { createSingletonServices } from './services.js'
 import { existsSync, unlinkSync } from 'node:fs'
 import { join } from 'node:path'
 
-const fixturesDir = new URL('../fixtures', import.meta.url).pathname
+const fixturesDir = new URL('../fixtures/private/edit-image/files', import.meta.url).pathname
 
 test('edit-image addon', async (t) => {
   const singletonServices = await createSingletonServices({}, {})
@@ -13,7 +13,7 @@ test('edit-image addon', async (t) => {
 
   await t.test('imageMetadata returns image info', async () => {
     const result = await rpc.invoke('edit-image:imageMetadata', {
-      bucket: '.',
+      bucket: 'files',
       contentKey: 'test.png',
     })
     assert.equal(result.width, 200)
@@ -24,7 +24,7 @@ test('edit-image addon', async (t) => {
 
   await t.test('imageResize resizes an image', async () => {
     const result = await rpc.invoke('edit-image:imageResize', {
-      bucket: '.',
+      bucket: 'files',
       contentKey: 'test.png',
       outputContentKey: 'resized.png',
       width: 100,
@@ -38,7 +38,7 @@ test('edit-image addon', async (t) => {
 
   await t.test('imageResize with fit contain', async () => {
     const result = await rpc.invoke('edit-image:imageResize', {
-      bucket: '.',
+      bucket: 'files',
       contentKey: 'test.png',
       outputContentKey: 'resized-contain.png',
       width: 100,
@@ -51,7 +51,7 @@ test('edit-image addon', async (t) => {
 
   await t.test('imageCrop crops a region', async () => {
     const result = await rpc.invoke('edit-image:imageCrop', {
-      bucket: '.',
+      bucket: 'files',
       contentKey: 'test.png',
       outputContentKey: 'cropped.png',
       left: 10,
@@ -65,7 +65,7 @@ test('edit-image addon', async (t) => {
 
   await t.test('imageRotate rotates an image', async () => {
     const result = await rpc.invoke('edit-image:imageRotate', {
-      bucket: '.',
+      bucket: 'files',
       contentKey: 'test.png',
       outputContentKey: 'rotated.png',
       angle: 90,
@@ -76,7 +76,7 @@ test('edit-image addon', async (t) => {
 
   await t.test('imageBlur applies blur', async () => {
     const result = await rpc.invoke('edit-image:imageBlur', {
-      bucket: '.',
+      bucket: 'files',
       contentKey: 'test.png',
       outputContentKey: 'blurred.png',
       sigma: 5,
@@ -86,7 +86,7 @@ test('edit-image addon', async (t) => {
 
   await t.test('imageFlip flips horizontally', async () => {
     const result = await rpc.invoke('edit-image:imageFlip', {
-      bucket: '.',
+      bucket: 'files',
       contentKey: 'test.png',
       outputContentKey: 'flipped-h.png',
       direction: 'horizontal',
@@ -96,7 +96,7 @@ test('edit-image addon', async (t) => {
 
   await t.test('imageFlip flips vertically', async () => {
     const result = await rpc.invoke('edit-image:imageFlip', {
-      bucket: '.',
+      bucket: 'files',
       contentKey: 'test.png',
       outputContentKey: 'flipped-v.png',
       direction: 'vertical',
@@ -106,7 +106,7 @@ test('edit-image addon', async (t) => {
 
   await t.test('imageConvert converts to jpeg', async () => {
     const result = await rpc.invoke('edit-image:imageConvert', {
-      bucket: '.',
+      bucket: 'files',
       contentKey: 'test.png',
       outputContentKey: 'converted.jpg',
       format: 'jpeg',
@@ -118,7 +118,7 @@ test('edit-image addon', async (t) => {
 
   await t.test('imageConvert converts to webp', async () => {
     const result = await rpc.invoke('edit-image:imageConvert', {
-      bucket: '.',
+      bucket: 'files',
       contentKey: 'test.png',
       outputContentKey: 'converted.webp',
       format: 'webp',
@@ -128,7 +128,7 @@ test('edit-image addon', async (t) => {
 
   await t.test('imageComposite overlays images', async () => {
     const result = await rpc.invoke('edit-image:imageComposite', {
-      bucket: '.',
+      bucket: 'files',
       contentKey: 'test.png',
       overlayContentKey: 'overlay.png',
       outputContentKey: 'composited.png',
@@ -142,7 +142,7 @@ test('edit-image addon', async (t) => {
 
   await t.test('imageComposite with gravity', async () => {
     const result = await rpc.invoke('edit-image:imageComposite', {
-      bucket: '.',
+      bucket: 'files',
       contentKey: 'test.png',
       overlayContentKey: 'overlay.png',
       outputContentKey: 'composited-center.png',

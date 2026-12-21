@@ -1,0 +1,30 @@
+{
+  "function.companyAutocomplete.description": {
+    "en": "dabe6be29b7c",
+    "by": "machine"
+  },
+  "function.companyEnrich.description": {
+    "en": "eacc9e5ce03b",
+    "by": "machine"
+  },
+  "function.personEnrich.description": {
+    "en": "e7b12629c8cb",
+    "by": "machine"
+  },
+  "variable.CLEARBIT_BASE_URL.displayName": {
+    "en": "b726495e56e7",
+    "by": "machine"
+  },
+  "variable.CLEARBIT_BASE_URL.description": {
+    "en": "1941eb52037a",
+    "by": "machine"
+  },
+  "credential.clearbit.displayName": {
+    "en": "6b2694f86b1b",
+    "by": "machine"
+  },
+  "credential.clearbit.description": {
+    "en": "3f3843f779ab",
+    "by": "machine"
+  }
+}

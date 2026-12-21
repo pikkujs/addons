@@ -1,0 +1,42 @@
+{
+  "function.contactCreate.description": {
+    "en": "e6e7ba65bd12",
+    "by": "machine"
+  },
+  "function.contactDelete.description": {
+    "en": "981f5a05a032",
+    "by": "machine"
+  },
+  "function.contactGet.description": {
+    "en": "2f70f9c1edf7",
+    "by": "machine"
+  },
+  "function.contactGetAll.description": {
+    "en": "9efd431961ec",
+    "by": "machine"
+  },
+  "function.contactUpdate.description": {
+    "en": "b09f135a4265",
+    "by": "machine"
+  },
+  "secret.googleContactsApp.displayName": {
+    "en": "6b4aebc2f853",
+    "by": "machine"
+  },
+  "secret.googleContactsApp.description": {
+    "en": "b8e467360ec5",
+    "by": "machine"
+  },
+  "variable.GOOGLE_CONTACTS_BASE_URL.displayName": {
+    "en": "5e11ce047306",
+    "by": "machine"
+  },
+  "variable.GOOGLE_CONTACTS_BASE_URL.description": {
+    "en": "113d06b194ff",
+    "by": "machine"
+  },
+  "credential.googleContacts.displayName": {
+    "en": "47bd5332e904",
+    "by": "machine"
+  }
+}

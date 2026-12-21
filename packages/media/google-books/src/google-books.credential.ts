@@ -9,7 +9,9 @@ export const googleBooksTokenSchema = z.object({
 defineCredential({
   name: 'googleBooks',
   displayName: 'Google Books',
-  description: 'Google Books addon',
+  description:
+    'Connects a Google account so this app can use Google Books. Needs an OAuth client ID and secret from a Google Cloud project.',
+  docsUrl: 'https://console.cloud.google.com/apis/credentials',
   type: 'wire',
   schema: googleBooksTokenSchema,
   oauth2: {

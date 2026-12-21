@@ -10,7 +10,7 @@ import {
   TelemetryQueryError,
   TelemetryUnavailableError,
 } from '../../src/greptime-store.js'
-import { greptimeOptionsFromEnv } from '../../src/greptime-contributor.js'
+import { greptimeOptionsFromEnv } from '../../src/greptime-service.js'
 import { startRetentionJob } from '../../src/retention.js'
 
 const scope = { project: 'p', stage: 's' }

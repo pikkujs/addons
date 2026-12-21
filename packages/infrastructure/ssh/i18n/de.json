@@ -1,0 +1,36 @@
+{
+  "function": {
+    "sshDownload": {
+      "description": "Lädt eine Datei über SFTP von einem Remote-Server herunter"
+    },
+    "sshExecute": {
+      "description": "Führt einen Befehl über SSH auf einem Remote-Server aus"
+    },
+    "sshUpload": {
+      "description": "Lädt eine Datei über SFTP auf einen Remote-Server hoch"
+    }
+  },
+  "node": {
+    "sshDownload": {
+      "displayName": "SSH-Download",
+      "category": "Infrastruktur",
+      "description": "Lädt eine Datei über SFTP von einem Remote-Server herunter"
+    },
+    "sshExecute": {
+      "displayName": "SSH-Ausführung",
+      "category": "Infrastruktur",
+      "description": "Führt einen Befehl über SSH auf einem Remote-Server aus"
+    },
+    "sshUpload": {
+      "displayName": "SSH-Upload",
+      "category": "Infrastruktur",
+      "description": "Lädt eine Datei über SFTP auf einen Remote-Server hoch"
+    }
+  },
+  "secret": {
+    "secrets": {
+      "displayName": "SSH-Zugangsdaten",
+      "description": "Zugangsdaten für die Verbindung zum SSH-Server"
+    }
+  }
+}

@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict'
 import pg from 'pg'
-import { pikkuSessionlessFunc } from '#pikku/addon/function'
+import { pikkuSessionlessFunc } from '#pikku/function'
 import { onChangedMessages } from './on-change.function.js'
 
-export type TestPostgresInput = { startTriggers: () => Promise<void> }
+export type TestPostgresInput = Record<string, never>
+
+export const triggerHooks: { start: () => Promise<void> } = { start: async () => {} }
 export type TestPostgresOutput = { passed: number; failed: string[] }
 
 /**
@@ -11,7 +13,7 @@ export type TestPostgresOutput = { passed: number; failed: string[] }
  * Each sub-test calls rpc.invoke('postgres:...') — the same path a real app uses.
  */
 export const testPostgres = pikkuSessionlessFunc<TestPostgresInput, TestPostgresOutput>({
-  func: async (_services, { startTriggers }, { rpc }) => {
+  func: async (_services, _data, { rpc }) => {
     let passed = 0
     const failed: string[] = []
 
@@ -552,7 +554,7 @@ export const testPostgres = pikkuSessionlessFunc<TestPostgresInput, TestPostgres
     // Use TRUNCATE instead of DROP/CREATE to preserve the postgres trigger on the table.
 
     await cleanup() // Ensure table exists
-    await startTriggers() // Now start triggers - postgres trigger will be created on the table
+    await triggerHooks.start() // Now start triggers - postgres trigger will be created on the table
 
     const triggerCleanup = async () => {
       await rpc.invoke('postgres:truncate', { table: 'pikku_test_items' })

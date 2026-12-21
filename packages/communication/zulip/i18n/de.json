@@ -1,0 +1,64 @@
+{
+  "function": {
+    "messageDelete": {
+      "description": "Nachricht löschen"
+    },
+    "messageGet": {
+      "description": "Nachricht abrufen"
+    },
+    "messageSendPrivate": {
+      "description": "Private Nachricht senden"
+    },
+    "messageSendStream": {
+      "description": "Stream-Nachricht senden"
+    },
+    "messageUpdate": {
+      "description": "Nachricht aktualisieren"
+    },
+    "messageUploadFile": {
+      "description": "Datei hochladen"
+    },
+    "streamCreate": {
+      "description": "Stream erstellen"
+    },
+    "streamDelete": {
+      "description": "Stream löschen"
+    },
+    "streamGetAll": {
+      "description": "Alle Streams abrufen"
+    },
+    "streamGetSubscribed": {
+      "description": "Abonnierte Streams abrufen"
+    },
+    "streamUpdate": {
+      "description": "Stream aktualisieren"
+    },
+    "userCreate": {
+      "description": "Benutzer erstellen"
+    },
+    "userDeactivate": {
+      "description": "Benutzer deaktivieren"
+    },
+    "userGet": {
+      "description": "Benutzer abrufen"
+    },
+    "userGetAll": {
+      "description": "Alle Benutzer abrufen"
+    },
+    "userUpdate": {
+      "description": "Benutzer aktualisieren"
+    }
+  },
+  "variable": {
+    "ZULIP_BASE_URL": {
+      "displayName": "Zulip-Basis-URL",
+      "description": "Die Basis-URL der Zulip-API."
+    }
+  },
+  "credential": {
+    "zulip": {
+      "displayName": "Zulip",
+      "description": "Nutzt die Zulip-Chat-API"
+    }
+  }
+}

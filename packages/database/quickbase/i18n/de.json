@@ -1,0 +1,46 @@
+{
+  "function": {
+    "fieldGetAll": {
+      "description": "Alle Felder einer Tabelle abrufen"
+    },
+    "fileDelete": {
+      "description": "Datei löschen"
+    },
+    "fileDownload": {
+      "description": "Datei herunterladen"
+    },
+    "recordCreate": {
+      "description": "Datensätze erstellen"
+    },
+    "recordDelete": {
+      "description": "Datensätze löschen"
+    },
+    "recordGetAll": {
+      "description": "Datensätze abfragen"
+    },
+    "recordUpdate": {
+      "description": "Datensätze aktualisieren"
+    },
+    "recordUpsert": {
+      "description": "Datensätze per Upsert schreiben"
+    },
+    "reportGet": {
+      "description": "Bericht abrufen"
+    },
+    "reportRun": {
+      "description": "Bericht ausführen"
+    }
+  },
+  "variable": {
+    "QUICKBASE_BASE_URL": {
+      "displayName": "Quick-Base-Basis-URL",
+      "description": "Die Basis-URL der Quick-Base-API."
+    }
+  },
+  "credential": {
+    "quickbase": {
+      "displayName": "Quick Base",
+      "description": "Integration mit der Quick Base RESTful API"
+    }
+  }
+}

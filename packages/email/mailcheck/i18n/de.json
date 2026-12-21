@@ -1,0 +1,19 @@
+{
+  "function": {
+    "emailCheck": {
+      "description": "E-Mail-Prüfung"
+    }
+  },
+  "variable": {
+    "MAILCHECK_BASE_URL": {
+      "displayName": "Mailcheck-Basis-URL",
+      "description": "Die Basis-URL der Mailcheck-API."
+    }
+  },
+  "credential": {
+    "mailcheck": {
+      "displayName": "Mailcheck",
+      "description": "Mailcheck-Addon"
+    }
+  }
+}

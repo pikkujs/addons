@@ -1,0 +1,25 @@
+{
+  "function": {
+    "profileCreate": {
+      "description": "Profil erstellen"
+    },
+    "profileGet": {
+      "description": "Profil abrufen"
+    },
+    "profileUpdate": {
+      "description": "Profil aktualisieren"
+    }
+  },
+  "variable": {
+    "HUMANTIC_AI_BASE_URL": {
+      "displayName": "Humantic-AI-Basis-URL",
+      "description": "Die Basis-URL der Humantic-AI-API."
+    }
+  },
+  "credential": {
+    "humanticAi": {
+      "displayName": "Humantic AI",
+      "description": "Nutzt die Humantic-AI-Persönlichkeits-API"
+    }
+  }
+}

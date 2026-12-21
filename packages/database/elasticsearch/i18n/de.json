@@ -1,0 +1,43 @@
+{
+  "function": {
+    "documentCreate": {
+      "description": "Dokument erstellen"
+    },
+    "documentDelete": {
+      "description": "Dokument anhand der ID löschen"
+    },
+    "documentGet": {
+      "description": "Dokument anhand der ID abrufen"
+    },
+    "documentGetAll": {
+      "description": "Dokumente in einem Index durchsuchen"
+    },
+    "documentUpdate": {
+      "description": "Dokument anhand der ID aktualisieren"
+    },
+    "indexCreate": {
+      "description": "Index erstellen"
+    },
+    "indexDelete": {
+      "description": "Index löschen"
+    },
+    "indexGet": {
+      "description": "Index abrufen"
+    },
+    "indexGetAll": {
+      "description": "Alle Indizes auflisten"
+    }
+  },
+  "variable": {
+    "ELASTICSEARCH_BASE_URL": {
+      "displayName": "Elasticsearch-Basis-URL",
+      "description": "Die Basis-URL der Elasticsearch-API."
+    }
+  },
+  "credential": {
+    "elasticsearch": {
+      "displayName": "Elasticsearch",
+      "description": "Nutzt die Elasticsearch-API"
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "function": {
+    "groupCreate": {
+      "description": "Gruppe erstellen"
+    },
+    "groupDelete": {
+      "description": "Gruppe löschen"
+    },
+    "groupGet": {
+      "description": "Gruppe abrufen"
+    },
+    "groupGetAll": {
+      "description": "Gruppen auflisten"
+    },
+    "groupUpdate": {
+      "description": "Gruppe aktualisieren"
+    },
+    "userAddToGroup": {
+      "description": "Benutzer zu einer Gruppe hinzufügen"
+    },
+    "userCreate": {
+      "description": "Benutzer erstellen"
+    },
+    "userDelete": {
+      "description": "Benutzer löschen"
+    },
+    "userGet": {
+      "description": "Benutzer abrufen"
+    },
+    "userGetAll": {
+      "description": "Benutzer auflisten"
+    },
+    "userRemoveFromGroup": {
+      "description": "Benutzer aus einer Gruppe entfernen"
+    },
+    "userUpdate": {
+      "description": "Benutzer aktualisieren"
+    }
+  },
+  "secret": {
+    "gSuiteAdminApp": {
+      "displayName": "Google Workspace Admin OAuth-App",
+      "description": "OAuth2-App-Client-ID und -Secret für Google Workspace Admin."
+    }
+  },
+  "variable": {
+    "G_SUITE_ADMIN_BASE_URL": {
+      "displayName": "Google-Workspace-Admin-Basis-URL",
+      "description": "Die Basis-URL der Google-Workspace-Admin-API."
+    }
+  },
+  "credential": {
+    "gSuiteAdmin": {
+      "displayName": "Google Workspace Admin"
+    }
+  }
+}

@@ -1,0 +1,522 @@
+{
+  "function": {
+    "accountLinkCreate": {
+      "description": "Erstellt einen einmal verwendbaren, von Stripe gehosteten Onboarding-Link für ein Connect-Konto. Leiten Sie den Verkäufer auf die zurückgegebene URL weiter"
+    },
+    "accountCreate": {
+      "description": "Erstellt ein Stripe-Connect-Konto für einen Marktplatz-Verkäufer bzw. -Anbieter. Anschließend einen Account-Link für das Onboarding erstellen"
+    },
+    "accountGet": {
+      "description": "Ruft ein Connect-Konto ab, um den Onboarding-Status zu prüfen (chargesEnabled, payoutsEnabled, detailsSubmitted)"
+    },
+    "balanceGet": {
+      "description": "Ruft den aktuellen Saldo Ihres Stripe-Kontos ab"
+    },
+    "billingPortalSessionCreate": {
+      "description": "Erstellt eine Stripe-Billing-Portal-Sitzung, damit Kunden ihr Abonnement und ihre Zahlungsmethoden selbst verwalten können"
+    },
+    "chargeCreate": {
+      "description": "Erstellt eine Belastung (Charge), um Geld auf Ihr Stripe-Konto zu übertragen"
+    },
+    "chargeGet": {
+      "description": "Ruft die Details einer zuvor erstellten Belastung ab"
+    },
+    "chargeList": {
+      "description": "Gibt eine Liste der von Ihnen zuvor erstellten Belastungen zurück"
+    },
+    "chargeUpdate": {
+      "description": "Aktualisiert die angegebene Belastung, indem die übergebenen Parameterwerte gesetzt werden"
+    },
+    "checkoutSessionCreate": {
+      "description": "Erstellt eine Stripe-Checkout-Sitzung für einen Abonnementplan, eine Einmalzahlung oder zum Speichern einer Karte und gibt eine gehostete Zahlungs-URL zurück"
+    },
+    "couponCreate": {
+      "description": "Erstellt einen Gutschein (Coupon), mit dem Rechnungen oder Abonnements rabattiert werden können"
+    },
+    "couponList": {
+      "description": "Gibt eine Liste Ihrer Gutscheine zurück"
+    },
+    "customerCardAdd": {
+      "description": "Fügt einem Kunden anhand eines Tokens eine Karte hinzu"
+    },
+    "customerCardGet": {
+      "description": "Ruft eine Karte oder Quelle eines Kunden ab"
+    },
+    "customerCardRemove": {
+      "description": "Entfernt eine Karte von einem Kunden"
+    },
+    "customerCreate": {
+      "description": "Erstellt einen Kunden, um wiederkehrende Belastungen zu verfolgen und Zahlungsinformationen zu speichern"
+    },
+    "customerDelete": {
+      "description": "Löscht einen Kunden dauerhaft. Dies kann nicht rückgängig gemacht werden"
+    },
+    "customerGet": {
+      "description": "Ruft ein Customer-Objekt ab"
+    },
+    "customerList": {
+      "description": "Gibt eine Liste Ihrer Kunden zurück, nach Erstellungsdatum sortiert, die neuesten zuerst"
+    },
+    "customerUpdate": {
+      "description": "Aktualisiert den angegebenen Kunden, indem die übergebenen Parameterwerte gesetzt werden"
+    },
+    "invoiceItemCreate": {
+      "description": "Fügt der Rechnung eines Kunden oder seiner nächsten anstehenden Rechnung eine Rechnungsposition (Belastung) hinzu"
+    },
+    "invoiceCreate": {
+      "description": "Erstellt eine Rechnung im Entwurf für einen Kunden. Fügen Sie zuerst Rechnungspositionen hinzu und schließen Sie die Rechnung dann ab, um sie auszustellen"
+    },
+    "invoiceFinalize": {
+      "description": "Schließt eine Rechnung im Entwurf ab und macht sie zu einer ausgestellten Rechnung mit Nummer, gehosteter URL und PDF"
+    },
+    "invoiceGet": {
+      "description": "Ruft die Details einer Rechnung ab, einschließlich der gehosteten URL und des PDF-Links nach dem Abschließen"
+    },
+    "invoiceList": {
+      "description": "Gibt eine Liste von Rechnungen zurück, optional nach Kunde, Abonnement oder Status gefiltert"
+    },
+    "invoicePay": {
+      "description": "Versucht, eine offene Rechnung sofort mit einer gespeicherten Zahlungsmethode zu bezahlen"
+    },
+    "invoiceSend": {
+      "description": "Sendet eine Rechnung per E-Mail an den Kunden, mit einem Link zur Bezahlung"
+    },
+    "invoiceVoid": {
+      "description": "Storniert eine abgeschlossene Rechnung und markiert sie als uneinbringlich, ohne sie zu löschen. Verwenden Sie dies statt Löschen bei ausgestellten Rechnungen"
+    },
+    "meterEventCreate": {
+      "description": "Erstellt ein Meter-Ereignis, um die Nutzung eines Kunden an einem bestimmten Meter zu melden"
+    },
+    "paymentIntentCancel": {
+      "description": "Storniert einen Payment Intent und gibt eine nicht eingezogene Autorisierungsreservierung auf der Karte des Kunden frei"
+    },
+    "paymentIntentCapture": {
+      "description": "Zieht die Mittel eines mit capture_method=manual autorisierten Payment Intents ein (erst autorisieren, dann einziehen)"
+    },
+    "paymentIntentConfirm": {
+      "description": "Bestätigt einen Payment Intent, um die Belastung auszuführen. Für serverseitig gesteuerte oder manuelle Bestätigungsabläufe"
+    },
+    "paymentIntentCreate": {
+      "description": "Erstellt einen Payment Intent. Geben Sie für eine Belastung ohne Kundenanwesenheit (Auto-Aufladung des KI-Guthabens) eine gespeicherte paymentMethod an, oder lassen Sie sie weg und übergeben Sie das zurückgegebene clientSecret an Stripe Elements für einen individuellen Checkout"
+    },
+    "paymentIntentGet": {
+      "description": "Ruft einen Payment Intent ab, um seinen aktuellen Status zu prüfen (z. B. nach einer clientseitigen Bestätigung)"
+    },
+    "paymentIntentUpdate": {
+      "description": "Aktualisiert einen Payment Intent vor der Bestätigung: Zahlungsmethode, zulässige Methodentypen und Optionen je Methode, Betrag, Beschreibung oder Metadaten"
+    },
+    "paymentMethodDetach": {
+      "description": "Trennt eine Zahlungsmethode von ihrem Kunden, sodass sie nicht mehr belastet werden kann"
+    },
+    "paymentMethodGet": {
+      "description": "Ruft eine Zahlungsmethode ab, einschließlich der bei Stripe hinterlegten Karten- oder SEPA-Lastschriftdaten"
+    },
+    "payoutCreate": {
+      "description": "Überweist Mittel von einem Stripe-Saldo auf das hinterlegte Bankkonto oder die hinterlegte Debitkarte. Übergeben Sie stripeAccount, um den Saldo eines verbundenen Kontos auszuzahlen"
+    },
+    "priceCreate": {
+      "description": "Erstellt einen Preis für ein Produkt, einmalig oder wiederkehrend"
+    },
+    "priceGet": {
+      "description": "Ruft die Details eines bestehenden Preises ab"
+    },
+    "priceList": {
+      "description": "Gibt eine Liste Ihrer Preise zurück, optional nach Produkt gefiltert"
+    },
+    "priceUpdate": {
+      "description": "Aktualisiert einen bestehenden Preis. Betrag und Währung sind unveränderlich – zum Ändern archivieren und neu erstellen"
+    },
+    "productCreate": {
+      "description": "Erstellt ein Produkt zum Verkauf, optional mit einem direkt angehängten Standardpreis"
+    },
+    "productGet": {
+      "description": "Ruft die Details eines bestehenden Produkts ab"
+    },
+    "productList": {
+      "description": "Gibt eine Liste Ihrer Produkte zurück"
+    },
+    "productUpdate": {
+      "description": "Aktualisiert ein bestehendes Produkt, zum Beispiel um es zu archivieren oder seinen Standardpreis zu ändern"
+    },
+    "refundCreate": {
+      "description": "Erstattet eine Belastung oder einen Payment Intent, vollständig oder teilweise. Das Geld fließt an den Kunden zurück"
+    },
+    "refundGet": {
+      "description": "Ruft die Details einer zuvor erstellten Erstattung ab"
+    },
+    "refundList": {
+      "description": "Gibt eine Liste der von Ihnen zuvor erstellten Erstattungen zurück"
+    },
+    "setupIntentCreate": {
+      "description": "Erstellt einen SetupIntent, um eine Karte sicher für künftige Belastungen ohne Kundenanwesenheit zu speichern, ohne jetzt zu belasten. Übergeben Sie das clientSecret an Stripe Elements, um die Karte zu erfassen"
+    },
+    "setupIntentGet": {
+      "description": "Ruft einen SetupIntent ab, um seinen Status zu prüfen und nach der clientseitigen Einrichtung die gespeicherte Zahlungsmethode auszulesen"
+    },
+    "sourceCreate": {
+      "description": "Erstellt ein neues Source-Objekt"
+    },
+    "sourceDelete": {
+      "description": "Trennt eine Source von einem Kunden und entfernt sie als Zahlungsmethode"
+    },
+    "sourceGet": {
+      "description": "Ruft ein bestehendes Source-Objekt ab"
+    },
+    "subscriptionCancel": {
+      "description": "Kündigt ein Abonnement, entweder sofort oder zum Ende des aktuellen Abrechnungszeitraums"
+    },
+    "subscriptionCreate": {
+      "description": "Erstellt ein Abonnement für einen Kunden zu einem oder mehreren Preisen. Verwenden Sie paymentBehavior=default_incomplete, um die erste Zahlung clientseitig einzuziehen"
+    },
+    "subscriptionGet": {
+      "description": "Ruft ein Abonnement anhand seiner Kennung ab"
+    },
+    "subscriptionUpdate": {
+      "description": "Wechselt ein Abonnement zu einem anderen Preis (Planwechsel). Stripe berechnet die Differenz standardmäßig anteilig innerhalb des Zyklus"
+    },
+    "tokenCreate": {
+      "description": "Erstellt ein Einmal-Token, das eine Kreditkarte, ein Bankkonto oder eine andere Zahlungsquelle repräsentiert"
+    },
+    "transferCreate": {
+      "description": "Überträgt Mittel vom Saldo Ihrer Plattform auf ein verbundenes Konto (Marktplatz-Auszahlung an einen Verkäufer)"
+    },
+    "stripeWebhookReceive": {
+      "description": "Verifiziert einen Stripe-Webhook und liest ihn in Trigger-Ereignisse ein"
+    },
+    "stripeWebhookCheck": {
+      "description": "Prüft den Stripe-Webhook-Endpunkt dieses Deployments"
+    },
+    "stripeWebhookSetup": {
+      "description": "Erstellt oder aktualisiert den Stripe-Webhook-Endpunkt dieses Deployments"
+    },
+    "stripeWebhookTeardown": {
+      "description": "Löscht den Stripe-Webhook-Endpunkt dieses Deployments"
+    }
+  },
+  "node": {
+    "accountLinkCreate": {
+      "displayName": "Account-Link erstellen",
+      "category": "Connect",
+      "description": "Erstellt einen einmal verwendbaren, von Stripe gehosteten Onboarding-Link für ein Connect-Konto. Leiten Sie den Verkäufer auf die zurückgegebene URL weiter"
+    },
+    "accountCreate": {
+      "displayName": "Connect-Konto erstellen",
+      "category": "Connect",
+      "description": "Erstellt ein Stripe-Connect-Konto für einen Marktplatz-Verkäufer bzw. -Anbieter. Anschließend einen Account-Link für das Onboarding erstellen"
+    },
+    "accountGet": {
+      "displayName": "Connect-Konto abrufen",
+      "category": "Connect",
+      "description": "Ruft ein Connect-Konto ab, um den Onboarding-Status zu prüfen (chargesEnabled, payoutsEnabled, detailsSubmitted)"
+    },
+    "balanceGet": {
+      "displayName": "Saldo abrufen",
+      "category": "Saldo",
+      "description": "Ruft den aktuellen Saldo Ihres Stripe-Kontos ab"
+    },
+    "billingPortalSessionCreate": {
+      "displayName": "Billing-Portal-Sitzung erstellen",
+      "category": "Checkout",
+      "description": "Erstellt eine Stripe-Billing-Portal-Sitzung, damit Kunden ihr Abonnement und ihre Zahlungsmethoden selbst verwalten können"
+    },
+    "chargeCreate": {
+      "displayName": "Belastung erstellen",
+      "category": "Belastungen",
+      "description": "Erstellt eine Belastung (Charge), um Geld auf Ihr Stripe-Konto zu übertragen"
+    },
+    "chargeGet": {
+      "displayName": "Belastung abrufen",
+      "category": "Belastungen",
+      "description": "Ruft die Details einer zuvor erstellten Belastung ab"
+    },
+    "chargeList": {
+      "displayName": "Belastungen auflisten",
+      "category": "Belastungen",
+      "description": "Gibt eine Liste der von Ihnen zuvor erstellten Belastungen zurück"
+    },
+    "chargeUpdate": {
+      "displayName": "Belastung aktualisieren",
+      "category": "Belastungen",
+      "description": "Aktualisiert die angegebene Belastung, indem die übergebenen Parameterwerte gesetzt werden"
+    },
+    "checkoutSessionCreate": {
+      "displayName": "Checkout-Sitzung erstellen",
+      "category": "Checkout",
+      "description": "Erstellt eine Stripe-Checkout-Sitzung für einen Abonnementplan, eine Einmalzahlung oder zum Speichern einer Karte und gibt eine gehostete Zahlungs-URL zurück"
+    },
+    "couponCreate": {
+      "displayName": "Gutschein erstellen",
+      "category": "Gutscheine",
+      "description": "Erstellt einen Gutschein (Coupon), mit dem Rechnungen oder Abonnements rabattiert werden können"
+    },
+    "couponList": {
+      "displayName": "Gutscheine auflisten",
+      "category": "Gutscheine",
+      "description": "Gibt eine Liste Ihrer Gutscheine zurück"
+    },
+    "customerCardAdd": {
+      "displayName": "Kundenkarte hinzufügen",
+      "category": "Kundenkarten",
+      "description": "Fügt einem Kunden anhand eines Tokens eine Karte hinzu"
+    },
+    "customerCardGet": {
+      "displayName": "Kundenkarte abrufen",
+      "category": "Kundenkarten",
+      "description": "Ruft eine Karte oder Quelle eines Kunden ab"
+    },
+    "customerCardRemove": {
+      "displayName": "Kundenkarte entfernen",
+      "category": "Kundenkarten",
+      "description": "Entfernt eine Karte von einem Kunden"
+    },
+    "customerCreate": {
+      "displayName": "Kunden erstellen",
+      "category": "Kunden",
+      "description": "Erstellt einen Kunden, um wiederkehrende Belastungen zu verfolgen und Zahlungsinformationen zu speichern"
+    },
+    "customerDelete": {
+      "displayName": "Kunden löschen",
+      "category": "Kunden",
+      "description": "Löscht einen Kunden dauerhaft. Dies kann nicht rückgängig gemacht werden"
+    },
+    "customerGet": {
+      "displayName": "Kunden abrufen",
+      "category": "Kunden",
+      "description": "Ruft ein Customer-Objekt ab"
+    },
+    "customerList": {
+      "displayName": "Kunden auflisten",
+      "category": "Kunden",
+      "description": "Gibt eine Liste Ihrer Kunden zurück, nach Erstellungsdatum sortiert, die neuesten zuerst"
+    },
+    "customerUpdate": {
+      "displayName": "Kunden aktualisieren",
+      "category": "Kunden",
+      "description": "Aktualisiert den angegebenen Kunden, indem die übergebenen Parameterwerte gesetzt werden"
+    },
+    "invoiceItemCreate": {
+      "displayName": "Rechnungsposition erstellen",
+      "category": "Rechnungen",
+      "description": "Fügt der Rechnung eines Kunden oder seiner nächsten anstehenden Rechnung eine Rechnungsposition (Belastung) hinzu"
+    },
+    "invoiceCreate": {
+      "displayName": "Rechnung erstellen",
+      "category": "Rechnungen",
+      "description": "Erstellt eine Rechnung im Entwurf für einen Kunden. Fügen Sie zuerst Rechnungspositionen hinzu und schließen Sie die Rechnung dann ab, um sie auszustellen"
+    },
+    "invoiceFinalize": {
+      "displayName": "Rechnung abschließen",
+      "category": "Rechnungen",
+      "description": "Schließt eine Rechnung im Entwurf ab und macht sie zu einer ausgestellten Rechnung mit Nummer, gehosteter URL und PDF"
+    },
+    "invoiceGet": {
+      "displayName": "Rechnung abrufen",
+      "category": "Rechnungen",
+      "description": "Ruft die Details einer Rechnung ab, einschließlich der gehosteten URL und des PDF-Links nach dem Abschließen"
+    },
+    "invoiceList": {
+      "displayName": "Rechnungen auflisten",
+      "category": "Rechnungen",
+      "description": "Gibt eine Liste von Rechnungen zurück, optional nach Kunde, Abonnement oder Status gefiltert"
+    },
+    "invoicePay": {
+      "displayName": "Rechnung bezahlen",
+      "category": "Rechnungen",
+      "description": "Versucht, eine offene Rechnung sofort mit einer gespeicherten Zahlungsmethode zu bezahlen"
+    },
+    "invoiceSend": {
+      "displayName": "Rechnung senden",
+      "category": "Rechnungen",
+      "description": "Sendet eine Rechnung per E-Mail an den Kunden, mit einem Link zur Bezahlung"
+    },
+    "invoiceVoid": {
+      "displayName": "Rechnung stornieren",
+      "category": "Rechnungen",
+      "description": "Storniert eine abgeschlossene Rechnung und markiert sie als uneinbringlich, ohne sie zu löschen. Verwenden Sie dies statt Löschen bei ausgestellten Rechnungen"
+    },
+    "meterEventCreate": {
+      "displayName": "Meter-Ereignis erstellen",
+      "category": "Meter-Ereignisse",
+      "description": "Erstellt ein Meter-Ereignis, um die Nutzung eines Kunden an einem bestimmten Meter zu melden"
+    },
+    "paymentIntentCancel": {
+      "displayName": "Payment Intent stornieren",
+      "category": "Payment Intents",
+      "description": "Storniert einen Payment Intent und gibt eine nicht eingezogene Autorisierungsreservierung auf der Karte des Kunden frei"
+    },
+    "paymentIntentCapture": {
+      "displayName": "Payment Intent einziehen",
+      "category": "Payment Intents",
+      "description": "Zieht die Mittel eines mit capture_method=manual autorisierten Payment Intents ein (erst autorisieren, dann einziehen)"
+    },
+    "paymentIntentConfirm": {
+      "displayName": "Payment Intent bestätigen",
+      "category": "Payment Intents",
+      "description": "Bestätigt einen Payment Intent, um die Belastung auszuführen. Für serverseitig gesteuerte oder manuelle Bestätigungsabläufe"
+    },
+    "paymentIntentCreate": {
+      "displayName": "Payment Intent erstellen",
+      "category": "Payment Intents",
+      "description": "Erstellt einen Payment Intent. Geben Sie für eine Belastung ohne Kundenanwesenheit (Auto-Aufladung des KI-Guthabens) eine gespeicherte paymentMethod an, oder lassen Sie sie weg und übergeben Sie das zurückgegebene clientSecret an Stripe Elements für einen individuellen Checkout"
+    },
+    "paymentIntentGet": {
+      "displayName": "Payment Intent abrufen",
+      "category": "Payment Intents",
+      "description": "Ruft einen Payment Intent ab, um seinen aktuellen Status zu prüfen (z. B. nach einer clientseitigen Bestätigung)"
+    },
+    "paymentIntentUpdate": {
+      "displayName": "Payment Intent aktualisieren",
+      "category": "Payment Intents",
+      "description": "Aktualisiert einen Payment Intent vor der Bestätigung: Zahlungsmethode, zulässige Methodentypen und Optionen je Methode, Betrag, Beschreibung oder Metadaten"
+    },
+    "paymentMethodDetach": {
+      "displayName": "Zahlungsmethode trennen",
+      "category": "Zahlungsmethoden",
+      "description": "Trennt eine Zahlungsmethode von ihrem Kunden, sodass sie nicht mehr belastet werden kann"
+    },
+    "paymentMethodGet": {
+      "displayName": "Zahlungsmethode abrufen",
+      "category": "Zahlungsmethoden",
+      "description": "Ruft eine Zahlungsmethode ab, einschließlich der bei Stripe hinterlegten Karten- oder SEPA-Lastschriftdaten"
+    },
+    "payoutCreate": {
+      "displayName": "Auszahlung erstellen",
+      "category": "Connect",
+      "description": "Überweist Mittel von einem Stripe-Saldo auf das hinterlegte Bankkonto oder die hinterlegte Debitkarte. Übergeben Sie stripeAccount, um den Saldo eines verbundenen Kontos auszuzahlen"
+    },
+    "priceCreate": {
+      "displayName": "Preis erstellen",
+      "category": "Preise",
+      "description": "Erstellt einen Preis für ein Produkt, einmalig oder wiederkehrend"
+    },
+    "priceGet": {
+      "displayName": "Preis abrufen",
+      "category": "Preise",
+      "description": "Ruft die Details eines bestehenden Preises ab"
+    },
+    "priceList": {
+      "displayName": "Preise auflisten",
+      "category": "Preise",
+      "description": "Gibt eine Liste Ihrer Preise zurück, optional nach Produkt gefiltert"
+    },
+    "priceUpdate": {
+      "displayName": "Preis aktualisieren",
+      "category": "Preise",
+      "description": "Aktualisiert einen bestehenden Preis. Betrag und Währung sind unveränderlich – zum Ändern archivieren und neu erstellen"
+    },
+    "productCreate": {
+      "displayName": "Produkt erstellen",
+      "category": "Produkte",
+      "description": "Erstellt ein Produkt zum Verkauf, optional mit einem direkt angehängten Standardpreis"
+    },
+    "productGet": {
+      "displayName": "Produkt abrufen",
+      "category": "Produkte",
+      "description": "Ruft die Details eines bestehenden Produkts ab"
+    },
+    "productList": {
+      "displayName": "Produkte auflisten",
+      "category": "Produkte",
+      "description": "Gibt eine Liste Ihrer Produkte zurück"
+    },
+    "productUpdate": {
+      "displayName": "Produkt aktualisieren",
+      "category": "Produkte",
+      "description": "Aktualisiert ein bestehendes Produkt, zum Beispiel um es zu archivieren oder seinen Standardpreis zu ändern"
+    },
+    "refundCreate": {
+      "displayName": "Erstattung erstellen",
+      "category": "Erstattungen",
+      "description": "Erstattet eine Belastung oder einen Payment Intent, vollständig oder teilweise. Das Geld fließt an den Kunden zurück"
+    },
+    "refundGet": {
+      "displayName": "Erstattung abrufen",
+      "category": "Erstattungen",
+      "description": "Ruft die Details einer zuvor erstellten Erstattung ab"
+    },
+    "refundList": {
+      "displayName": "Erstattungen auflisten",
+      "category": "Erstattungen",
+      "description": "Gibt eine Liste der von Ihnen zuvor erstellten Erstattungen zurück"
+    },
+    "setupIntentCreate": {
+      "displayName": "Setup Intent erstellen",
+      "category": "Setup Intents",
+      "description": "Erstellt einen SetupIntent, um eine Karte sicher für künftige Belastungen ohne Kundenanwesenheit zu speichern, ohne jetzt zu belasten. Übergeben Sie das clientSecret an Stripe Elements, um die Karte zu erfassen"
+    },
+    "setupIntentGet": {
+      "displayName": "Setup Intent abrufen",
+      "category": "Setup Intents",
+      "description": "Ruft einen SetupIntent ab, um seinen Status zu prüfen und nach der clientseitigen Einrichtung die gespeicherte Zahlungsmethode auszulesen"
+    },
+    "sourceCreate": {
+      "displayName": "Source erstellen",
+      "category": "Sources",
+      "description": "Erstellt ein neues Source-Objekt"
+    },
+    "sourceDelete": {
+      "displayName": "Source löschen",
+      "category": "Sources",
+      "description": "Trennt eine Source von einem Kunden und entfernt sie als Zahlungsmethode"
+    },
+    "sourceGet": {
+      "displayName": "Source abrufen",
+      "category": "Sources",
+      "description": "Ruft ein bestehendes Source-Objekt ab"
+    },
+    "subscriptionCancel": {
+      "displayName": "Abonnement kündigen",
+      "category": "Abonnements",
+      "description": "Kündigt ein Abonnement, entweder sofort oder zum Ende des aktuellen Abrechnungszeitraums"
+    },
+    "subscriptionCreate": {
+      "displayName": "Abonnement erstellen",
+      "category": "Abonnements",
+      "description": "Erstellt ein Abonnement für einen Kunden zu einem oder mehreren Preisen. Verwenden Sie paymentBehavior=default_incomplete, um die erste Zahlung clientseitig einzuziehen"
+    },
+    "subscriptionGet": {
+      "displayName": "Abonnement abrufen",
+      "category": "Abonnements",
+      "description": "Ruft ein Abonnement anhand seiner Kennung ab"
+    },
+    "subscriptionUpdate": {
+      "displayName": "Abonnement aktualisieren",
+      "category": "Abonnements",
+      "description": "Wechselt ein Abonnement zu einem anderen Preis (Planwechsel). Stripe berechnet die Differenz standardmäßig anteilig innerhalb des Zyklus"
+    },
+    "tokenCreate": {
+      "displayName": "Token erstellen",
+      "category": "Tokens",
+      "description": "Erstellt ein Einmal-Token, das eine Kreditkarte, ein Bankkonto oder eine andere Zahlungsquelle repräsentiert"
+    },
+    "transferCreate": {
+      "displayName": "Überweisung erstellen",
+      "category": "Connect",
+      "description": "Überträgt Mittel vom Saldo Ihrer Plattform auf ein verbundenes Konto (Marktplatz-Auszahlung an einen Verkäufer)"
+    }
+  },
+  "secret": {
+    "secret_key": {
+      "displayName": "Stripe-Secret-Key"
+    }
+  },
+  "variable": {
+    "stripe_api_url": {
+      "displayName": "Stripe-API-URL",
+      "description": "Überschreibt die Basis-URL der Stripe-API, zum Beispiel um auf stripe-mock zu zeigen"
+    },
+    "environment_id": {
+      "displayName": "Umgebungs-ID",
+      "description": "Versieht erstellte Stripe-Objekte mit Tags, damit eine Umgebung die Objekte einer anderen Umgebung ignoriert"
+    },
+    "fabric_stage_id": {
+      "displayName": "Stage-ID",
+      "description": "Fallback für ENVIRONMENT_ID"
+    }
+  },
+  "credential": {
+    "stripeWebhookSecret": {
+      "displayName": "Stripe-Webhook-Signatur-Secret"
+    }
+  }
+}

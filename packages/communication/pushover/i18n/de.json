@@ -1,0 +1,19 @@
+{
+  "function": {
+    "messagePush": {
+      "description": "Push-Benachrichtigung senden"
+    }
+  },
+  "variable": {
+    "PUSHOVER_BASE_URL": {
+      "displayName": "Pushover-Basis-URL",
+      "description": "Die Basis-URL der Pushover-API."
+    }
+  },
+  "credential": {
+    "pushover": {
+      "displayName": "Pushover",
+      "description": "Push-Benachrichtigungen über Pushover senden"
+    }
+  }
+}

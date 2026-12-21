@@ -1,0 +1,66 @@
+{
+  "function.affiliateCreate.description": {
+    "en": "44c6b0174a3f",
+    "by": "machine"
+  },
+  "function.affiliateDelete.description": {
+    "en": "7949b88a201e",
+    "by": "machine"
+  },
+  "function.affiliateGet.description": {
+    "en": "6ef9ac66218b",
+    "by": "machine"
+  },
+  "function.affiliateGetAll.description": {
+    "en": "38859af9dfc3",
+    "by": "machine"
+  },
+  "function.affiliateMetadataAdd.description": {
+    "en": "00bd196b54b8",
+    "by": "machine"
+  },
+  "function.affiliateMetadataRemove.description": {
+    "en": "5e27fd908a8f",
+    "by": "machine"
+  },
+  "function.affiliateMetadataUpdate.description": {
+    "en": "7dd32064f98c",
+    "by": "machine"
+  },
+  "function.programAffiliateAdd.description": {
+    "en": "481f68a0fce9",
+    "by": "machine"
+  },
+  "function.programAffiliateApprove.description": {
+    "en": "2a8fabcadb97",
+    "by": "machine"
+  },
+  "function.programAffiliateDisapprove.description": {
+    "en": "142dddbb4579",
+    "by": "machine"
+  },
+  "function.programAffiliateGet.description": {
+    "en": "78c999ee5917",
+    "by": "machine"
+  },
+  "function.programAffiliateGetAll.description": {
+    "en": "0e3db5c3cb4a",
+    "by": "machine"
+  },
+  "variable.TAPFILIATE_BASE_URL.displayName": {
+    "en": "4305f16e6baf",
+    "by": "machine"
+  },
+  "variable.TAPFILIATE_BASE_URL.description": {
+    "en": "8a43cbc23609",
+    "by": "machine"
+  },
+  "credential.tapfiliate.displayName": {
+    "en": "94c532d4744d",
+    "by": "machine"
+  },
+  "credential.tapfiliate.description": {
+    "en": "9173370ce5b5",
+    "by": "machine"
+  }
+}

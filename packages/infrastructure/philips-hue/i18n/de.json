@@ -1,0 +1,28 @@
+{
+  "function": {
+    "lightDelete": {
+      "description": "Licht löschen"
+    },
+    "lightGet": {
+      "description": "Licht abrufen"
+    },
+    "lightGetAll": {
+      "description": "Alle Lichter abrufen"
+    },
+    "lightUpdate": {
+      "description": "Licht aktualisieren"
+    }
+  },
+  "variable": {
+    "PHILIPS_HUE_BASE_URL": {
+      "displayName": "philipshue-Basis-URL",
+      "description": "Die Basis-URL der philipshue-API."
+    }
+  },
+  "credential": {
+    "philipsHue": {
+      "displayName": "philipshue",
+      "description": "philipshue-Addon"
+    }
+  }
+}

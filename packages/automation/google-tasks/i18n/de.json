@@ -1,0 +1,36 @@
+{
+  "function": {
+    "taskCreate": {
+      "description": "Erstellt eine Aufgabe in einer Aufgabenliste"
+    },
+    "taskDelete": {
+      "description": "Aufgabe löschen"
+    },
+    "taskGet": {
+      "description": "Ruft eine Aufgabe anhand der ID ab"
+    },
+    "taskGetAll": {
+      "description": "Listet alle Aufgaben einer Aufgabenliste auf"
+    },
+    "taskUpdate": {
+      "description": "Aufgabe aktualisieren"
+    }
+  },
+  "secret": {
+    "googleTasksApp": {
+      "displayName": "Google Tasks OAuth-App",
+      "description": "OAuth2-App-Client-ID und -Secret für Google Tasks."
+    }
+  },
+  "variable": {
+    "GOOGLE_TASKS_BASE_URL": {
+      "displayName": "Google-Tasks-Basis-URL",
+      "description": "Die Basis-URL der Google-Tasks-API."
+    }
+  },
+  "credential": {
+    "googleTasks": {
+      "displayName": "Google Tasks"
+    }
+  }
+}

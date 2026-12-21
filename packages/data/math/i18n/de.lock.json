@@ -1,0 +1,50 @@
+{
+  "function.derivative.description": {
+    "en": "b52ef3787091",
+    "by": "machine"
+  },
+  "function.evaluate.description": {
+    "en": "5ff58f0afdcb",
+    "by": "machine"
+  },
+  "function.simplify.description": {
+    "en": "a1c13f476cb9",
+    "by": "machine"
+  },
+  "node.derivative.displayName": {
+    "en": "2f91d5245241",
+    "by": "machine"
+  },
+  "node.derivative.category": {
+    "en": "d48500aea832",
+    "by": "machine"
+  },
+  "node.derivative.description": {
+    "en": "b52ef3787091",
+    "by": "machine"
+  },
+  "node.evaluate.displayName": {
+    "en": "21f284606426",
+    "by": "machine"
+  },
+  "node.evaluate.category": {
+    "en": "d48500aea832",
+    "by": "machine"
+  },
+  "node.evaluate.description": {
+    "en": "5ff58f0afdcb",
+    "by": "machine"
+  },
+  "node.simplify.displayName": {
+    "en": "7102ac344b4a",
+    "by": "machine"
+  },
+  "node.simplify.category": {
+    "en": "d48500aea832",
+    "by": "machine"
+  },
+  "node.simplify.description": {
+    "en": "a1c13f476cb9",
+    "by": "machine"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "function": {
+    "emailSendHtml": {
+      "description": "Sendet eine HTML-E-Mail mit optionalen Anhängen über SMTP"
+    },
+    "emailSend": {
+      "description": "Sendet eine E-Mail über SMTP"
+    }
+  },
+  "node": {
+    "emailSendHtml": {
+      "displayName": "HTML-E-Mail senden",
+      "category": "E-Mail",
+      "description": "Sendet eine HTML-E-Mail mit optionalen Anhängen über SMTP"
+    },
+    "emailSend": {
+      "displayName": "E-Mail senden",
+      "category": "E-Mail",
+      "description": "Sendet eine E-Mail über SMTP"
+    }
+  },
+  "secret": {
+    "secrets": {
+      "displayName": "SMTP-Zugangsdaten",
+      "description": "Zugangsdaten für die Verbindung zum SMTP-Server"
+    }
+  }
+}

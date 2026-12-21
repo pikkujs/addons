@@ -1,0 +1,338 @@
+{
+  "function.youtubeWebhookReceive.description": {
+    "en": "34b76a1c9a5a",
+    "by": "machine"
+  },
+  "function.youtubeAbuseReportsInsert.description": {
+    "en": "27cc86ac927a",
+    "by": "machine"
+  },
+  "function.youtubeActivitiesList.description": {
+    "en": "c4cc3fcc538c",
+    "by": "machine"
+  },
+  "function.youtubeCaptionsDelete.description": {
+    "en": "c04349b6390f",
+    "by": "machine"
+  },
+  "function.youtubeCaptionsDownload.description": {
+    "en": "c2f01494c83e",
+    "by": "machine"
+  },
+  "function.youtubeCaptionsInsert.description": {
+    "en": "27cc86ac927a",
+    "by": "machine"
+  },
+  "function.youtubeCaptionsList.description": {
+    "en": "c4cc3fcc538c",
+    "by": "machine"
+  },
+  "function.youtubeCaptionsUpdate.description": {
+    "en": "5084940c4183",
+    "by": "machine"
+  },
+  "function.youtubeChannelBannersInsert.description": {
+    "en": "27cc86ac927a",
+    "by": "machine"
+  },
+  "function.youtubeChannelSectionsDelete.description": {
+    "en": "c04349b6390f",
+    "by": "machine"
+  },
+  "function.youtubeChannelSectionsInsert.description": {
+    "en": "27cc86ac927a",
+    "by": "machine"
+  },
+  "function.youtubeChannelSectionsList.description": {
+    "en": "c4cc3fcc538c",
+    "by": "machine"
+  },
+  "function.youtubeChannelSectionsUpdate.description": {
+    "en": "5084940c4183",
+    "by": "machine"
+  },
+  "function.youtubeChannelsList.description": {
+    "en": "c4cc3fcc538c",
+    "by": "machine"
+  },
+  "function.youtubeChannelsUpdate.description": {
+    "en": "5084940c4183",
+    "by": "machine"
+  },
+  "function.youtubeCommentThreadsInsert.description": {
+    "en": "27cc86ac927a",
+    "by": "machine"
+  },
+  "function.youtubeCommentThreadsList.description": {
+    "en": "c4cc3fcc538c",
+    "by": "machine"
+  },
+  "function.youtubeCommentsDelete.description": {
+    "en": "c04349b6390f",
+    "by": "machine"
+  },
+  "function.youtubeCommentsInsert.description": {
+    "en": "27cc86ac927a",
+    "by": "machine"
+  },
+  "function.youtubeCommentsList.description": {
+    "en": "c4cc3fcc538c",
+    "by": "machine"
+  },
+  "function.youtubeCommentsMarkAsSpam.description": {
+    "en": "ceb239c95ec0",
+    "by": "machine"
+  },
+  "function.youtubeCommentsSetModerationStatus.description": {
+    "en": "ade5a83db399",
+    "by": "machine"
+  },
+  "function.youtubeCommentsUpdate.description": {
+    "en": "5084940c4183",
+    "by": "machine"
+  },
+  "function.youtubeI18nLanguagesList.description": {
+    "en": "c4cc3fcc538c",
+    "by": "machine"
+  },
+  "function.youtubeI18nRegionsList.description": {
+    "en": "c4cc3fcc538c",
+    "by": "machine"
+  },
+  "function.youtubeLiveBroadcastsBind.description": {
+    "en": "ccfc09d80d45",
+    "by": "machine"
+  },
+  "function.youtubeLiveBroadcastsDelete.description": {
+    "en": "bf6c8a6da9c8",
+    "by": "machine"
+  },
+  "function.youtubeLiveBroadcastsInsert.description": {
+    "en": "18c337ac9dea",
+    "by": "machine"
+  },
+  "function.youtubeLiveBroadcastsInsertCuepoint.description": {
+    "en": "85bd57ada1ce",
+    "by": "machine"
+  },
+  "function.youtubeLiveBroadcastsList.description": {
+    "en": "14109e6f8892",
+    "by": "machine"
+  },
+  "function.youtubeLiveBroadcastsTransition.description": {
+    "en": "7bb7d7a37b25",
+    "by": "machine"
+  },
+  "function.youtubeLiveBroadcastsUpdate.description": {
+    "en": "138dd4102264",
+    "by": "machine"
+  },
+  "function.youtubeLiveChatBansDelete.description": {
+    "en": "6922a3c6cf13",
+    "by": "machine"
+  },
+  "function.youtubeLiveChatBansInsert.description": {
+    "en": "27cc86ac927a",
+    "by": "machine"
+  },
+  "function.youtubeLiveChatMessagesDelete.description": {
+    "en": "5da93d26012e",
+    "by": "machine"
+  },
+  "function.youtubeLiveChatMessagesInsert.description": {
+    "en": "27cc86ac927a",
+    "by": "machine"
+  },
+  "function.youtubeLiveChatMessagesList.description": {
+    "en": "c4cc3fcc538c",
+    "by": "machine"
+  },
+  "function.youtubeLiveChatModeratorsDelete.description": {
+    "en": "f470fa156ccf",
+    "by": "machine"
+  },
+  "function.youtubeLiveChatModeratorsInsert.description": {
+    "en": "27cc86ac927a",
+    "by": "machine"
+  },
+  "function.youtubeLiveChatModeratorsList.description": {
+    "en": "c4cc3fcc538c",
+    "by": "machine"
+  },
+  "function.youtubeLiveStreamsDelete.description": {
+    "en": "35d22b94a2ae",
+    "by": "machine"
+  },
+  "function.youtubeLiveStreamsInsert.description": {
+    "en": "18c337ac9dea",
+    "by": "machine"
+  },
+  "function.youtubeLiveStreamsList.description": {
+    "en": "18936ca9b0d9",
+    "by": "machine"
+  },
+  "function.youtubeLiveStreamsUpdate.description": {
+    "en": "9cdf971f42ee",
+    "by": "machine"
+  },
+  "function.youtubeMembersList.description": {
+    "en": "51ee29cfa4cf",
+    "by": "machine"
+  },
+  "function.youtubeMembershipsLevelsList.description": {
+    "en": "6a34f823f5d9",
+    "by": "machine"
+  },
+  "function.youtubePlaylistItemsDelete.description": {
+    "en": "c04349b6390f",
+    "by": "machine"
+  },
+  "function.youtubePlaylistItemsInsert.description": {
+    "en": "27cc86ac927a",
+    "by": "machine"
+  },
+  "function.youtubePlaylistItemsList.description": {
+    "en": "c4cc3fcc538c",
+    "by": "machine"
+  },
+  "function.youtubePlaylistItemsUpdate.description": {
+    "en": "5084940c4183",
+    "by": "machine"
+  },
+  "function.youtubePlaylistsDelete.description": {
+    "en": "c04349b6390f",
+    "by": "machine"
+  },
+  "function.youtubePlaylistsInsert.description": {
+    "en": "27cc86ac927a",
+    "by": "machine"
+  },
+  "function.youtubePlaylistsList.description": {
+    "en": "c4cc3fcc538c",
+    "by": "machine"
+  },
+  "function.youtubePlaylistsUpdate.description": {
+    "en": "5084940c4183",
+    "by": "machine"
+  },
+  "function.youtubeSearchList.description": {
+    "en": "8d5dddff4eb1",
+    "by": "machine"
+  },
+  "function.youtubeSubscriptionsDelete.description": {
+    "en": "c04349b6390f",
+    "by": "machine"
+  },
+  "function.youtubeSubscriptionsInsert.description": {
+    "en": "27cc86ac927a",
+    "by": "machine"
+  },
+  "function.youtubeSubscriptionsList.description": {
+    "en": "c4cc3fcc538c",
+    "by": "machine"
+  },
+  "function.youtubeSuperChatEventsList.description": {
+    "en": "c4cc3fcc538c",
+    "by": "machine"
+  },
+  "function.youtubeTestsInsert.description": {
+    "en": "33319bcbccd3",
+    "by": "machine"
+  },
+  "function.youtubeThirdPartyLinksDelete.description": {
+    "en": "c04349b6390f",
+    "by": "machine"
+  },
+  "function.youtubeThirdPartyLinksInsert.description": {
+    "en": "27cc86ac927a",
+    "by": "machine"
+  },
+  "function.youtubeThirdPartyLinksList.description": {
+    "en": "c4cc3fcc538c",
+    "by": "machine"
+  },
+  "function.youtubeThirdPartyLinksUpdate.description": {
+    "en": "5084940c4183",
+    "by": "machine"
+  },
+  "function.youtubeThumbnailsSet.description": {
+    "en": "a633adfe1707",
+    "by": "machine"
+  },
+  "function.youtubeVideoAbuseReportReasonsList.description": {
+    "en": "c4cc3fcc538c",
+    "by": "machine"
+  },
+  "function.youtubeVideoCategoriesList.description": {
+    "en": "c4cc3fcc538c",
+    "by": "machine"
+  },
+  "function.youtubeVideosDelete.description": {
+    "en": "c04349b6390f",
+    "by": "machine"
+  },
+  "function.youtubeVideosGetRating.description": {
+    "en": "e45ae9e11177",
+    "by": "machine"
+  },
+  "function.youtubeVideosInsert.description": {
+    "en": "27cc86ac927a",
+    "by": "machine"
+  },
+  "function.youtubeVideosList.description": {
+    "en": "c4cc3fcc538c",
+    "by": "machine"
+  },
+  "function.youtubeVideosRate.description": {
+    "en": "0881f1dc7963",
+    "by": "machine"
+  },
+  "function.youtubeVideosReportAbuse.description": {
+    "en": "19c08fffd4bd",
+    "by": "machine"
+  },
+  "function.youtubeVideosUpdate.description": {
+    "en": "5084940c4183",
+    "by": "machine"
+  },
+  "function.youtubeWatermarksSet.description": {
+    "en": "219d7f260d44",
+    "by": "machine"
+  },
+  "function.youtubeWatermarksUnset.description": {
+    "en": "8ae40e9e46b7",
+    "by": "machine"
+  },
+  "function.youtubeYoutubeV3UpdateCommentThreads.description": {
+    "en": "5084940c4183",
+    "by": "machine"
+  },
+  "secret.youtubeApp.displayName": {
+    "en": "c11f296dd0c9",
+    "by": "machine"
+  },
+  "secret.youtubeApp.description": {
+    "en": "eadee56841a9",
+    "by": "machine"
+  },
+  "variable.YOUTUBE_BASE_URL.displayName": {
+    "en": "6dd62b31e10d",
+    "by": "machine"
+  },
+  "variable.YOUTUBE_BASE_URL.description": {
+    "en": "31f636bda847",
+    "by": "machine"
+  },
+  "credential.youtube.displayName": {
+    "en": "fb7accfff8c6",
+    "by": "machine"
+  },
+  "credential.youtubeWebhookSecret.displayName": {
+    "en": "26589a7d7b55",
+    "by": "machine"
+  },
+  "credential.youtubeWebhookSecret.description": {
+    "en": "9688bb06f03a",
+    "by": "machine"
+  }
+}

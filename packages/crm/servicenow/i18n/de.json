@@ -1,0 +1,91 @@
+{
+  "function": {
+    "attachmentDelete": {
+      "description": "Anhang löschen"
+    },
+    "attachmentGet": {
+      "description": "Anhangsdatensatz abrufen"
+    },
+    "attachmentGetAll": {
+      "description": "Alle Anhänge abrufen"
+    },
+    "attachmentUpload": {
+      "description": "Anhang hochladen"
+    },
+    "businessServiceGetAll": {
+      "description": "Alle Business-Services abrufen"
+    },
+    "configurationItemGetAll": {
+      "description": "Alle Konfigurationselemente abrufen"
+    },
+    "departmentGetAll": {
+      "description": "Alle Abteilungen abrufen"
+    },
+    "dictionaryGetAll": {
+      "description": "Alle Wörterbuchdatensätze abrufen"
+    },
+    "incidentCreate": {
+      "description": "Incident erstellen"
+    },
+    "incidentDelete": {
+      "description": "Incident löschen"
+    },
+    "incidentGet": {
+      "description": "Incident abrufen"
+    },
+    "incidentGetAll": {
+      "description": "Alle Incidents abrufen"
+    },
+    "incidentUpdate": {
+      "description": "Incident aktualisieren"
+    },
+    "tableRecordCreate": {
+      "description": "Tabellendatensatz erstellen"
+    },
+    "tableRecordDelete": {
+      "description": "Tabellendatensatz löschen"
+    },
+    "tableRecordGet": {
+      "description": "Tabellendatensatz abrufen"
+    },
+    "tableRecordGetAll": {
+      "description": "Alle Tabellendatensätze abrufen"
+    },
+    "tableRecordUpdate": {
+      "description": "Tabellendatensatz aktualisieren"
+    },
+    "userCreate": {
+      "description": "Benutzer erstellen"
+    },
+    "userDelete": {
+      "description": "Benutzer löschen"
+    },
+    "userGet": {
+      "description": "Benutzer abrufen"
+    },
+    "userGetAll": {
+      "description": "Alle Benutzer abrufen"
+    },
+    "userGroupGetAll": {
+      "description": "Alle Benutzergruppen abrufen"
+    },
+    "userRoleGetAll": {
+      "description": "Alle Benutzerrollen abrufen"
+    },
+    "userUpdate": {
+      "description": "Benutzer aktualisieren"
+    }
+  },
+  "variable": {
+    "SERVICENOW_BASE_URL": {
+      "displayName": "ServiceNow-Basis-URL",
+      "description": "Die Basis-URL der ServiceNow-API."
+    }
+  },
+  "credential": {
+    "servicenow": {
+      "displayName": "ServiceNow",
+      "description": "Nutzt die ServiceNow-ITSM-API"
+    }
+  }
+}

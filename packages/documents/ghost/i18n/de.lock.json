@@ -1,0 +1,50 @@
+{
+  "function.postCreate.description": {
+    "en": "2530702b87b0",
+    "by": "machine"
+  },
+  "function.postDelete.description": {
+    "en": "556db278c31d",
+    "by": "machine"
+  },
+  "function.postGet.description": {
+    "en": "b050cd5c391d",
+    "by": "machine"
+  },
+  "function.postGetAll.description": {
+    "en": "09a86c06ad15",
+    "by": "machine"
+  },
+  "function.postUpdate.description": {
+    "en": "345292d8f30c",
+    "by": "machine"
+  },
+  "function.ghostWebhookReceive.description": {
+    "en": "f34143968f18",
+    "by": "machine"
+  },
+  "variable.GHOST_BASE_URL.displayName": {
+    "en": "edc2e368eef0",
+    "by": "machine"
+  },
+  "variable.GHOST_BASE_URL.description": {
+    "en": "19f5154f9d2f",
+    "by": "machine"
+  },
+  "credential.ghost.displayName": {
+    "en": "df1bc4984a05",
+    "by": "machine"
+  },
+  "credential.ghost.description": {
+    "en": "f1b93e97244a",
+    "by": "machine"
+  },
+  "credential.ghostWebhookSecret.displayName": {
+    "en": "bfe37a674bf9",
+    "by": "machine"
+  },
+  "credential.ghostWebhookSecret.description": {
+    "en": "83f4cbb31009",
+    "by": "machine"
+  }
+}

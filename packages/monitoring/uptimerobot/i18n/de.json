@@ -1,0 +1,36 @@
+{
+  "function": {
+    "monitorsCreate": {
+      "description": "UptimeRobot-Monitor erstellen"
+    },
+    "monitorsDelete": {
+      "description": "UptimeRobot-Monitor löschen"
+    },
+    "monitorsList": {
+      "description": "UptimeRobot-Monitore auflisten"
+    }
+  },
+  "node": {
+    "monitorsCreate": {
+      "displayName": "Monitor erstellen",
+      "category": "Monitore",
+      "description": "UptimeRobot-Monitor erstellen"
+    },
+    "monitorsDelete": {
+      "displayName": "Monitor löschen",
+      "category": "Monitore",
+      "description": "UptimeRobot-Monitor löschen"
+    },
+    "monitorsList": {
+      "displayName": "Monitore auflisten",
+      "category": "Monitore",
+      "description": "UptimeRobot-Monitore auflisten"
+    }
+  },
+  "secret": {
+    "uptimerobot": {
+      "displayName": "UptimeRobot-API",
+      "description": "Website-Monitoring"
+    }
+  }
+}

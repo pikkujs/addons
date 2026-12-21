@@ -1,0 +1,271 @@
+{
+  "function": {
+    "listAvailabilities": {
+      "description": "Listet die PlentyMarkets-Verfügbarkeiten auf (die Katalogdimension „Lieferzeit N Tage“) — GET /availabilities."
+    },
+    "createCategory": {
+      "description": "Neue Kategorie erstellen"
+    },
+    "deleteCategory": {
+      "description": "Kategorie löschen"
+    },
+    "getCategory": {
+      "description": "Kategorie anhand der ID abrufen"
+    },
+    "listCategories": {
+      "description": "Kategorien mit Filtern auflisten"
+    },
+    "updateCategory": {
+      "description": "Bestehende Kategorie aktualisieren"
+    },
+    "createContact": {
+      "description": "Neuen Kontakt erstellen"
+    },
+    "getContact": {
+      "description": "Kontakt anhand der ID abrufen"
+    },
+    "listContacts": {
+      "description": "Kontakte mit Filtern auflisten"
+    },
+    "updateContact": {
+      "description": "Bestehenden Kontakt aktualisieren"
+    },
+    "createItem": {
+      "description": "Neuen Artikel erstellen"
+    },
+    "getItem": {
+      "description": "Artikel anhand der ID abrufen"
+    },
+    "listItems": {
+      "description": "Artikel mit Filtern auflisten"
+    },
+    "updateItem": {
+      "description": "Bestehenden Artikel aktualisieren"
+    },
+    "createOrder": {
+      "description": "Neue Bestellung erstellen"
+    },
+    "getOrder": {
+      "description": "Bestellung anhand der ID abrufen"
+    },
+    "listOrders": {
+      "description": "Bestellungen mit optionalen Filtern auflisten"
+    },
+    "updateOrder": {
+      "description": "Bestehende Bestellung aktualisieren"
+    },
+    "createPayment": {
+      "description": "Neue Zahlung erstellen"
+    },
+    "getPayment": {
+      "description": "Zahlung anhand der ID abrufen"
+    },
+    "listPayments": {
+      "description": "Zahlungen auflisten"
+    },
+    "searchOrderPayments": {
+      "description": "Listet die zu einer Bestellung gebuchten Zahlungen auf (POST /payments/search)"
+    },
+    "correctStock": {
+      "description": "Bestandskorrekturen für ein Lager vornehmen"
+    },
+    "listWarehouseStock": {
+      "description": "Bestand eines bestimmten Lagers auflisten"
+    },
+    "listStock": {
+      "description": "Bestandseinträge mit Filtern auflisten"
+    },
+    "createVariation": {
+      "description": "Neue Variante für einen Artikel erstellen"
+    },
+    "getVariation": {
+      "description": "Variante anhand der ID abrufen"
+    },
+    "listVariations": {
+      "description": "Varianten eines Artikels auflisten"
+    },
+    "getVariationSyncData": {
+      "description": "Ermittelt die Brutto-Preise einer Variante je Währung und die Verfügbarkeits-ID — die Daten, die eine Katalog-Neusynchronisierung schreibt (GET /items/variations/{id} mit Verkaufspreisen)."
+    },
+    "updateVariation": {
+      "description": "Bestehende Variante aktualisieren"
+    },
+    "getWarehouse": {
+      "description": "Lager anhand der ID abrufen"
+    },
+    "listWarehouses": {
+      "description": "Alle Lager auflisten"
+    },
+    "plentymarketsWebhookReceive": {
+      "description": "Liest einen PlentyMarkets-Webhook in Trigger-Ereignisse ein"
+    }
+  },
+  "node": {
+    "listAvailabilities": {
+      "displayName": "Verfügbarkeiten auflisten",
+      "category": "E-Commerce",
+      "description": "Listet die PlentyMarkets-Verfügbarkeiten auf (die Katalogdimension „Lieferzeit N Tage“) — GET /availabilities."
+    },
+    "createCategory": {
+      "displayName": "Kategorie erstellen",
+      "category": "E-Commerce",
+      "description": "Neue Kategorie erstellen"
+    },
+    "deleteCategory": {
+      "displayName": "Kategorie löschen",
+      "category": "E-Commerce",
+      "description": "Kategorie löschen"
+    },
+    "getCategory": {
+      "displayName": "Kategorie abrufen",
+      "category": "E-Commerce",
+      "description": "Kategorie anhand der ID abrufen"
+    },
+    "listCategories": {
+      "displayName": "Kategorien auflisten",
+      "category": "E-Commerce",
+      "description": "Kategorien mit Filtern auflisten"
+    },
+    "updateCategory": {
+      "displayName": "Kategorie aktualisieren",
+      "category": "E-Commerce",
+      "description": "Bestehende Kategorie aktualisieren"
+    },
+    "createContact": {
+      "displayName": "Kontakt erstellen",
+      "category": "E-Commerce",
+      "description": "Neuen Kontakt erstellen"
+    },
+    "getContact": {
+      "displayName": "Kontakt abrufen",
+      "category": "E-Commerce",
+      "description": "Kontakt anhand der ID abrufen"
+    },
+    "listContacts": {
+      "displayName": "Kontakte auflisten",
+      "category": "E-Commerce",
+      "description": "Kontakte mit Filtern auflisten"
+    },
+    "updateContact": {
+      "displayName": "Kontakt aktualisieren",
+      "category": "E-Commerce",
+      "description": "Bestehenden Kontakt aktualisieren"
+    },
+    "createItem": {
+      "displayName": "Artikel erstellen",
+      "category": "E-Commerce",
+      "description": "Neuen Artikel erstellen"
+    },
+    "getItem": {
+      "displayName": "Artikel abrufen",
+      "category": "E-Commerce",
+      "description": "Artikel anhand der ID abrufen"
+    },
+    "listItems": {
+      "displayName": "Artikel auflisten",
+      "category": "E-Commerce",
+      "description": "Artikel mit Filtern auflisten"
+    },
+    "updateItem": {
+      "displayName": "Artikel aktualisieren",
+      "category": "E-Commerce",
+      "description": "Bestehenden Artikel aktualisieren"
+    },
+    "createOrder": {
+      "displayName": "Bestellung erstellen",
+      "category": "E-Commerce",
+      "description": "Neue Bestellung erstellen"
+    },
+    "getOrder": {
+      "displayName": "Bestellung abrufen",
+      "category": "E-Commerce",
+      "description": "Bestellung anhand der ID abrufen"
+    },
+    "listOrders": {
+      "displayName": "Bestellungen auflisten",
+      "category": "E-Commerce",
+      "description": "Bestellungen mit optionalen Filtern auflisten"
+    },
+    "updateOrder": {
+      "displayName": "Bestellung aktualisieren",
+      "category": "E-Commerce",
+      "description": "Bestehende Bestellung aktualisieren"
+    },
+    "createPayment": {
+      "displayName": "Zahlung erstellen",
+      "category": "E-Commerce",
+      "description": "Neue Zahlung erstellen"
+    },
+    "getPayment": {
+      "displayName": "Zahlung abrufen",
+      "category": "E-Commerce",
+      "description": "Zahlung anhand der ID abrufen"
+    },
+    "listPayments": {
+      "displayName": "Zahlungen auflisten",
+      "category": "E-Commerce",
+      "description": "Zahlungen auflisten"
+    },
+    "searchOrderPayments": {
+      "displayName": "Bestellzahlungen suchen",
+      "category": "E-Commerce",
+      "description": "Listet die zu einer Bestellung gebuchten Zahlungen auf (POST /payments/search)"
+    },
+    "correctStock": {
+      "displayName": "Bestand korrigieren",
+      "category": "E-Commerce",
+      "description": "Bestandskorrekturen für ein Lager vornehmen"
+    },
+    "listWarehouseStock": {
+      "displayName": "Lagerbestand auflisten",
+      "category": "E-Commerce",
+      "description": "Bestand eines bestimmten Lagers auflisten"
+    },
+    "listStock": {
+      "displayName": "Bestand auflisten",
+      "category": "E-Commerce",
+      "description": "Bestandseinträge mit Filtern auflisten"
+    },
+    "createVariation": {
+      "displayName": "Variante erstellen",
+      "category": "E-Commerce",
+      "description": "Neue Variante für einen Artikel erstellen"
+    },
+    "getVariation": {
+      "displayName": "Variante abrufen",
+      "category": "E-Commerce",
+      "description": "Variante anhand der ID abrufen"
+    },
+    "listVariations": {
+      "displayName": "Varianten auflisten",
+      "category": "E-Commerce",
+      "description": "Varianten eines Artikels auflisten"
+    },
+    "getVariationSyncData": {
+      "displayName": "Varianten-Sync-Daten abrufen",
+      "category": "E-Commerce",
+      "description": "Ermittelt die Brutto-Preise einer Variante je Währung und die Verfügbarkeits-ID — die Daten, die eine Katalog-Neusynchronisierung schreibt (GET /items/variations/{id} mit Verkaufspreisen)."
+    },
+    "updateVariation": {
+      "displayName": "Variante aktualisieren",
+      "category": "E-Commerce",
+      "description": "Bestehende Variante aktualisieren"
+    },
+    "getWarehouse": {
+      "displayName": "Lager abrufen",
+      "category": "E-Commerce",
+      "description": "Lager anhand der ID abrufen"
+    },
+    "listWarehouses": {
+      "displayName": "Lager auflisten",
+      "category": "E-Commerce",
+      "description": "Alle Lager auflisten"
+    }
+  },
+  "secret": {
+    "plentymarkets": {
+      "displayName": "PlentyMarkets-API",
+      "description": "PlentyMarkets-REST-API-Secrets"
+    }
+  }
+}

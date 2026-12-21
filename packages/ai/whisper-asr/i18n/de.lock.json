@@ -1,0 +1,58 @@
+{
+  "function.transcribeVerbose.description": {
+    "en": "8a81be0da9c1",
+    "by": "machine"
+  },
+  "function.transcribe.description": {
+    "en": "d6fce0f3b4b4",
+    "by": "machine"
+  },
+  "function.translate.description": {
+    "en": "e487c7e6f83b",
+    "by": "machine"
+  },
+  "node.transcribeVerbose.displayName": {
+    "en": "575b0f1249f4",
+    "by": "machine"
+  },
+  "node.transcribeVerbose.category": {
+    "en": "3565fcc6c17d",
+    "by": "machine"
+  },
+  "node.transcribeVerbose.description": {
+    "en": "8a81be0da9c1",
+    "by": "machine"
+  },
+  "node.transcribe.displayName": {
+    "en": "a723c84c3ab0",
+    "by": "machine"
+  },
+  "node.transcribe.category": {
+    "en": "3565fcc6c17d",
+    "by": "machine"
+  },
+  "node.transcribe.description": {
+    "en": "d6fce0f3b4b4",
+    "by": "machine"
+  },
+  "node.translate.displayName": {
+    "en": "cc9b6d7903f4",
+    "by": "machine"
+  },
+  "node.translate.category": {
+    "en": "3565fcc6c17d",
+    "by": "machine"
+  },
+  "node.translate.description": {
+    "en": "e487c7e6f83b",
+    "by": "machine"
+  },
+  "variable.whisper_asr_base_url.displayName": {
+    "en": "354c04416fcd",
+    "by": "machine"
+  },
+  "variable.whisper_asr_base_url.description": {
+    "en": "f4c82f038a74",
+    "by": "machine"
+  }
+}

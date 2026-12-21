@@ -1,0 +1,38 @@
+{
+  "function.documentCreate.description": {
+    "en": "e4fa118dc74d",
+    "by": "machine"
+  },
+  "function.documentDelete.description": {
+    "en": "44a5efc11c08",
+    "by": "machine"
+  },
+  "function.documentGet.description": {
+    "en": "aa918ea421d9",
+    "by": "machine"
+  },
+  "function.documentGetAll.description": {
+    "en": "b021d54583ce",
+    "by": "machine"
+  },
+  "function.documentUpdate.description": {
+    "en": "580bb6a79747",
+    "by": "machine"
+  },
+  "variable.ERPNEXT_BASE_URL.displayName": {
+    "en": "25392e0c2da8",
+    "by": "machine"
+  },
+  "variable.ERPNEXT_BASE_URL.description": {
+    "en": "ba2cfbe007cf",
+    "by": "machine"
+  },
+  "credential.erpnext.displayName": {
+    "en": "fe1f08e4ef4b",
+    "by": "machine"
+  },
+  "credential.erpnext.description": {
+    "en": "435f89292b9e",
+    "by": "machine"
+  }
+}

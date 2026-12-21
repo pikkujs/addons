@@ -1,0 +1,22 @@
+{
+  "function.smsSend.description": {
+    "en": "7629b41f4062",
+    "by": "machine"
+  },
+  "variable.VONAGE_BASE_URL.displayName": {
+    "en": "4a21925258f4",
+    "by": "machine"
+  },
+  "variable.VONAGE_BASE_URL.description": {
+    "en": "5afd88225fc3",
+    "by": "machine"
+  },
+  "credential.vonage.displayName": {
+    "en": "ce17e3b03901",
+    "by": "machine"
+  },
+  "credential.vonage.description": {
+    "en": "a6731e6dbf0b",
+    "by": "machine"
+  }
+}

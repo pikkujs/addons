@@ -5,7 +5,6 @@
     "src",
     "types"
   ],
-  "outDir": "./.pikku",
   "addon": {
     "displayName": "LingvaNex",
     "description": "Consume the LingvaNex translation API",

@@ -1,0 +1,226 @@
+{
+  "function.aboutGet.description": {
+    "en": "7a42deb2c875",
+    "by": "machine"
+  },
+  "function.changesGetStartPageToken.description": {
+    "en": "c3b54cc09a86",
+    "by": "machine"
+  },
+  "function.changesList.description": {
+    "en": "c80189915bbf",
+    "by": "machine"
+  },
+  "function.changesWatch.description": {
+    "en": "0836e452b4a9",
+    "by": "machine"
+  },
+  "function.channelsStop.description": {
+    "en": "595375d3d2a3",
+    "by": "machine"
+  },
+  "function.commentsCreate.description": {
+    "en": "5b9c55ada9b2",
+    "by": "machine"
+  },
+  "function.commentsDelete.description": {
+    "en": "c2cff0804c3f",
+    "by": "machine"
+  },
+  "function.commentsGet.description": {
+    "en": "d5ab03fbae24",
+    "by": "machine"
+  },
+  "function.commentsList.description": {
+    "en": "d9ef1422b3f1",
+    "by": "machine"
+  },
+  "function.commentsUpdate.description": {
+    "en": "9f626249ac41",
+    "by": "machine"
+  },
+  "function.drivesCreate.description": {
+    "en": "981302b3a46d",
+    "by": "machine"
+  },
+  "function.drivesDelete.description": {
+    "en": "5721b27b396e",
+    "by": "machine"
+  },
+  "function.drivesGet.description": {
+    "en": "39aa5363b802",
+    "by": "machine"
+  },
+  "function.drivesHide.description": {
+    "en": "6879b162451e",
+    "by": "machine"
+  },
+  "function.drivesList.description": {
+    "en": "7560d10ffa60",
+    "by": "machine"
+  },
+  "function.drivesUnhide.description": {
+    "en": "240ed94e54ab",
+    "by": "machine"
+  },
+  "function.drivesUpdate.description": {
+    "en": "ae1f2757e7f4",
+    "by": "machine"
+  },
+  "function.filesCopy.description": {
+    "en": "0a67028539b5",
+    "by": "machine"
+  },
+  "function.filesCreate.description": {
+    "en": "5e5f5e5edc9e",
+    "by": "machine"
+  },
+  "function.filesDelete.description": {
+    "en": "c1dacd22a166",
+    "by": "machine"
+  },
+  "function.filesEmptyTrash.description": {
+    "en": "464ca51d6986",
+    "by": "machine"
+  },
+  "function.filesExport.description": {
+    "en": "40c45229b0f6",
+    "by": "machine"
+  },
+  "function.filesGenerateIds.description": {
+    "en": "20ba67894066",
+    "by": "machine"
+  },
+  "function.filesGet.description": {
+    "en": "c2a2bd70eb22",
+    "by": "machine"
+  },
+  "function.filesList.description": {
+    "en": "5e5e59d66670",
+    "by": "machine"
+  },
+  "function.filesListLabels.description": {
+    "en": "9492837f8298",
+    "by": "machine"
+  },
+  "function.filesModifyLabels.description": {
+    "en": "4597ce398c5b",
+    "by": "machine"
+  },
+  "function.filesUpdate.description": {
+    "en": "b444ec9b70f9",
+    "by": "machine"
+  },
+  "function.filesWatch.description": {
+    "en": "aaf1f23cf655",
+    "by": "machine"
+  },
+  "function.permissionsCreate.description": {
+    "en": "0f2085df5b1c",
+    "by": "machine"
+  },
+  "function.permissionsDelete.description": {
+    "en": "b237b2ca65dd",
+    "by": "machine"
+  },
+  "function.permissionsGet.description": {
+    "en": "0a818cc3064f",
+    "by": "machine"
+  },
+  "function.permissionsList.description": {
+    "en": "971d41991f8e",
+    "by": "machine"
+  },
+  "function.permissionsUpdate.description": {
+    "en": "ea7dc3a528f7",
+    "by": "machine"
+  },
+  "function.repliesCreate.description": {
+    "en": "42467192e608",
+    "by": "machine"
+  },
+  "function.repliesDelete.description": {
+    "en": "014ef1965571",
+    "by": "machine"
+  },
+  "function.repliesGet.description": {
+    "en": "04a62fe7badf",
+    "by": "machine"
+  },
+  "function.repliesList.description": {
+    "en": "85aaedb9589b",
+    "by": "machine"
+  },
+  "function.repliesUpdate.description": {
+    "en": "c3f2ca762070",
+    "by": "machine"
+  },
+  "function.revisionsDelete.description": {
+    "en": "dde880c472e1",
+    "by": "machine"
+  },
+  "function.revisionsGet.description": {
+    "en": "0868c41e5963",
+    "by": "machine"
+  },
+  "function.revisionsList.description": {
+    "en": "86786e72ccdd",
+    "by": "machine"
+  },
+  "function.revisionsUpdate.description": {
+    "en": "fee4a078d7f5",
+    "by": "machine"
+  },
+  "function.teamdrivesCreate.description": {
+    "en": "34deee000b8b",
+    "by": "machine"
+  },
+  "function.teamdrivesDelete.description": {
+    "en": "0ea2be457612",
+    "by": "machine"
+  },
+  "function.teamdrivesGet.description": {
+    "en": "c1e0dcc752db",
+    "by": "machine"
+  },
+  "function.teamdrivesList.description": {
+    "en": "2d8179720e59",
+    "by": "machine"
+  },
+  "function.teamdrivesUpdate.description": {
+    "en": "68d2c7442d19",
+    "by": "machine"
+  },
+  "function.googleDriveWebhookReceive.description": {
+    "en": "823895db54dd",
+    "by": "machine"
+  },
+  "secret.googleDriveApp.displayName": {
+    "en": "eab31b25ff73",
+    "by": "machine"
+  },
+  "secret.googleDriveApp.description": {
+    "en": "2c46c579f382",
+    "by": "machine"
+  },
+  "variable.GOOGLE_DRIVE_BASE_URL.displayName": {
+    "en": "bd73b55cc7aa",
+    "by": "machine"
+  },
+  "variable.GOOGLE_DRIVE_BASE_URL.description": {
+    "en": "4607275fc270",
+    "by": "machine"
+  },
+  "credential.googleDrive.displayName": {
+    "en": "915ef4bad59a",
+    "by": "machine"
+  },
+  "credential.googleDriveWebhookSecret.displayName": {
+    "en": "ee67250cb93b",
+    "by": "machine"
+  },
+  "credential.googleDriveWebhookSecret.description": {
+    "en": "970f4594bd07",
+    "by": "machine"
+  }
+}

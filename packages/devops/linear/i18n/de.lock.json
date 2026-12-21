@@ -1,0 +1,58 @@
+{
+  "function.commentAddComment.description": {
+    "en": "183fdd17585c",
+    "by": "machine"
+  },
+  "function.issueAddLink.description": {
+    "en": "63a6b06d03d0",
+    "by": "machine"
+  },
+  "function.issueCreate.description": {
+    "en": "f3a0b68bee88",
+    "by": "machine"
+  },
+  "function.issueDelete.description": {
+    "en": "899355129c45",
+    "by": "machine"
+  },
+  "function.issueGet.description": {
+    "en": "612206bc5513",
+    "by": "machine"
+  },
+  "function.issueGetAll.description": {
+    "en": "458a2ff278e6",
+    "by": "machine"
+  },
+  "function.issueUpdate.description": {
+    "en": "aafb9b697236",
+    "by": "machine"
+  },
+  "function.linearWebhookReceive.description": {
+    "en": "9ab247f16b8a",
+    "by": "machine"
+  },
+  "variable.LINEAR_BASE_URL.displayName": {
+    "en": "94005406cef3",
+    "by": "machine"
+  },
+  "variable.LINEAR_BASE_URL.description": {
+    "en": "ce7ca31398c1",
+    "by": "machine"
+  },
+  "credential.linear.displayName": {
+    "en": "e6950b45d25c",
+    "by": "machine"
+  },
+  "credential.linear.description": {
+    "en": "03496ae2cb1d",
+    "by": "machine"
+  },
+  "credential.linearWebhookSecret.displayName": {
+    "en": "a4867555fe04",
+    "by": "machine"
+  },
+  "credential.linearWebhookSecret.description": {
+    "en": "935acbe57917",
+    "by": "machine"
+  }
+}

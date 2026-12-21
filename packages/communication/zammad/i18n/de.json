@@ -1,0 +1,86 @@
+{
+  "function": {
+    "groupCreate": {
+      "description": "Gruppe erstellen"
+    },
+    "groupDelete": {
+      "description": "Gruppe löschen"
+    },
+    "groupGet": {
+      "description": "Gruppe abrufen"
+    },
+    "groupGetAll": {
+      "description": "Alle Gruppen abrufen"
+    },
+    "groupUpdate": {
+      "description": "Gruppe aktualisieren"
+    },
+    "organizationCreate": {
+      "description": "Organisation erstellen"
+    },
+    "organizationDelete": {
+      "description": "Organisation löschen"
+    },
+    "organizationGet": {
+      "description": "Organisation abrufen"
+    },
+    "organizationGetAll": {
+      "description": "Alle Organisationen abrufen"
+    },
+    "organizationUpdate": {
+      "description": "Organisation aktualisieren"
+    },
+    "ticketCreate": {
+      "description": "Ticket erstellen"
+    },
+    "ticketDelete": {
+      "description": "Ticket löschen"
+    },
+    "ticketGet": {
+      "description": "Ticket abrufen"
+    },
+    "ticketGetAll": {
+      "description": "Alle Tickets abrufen"
+    },
+    "ticketUpdate": {
+      "description": "Ticket aktualisieren"
+    },
+    "userCreate": {
+      "description": "Benutzer erstellen"
+    },
+    "userDelete": {
+      "description": "Benutzer löschen"
+    },
+    "userGet": {
+      "description": "Benutzer abrufen"
+    },
+    "userGetAll": {
+      "description": "Alle Benutzer abrufen"
+    },
+    "userGetSelf": {
+      "description": "Aktuellen Benutzer abrufen"
+    },
+    "userUpdate": {
+      "description": "Benutzer aktualisieren"
+    },
+    "zammadWebhookReceive": {
+      "description": "Liest einen Zammad-Webhook in Trigger-Ereignisse ein"
+    }
+  },
+  "variable": {
+    "ZAMMAD_BASE_URL": {
+      "displayName": "Zammad-Basis-URL",
+      "description": "Die Basis-URL der Zammad-API."
+    }
+  },
+  "credential": {
+    "zammad": {
+      "displayName": "Zammad",
+      "description": "Nutzt die Zammad-Helpdesk-API"
+    },
+    "zammadWebhookSecret": {
+      "displayName": "Zammad Webhook-Secret",
+      "description": "Das HMAC-Signaturtoken des Webhooks"
+    }
+  }
+}

@@ -48,7 +48,7 @@ export const readPdf = pikkuSessionlessFunc({
     const metadata = await doc.getMetadata()
     const info = metadata?.info ?? {}
 
-    await doc.destroy()
+    await loadingTask.destroy()
 
     return {
       text: textParts.join('\n'),

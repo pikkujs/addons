@@ -1,0 +1,40 @@
+{
+  "function": {
+    "recordCreate": {
+      "description": "Datensatz erstellen"
+    },
+    "recordDelete": {
+      "description": "Datensatz löschen"
+    },
+    "recordDuplicate": {
+      "description": "Datensatz duplizieren"
+    },
+    "recordEdit": {
+      "description": "Datensatz bearbeiten"
+    },
+    "recordFind": {
+      "description": "Datensätze suchen"
+    },
+    "recordGet": {
+      "description": "Datensatz anhand der ID abrufen"
+    },
+    "recordList": {
+      "description": "Datensätze aus einem Layout abrufen"
+    },
+    "recordPerformScript": {
+      "description": "Skript ausführen"
+    }
+  },
+  "variable": {
+    "FILEMAKER_BASE_URL": {
+      "displayName": "FileMaker-Basis-URL",
+      "description": "Die Basis-URL der FileMaker-API."
+    }
+  },
+  "credential": {
+    "filemaker": {
+      "displayName": "FileMaker",
+      "description": "Daten über die FileMaker Data API abrufen und verwalten"
+    }
+  }
+}

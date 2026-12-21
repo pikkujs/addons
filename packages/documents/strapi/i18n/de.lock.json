@@ -1,0 +1,50 @@
+{
+  "function.entryCreate.description": {
+    "en": "91aeeb17bb55",
+    "by": "machine"
+  },
+  "function.entryDelete.description": {
+    "en": "e035171af6f9",
+    "by": "machine"
+  },
+  "function.entryGet.description": {
+    "en": "1b9fa1cb50d8",
+    "by": "machine"
+  },
+  "function.entryGetAll.description": {
+    "en": "8b1a4022c81d",
+    "by": "machine"
+  },
+  "function.entryUpdate.description": {
+    "en": "2b10cae6bef1",
+    "by": "machine"
+  },
+  "function.strapiWebhookReceive.description": {
+    "en": "84d1ed684c0a",
+    "by": "machine"
+  },
+  "variable.STRAPI_BASE_URL.displayName": {
+    "en": "b1a0c03f5129",
+    "by": "machine"
+  },
+  "variable.STRAPI_BASE_URL.description": {
+    "en": "58a6ef1fa2bf",
+    "by": "machine"
+  },
+  "credential.strapi.displayName": {
+    "en": "ff24b2907806",
+    "by": "machine"
+  },
+  "credential.strapi.description": {
+    "en": "5bf1cca63156",
+    "by": "machine"
+  },
+  "credential.strapiWebhookSecret.displayName": {
+    "en": "71737cf3b2ef",
+    "by": "machine"
+  },
+  "credential.strapiWebhookSecret.description": {
+    "en": "72965362eebd",
+    "by": "machine"
+  }
+}

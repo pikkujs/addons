@@ -1,0 +1,22 @@
+{
+  "function": {
+    "getBodygraph": {
+      "description": "Erzeugt mit Human Design ein Geburts-Bodygraph aus einem Geburtsdatum"
+    },
+    "getTransitChart": {
+      "description": "Erzeugt mit Human Design ein Transit-Chart für ein bestimmtes Datum"
+    }
+  },
+  "node": {
+    "getBodygraph": {
+      "displayName": "Bodygraph abrufen",
+      "category": "Esoterik",
+      "description": "Erzeugt mit Human Design ein Geburts-Bodygraph aus einem Geburtsdatum"
+    },
+    "getTransitChart": {
+      "displayName": "Transit abrufen",
+      "category": "Esoterik",
+      "description": "Erzeugt mit Human Design ein Transit-Chart für ein bestimmtes Datum"
+    }
+  }
+}

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -uo pipefail
 
-# Re-notify the pikkufabric registry for packages that are already published to
+# Re-notify the registry for packages that are already published to
 # npm but never got ingested — e.g. when the release workflow's notify step
 # failed (npm propagation lag) after `changeset publish` had already succeeded.
 # Republishing isn't an option at that point (the version exists on npm), so

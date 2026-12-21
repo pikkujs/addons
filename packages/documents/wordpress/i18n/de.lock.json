@@ -1,0 +1,18 @@
+{
+  "variable.WORDPRESS_BASE_URL.displayName": {
+    "en": "976e811f5d78",
+    "by": "machine"
+  },
+  "variable.WORDPRESS_BASE_URL.description": {
+    "en": "b8aa4424baa0",
+    "by": "machine"
+  },
+  "credential.wordpress.displayName": {
+    "en": "712297890c22",
+    "by": "machine"
+  },
+  "credential.wordpress.description": {
+    "en": "eed59e02845a",
+    "by": "machine"
+  }
+}

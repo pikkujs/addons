@@ -1,0 +1,32 @@
+{
+  "function": {
+    "emailSend": {
+      "description": "E-Mail senden"
+    },
+    "emailSendTemplate": {
+      "description": "E-Mail-Vorlage senden"
+    },
+    "smsSend": {
+      "description": "SMS senden"
+    },
+    "mailjetWebhookReceive": {
+      "description": "Liest einen Mailjet-Webhook in Trigger-Ereignisse ein"
+    }
+  },
+  "variable": {
+    "MAILJET_BASE_URL": {
+      "displayName": "Mailjet-Basis-URL",
+      "description": "Die Basis-URL der Mailjet-API."
+    }
+  },
+  "credential": {
+    "mailjet": {
+      "displayName": "Mailjet",
+      "description": "Transaktions-E-Mails und SMS über die Mailjet-API senden"
+    },
+    "mailjetWebhookSecret": {
+      "displayName": "Mailjet Webhook-Secret",
+      "description": "Ein frei gewähltes Token, das der Event-URL als ?token= angehängt wird"
+    }
+  }
+}

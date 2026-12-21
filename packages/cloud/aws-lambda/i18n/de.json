@@ -1,0 +1,19 @@
+{
+  "function": {
+    "invoke": {
+      "description": "Aufrufen"
+    }
+  },
+  "variable": {
+    "AWS_LAMBDA_BASE_URL": {
+      "displayName": "awslambda-Basis-URL",
+      "description": "Die Basis-URL der awslambda-API."
+    }
+  },
+  "credential": {
+    "awsLambda": {
+      "displayName": "awslambda",
+      "description": "awslambda-Addon"
+    }
+  }
+}

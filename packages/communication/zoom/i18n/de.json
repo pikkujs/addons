@@ -1,0 +1,44 @@
+{
+  "function": {
+    "meetingCreate": {
+      "description": "Meeting erstellen"
+    },
+    "meetingDelete": {
+      "description": "Meeting löschen"
+    },
+    "meetingGet": {
+      "description": "Meeting abrufen"
+    },
+    "meetingGetAll": {
+      "description": "Mehrere Meetings abrufen"
+    },
+    "meetingUpdate": {
+      "description": "Meeting aktualisieren"
+    },
+    "zoomWebhookReceive": {
+      "description": "Liest einen Zoom-Webhook in Trigger-Ereignisse ein"
+    }
+  },
+  "secret": {
+    "zoomApp": {
+      "displayName": "Zoom OAuth-App",
+      "description": "OAuth2-App-Client-ID und -Secret für Zoom."
+    }
+  },
+  "variable": {
+    "ZOOM_BASE_URL": {
+      "displayName": "Zoom-Basis-URL",
+      "description": "Die Basis-URL der Zoom-API."
+    }
+  },
+  "credential": {
+    "zoom": {
+      "displayName": "Zoom",
+      "description": "Zoom-Meetings-API"
+    },
+    "zoomWebhookSecret": {
+      "displayName": "Zoom Webhook-Secret",
+      "description": "Das Webhook-Secret-Token der App"
+    }
+  }
+}

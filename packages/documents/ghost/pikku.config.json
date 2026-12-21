@@ -5,7 +5,6 @@
     "src",
     "types"
   ],
-  "outDir": "./.pikku",
   "addon": {
     "displayName": "Ghost",
     "description": "Consume the Ghost blogging CMS Admin and Content API",

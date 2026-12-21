@@ -1,16 +1,35 @@
 # @pikku/addon-greptime
 
-A GreptimeDB store for Pikku Studio's telemetry. It is an addon with no functions: it
-provides the `telemetryStore` service (a `TelemetryStore` from
-`@pikku/core/telemetry-store`) through a contributor.
+A GreptimeDB store for Pikku Studio's telemetry. It is an addon with no functions:
+the app wires it so it shows as installed, builds the `telemetryStore` service (a
+`TelemetryStore` from `@pikku/core/telemetry-store`) in its own `pikkuServices`, and
+starts it from its own `pikkuServerLifecycle`.
 
 ```ts
-wireAddon({
-  name: 'greptime',
-  package: '@pikku/addon-greptime',
-  contributors: ['greptime'],
+wireAddon({ name: 'greptime', package: '@pikku/addon-greptime' })
+```
+
+```ts
+import {
+  createGreptimeTelemetry,
+  startGreptimeTelemetry,
+} from '@pikku/addon-greptime/store'
+
+export const createSingletonServices = pikkuServices(async (config) => ({
+  // ...
+  telemetryStore: createGreptimeTelemetry(process.env),
+}))
+
+export const serverLifecycle = pikkuServerLifecycle({
+  beforeStart: ({ telemetryStore, logger }) =>
+    startGreptimeTelemetry(telemetryStore, logger),
 })
 ```
+
+`createGreptimeTelemetry` only builds the store (no network) and throws when it is not
+configured. `startGreptimeTelemetry` pings GreptimeDB, creates the database and, when
+`PIKKU_GREPTIME_RETENTION_DAYS` is set, starts the retention job. The store's own
+`stop()` stops retention and closes it; `stopSingletonServices` calls it.
 
 | Variable                                         |                                                                                                   |
 | ------------------------------------------------ | ------------------------------------------------------------------------------------------------- |

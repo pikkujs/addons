@@ -1,0 +1,30 @@
+{
+  "function": {
+    "docsDocumentsBatchUpdate": {
+      "description": "Wendet ein oder mehrere Updates auf das Dokument an. Jede Anfrage wird vor der Anwendung validiert. Ist eine Anfrage ungültig, schlägt die gesamte Anfrage fehl und nichts wird angewendet. Einige Anfragen liefern Antworten mit Informationen darüber, wie sie angewendet wurden. Andere Anfragen müssen keine Informationen zurückgeben; sie liefern jeweils eine leere Antwort. Die Reihenfolge der Antworten entspricht der der Anfragen. Rufen Sie beispielsweise batchUpdate mit vier Updates auf und nur das dritte liefert Informationen, enthält die Antwort zwei leere Antworten, die Antwort auf die dritte Anfrage und eine weitere leere Antwort, in dieser Reihenfolge. Da andere Benutzer das Dokument gleichzeitig bearbeiten können, gibt das Dokument Ihre Änderungen möglicherweise nicht exakt wieder: Ihre Änderungen können im Hinblick auf Änderungen von Mitbearbeitern verändert werden. Gibt es keine Mitbearbeiter, sollte das Dokument Ihre Änderungen widerspiegeln. In jedem Fall werden die Updates Ihrer Anfrage garantiert gemeinsam atomar angewendet."
+    },
+    "docsDocumentsCreate": {
+      "description": "Erstellt ein leeres Dokument mit dem in der Anfrage angegebenen Titel. Andere Felder der Anfrage, einschließlich angegebener Inhalte, werden ignoriert. Gibt das erstellte Dokument zurück."
+    },
+    "docsDocumentsGet": {
+      "description": "Ruft die neueste Version des angegebenen Dokuments ab."
+    }
+  },
+  "secret": {
+    "googleDocsApp": {
+      "displayName": "Google Docs OAuth-App",
+      "description": "OAuth2-App-Client-ID und -Secret für Google Docs."
+    }
+  },
+  "variable": {
+    "GOOGLE_DOCS_BASE_URL": {
+      "displayName": "Google-Docs-Basis-URL",
+      "description": "Die Basis-URL der Google-Docs-API."
+    }
+  },
+  "credential": {
+    "googleDocs": {
+      "displayName": "Google Docs"
+    }
+  }
+}

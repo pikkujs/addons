@@ -1,0 +1,82 @@
+{
+  "function.ingest.description": {
+    "en": "3570b02c5fb4",
+    "by": "machine"
+  },
+  "function.query.description": {
+    "en": "c81d1a413596",
+    "by": "machine"
+  },
+  "function.search.description": {
+    "en": "c698e3a2f1b4",
+    "by": "machine"
+  },
+  "function.upsert.description": {
+    "en": "218e47eca766",
+    "by": "machine"
+  },
+  "node.ingest.displayName": {
+    "en": "0b652fe58ff3",
+    "by": "machine"
+  },
+  "node.ingest.category": {
+    "en": "3f00927a7193",
+    "by": "machine"
+  },
+  "node.ingest.description": {
+    "en": "3570b02c5fb4",
+    "by": "machine"
+  },
+  "node.query.displayName": {
+    "en": "b80a37564fbb",
+    "by": "machine"
+  },
+  "node.query.category": {
+    "en": "49c266baaaa7",
+    "by": "machine"
+  },
+  "node.query.description": {
+    "en": "c81d1a413596",
+    "by": "machine"
+  },
+  "node.search.displayName": {
+    "en": "a75bc8008bb0",
+    "by": "machine"
+  },
+  "node.search.category": {
+    "en": "49c266baaaa7",
+    "by": "machine"
+  },
+  "node.search.description": {
+    "en": "c698e3a2f1b4",
+    "by": "machine"
+  },
+  "node.upsert.displayName": {
+    "en": "b004ea09d383",
+    "by": "machine"
+  },
+  "node.upsert.category": {
+    "en": "3f00927a7193",
+    "by": "machine"
+  },
+  "node.upsert.description": {
+    "en": "218e47eca766",
+    "by": "machine"
+  },
+  "secret.apiKey.displayName": {
+    "en": "72b51987ee2c",
+    "by": "machine"
+  },
+  "secret.apiKey.description": {
+    "en": "7c3b3d1d7d2e",
+    "by": "machine"
+  },
+  "variable.url.displayName": {
+    "en": "5d7e2469853c",
+    "by": "machine"
+  },
+  "variable.url.description": {
+    "en": "d48c0a1fa562",
+    "by": "machine"
+  }
+}

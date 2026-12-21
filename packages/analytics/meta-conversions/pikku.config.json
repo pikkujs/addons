@@ -5,7 +5,6 @@
     "src",
     "types"
   ],
-  "outDir": "./.pikku",
   "addon": {
     "displayName": "Meta Conversions",
     "description": "Meta (Facebook) Conversions API for server-side event tracking",

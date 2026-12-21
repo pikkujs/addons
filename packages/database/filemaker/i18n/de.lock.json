@@ -1,0 +1,50 @@
+{
+  "function.recordCreate.description": {
+    "en": "64fad3e669f6",
+    "by": "machine"
+  },
+  "function.recordDelete.description": {
+    "en": "0a5cc7dcc7c7",
+    "by": "machine"
+  },
+  "function.recordDuplicate.description": {
+    "en": "9acedcb54878",
+    "by": "machine"
+  },
+  "function.recordEdit.description": {
+    "en": "3483411031b8",
+    "by": "machine"
+  },
+  "function.recordFind.description": {
+    "en": "ab7098242eeb",
+    "by": "machine"
+  },
+  "function.recordGet.description": {
+    "en": "49590df9fd5d",
+    "by": "machine"
+  },
+  "function.recordList.description": {
+    "en": "af1cc9569294",
+    "by": "machine"
+  },
+  "function.recordPerformScript.description": {
+    "en": "b49741ba5727",
+    "by": "machine"
+  },
+  "variable.FILEMAKER_BASE_URL.displayName": {
+    "en": "e0e0b0300684",
+    "by": "machine"
+  },
+  "variable.FILEMAKER_BASE_URL.description": {
+    "en": "2930051be6e8",
+    "by": "machine"
+  },
+  "credential.filemaker.displayName": {
+    "en": "7c09e8da99d9",
+    "by": "machine"
+  },
+  "credential.filemaker.description": {
+    "en": "99c6666126da",
+    "by": "machine"
+  }
+}

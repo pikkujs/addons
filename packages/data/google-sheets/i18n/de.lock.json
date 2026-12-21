@@ -1,0 +1,106 @@
+{
+  "function.batchUpdate.description": {
+    "en": "424ae063b25c",
+    "by": "machine"
+  },
+  "function.create.description": {
+    "en": "7a5e37cc6c6f",
+    "by": "machine"
+  },
+  "function.developerMetadataGet.description": {
+    "en": "c9787785dbe0",
+    "by": "machine"
+  },
+  "function.developerMetadataSearch.description": {
+    "en": "cc42c7d79d78",
+    "by": "machine"
+  },
+  "function.get.description": {
+    "en": "b37e84009e04",
+    "by": "machine"
+  },
+  "function.getByDataFilter.description": {
+    "en": "3ff014a828f9",
+    "by": "machine"
+  },
+  "function.readRows.description": {
+    "en": "4920b5561dec",
+    "by": "machine"
+  },
+  "function.sheetsCopyTo.description": {
+    "en": "54a25698f2d5",
+    "by": "machine"
+  },
+  "function.valuesAppend.description": {
+    "en": "11b93d2c9bfd",
+    "by": "machine"
+  },
+  "function.valuesBatchClear.description": {
+    "en": "1ceb4ba01567",
+    "by": "machine"
+  },
+  "function.valuesBatchClearByDataFilter.description": {
+    "en": "7123234716bd",
+    "by": "machine"
+  },
+  "function.valuesBatchGet.description": {
+    "en": "4beb19c76f75",
+    "by": "machine"
+  },
+  "function.valuesBatchGetByDataFilter.description": {
+    "en": "2997bbca3bba",
+    "by": "machine"
+  },
+  "function.valuesBatchUpdate.description": {
+    "en": "62d2c05d9406",
+    "by": "machine"
+  },
+  "function.valuesBatchUpdateByDataFilter.description": {
+    "en": "8bf834a79266",
+    "by": "machine"
+  },
+  "function.valuesClear.description": {
+    "en": "852900030b0e",
+    "by": "machine"
+  },
+  "function.valuesGet.description": {
+    "en": "9acf5f2984cd",
+    "by": "machine"
+  },
+  "function.valuesUpdate.description": {
+    "en": "9edcd6fa40f3",
+    "by": "machine"
+  },
+  "node.readRows.displayName": {
+    "en": "ee7cf8017d0e",
+    "by": "machine"
+  },
+  "node.readRows.category": {
+    "en": "cec3a9b89b2e",
+    "by": "machine"
+  },
+  "node.readRows.description": {
+    "en": "4920b5561dec",
+    "by": "machine"
+  },
+  "secret.googleSheetsApp.displayName": {
+    "en": "9f914502a691",
+    "by": "machine"
+  },
+  "secret.googleSheetsApp.description": {
+    "en": "23a3871d9a3f",
+    "by": "machine"
+  },
+  "variable.GOOGLE_SHEETS_BASE_URL.displayName": {
+    "en": "5b5e9886d46c",
+    "by": "machine"
+  },
+  "variable.GOOGLE_SHEETS_BASE_URL.description": {
+    "en": "773636971abe",
+    "by": "machine"
+  },
+  "credential.googleSheets.displayName": {
+    "en": "f109802a741f",
+    "by": "machine"
+  }
+}

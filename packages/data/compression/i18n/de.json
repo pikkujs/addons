@@ -1,0 +1,54 @@
+{
+  "function": {
+    "deflateCompress": {
+      "description": "Komprimiert eine Datei mit Deflate"
+    },
+    "deflateDecompress": {
+      "description": "Dekomprimiert eine Deflate-Datei"
+    },
+    "gzipCompress": {
+      "description": "Komprimiert eine Datei mit gzip"
+    },
+    "gzipDecompress": {
+      "description": "Dekomprimiert eine gzip-Datei"
+    },
+    "zipCompress": {
+      "description": "Komprimiert eine oder mehrere Dateien in ein ZIP-Archiv"
+    },
+    "zipDecompress": {
+      "description": "Dekomprimiert ein ZIP-Archiv in einzelne Dateien"
+    }
+  },
+  "node": {
+    "deflateCompress": {
+      "displayName": "Deflate-Komprimierung",
+      "category": "Daten",
+      "description": "Komprimiert eine Datei mit Deflate"
+    },
+    "deflateDecompress": {
+      "displayName": "Deflate-Dekomprimierung",
+      "category": "Daten",
+      "description": "Dekomprimiert eine Deflate-Datei"
+    },
+    "gzipCompress": {
+      "displayName": "Gzip-Komprimierung",
+      "category": "Daten",
+      "description": "Komprimiert eine Datei mit gzip"
+    },
+    "gzipDecompress": {
+      "displayName": "Gzip-Dekomprimierung",
+      "category": "Daten",
+      "description": "Dekomprimiert eine gzip-Datei"
+    },
+    "zipCompress": {
+      "displayName": "Zip-Komprimierung",
+      "category": "Daten",
+      "description": "Komprimiert eine oder mehrere Dateien in ein ZIP-Archiv"
+    },
+    "zipDecompress": {
+      "displayName": "Zip-Dekomprimierung",
+      "category": "Daten",
+      "description": "Dekomprimiert ein ZIP-Archiv in einzelne Dateien"
+    }
+  }
+}

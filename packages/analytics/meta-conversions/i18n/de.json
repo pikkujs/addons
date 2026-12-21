@@ -1,0 +1,20 @@
+{
+  "function": {
+    "eventSend": {
+      "description": "Sendet serverseitige Conversion-Ereignisse über die Conversions API an Meta"
+    }
+  },
+  "node": {
+    "eventSend": {
+      "displayName": "Ereignis senden",
+      "category": "Ereignisse",
+      "description": "Sendet serverseitige Conversion-Ereignisse über die Conversions API an Meta"
+    }
+  },
+  "secret": {
+    "metaConversions": {
+      "displayName": "Meta Conversions API",
+      "description": "Meta (Facebook) Conversions API für serverseitiges Event-Tracking"
+    }
+  }
+}

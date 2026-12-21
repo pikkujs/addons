@@ -1,0 +1,22 @@
+{
+  "function": {
+    "smsSend": {
+      "description": "SMS senden"
+    },
+    "voiceSend": {
+      "description": "Sprachanruf senden"
+    }
+  },
+  "variable": {
+    "MOCEAN_BASE_URL": {
+      "displayName": "mocean-Basis-URL",
+      "description": "Die Basis-URL der mocean-API."
+    }
+  },
+  "credential": {
+    "mocean": {
+      "displayName": "mocean",
+      "description": "mocean-Addon"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "function": {
+    "activityCreate": {
+      "description": "Neue Aktivität erstellen"
+    },
+    "activityGet": {
+      "description": "Aktivität abrufen"
+    },
+    "activityGetAll": {
+      "description": "Mehrere Aktivitäten abrufen"
+    },
+    "activityGetComments": {
+      "description": "Alle Aktivitätskommentare abrufen"
+    },
+    "activityGetKudos": {
+      "description": "Alle Aktivitäts-Kudos abrufen"
+    },
+    "activityGetLaps": {
+      "description": "Alle Aktivitätsrunden abrufen"
+    },
+    "activityGetZones": {
+      "description": "Alle Aktivitätszonen abrufen"
+    },
+    "activityUpdate": {
+      "description": "Aktivität aktualisieren"
+    },
+    "stravaWebhookReceive": {
+      "description": "Liest einen Strava-Webhook in Trigger-Ereignisse ein"
+    }
+  },
+  "secret": {
+    "stravaApp": {
+      "displayName": "Strava OAuth-App",
+      "description": "OAuth2-App-Client-ID und -Secret für Strava."
+    }
+  },
+  "variable": {
+    "STRAVA_BASE_URL": {
+      "displayName": "Strava-Basis-URL",
+      "description": "Die Basis-URL der Strava-API."
+    }
+  },
+  "credential": {
+    "stravaWebhookSecret": {
+      "displayName": "Strava Webhook-Secret",
+      "description": "Das verify_token, das beim Erstellen des Push-Abonnements angegeben wurde"
+    },
+    "strava": {
+      "displayName": "Strava",
+      "description": "Nutzt die Strava-API"
+    }
+  }
+}

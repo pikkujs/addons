@@ -1,0 +1,98 @@
+{
+  "function.deflateCompress.description": {
+    "en": "64be6016e3df",
+    "by": "machine"
+  },
+  "function.deflateDecompress.description": {
+    "en": "7feaef100ccd",
+    "by": "machine"
+  },
+  "function.gzipCompress.description": {
+    "en": "f0afeb327472",
+    "by": "machine"
+  },
+  "function.gzipDecompress.description": {
+    "en": "a320e1b37542",
+    "by": "machine"
+  },
+  "function.zipCompress.description": {
+    "en": "81ea17bf5a0e",
+    "by": "machine"
+  },
+  "function.zipDecompress.description": {
+    "en": "15e3b1cf4691",
+    "by": "machine"
+  },
+  "node.deflateCompress.displayName": {
+    "en": "68670ecb44eb",
+    "by": "machine"
+  },
+  "node.deflateCompress.category": {
+    "en": "cec3a9b89b2e",
+    "by": "machine"
+  },
+  "node.deflateCompress.description": {
+    "en": "64be6016e3df",
+    "by": "machine"
+  },
+  "node.deflateDecompress.displayName": {
+    "en": "83a3a4b648d9",
+    "by": "machine"
+  },
+  "node.deflateDecompress.category": {
+    "en": "cec3a9b89b2e",
+    "by": "machine"
+  },
+  "node.deflateDecompress.description": {
+    "en": "7feaef100ccd",
+    "by": "machine"
+  },
+  "node.gzipCompress.displayName": {
+    "en": "4b38d74a92b9",
+    "by": "machine"
+  },
+  "node.gzipCompress.category": {
+    "en": "cec3a9b89b2e",
+    "by": "machine"
+  },
+  "node.gzipCompress.description": {
+    "en": "f0afeb327472",
+    "by": "machine"
+  },
+  "node.gzipDecompress.displayName": {
+    "en": "3bd7860c7986",
+    "by": "machine"
+  },
+  "node.gzipDecompress.category": {
+    "en": "cec3a9b89b2e",
+    "by": "machine"
+  },
+  "node.gzipDecompress.description": {
+    "en": "a320e1b37542",
+    "by": "machine"
+  },
+  "node.zipCompress.displayName": {
+    "en": "fc07499464b7",
+    "by": "machine"
+  },
+  "node.zipCompress.category": {
+    "en": "cec3a9b89b2e",
+    "by": "machine"
+  },
+  "node.zipCompress.description": {
+    "en": "81ea17bf5a0e",
+    "by": "machine"
+  },
+  "node.zipDecompress.displayName": {
+    "en": "8296401695d1",
+    "by": "machine"
+  },
+  "node.zipDecompress.category": {
+    "en": "cec3a9b89b2e",
+    "by": "machine"
+  },
+  "node.zipDecompress.description": {
+    "en": "15e3b1cf4691",
+    "by": "machine"
+  }
+}

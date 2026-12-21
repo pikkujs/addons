@@ -5,7 +5,6 @@
     "src",
     "types"
   ],
-  "outDir": "./.pikku",
   "addon": {
     "displayName": "Whisper ASR",
     "description": "Speech-to-text using Whisper ASR webservice",

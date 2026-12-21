@@ -1,0 +1,58 @@
+{
+  "function.monitorsCreate.description": {
+    "en": "d61d29ed493c",
+    "by": "machine"
+  },
+  "function.monitorsDelete.description": {
+    "en": "aeeaf68a618b",
+    "by": "machine"
+  },
+  "function.monitorsList.description": {
+    "en": "81d574f196eb",
+    "by": "machine"
+  },
+  "node.monitorsCreate.displayName": {
+    "en": "a6af458c8b95",
+    "by": "machine"
+  },
+  "node.monitorsCreate.category": {
+    "en": "d2ea1516fbd0",
+    "by": "machine"
+  },
+  "node.monitorsCreate.description": {
+    "en": "d61d29ed493c",
+    "by": "machine"
+  },
+  "node.monitorsDelete.displayName": {
+    "en": "0f34cb6603e0",
+    "by": "machine"
+  },
+  "node.monitorsDelete.category": {
+    "en": "d2ea1516fbd0",
+    "by": "machine"
+  },
+  "node.monitorsDelete.description": {
+    "en": "aeeaf68a618b",
+    "by": "machine"
+  },
+  "node.monitorsList.displayName": {
+    "en": "8072cd4af2ea",
+    "by": "machine"
+  },
+  "node.monitorsList.category": {
+    "en": "d2ea1516fbd0",
+    "by": "machine"
+  },
+  "node.monitorsList.description": {
+    "en": "81d574f196eb",
+    "by": "machine"
+  },
+  "secret.uptimerobot.displayName": {
+    "en": "88570806d9d3",
+    "by": "machine"
+  },
+  "secret.uptimerobot.description": {
+    "en": "56dce889bcbc",
+    "by": "machine"
+  }
+}

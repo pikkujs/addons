@@ -1,0 +1,202 @@
+{
+  "function.completeFileUpload.description": {
+    "en": "85e2c64d1908",
+    "by": "machine"
+  },
+  "function.createAComment.description": {
+    "en": "39865c5c75f0",
+    "by": "machine"
+  },
+  "function.createADatabase.description": {
+    "en": "2adf2a1746c9",
+    "by": "machine"
+  },
+  "function.createAToken.description": {
+    "en": "b4d4b353c878",
+    "by": "machine"
+  },
+  "function.createDatabase.description": {
+    "en": "0c4d32832f46",
+    "by": "machine"
+  },
+  "function.createFile.description": {
+    "en": "c348645af7ca",
+    "by": "machine"
+  },
+  "function.createView.description": {
+    "en": "22036a7d93be",
+    "by": "machine"
+  },
+  "function.createViewQuery.description": {
+    "en": "0a6c74b78155",
+    "by": "machine"
+  },
+  "function.deleteABlock.description": {
+    "en": "ff8c9f2e015f",
+    "by": "machine"
+  },
+  "function.deleteAComment.description": {
+    "en": "5fff61a6dead",
+    "by": "machine"
+  },
+  "function.deleteView.description": {
+    "en": "2c34685c7f1e",
+    "by": "machine"
+  },
+  "function.deleteViewQuery.description": {
+    "en": "cade2081f094",
+    "by": "machine"
+  },
+  "function.getBlockChildren.description": {
+    "en": "da3023fae08d",
+    "by": "machine"
+  },
+  "function.getSelf.description": {
+    "en": "f85e19880312",
+    "by": "machine"
+  },
+  "function.getUser.description": {
+    "en": "3fae0ef487e8",
+    "by": "machine"
+  },
+  "function.getUsers.description": {
+    "en": "5159771f3acd",
+    "by": "machine"
+  },
+  "function.getViewQueryResults.description": {
+    "en": "42ddf4b82554",
+    "by": "machine"
+  },
+  "function.introspectToken.description": {
+    "en": "fbac2d3946f4",
+    "by": "machine"
+  },
+  "function.listComments.description": {
+    "en": "e6ca22dcf0fb",
+    "by": "machine"
+  },
+  "function.listCustomEmojis.description": {
+    "en": "5001664dc58a",
+    "by": "machine"
+  },
+  "function.listDataSourceTemplates.description": {
+    "en": "353b929e1243",
+    "by": "machine"
+  },
+  "function.listFileUploads.description": {
+    "en": "dd52cf178f3b",
+    "by": "machine"
+  },
+  "function.listViews.description": {
+    "en": "5f041801bcf3",
+    "by": "machine"
+  },
+  "function.movePage.description": {
+    "en": "8fd43f8891fe",
+    "by": "machine"
+  },
+  "function.patchBlockChildren.description": {
+    "en": "9bb75c455eec",
+    "by": "machine"
+  },
+  "function.patchPage.description": {
+    "en": "e7cd44640f89",
+    "by": "machine"
+  },
+  "function.postDatabaseQuery.description": {
+    "en": "3e25793bf558",
+    "by": "machine"
+  },
+  "function.postPage.description": {
+    "en": "b682233a5002",
+    "by": "machine"
+  },
+  "function.postSearch.description": {
+    "en": "6b5b4c14c763",
+    "by": "machine"
+  },
+  "function.queryMeetingNotes.description": {
+    "en": "999e1b3d085d",
+    "by": "machine"
+  },
+  "function.retrieveABlock.description": {
+    "en": "0eee5d7cbca7",
+    "by": "machine"
+  },
+  "function.retrieveADataSource.description": {
+    "en": "28472a3b76bb",
+    "by": "machine"
+  },
+  "function.retrieveAPage.description": {
+    "en": "a06af6b3d748",
+    "by": "machine"
+  },
+  "function.retrieveAPageProperty.description": {
+    "en": "637098574089",
+    "by": "machine"
+  },
+  "function.retrieveAView.description": {
+    "en": "cf541a704ae5",
+    "by": "machine"
+  },
+  "function.retrieveAsyncTask.description": {
+    "en": "0cf127d7e6b0",
+    "by": "machine"
+  },
+  "function.retrieveComment.description": {
+    "en": "3d038e9e7b8c",
+    "by": "machine"
+  },
+  "function.retrieveDatabase.description": {
+    "en": "518ea41f01b5",
+    "by": "machine"
+  },
+  "function.retrieveFileUpload.description": {
+    "en": "e2fa10eec3d5",
+    "by": "machine"
+  },
+  "function.retrievePageMarkdown.description": {
+    "en": "572c431e343f",
+    "by": "machine"
+  },
+  "function.revokeToken.description": {
+    "en": "57bbb8d21233",
+    "by": "machine"
+  },
+  "function.updateABlock.description": {
+    "en": "fa8813d7c2db",
+    "by": "machine"
+  },
+  "function.updateAComment.description": {
+    "en": "e4244f7df6d2",
+    "by": "machine"
+  },
+  "function.updateADataSource.description": {
+    "en": "12ec0762f80d",
+    "by": "machine"
+  },
+  "function.updateAView.description": {
+    "en": "33e49049f626",
+    "by": "machine"
+  },
+  "function.updateDatabase.description": {
+    "en": "8fa57e069d31",
+    "by": "machine"
+  },
+  "function.updatePageMarkdown.description": {
+    "en": "c5411ff2e1fb",
+    "by": "machine"
+  },
+  "function.uploadFile.description": {
+    "en": "e44f3a85acf5",
+    "by": "machine"
+  },
+  "variable.NOTION_BASE_URL.displayName": {
+    "en": "fadfed0a3751",
+    "by": "machine"
+  },
+  "variable.NOTION_BASE_URL.description": {
+    "en": "e64ef9e9da4b",
+    "by": "machine"
+  }
+}

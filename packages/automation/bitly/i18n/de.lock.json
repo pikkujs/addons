@@ -1,0 +1,30 @@
+{
+  "function.linkCreate.description": {
+    "en": "da2a64014d80",
+    "by": "machine"
+  },
+  "function.linkGet.description": {
+    "en": "afbdfa1d57fc",
+    "by": "machine"
+  },
+  "function.linkUpdate.description": {
+    "en": "4bb7e449010c",
+    "by": "machine"
+  },
+  "variable.BITLY_BASE_URL.displayName": {
+    "en": "a8cfcd955da5",
+    "by": "machine"
+  },
+  "variable.BITLY_BASE_URL.description": {
+    "en": "23a14e7b90ee",
+    "by": "machine"
+  },
+  "credential.bitly.displayName": {
+    "en": "eda26b1af4c9",
+    "by": "machine"
+  },
+  "credential.bitly.description": {
+    "en": "9e7964d5fe36",
+    "by": "machine"
+  }
+}

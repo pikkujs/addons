@@ -1,0 +1,49 @@
+{
+  "function": {
+    "accountWhoami": {
+      "description": "Aktuelles Benutzerkonto abrufen"
+    },
+    "eventGet": {
+      "description": "Einzelnes Ereignis abrufen"
+    },
+    "mediaUpload": {
+      "description": "Medien hochladen"
+    },
+    "messageGetAll": {
+      "description": "Nachrichten aus einem Raum abrufen"
+    },
+    "messageSend": {
+      "description": "Nachricht an einen Raum senden"
+    },
+    "roomCreate": {
+      "description": "Raum erstellen"
+    },
+    "roomInvite": {
+      "description": "Benutzer in einen Raum einladen"
+    },
+    "roomJoin": {
+      "description": "Einem Raum beitreten"
+    },
+    "roomKick": {
+      "description": "Benutzer aus einem Raum entfernen"
+    },
+    "roomLeave": {
+      "description": "Raum verlassen"
+    },
+    "roomMemberGetAll": {
+      "description": "Mitglieder eines Raums abrufen"
+    }
+  },
+  "variable": {
+    "MATRIX_BASE_URL": {
+      "displayName": "Matrix-Basis-URL",
+      "description": "Die Basis-URL der Matrix-API."
+    }
+  },
+  "credential": {
+    "matrix": {
+      "displayName": "Matrix",
+      "description": "Nutzt die Matrix-Chat-API"
+    }
+  }
+}

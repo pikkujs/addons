@@ -1,0 +1,22 @@
+{
+  "function.publish.description": {
+    "en": "859390eb495b",
+    "by": "machine"
+  },
+  "variable.AWS_SNS_BASE_URL.displayName": {
+    "en": "787c00a75605",
+    "by": "machine"
+  },
+  "variable.AWS_SNS_BASE_URL.description": {
+    "en": "04837a80c24e",
+    "by": "machine"
+  },
+  "credential.awsSns.displayName": {
+    "en": "9e0bbf4327d0",
+    "by": "machine"
+  },
+  "credential.awsSns.description": {
+    "en": "8d0ca7c8b938",
+    "by": "machine"
+  }
+}

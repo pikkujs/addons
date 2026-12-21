@@ -1,0 +1,82 @@
+{
+  "function.extractJson.description": {
+    "en": "e40a6fc61cfb",
+    "by": "machine"
+  },
+  "function.extractText.description": {
+    "en": "4a92fd766692",
+    "by": "machine"
+  },
+  "function.moveBinaryData.description": {
+    "en": "a12ae06b50d0",
+    "by": "machine"
+  },
+  "function.toJsonFile.description": {
+    "en": "d386bf38d47e",
+    "by": "machine"
+  },
+  "function.toTextFile.description": {
+    "en": "eb89684f778c",
+    "by": "machine"
+  },
+  "node.extractJson.displayName": {
+    "en": "3042930b1b4c",
+    "by": "machine"
+  },
+  "node.extractJson.category": {
+    "en": "ee1c8277caf5",
+    "by": "machine"
+  },
+  "node.extractJson.description": {
+    "en": "e40a6fc61cfb",
+    "by": "machine"
+  },
+  "node.extractText.displayName": {
+    "en": "79e5dc363657",
+    "by": "machine"
+  },
+  "node.extractText.category": {
+    "en": "ee1c8277caf5",
+    "by": "machine"
+  },
+  "node.extractText.description": {
+    "en": "4a92fd766692",
+    "by": "machine"
+  },
+  "node.moveBinaryData.displayName": {
+    "en": "27415e49bd01",
+    "by": "machine"
+  },
+  "node.moveBinaryData.category": {
+    "en": "ee1c8277caf5",
+    "by": "machine"
+  },
+  "node.moveBinaryData.description": {
+    "en": "a12ae06b50d0",
+    "by": "machine"
+  },
+  "node.toJsonFile.displayName": {
+    "en": "d9e1a24fc148",
+    "by": "machine"
+  },
+  "node.toJsonFile.category": {
+    "en": "ee1c8277caf5",
+    "by": "machine"
+  },
+  "node.toJsonFile.description": {
+    "en": "d386bf38d47e",
+    "by": "machine"
+  },
+  "node.toTextFile.displayName": {
+    "en": "2eb2f6168b6a",
+    "by": "machine"
+  },
+  "node.toTextFile.category": {
+    "en": "ee1c8277caf5",
+    "by": "machine"
+  },
+  "node.toTextFile.description": {
+    "en": "eb89684f778c",
+    "by": "machine"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "function": {
+    "isAvailable": {
+      "description": "Ist verfügbar"
+    },
+    "preview": {
+      "description": "Vorschau"
+    }
+  },
+  "variable": {
+    "PEEKALINK_BASE_URL": {
+      "displayName": "Peekalink-Basis-URL",
+      "description": "Die Basis-URL der Peekalink-API."
+    }
+  },
+  "credential": {
+    "peekalink": {
+      "displayName": "Peekalink",
+      "description": "Peekalink-Addon"
+    }
+  }
+}

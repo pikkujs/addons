@@ -5,7 +5,6 @@
     "src",
     "types"
   ],
-  "outDir": "./.pikku",
   "addon": {
     "displayName": "Microsoft Excel (OneDrive)",
     "description": "Consume the Microsoft Excel API for workbooks stored in OneDrive",

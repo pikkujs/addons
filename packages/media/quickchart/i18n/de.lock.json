@@ -1,0 +1,22 @@
+{
+  "function.chartCreate.description": {
+    "en": "303260b7c01e",
+    "by": "machine"
+  },
+  "variable.QUICKCHART_BASE_URL.displayName": {
+    "en": "9934db2c63c4",
+    "by": "machine"
+  },
+  "variable.QUICKCHART_BASE_URL.description": {
+    "en": "7b149a20180b",
+    "by": "machine"
+  },
+  "credential.quickchart.displayName": {
+    "en": "807baf41d831",
+    "by": "machine"
+  },
+  "credential.quickchart.description": {
+    "en": "77a3d3756ba0",
+    "by": "machine"
+  }
+}

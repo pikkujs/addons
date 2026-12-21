@@ -1,0 +1,19 @@
+{
+  "function": {
+    "totpGenerate": {
+      "description": "TOTP generieren"
+    }
+  },
+  "variable": {
+    "TOTP_BASE_URL": {
+      "displayName": "TOTP-Basis-URL",
+      "description": "Die Basis-URL der TOTP-API."
+    }
+  },
+  "credential": {
+    "totp": {
+      "displayName": "TOTP",
+      "description": "TOTP-Addon"
+    }
+  }
+}

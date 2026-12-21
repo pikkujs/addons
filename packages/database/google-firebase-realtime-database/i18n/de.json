@@ -1,0 +1,31 @@
+{
+  "function": {
+    "create": {
+      "description": "Erstellen"
+    },
+    "deleteRecord": {
+      "description": "Datensatz löschen"
+    },
+    "get": {
+      "description": "Abrufen"
+    },
+    "push": {
+      "description": "Push"
+    },
+    "update": {
+      "description": "Aktualisieren"
+    }
+  },
+  "variable": {
+    "GOOGLE_FIREBASE_REALTIME_DATABASE_BASE_URL": {
+      "displayName": "Firebase-Realtime-DB-Basis-URL",
+      "description": "Die Basis-URL der Firebase-Realtime-DB-API."
+    }
+  },
+  "credential": {
+    "googleFirebaseRealtimeDatabase": {
+      "displayName": "Firebase Realtime DB",
+      "description": "Firebase-Addon"
+    }
+  }
+}

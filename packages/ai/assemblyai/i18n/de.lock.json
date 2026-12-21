@@ -1,0 +1,186 @@
+{
+  "function.uploadFile.description": {
+    "en": "133f77311b3b",
+    "by": "machine"
+  },
+  "function.createStreamingToken.description": {
+    "en": "b1436f849c83",
+    "by": "machine"
+  },
+  "function.createTranscript.description": {
+    "en": "b3155a8f80f6",
+    "by": "machine"
+  },
+  "function.deleteTranscript.description": {
+    "en": "d2ff334c5152",
+    "by": "machine"
+  },
+  "function.getParagraphs.description": {
+    "en": "8dcaefa5846a",
+    "by": "machine"
+  },
+  "function.getRedactedAudio.description": {
+    "en": "ea417df9fbaf",
+    "by": "machine"
+  },
+  "function.getSentences.description": {
+    "en": "a7b36d8394ae",
+    "by": "machine"
+  },
+  "function.getSubtitles.description": {
+    "en": "d9d18c45f8f2",
+    "by": "machine"
+  },
+  "function.getTranscript.description": {
+    "en": "2e94266eab8a",
+    "by": "machine"
+  },
+  "function.listTranscripts.description": {
+    "en": "ed1c107d163b",
+    "by": "machine"
+  },
+  "function.wordSearch.description": {
+    "en": "a0f57266870d",
+    "by": "machine"
+  },
+  "node.uploadFile.displayName": {
+    "en": "264653366da0",
+    "by": "machine"
+  },
+  "node.uploadFile.category": {
+    "en": "50009ce1da4d",
+    "by": "machine"
+  },
+  "node.uploadFile.description": {
+    "en": "133f77311b3b",
+    "by": "machine"
+  },
+  "node.createStreamingToken.displayName": {
+    "en": "a7f24b0df549",
+    "by": "machine"
+  },
+  "node.createStreamingToken.category": {
+    "en": "a951c5945635",
+    "by": "machine"
+  },
+  "node.createStreamingToken.description": {
+    "en": "b1436f849c83",
+    "by": "machine"
+  },
+  "node.createTranscript.displayName": {
+    "en": "b8850549dc74",
+    "by": "machine"
+  },
+  "node.createTranscript.category": {
+    "en": "721164f0dc70",
+    "by": "machine"
+  },
+  "node.createTranscript.description": {
+    "en": "b3155a8f80f6",
+    "by": "machine"
+  },
+  "node.deleteTranscript.displayName": {
+    "en": "ccc3136d81ff",
+    "by": "machine"
+  },
+  "node.deleteTranscript.category": {
+    "en": "721164f0dc70",
+    "by": "machine"
+  },
+  "node.deleteTranscript.description": {
+    "en": "d2ff334c5152",
+    "by": "machine"
+  },
+  "node.getParagraphs.displayName": {
+    "en": "63a002412eb4",
+    "by": "machine"
+  },
+  "node.getParagraphs.category": {
+    "en": "721164f0dc70",
+    "by": "machine"
+  },
+  "node.getParagraphs.description": {
+    "en": "8dcaefa5846a",
+    "by": "machine"
+  },
+  "node.getRedactedAudio.displayName": {
+    "en": "2f9611f46bcf",
+    "by": "machine"
+  },
+  "node.getRedactedAudio.category": {
+    "en": "721164f0dc70",
+    "by": "machine"
+  },
+  "node.getRedactedAudio.description": {
+    "en": "ea417df9fbaf",
+    "by": "machine"
+  },
+  "node.getSentences.displayName": {
+    "en": "989cd2f250c9",
+    "by": "machine"
+  },
+  "node.getSentences.category": {
+    "en": "721164f0dc70",
+    "by": "machine"
+  },
+  "node.getSentences.description": {
+    "en": "a7b36d8394ae",
+    "by": "machine"
+  },
+  "node.getSubtitles.displayName": {
+    "en": "49eeacf3c9fe",
+    "by": "machine"
+  },
+  "node.getSubtitles.category": {
+    "en": "721164f0dc70",
+    "by": "machine"
+  },
+  "node.getSubtitles.description": {
+    "en": "d9d18c45f8f2",
+    "by": "machine"
+  },
+  "node.getTranscript.displayName": {
+    "en": "65a430b5fdd6",
+    "by": "machine"
+  },
+  "node.getTranscript.category": {
+    "en": "721164f0dc70",
+    "by": "machine"
+  },
+  "node.getTranscript.description": {
+    "en": "2e94266eab8a",
+    "by": "machine"
+  },
+  "node.listTranscripts.displayName": {
+    "en": "55c13e85f21e",
+    "by": "machine"
+  },
+  "node.listTranscripts.category": {
+    "en": "721164f0dc70",
+    "by": "machine"
+  },
+  "node.listTranscripts.description": {
+    "en": "ed1c107d163b",
+    "by": "machine"
+  },
+  "node.wordSearch.displayName": {
+    "en": "2a17a96ddb0a",
+    "by": "machine"
+  },
+  "node.wordSearch.category": {
+    "en": "721164f0dc70",
+    "by": "machine"
+  },
+  "node.wordSearch.description": {
+    "en": "a0f57266870d",
+    "by": "machine"
+  },
+  "secret.api_key.displayName": {
+    "en": "1a41b574bca9",
+    "by": "machine"
+  },
+  "secret.api_key.description": {
+    "en": "050f899e9dcf",
+    "by": "machine"
+  }
+}

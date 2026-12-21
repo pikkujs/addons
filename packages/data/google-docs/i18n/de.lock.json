@@ -1,0 +1,34 @@
+{
+  "function.docsDocumentsBatchUpdate.description": {
+    "en": "f86cfbff1cff",
+    "by": "machine"
+  },
+  "function.docsDocumentsCreate.description": {
+    "en": "5c8bfc36a687",
+    "by": "machine"
+  },
+  "function.docsDocumentsGet.description": {
+    "en": "9e8583a9acbb",
+    "by": "machine"
+  },
+  "secret.googleDocsApp.displayName": {
+    "en": "87e06e596622",
+    "by": "machine"
+  },
+  "secret.googleDocsApp.description": {
+    "en": "25e2249c8724",
+    "by": "machine"
+  },
+  "variable.GOOGLE_DOCS_BASE_URL.displayName": {
+    "en": "c1e27103fbfc",
+    "by": "machine"
+  },
+  "variable.GOOGLE_DOCS_BASE_URL.description": {
+    "en": "ec4f218da637",
+    "by": "machine"
+  },
+  "credential.googleDocs.displayName": {
+    "en": "507e98c562e1",
+    "by": "machine"
+  }
+}

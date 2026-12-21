@@ -1,0 +1,82 @@
+{
+  "function.incidentsGet.description": {
+    "en": "08fdd42dd147",
+    "by": "machine"
+  },
+  "function.incidentsList.description": {
+    "en": "5b767b18dc2e",
+    "by": "machine"
+  },
+  "function.servicesList.description": {
+    "en": "352c04bf203a",
+    "by": "machine"
+  },
+  "function.pagerdutyWebhookCheck.description": {
+    "en": "d3fdbcec8885",
+    "by": "machine"
+  },
+  "function.pagerdutyWebhookSetup.description": {
+    "en": "5847d74e47cc",
+    "by": "machine"
+  },
+  "function.pagerdutyWebhookTeardown.description": {
+    "en": "07d8ba38230e",
+    "by": "machine"
+  },
+  "function.pagerdutyWebhookReceive.description": {
+    "en": "44269cc6d05e",
+    "by": "machine"
+  },
+  "node.incidentsGet.displayName": {
+    "en": "39ffacb7fcec",
+    "by": "machine"
+  },
+  "node.incidentsGet.category": {
+    "en": "bfe868931580",
+    "by": "machine"
+  },
+  "node.incidentsGet.description": {
+    "en": "08fdd42dd147",
+    "by": "machine"
+  },
+  "node.incidentsList.displayName": {
+    "en": "e6d8cf8b7c2d",
+    "by": "machine"
+  },
+  "node.incidentsList.category": {
+    "en": "bfe868931580",
+    "by": "machine"
+  },
+  "node.incidentsList.description": {
+    "en": "5b767b18dc2e",
+    "by": "machine"
+  },
+  "node.servicesList.displayName": {
+    "en": "c1654837bc0a",
+    "by": "machine"
+  },
+  "node.servicesList.category": {
+    "en": "604dce445e32",
+    "by": "machine"
+  },
+  "node.servicesList.description": {
+    "en": "352c04bf203a",
+    "by": "machine"
+  },
+  "secret.pagerduty.displayName": {
+    "en": "27b19f716b97",
+    "by": "machine"
+  },
+  "secret.pagerduty.description": {
+    "en": "746ac67745d4",
+    "by": "machine"
+  },
+  "credential.pagerdutyWebhookSecret.displayName": {
+    "en": "be950fb7952c",
+    "by": "machine"
+  },
+  "credential.pagerdutyWebhookSecret.description": {
+    "en": "6bb6f38ad90d",
+    "by": "machine"
+  }
+}

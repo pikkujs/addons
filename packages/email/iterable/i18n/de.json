@@ -1,0 +1,34 @@
+{
+  "function": {
+    "eventTrack": {
+      "description": "Ereignisse gesammelt tracken"
+    },
+    "userDelete": {
+      "description": "Benutzer anhand der E-Mail-Adresse löschen"
+    },
+    "userGet": {
+      "description": "Benutzer anhand der E-Mail-Adresse abrufen"
+    },
+    "userListAdd": {
+      "description": "Abonnenten zu einer Liste hinzufügen"
+    },
+    "userListRemove": {
+      "description": "Abonnenten aus einer Liste entfernen"
+    },
+    "userUpsert": {
+      "description": "Benutzer erstellen oder aktualisieren"
+    }
+  },
+  "variable": {
+    "ITERABLE_BASE_URL": {
+      "displayName": "Iterable-Basis-URL",
+      "description": "Die Basis-URL der Iterable-API."
+    }
+  },
+  "credential": {
+    "iterable": {
+      "displayName": "Iterable",
+      "description": "Nutzt die Iterable-Marketing-API"
+    }
+  }
+}

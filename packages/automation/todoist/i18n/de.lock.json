@@ -1,0 +1,130 @@
+{
+  "function.closeTask.description": {
+    "en": "6d85aaa753d2",
+    "by": "machine"
+  },
+  "function.createComment.description": {
+    "en": "4c6a2a490ce7",
+    "by": "machine"
+  },
+  "function.createPersonalLabel.description": {
+    "en": "8dd56e8e0127",
+    "by": "machine"
+  },
+  "function.createProject.description": {
+    "en": "0239dd64d52e",
+    "by": "machine"
+  },
+  "function.createSection.description": {
+    "en": "f56437723c1c",
+    "by": "machine"
+  },
+  "function.createTask.description": {
+    "en": "7f5dc1ac8cc4",
+    "by": "machine"
+  },
+  "function.deleteComment.description": {
+    "en": "8bb1f869209e",
+    "by": "machine"
+  },
+  "function.deletePersonalLabel.description": {
+    "en": "f895772cb245",
+    "by": "machine"
+  },
+  "function.deleteProject.description": {
+    "en": "c3669a8f2fb7",
+    "by": "machine"
+  },
+  "function.deleteSection.description": {
+    "en": "a8700b50e73a",
+    "by": "machine"
+  },
+  "function.deleteTask.description": {
+    "en": "e173f9facf95",
+    "by": "machine"
+  },
+  "function.getActiveTask.description": {
+    "en": "4315ec86c78e",
+    "by": "machine"
+  },
+  "function.getActiveTasks.description": {
+    "en": "632d2a0c467a",
+    "by": "machine"
+  },
+  "function.getAllCollaborators.description": {
+    "en": "0a8b4c88f8a4",
+    "by": "machine"
+  },
+  "function.getAllComments.description": {
+    "en": "233b8ba5ab07",
+    "by": "machine"
+  },
+  "function.getAllPersonalLabels.description": {
+    "en": "00fa0e6c1755",
+    "by": "machine"
+  },
+  "function.getAllProjects.description": {
+    "en": "5fb15aaf20d5",
+    "by": "machine"
+  },
+  "function.getAllSections.description": {
+    "en": "c9b306e16337",
+    "by": "machine"
+  },
+  "function.getComment.description": {
+    "en": "23effdf713f0",
+    "by": "machine"
+  },
+  "function.getPersonalLabel.description": {
+    "en": "058aafe06e46",
+    "by": "machine"
+  },
+  "function.getProject.description": {
+    "en": "af3e9284fc03",
+    "by": "machine"
+  },
+  "function.getSingleSection.description": {
+    "en": "08c7fb5afcc2",
+    "by": "machine"
+  },
+  "function.reopenTask.description": {
+    "en": "c9008bc910fa",
+    "by": "machine"
+  },
+  "function.updateComment.description": {
+    "en": "b8ba892b01fe",
+    "by": "machine"
+  },
+  "function.updatePersonalLabel.description": {
+    "en": "20779587a320",
+    "by": "machine"
+  },
+  "function.updateProject.description": {
+    "en": "b699dc5560fb",
+    "by": "machine"
+  },
+  "function.updateSection.description": {
+    "en": "ab4287b3c610",
+    "by": "machine"
+  },
+  "function.updateTask.description": {
+    "en": "a197b457ea8f",
+    "by": "machine"
+  },
+  "variable.TODOIST_BASE_URL.displayName": {
+    "en": "eaedf191fa7c",
+    "by": "machine"
+  },
+  "variable.TODOIST_BASE_URL.description": {
+    "en": "6ec72a06f45f",
+    "by": "machine"
+  },
+  "credential.todoist.displayName": {
+    "en": "764d4c6d3e32",
+    "by": "machine"
+  },
+  "credential.todoist.description": {
+    "en": "3144401055c8",
+    "by": "machine"
+  }
+}

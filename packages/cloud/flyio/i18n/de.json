@@ -1,0 +1,154 @@
+{
+  "function": {
+    "appsCreate": {
+      "description": "Erstellt eine App mit den im Request-Body angegebenen Details."
+    },
+    "appsDelete": {
+      "description": "Löscht eine App anhand ihres Namens."
+    },
+    "appsList": {
+      "description": "Listet alle Apps auf, mit der Möglichkeit, nach Organisations-Slug zu filtern."
+    },
+    "appsShow": {
+      "description": "Ruft Details zu einer bestimmten App anhand ihres Namens ab."
+    },
+    "createVolumeSnapshot": {
+      "description": "Erstellt einen Snapshot für ein bestimmtes Volume innerhalb einer App."
+    },
+    "currentTokenShow": {
+      "description": "Ruft Informationen zu den aktuellen Macaroon-Tokens ab, einschließlich Organisationen, Apps und der Angabe, ob ein Token von einem Benutzer oder einer Maschine stammt"
+    },
+    "machinesCordon": {
+      "description": "Das „Cordoning“ einer Machine bedeutet, ihre Services zu deaktivieren, sodass der Fly Proxy keine Anfragen mehr an sie weiterleitet. In flyctl wird dies bei Blue/Green-Deployments verwendet: Eine Gruppe von Machines wird mit deaktivierten Services gestartet, und sobald alle fehlerfrei laufen, werden die Services auf den neuen Machines aktiviert und auf den alten deaktiviert."
+    },
+    "machinesCreate": {
+      "description": "Erstellt eine Machine innerhalb einer bestimmten App mit den im Request-Body angegebenen Details.\n\n**Wichtig**: Diese Anfrage kann fehlschlagen, und Sie sind für den Umgang mit dem Fehler verantwortlich. Wenn Sie eine große Machine oder eine Machine in einer Region anfordern, in der gerade keine Kapazität frei ist, müssen Sie die Anfrage eventuell wiederholen oder auf eine andere Region ausweichen. Wenn Sie direkt mit der Machines API arbeiten, übernehmen Sie einen Teil der Verantwortung für Ihre eigene Orchestrierung!"
+    },
+    "machinesCreateLease": {
+      "description": "Erstellt einen Lease für eine bestimmte Machine innerhalb einer App mit den im Request-Body angegebenen Details. Mit Machine-Leases lässt sich eine exklusive Sperre für Änderungen an einer Machine erwerben."
+    },
+    "machinesDelete": {
+      "description": "Löscht eine bestimmte Machine innerhalb einer App anhand der Machine-ID, mit einem optionalen Parameter force, um die Machine zwangsweise zu beenden, falls sie läuft."
+    },
+    "machinesDeleteMetadata": {
+      "description": "Löscht Metadaten einer bestimmten Machine innerhalb einer App anhand eines Metadatenschlüssels."
+    },
+    "machinesExec": {
+      "description": "Führt einen Befehl auf einer bestimmten Machine aus und gibt die rohen Ausgabebytes des Befehls zurück."
+    },
+    "machinesGetMemory": {
+      "description": "Ruft das aktuelle Speicherlimit und die verfügbare Kapazität einer Machine ab"
+    },
+    "machinesGetMetadataKey": {
+      "description": "Ruft den Wert eines bestimmten Metadatenschlüssels ab"
+    },
+    "machinesList": {
+      "description": "Listet alle Machines einer bestimmten App auf, mit optionalen Filtern, um gelöschte Machines einzuschließen und nach Region zu filtern."
+    },
+    "machinesListEvents": {
+      "description": "Listet alle Ereignisse einer bestimmten Machine innerhalb einer App auf."
+    },
+    "machinesListProcesses": {
+      "description": "Listet alle auf einer bestimmten Machine innerhalb einer App laufenden Prozesse auf, mit optionalen Sortierparametern."
+    },
+    "machinesListVersions": {
+      "description": "Listet alle Versionen der Konfiguration einer bestimmten Machine innerhalb einer App auf."
+    },
+    "machinesOrgList": {
+      "description": "Listet alle Machines einer bestimmten Organisation auf. Die Machines sind nach ihrem Zeitstempel `updated_at` sortiert, von der ältesten zur neuesten.\n\nDieser API-Aufruf bildet einen „Zeitpunkt“ ab. Aktuelle Änderungen an Machines, einschließlich Erstellungen und Löschungen, brauchen unter Umständen Zeit, bis sie sich verbreiten. Wenn Sie mit `updated_after` abfragen, versetzen Sie Ihre Zeitstempel, um verspätet eintreffende Ereignisse zu erfassen."
+    },
+    "machinesReclaimMemory": {
+      "description": "Löst das Balloon-Device aus, um Speicher von einer Machine zurückzufordern"
+    },
+    "machinesReleaseLease": {
+      "description": "Gibt den Lease einer bestimmten Machine innerhalb einer App frei. Mit Machine-Leases lässt sich eine exklusive Sperre für Änderungen an einer Machine erwerben."
+    },
+    "machinesRestart": {
+      "description": "Startet eine bestimmte Machine innerhalb einer App neu, mit einem optionalen Timeout-Parameter."
+    },
+    "machinesSetMemoryLimit": {
+      "description": "Legt das Speicherlimit einer Machine über das Balloon-Device fest"
+    },
+    "machinesShow": {
+      "description": "Ruft Details einer bestimmten Machine innerhalb einer App anhand der Machine-ID ab."
+    },
+    "machinesShowLease": {
+      "description": "Ruft den aktuellen Lease einer bestimmten Machine innerhalb einer App ab. Mit Machine-Leases lässt sich eine exklusive Sperre für Änderungen an einer Machine erwerben."
+    },
+    "machinesShowMetadata": {
+      "description": "Ruft die Metadaten einer bestimmten Machine innerhalb einer App ab."
+    },
+    "machinesSignal": {
+      "description": "Sendet ein Signal an eine bestimmte Machine innerhalb einer App mit den im Request-Body angegebenen Details."
+    },
+    "machinesStart": {
+      "description": "Startet eine bestimmte Machine innerhalb einer App."
+    },
+    "machinesStop": {
+      "description": "Stoppt eine bestimmte Machine innerhalb einer App, mit einem optionalen Request-Body zur Angabe von Signal und Timeout."
+    },
+    "machinesSuspend": {
+      "description": "Setzt eine bestimmte Machine innerhalb einer App in den Suspend-Zustand. Beim nächsten Start wird versucht (ohne Garantie), die Machine aus einem beim Suspend erstellten Snapshot fortzusetzen, statt einen Kaltstart durchzuführen."
+    },
+    "machinesUncordon": {
+      "description": "Das „Cordoning“ einer Machine bedeutet, ihre Services zu deaktivieren, sodass der Fly Proxy keine Anfragen mehr an sie weiterleitet. In flyctl wird dies bei Blue/Green-Deployments verwendet: Eine Gruppe von Machines wird mit deaktivierten Services gestartet, und sobald alle fehlerfrei laufen, werden die Services auf den neuen Machines aktiviert und auf den alten deaktiviert."
+    },
+    "machinesUpdate": {
+      "description": "Aktualisiert die Konfiguration einer Machine mit den im Request-Body angegebenen Details."
+    },
+    "machinesUpdateMetadata": {
+      "description": "Aktualisiert mehrere Metadatenschlüssel gleichzeitig. Null-Werte und leere Zeichenfolgen entfernen Schlüssel.\n+ Wird `machine_version` angegeben und stimmt nicht mehr mit der aktuellen Machine-Version überein, wird 412 Precondition Failed zurückgegeben."
+    },
+    "machinesUpsertMetadata": {
+      "description": "Aktualisiert die Metadaten einer bestimmten Machine innerhalb einer App anhand eines Metadatenschlüssels."
+    },
+    "machinesWait": {
+      "description": "Wartet, bis eine Machine einen bestimmten Zustand erreicht. Den gewünschten Zustand geben Sie mit dem Parameter state an. Eine Liste möglicher Zustände finden Sie in der [Tabelle der Machine-Zustände](https://fly.io/docs/machines/working-with-machines/#machine-states). Der Standardwert dieses Parameters ist `started`.\n\nDiese Anfrage blockiert bis zu 60 Sekunden. Mit dem Parameter timeout legen Sie ein kürzeres Timeout fest."
+    },
+    "platformPlacementsPost": {
+      "description": "Simuliert die Platzierung der angegebenen Anzahl von Machines in Regionen, abhängig von verfügbarer Kapazität und Limits."
+    },
+    "platformRegionsGet": {
+      "description": "Listet alle Regionen der Plattform mit ihrer aktuellen Machine-Kapazität auf."
+    },
+    "tokensRequestKms": {
+      "description": "Diese Seite enthält Dokumentation, die aus der OpenAPI-Spezifikation der Fly.io Machines API generiert wurde. Details zur Verwendung der Apps-Ressource finden Sie in unserer vollständigen [Machines-API-Dokumentation](https://fly.io/docs/machines/api/apps-resource/)."
+    },
+    "tokensRequestOIDC": {
+      "description": "Fordert ein OpenID-Connect-Token für Ihre Machine an. Mit dem Parameter `aud` passen Sie den Audience-Claim an. Zurückgegeben wird ein JWT-Token. Mehr zur [Verwendung von OpenID Connect](/docs/reference/openid-connect/) auf Fly.io."
+    },
+    "volumeDelete": {
+      "description": "Löscht ein bestimmtes Volume innerhalb einer App anhand der Volume-ID."
+    },
+    "volumesCreate": {
+      "description": "Erstellt ein Volume für eine bestimmte App mit den im Request-Body angegebenen Details."
+    },
+    "volumesExtend": {
+      "description": "Vergrößert ein Volume innerhalb einer App mit den im Request-Body angegebenen Details."
+    },
+    "volumesGetById": {
+      "description": "Ruft Details zu einem bestimmten Volume innerhalb einer App anhand seiner ID ab."
+    },
+    "volumesList": {
+      "description": "Listet alle Volumes einer bestimmten App auf."
+    },
+    "volumesListSnapshots": {
+      "description": "Listet alle Snapshots eines bestimmten Volumes innerhalb einer App auf."
+    },
+    "volumesUpdate": {
+      "description": "Aktualisiert die Konfiguration eines Volumes mit den im Request-Body angegebenen Details."
+    }
+  },
+  "secret": {
+    "flyio": {
+      "displayName": "Fly.io-API",
+      "description": "Fly.io-Integration für Pikku"
+    }
+  },
+  "variable": {
+    "FLYIO_BASE_URL": {
+      "displayName": "Fly.io-Basis-URL",
+      "description": "Die Basis-URL der Fly.io-API."
+    }
+  }
+}

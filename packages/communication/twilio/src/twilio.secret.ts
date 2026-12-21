@@ -11,7 +11,8 @@ export type TwilioSecrets = z.infer<typeof twilioSecretsSchema>
 defineSecret({
   name: 'secrets',
   displayName: 'Twilio Secrets',
-  description: 'Twilio Account SID and Auth Token',
+  description: 'Your Twilio Account SID (starts with AC) and Auth Token. Let this app send messages and make calls from your Twilio account.',
+  docsUrl: 'https://console.twilio.com/',
   secretId: 'TWILIO_CREDENTIALS',
   schema: twilioSecretsSchema,
 })

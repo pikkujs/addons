@@ -1,0 +1,53 @@
+{
+  "function": {
+    "responsesGet": {
+      "description": "Details einer bestimmten Antwort abrufen"
+    },
+    "responsesList": {
+      "description": "Antworten auf eine Umfrage auflisten"
+    },
+    "surveysGet": {
+      "description": "Details einer bestimmten Umfrage abrufen"
+    },
+    "surveysList": {
+      "description": "Alle Umfragen auflisten"
+    },
+    "surveyMonkeyWebhookReceive": {
+      "description": "Liest einen SurveyMonkey-Webhook in Trigger-Ereignisse ein"
+    }
+  },
+  "node": {
+    "responsesGet": {
+      "displayName": "Antwort abrufen",
+      "category": "Formulare",
+      "description": "Details einer bestimmten Antwort abrufen"
+    },
+    "responsesList": {
+      "displayName": "Antworten auflisten",
+      "category": "Formulare",
+      "description": "Antworten auf eine Umfrage auflisten"
+    },
+    "surveysGet": {
+      "displayName": "Umfrage abrufen",
+      "category": "Formulare",
+      "description": "Details einer bestimmten Umfrage abrufen"
+    },
+    "surveysList": {
+      "displayName": "Umfragen auflisten",
+      "category": "Formulare",
+      "description": "Alle Umfragen auflisten"
+    }
+  },
+  "secret": {
+    "surveyMonkey": {
+      "displayName": "SurveyMonkey-API",
+      "description": "Umfrageplattform"
+    }
+  },
+  "credential": {
+    "surveyMonkeyWebhookSecret": {
+      "displayName": "SurveyMonkey Webhook-Secret",
+      "description": "Der Schlüssel, mit dem SurveyMonkey Webhooks signiert: '<client_id>&<client_secret>'"
+    }
+  }
+}

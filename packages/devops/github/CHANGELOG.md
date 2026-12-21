@@ -1,5 +1,12 @@
 # @pikku/addon-github
 
+## 0.2.2
+
+### Patch Changes
+
+- 4f33dc7: Each secret and credential now says what it is in plain words and links to where to get it (for example Stripe's API keys page for the secret key, its webhooks page for the signing secret, and the Google Cloud credentials page for the Google add-ons), so a console can show a 'get it from' link.
+- 6c007fc: Build with the latest @pikku/cli and @pikku/core; drop the removed `outDir` config key.
+
 ## 0.2.1
 
 ### Patch Changes

@@ -5,7 +5,7 @@ import { createSingletonServices } from './services.js'
 import { existsSync, unlinkSync } from 'node:fs'
 import { join } from 'node:path'
 
-const fixturesDir = new URL('../fixtures', import.meta.url).pathname
+const fixturesDir = new URL('../fixtures/private/qrcode', import.meta.url).pathname
 
 test('qrcode addon', async (t) => {
   const singletonServices = await createSingletonServices({}, {})

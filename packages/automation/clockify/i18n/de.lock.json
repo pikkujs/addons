@@ -1,0 +1,130 @@
+{
+  "function.clientCreate.description": {
+    "en": "e8bae6b6d587",
+    "by": "machine"
+  },
+  "function.clientDelete.description": {
+    "en": "f4864f951998",
+    "by": "machine"
+  },
+  "function.clientGet.description": {
+    "en": "f05048bea9ae",
+    "by": "machine"
+  },
+  "function.clientGetAll.description": {
+    "en": "bac52184153c",
+    "by": "machine"
+  },
+  "function.clientUpdate.description": {
+    "en": "d6ec8da5f174",
+    "by": "machine"
+  },
+  "function.projectCreate.description": {
+    "en": "c52af048cebf",
+    "by": "machine"
+  },
+  "function.projectDelete.description": {
+    "en": "3a462fe9dc2f",
+    "by": "machine"
+  },
+  "function.projectGet.description": {
+    "en": "653c7f8ed128",
+    "by": "machine"
+  },
+  "function.projectGetAll.description": {
+    "en": "51053303ca13",
+    "by": "machine"
+  },
+  "function.projectUpdate.description": {
+    "en": "b2779bc475e8",
+    "by": "machine"
+  },
+  "function.tagCreate.description": {
+    "en": "f2f5d3f828b8",
+    "by": "machine"
+  },
+  "function.tagDelete.description": {
+    "en": "eaff40201955",
+    "by": "machine"
+  },
+  "function.tagGetAll.description": {
+    "en": "899c9ee202a8",
+    "by": "machine"
+  },
+  "function.tagUpdate.description": {
+    "en": "f700c3c6c547",
+    "by": "machine"
+  },
+  "function.taskCreate.description": {
+    "en": "187858b28c93",
+    "by": "machine"
+  },
+  "function.taskDelete.description": {
+    "en": "5813b79f9dde",
+    "by": "machine"
+  },
+  "function.taskGet.description": {
+    "en": "b342d92620e5",
+    "by": "machine"
+  },
+  "function.taskGetAll.description": {
+    "en": "a2f892bf2b29",
+    "by": "machine"
+  },
+  "function.taskUpdate.description": {
+    "en": "7f324d183a45",
+    "by": "machine"
+  },
+  "function.timeEntryCreate.description": {
+    "en": "eb77da22fdc7",
+    "by": "machine"
+  },
+  "function.timeEntryDelete.description": {
+    "en": "35ecb0a45901",
+    "by": "machine"
+  },
+  "function.timeEntryGet.description": {
+    "en": "00135ee57912",
+    "by": "machine"
+  },
+  "function.timeEntryUpdate.description": {
+    "en": "639615e3a244",
+    "by": "machine"
+  },
+  "function.userGetAll.description": {
+    "en": "a0339ca60dc9",
+    "by": "machine"
+  },
+  "function.clockifyWebhookReceive.description": {
+    "en": "cafbe50179c0",
+    "by": "machine"
+  },
+  "function.workspaceGetAll.description": {
+    "en": "6feb900f83f2",
+    "by": "machine"
+  },
+  "variable.CLOCKIFY_BASE_URL.displayName": {
+    "en": "89de7b9d80ab",
+    "by": "machine"
+  },
+  "variable.CLOCKIFY_BASE_URL.description": {
+    "en": "10af29b19bf0",
+    "by": "machine"
+  },
+  "credential.clockify.displayName": {
+    "en": "3bdb945a4f18",
+    "by": "machine"
+  },
+  "credential.clockify.description": {
+    "en": "54e975b52cb0",
+    "by": "machine"
+  },
+  "credential.clockifyWebhookSecret.displayName": {
+    "en": "22c86b7fda2d",
+    "by": "machine"
+  },
+  "credential.clockifyWebhookSecret.description": {
+    "en": "e156ec488bb3",
+    "by": "machine"
+  }
+}

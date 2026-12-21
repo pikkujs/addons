@@ -1,0 +1,542 @@
+{
+  "function.authTokenFromOauth1.description": {
+    "en": "4a7a3a392e9b",
+    "by": "machine"
+  },
+  "function.authTokenRevoke.description": {
+    "en": "3a8d8b17d037",
+    "by": "machine"
+  },
+  "function.filePropertiesPropertiesAdd.description": {
+    "en": "29f2a099496c",
+    "by": "machine"
+  },
+  "function.filePropertiesPropertiesOverwrite.description": {
+    "en": "bd7bdb40c0cc",
+    "by": "machine"
+  },
+  "function.filePropertiesPropertiesRemove.description": {
+    "en": "63b94b54a958",
+    "by": "machine"
+  },
+  "function.filePropertiesPropertiesSearch.description": {
+    "en": "0591de18fdfb",
+    "by": "machine"
+  },
+  "function.filePropertiesPropertiesSearchContinue.description": {
+    "en": "0595610e849d",
+    "by": "machine"
+  },
+  "function.filePropertiesPropertiesUpdate.description": {
+    "en": "9bf47af57858",
+    "by": "machine"
+  },
+  "function.filePropertiesTemplatesAddForTeam.description": {
+    "en": "dc2cd8438c4c",
+    "by": "machine"
+  },
+  "function.filePropertiesTemplatesAddForUser.description": {
+    "en": "ce2ea19e5d61",
+    "by": "machine"
+  },
+  "function.filePropertiesTemplatesGetForTeam.description": {
+    "en": "864833ff5042",
+    "by": "machine"
+  },
+  "function.filePropertiesTemplatesGetForUser.description": {
+    "en": "b380235ad8c2",
+    "by": "machine"
+  },
+  "function.filePropertiesTemplatesListForTeam.description": {
+    "en": "d3a8a6dee962",
+    "by": "machine"
+  },
+  "function.filePropertiesTemplatesListForUser.description": {
+    "en": "553190e878da",
+    "by": "machine"
+  },
+  "function.filePropertiesTemplatesRemoveForTeam.description": {
+    "en": "8c43bf07aee2",
+    "by": "machine"
+  },
+  "function.filePropertiesTemplatesRemoveForUser.description": {
+    "en": "8c43bf07aee2",
+    "by": "machine"
+  },
+  "function.filePropertiesTemplatesUpdateForTeam.description": {
+    "en": "9609cbc84e4f",
+    "by": "machine"
+  },
+  "function.filePropertiesTemplatesUpdateForUser.description": {
+    "en": "ce7c35bb7eca",
+    "by": "machine"
+  },
+  "function.fileRequestsCreate.description": {
+    "en": "a28c7d0fd9c0",
+    "by": "machine"
+  },
+  "function.fileRequestsGet.description": {
+    "en": "4f12faa3f3e0",
+    "by": "machine"
+  },
+  "function.fileRequestsList.description": {
+    "en": "0f451e297952",
+    "by": "machine"
+  },
+  "function.fileRequestsUpdate.description": {
+    "en": "13ecbe58057b",
+    "by": "machine"
+  },
+  "function.filesAlphaGetMetadata.description": {
+    "en": "c732b8598373",
+    "by": "machine"
+  },
+  "function.filesAlphaUpload.description": {
+    "en": "ac083ed587a0",
+    "by": "machine"
+  },
+  "function.filesCopy.description": {
+    "en": "3926461964d2",
+    "by": "machine"
+  },
+  "function.filesCopyBatch.description": {
+    "en": "ed1f2f1b2ea2",
+    "by": "machine"
+  },
+  "function.filesCopyBatchCheck.description": {
+    "en": "f798f33cf93d",
+    "by": "machine"
+  },
+  "function.filesCopyReferenceGet.description": {
+    "en": "96f04390fc26",
+    "by": "machine"
+  },
+  "function.filesCopyReferenceSave.description": {
+    "en": "85184118d2c5",
+    "by": "machine"
+  },
+  "function.filesCopyV2.description": {
+    "en": "3926461964d2",
+    "by": "machine"
+  },
+  "function.filesCreateFolder.description": {
+    "en": "ebb0b3f4c863",
+    "by": "machine"
+  },
+  "function.filesCreateFolderBatch.description": {
+    "en": "25fc59c4a2fa",
+    "by": "machine"
+  },
+  "function.filesCreateFolderBatchCheck.description": {
+    "en": "437396b66c01",
+    "by": "machine"
+  },
+  "function.filesCreateFolderV2.description": {
+    "en": "ebb0b3f4c863",
+    "by": "machine"
+  },
+  "function.filesDelete.description": {
+    "en": "9827cd18e45f",
+    "by": "machine"
+  },
+  "function.filesDeleteBatch.description": {
+    "en": "e2d8803389bd",
+    "by": "machine"
+  },
+  "function.filesDeleteBatchCheck.description": {
+    "en": "2799f296fc53",
+    "by": "machine"
+  },
+  "function.filesDeleteV2.description": {
+    "en": "9827cd18e45f",
+    "by": "machine"
+  },
+  "function.filesDownload.description": {
+    "en": "354f6fb80c34",
+    "by": "machine"
+  },
+  "function.filesDownloadZip.description": {
+    "en": "e2487e868352",
+    "by": "machine"
+  },
+  "function.filesGetMetadata.description": {
+    "en": "f48ad652401a",
+    "by": "machine"
+  },
+  "function.filesGetPreview.description": {
+    "en": "e8a47c74f792",
+    "by": "machine"
+  },
+  "function.filesGetTemporaryLink.description": {
+    "en": "0e629c1ff697",
+    "by": "machine"
+  },
+  "function.filesGetThumbnail.description": {
+    "en": "e2c986d93fd7",
+    "by": "machine"
+  },
+  "function.filesGetThumbnailBatch.description": {
+    "en": "2547f6503390",
+    "by": "machine"
+  },
+  "function.filesListFolder.description": {
+    "en": "d303bbc0d873",
+    "by": "machine"
+  },
+  "function.filesListFolderContinue.description": {
+    "en": "c575d4a615d9",
+    "by": "machine"
+  },
+  "function.filesListFolderGetLatestCursor.description": {
+    "en": "c7f2cdf9c0c9",
+    "by": "machine"
+  },
+  "function.filesListFolderLongpoll.description": {
+    "en": "e2ddedf1e226",
+    "by": "machine"
+  },
+  "function.filesListRevisions.description": {
+    "en": "ac554ab708d7",
+    "by": "machine"
+  },
+  "function.filesMove.description": {
+    "en": "1c957fd3c5e3",
+    "by": "machine"
+  },
+  "function.filesMoveBatch.description": {
+    "en": "2870ecb3af9e",
+    "by": "machine"
+  },
+  "function.filesMoveBatchCheck.description": {
+    "en": "737a49634df5",
+    "by": "machine"
+  },
+  "function.filesMoveV2.description": {
+    "en": "1c957fd3c5e3",
+    "by": "machine"
+  },
+  "function.filesPermanentlyDelete.description": {
+    "en": "53b0cf0783ed",
+    "by": "machine"
+  },
+  "function.filesRestore.description": {
+    "en": "c50d143f79e0",
+    "by": "machine"
+  },
+  "function.filesSaveUrl.description": {
+    "en": "668d8b473c1f",
+    "by": "machine"
+  },
+  "function.filesSaveUrlCheckJobStatus.description": {
+    "en": "82d09d915993",
+    "by": "machine"
+  },
+  "function.filesSearch.description": {
+    "en": "2604a594c0d3",
+    "by": "machine"
+  },
+  "function.filesUpload.description": {
+    "en": "50045828ba42",
+    "by": "machine"
+  },
+  "function.filesUploadSessionAppend.description": {
+    "en": "ab4eb63b966b",
+    "by": "machine"
+  },
+  "function.filesUploadSessionAppendV2.description": {
+    "en": "6caa07ebc791",
+    "by": "machine"
+  },
+  "function.filesUploadSessionFinish.description": {
+    "en": "d6deb4fd6651",
+    "by": "machine"
+  },
+  "function.filesUploadSessionFinishBatch.description": {
+    "en": "3f0e5f807abe",
+    "by": "machine"
+  },
+  "function.filesUploadSessionFinishBatchCheck.description": {
+    "en": "118ec33fcb94",
+    "by": "machine"
+  },
+  "function.filesUploadSessionStart.description": {
+    "en": "0e532ca45c27",
+    "by": "machine"
+  },
+  "function.paperDocsArchive.description": {
+    "en": "5a36ad92c3ed",
+    "by": "machine"
+  },
+  "function.paperDocsCreate.description": {
+    "en": "d6ea3726f0e4",
+    "by": "machine"
+  },
+  "function.paperDocsDownload.description": {
+    "en": "c094aad8666a",
+    "by": "machine"
+  },
+  "function.paperDocsFolderUsersList.description": {
+    "en": "333e0c52965a",
+    "by": "machine"
+  },
+  "function.paperDocsFolderUsersListContinue.description": {
+    "en": "dcd8d01a8106",
+    "by": "machine"
+  },
+  "function.paperDocsGetFolderInfo.description": {
+    "en": "7b64839a8e2d",
+    "by": "machine"
+  },
+  "function.paperDocsList.description": {
+    "en": "e4703e53cc5a",
+    "by": "machine"
+  },
+  "function.paperDocsListContinue.description": {
+    "en": "3ddc6c747ee5",
+    "by": "machine"
+  },
+  "function.paperDocsPermanentlyDelete.description": {
+    "en": "f23bdceeae51",
+    "by": "machine"
+  },
+  "function.paperDocsSharingPolicyGet.description": {
+    "en": "3265b227828e",
+    "by": "machine"
+  },
+  "function.paperDocsSharingPolicySet.description": {
+    "en": "2a4d4b29ea4d",
+    "by": "machine"
+  },
+  "function.paperDocsUpdate.description": {
+    "en": "993ed27270fa",
+    "by": "machine"
+  },
+  "function.paperDocsUsersAdd.description": {
+    "en": "cf5d5d6524a5",
+    "by": "machine"
+  },
+  "function.paperDocsUsersList.description": {
+    "en": "cc3596f08fe1",
+    "by": "machine"
+  },
+  "function.paperDocsUsersListContinue.description": {
+    "en": "c50ebcfe74ff",
+    "by": "machine"
+  },
+  "function.paperDocsUsersRemove.description": {
+    "en": "ae5c0a41d4ba",
+    "by": "machine"
+  },
+  "function.sharingAddFileMember.description": {
+    "en": "9eed7327b9dd",
+    "by": "machine"
+  },
+  "function.sharingAddFolderMember.description": {
+    "en": "b1cb813ac830",
+    "by": "machine"
+  },
+  "function.sharingChangeFileMemberAccess.description": {
+    "en": "03936b7e744a",
+    "by": "machine"
+  },
+  "function.sharingCheckJobStatus.description": {
+    "en": "ec655e395226",
+    "by": "machine"
+  },
+  "function.sharingCheckRemoveMemberJobStatus.description": {
+    "en": "3f5f59f5ca54",
+    "by": "machine"
+  },
+  "function.sharingCheckShareJobStatus.description": {
+    "en": "3f5f59f5ca54",
+    "by": "machine"
+  },
+  "function.sharingCreateSharedLink.description": {
+    "en": "43bd7279146d",
+    "by": "machine"
+  },
+  "function.sharingCreateSharedLinkWithSettings.description": {
+    "en": "defe793e4e68",
+    "by": "machine"
+  },
+  "function.sharingGetFileMetadata.description": {
+    "en": "957fc54c4e52",
+    "by": "machine"
+  },
+  "function.sharingGetFileMetadataBatch.description": {
+    "en": "957fc54c4e52",
+    "by": "machine"
+  },
+  "function.sharingGetFolderMetadata.description": {
+    "en": "dbd2ca4f7dd9",
+    "by": "machine"
+  },
+  "function.sharingGetSharedLinkFile.description": {
+    "en": "fe3a9022fdb1",
+    "by": "machine"
+  },
+  "function.sharingGetSharedLinkMetadata.description": {
+    "en": "1ab7c5e3696f",
+    "by": "machine"
+  },
+  "function.sharingGetSharedLinks.description": {
+    "en": "afb5b27f3a45",
+    "by": "machine"
+  },
+  "function.sharingListFileMembers.description": {
+    "en": "0c4e165485bf",
+    "by": "machine"
+  },
+  "function.sharingListFileMembersBatch.description": {
+    "en": "6bb9d73b2936",
+    "by": "machine"
+  },
+  "function.sharingListFileMembersContinue.description": {
+    "en": "39f06f949ecb",
+    "by": "machine"
+  },
+  "function.sharingListFolderMembers.description": {
+    "en": "a8b0273606b8",
+    "by": "machine"
+  },
+  "function.sharingListFolderMembersContinue.description": {
+    "en": "939dc77ec105",
+    "by": "machine"
+  },
+  "function.sharingListFolders.description": {
+    "en": "60287100cfd9",
+    "by": "machine"
+  },
+  "function.sharingListFoldersContinue.description": {
+    "en": "a8baf684c5fd",
+    "by": "machine"
+  },
+  "function.sharingListMountableFolders.description": {
+    "en": "2aa71eca5244",
+    "by": "machine"
+  },
+  "function.sharingListMountableFoldersContinue.description": {
+    "en": "e1e9b492105d",
+    "by": "machine"
+  },
+  "function.sharingListReceivedFiles.description": {
+    "en": "6eddd315faa4",
+    "by": "machine"
+  },
+  "function.sharingListReceivedFilesContinue.description": {
+    "en": "41612d9f1d1d",
+    "by": "machine"
+  },
+  "function.sharingListSharedLinks.description": {
+    "en": "a48fa66abc63",
+    "by": "machine"
+  },
+  "function.sharingModifySharedLinkSettings.description": {
+    "en": "3efbebbc2556",
+    "by": "machine"
+  },
+  "function.sharingMountFolder.description": {
+    "en": "41d23453333c",
+    "by": "machine"
+  },
+  "function.sharingRelinquishFileMembership.description": {
+    "en": "da3fc331e2e6",
+    "by": "machine"
+  },
+  "function.sharingRelinquishFolderMembership.description": {
+    "en": "bbafd9cc5078",
+    "by": "machine"
+  },
+  "function.sharingRemoveFileMember.description": {
+    "en": "784f12162d54",
+    "by": "machine"
+  },
+  "function.sharingRemoveFileMember2.description": {
+    "en": "5481158f0957",
+    "by": "machine"
+  },
+  "function.sharingRemoveFolderMember.description": {
+    "en": "a9a176ccbdc9",
+    "by": "machine"
+  },
+  "function.sharingRevokeSharedLink.description": {
+    "en": "83208ace5f57",
+    "by": "machine"
+  },
+  "function.sharingSetAccessInheritance.description": {
+    "en": "f450c2846e2f",
+    "by": "machine"
+  },
+  "function.sharingShareFolder.description": {
+    "en": "f84c0f6aa506",
+    "by": "machine"
+  },
+  "function.sharingTransferFolder.description": {
+    "en": "24a74ff17c7b",
+    "by": "machine"
+  },
+  "function.sharingUnmountFolder.description": {
+    "en": "7fde7db1802e",
+    "by": "machine"
+  },
+  "function.sharingUnshareFile.description": {
+    "en": "e068cdfa1c5a",
+    "by": "machine"
+  },
+  "function.sharingUnshareFolder.description": {
+    "en": "ff18d5c58b02",
+    "by": "machine"
+  },
+  "function.sharingUpdateFileMember.description": {
+    "en": "ce84f0d832f3",
+    "by": "machine"
+  },
+  "function.sharingUpdateFolderMember.description": {
+    "en": "506e73651152",
+    "by": "machine"
+  },
+  "function.sharingUpdateFolderPolicy.description": {
+    "en": "dc2132e399e8",
+    "by": "machine"
+  },
+  "function.usersGetAccount.description": {
+    "en": "b6181aa5b281",
+    "by": "machine"
+  },
+  "function.usersGetAccountBatch.description": {
+    "en": "d0466fd9a8a6",
+    "by": "machine"
+  },
+  "function.usersGetCurrentAccount.description": {
+    "en": "a83c029c2954",
+    "by": "machine"
+  },
+  "function.usersGetSpaceUsage.description": {
+    "en": "39ea320a6dcb",
+    "by": "machine"
+  },
+  "secret.dropboxApp.displayName": {
+    "en": "789274de9712",
+    "by": "machine"
+  },
+  "secret.dropboxApp.description": {
+    "en": "7734dabbcfee",
+    "by": "machine"
+  },
+  "variable.DROPBOX_BASE_URL.displayName": {
+    "en": "03a94c5abfc3",
+    "by": "machine"
+  },
+  "variable.DROPBOX_BASE_URL.description": {
+    "en": "aae1bb905437",
+    "by": "machine"
+  },
+  "credential.dropbox.displayName": {
+    "en": "4750d0a12e03",
+    "by": "machine"
+  },
+  "credential.dropbox.description": {
+    "en": "f35a7718d7b1",
+    "by": "machine"
+  }
+}

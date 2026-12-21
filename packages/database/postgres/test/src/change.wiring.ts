@@ -1,4 +1,4 @@
-import { wireTrigger, wireTriggerSource } from '#pikku/addon/trigger'
+import { wireTrigger, wireTriggerSource } from '#pikku/trigger'
 import { onChanges } from '@pikku/addon-postgres'
 import { onChange } from './on-change.function.js'
 

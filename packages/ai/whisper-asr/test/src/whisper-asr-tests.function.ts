@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { pikkuSessionlessFunc } from '#pikku/addon/function'
+import { pikkuSessionlessFunc } from '#pikku/function'
 
 export type TestWhisperASRInput = Record<string, never>
 export type TestWhisperASROutput = { passed: number; failed: string[] }
@@ -22,7 +22,7 @@ export const testWhisperASR = pikkuSessionlessFunc<TestWhisperASRInput, TestWhis
 
     await run('transcribe returns expected text', async () => {
       const result = await rpc.invoke('whisperASR:transcribe', {
-        bucket: '.',
+        bucket: '',
         contentKey: 'test-speech.wav',
         fileName: 'test-speech.wav',
       })
@@ -36,7 +36,7 @@ export const testWhisperASR = pikkuSessionlessFunc<TestWhisperASRInput, TestWhis
 
     await run('transcribe-verbose returns segments with expected text', async () => {
       const result = await rpc.invoke('whisperASR:transcribeVerbose', {
-        bucket: '.',
+        bucket: '',
         contentKey: 'test-speech.wav',
         fileName: 'test-speech.wav',
       })
@@ -53,7 +53,7 @@ export const testWhisperASR = pikkuSessionlessFunc<TestWhisperASRInput, TestWhis
 
     await run('translate returns expected text', async () => {
       const result = await rpc.invoke('whisperASR:translate', {
-        bucket: '.',
+        bucket: '',
         contentKey: 'test-speech.wav',
         fileName: 'test-speech.wav',
       })

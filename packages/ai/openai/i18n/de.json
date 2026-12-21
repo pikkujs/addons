@@ -1,0 +1,43 @@
+{
+  "function": {
+    "chatComplete": {
+      "description": "Erstellt eine Modellantwort für die angegebene Chat-Konversation"
+    },
+    "imageCreate": {
+      "description": "Erstellt mit DALL-E ein Bild anhand eines Prompts"
+    },
+    "textEmbedding": {
+      "description": "Erstellt einen Embedding-Vektor, der den Eingabetext repräsentiert"
+    },
+    "textModerate": {
+      "description": "Prüft, ob ein Text gegen die Nutzungsrichtlinien von OpenAI verstößt"
+    }
+  },
+  "node": {
+    "chatComplete": {
+      "displayName": "Chat Completion",
+      "category": "Chat",
+      "description": "Erstellt eine Modellantwort für die angegebene Chat-Konversation"
+    },
+    "imageCreate": {
+      "displayName": "Bild erstellen",
+      "category": "Bilder",
+      "description": "Erstellt mit DALL-E ein Bild anhand eines Prompts"
+    },
+    "textEmbedding": {
+      "displayName": "Embedding erstellen",
+      "category": "Text",
+      "description": "Erstellt einen Embedding-Vektor, der den Eingabetext repräsentiert"
+    },
+    "textModerate": {
+      "displayName": "Text moderieren",
+      "category": "Text",
+      "description": "Prüft, ob ein Text gegen die Nutzungsrichtlinien von OpenAI verstößt"
+    }
+  },
+  "secret": {
+    "api_key": {
+      "displayName": "OpenAI-API-Schlüssel"
+    }
+  }
+}

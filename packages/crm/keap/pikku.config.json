@@ -5,7 +5,6 @@
     "src",
     "types"
   ],
-  "outDir": "./.pikku",
   "addon": {
     "displayName": "Keap",
     "description": "Consume the Keap (Infusionsoft) CRM API",

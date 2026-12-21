@@ -1,0 +1,38 @@
+{
+  "function.create.description": {
+    "en": "4759498ac2a7",
+    "by": "machine"
+  },
+  "function.deleteRecord.description": {
+    "en": "ca3ee22df45a",
+    "by": "machine"
+  },
+  "function.get.description": {
+    "en": "5fb9c3aba7ad",
+    "by": "machine"
+  },
+  "function.push.description": {
+    "en": "731ce7ed8089",
+    "by": "machine"
+  },
+  "function.update.description": {
+    "en": "c1c1009d3f37",
+    "by": "machine"
+  },
+  "variable.GOOGLE_FIREBASE_REALTIME_DATABASE_BASE_URL.displayName": {
+    "en": "6d8f46b97761",
+    "by": "machine"
+  },
+  "variable.GOOGLE_FIREBASE_REALTIME_DATABASE_BASE_URL.description": {
+    "en": "260af86379cf",
+    "by": "machine"
+  },
+  "credential.googleFirebaseRealtimeDatabase.displayName": {
+    "en": "f52bb1bc0493",
+    "by": "machine"
+  },
+  "credential.googleFirebaseRealtimeDatabase.description": {
+    "en": "0383da58fa09",
+    "by": "machine"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "function": {
+    "dashboardsGet": {
+      "description": "Ruft die Details eines bestimmten Dashboards ab"
+    },
+    "dashboardsList": {
+      "description": "Listet alle Dashboards in Metabase auf"
+    },
+    "questionsGet": {
+      "description": "Ruft die Details einer bestimmten Frage (Karte) ab"
+    },
+    "questionsList": {
+      "description": "Listet alle gespeicherten Fragen (Karten) in Metabase auf"
+    }
+  },
+  "node": {
+    "dashboardsGet": {
+      "displayName": "Dashboard abrufen",
+      "category": "Analytics",
+      "description": "Ruft die Details eines bestimmten Dashboards ab"
+    },
+    "dashboardsList": {
+      "displayName": "Dashboards auflisten",
+      "category": "Analytics",
+      "description": "Listet alle Dashboards in Metabase auf"
+    },
+    "questionsGet": {
+      "displayName": "Frage abrufen",
+      "category": "Analytics",
+      "description": "Ruft die Details einer bestimmten Frage (Karte) ab"
+    },
+    "questionsList": {
+      "displayName": "Fragen auflisten",
+      "category": "Analytics",
+      "description": "Listet alle gespeicherten Fragen (Karten) in Metabase auf"
+    }
+  },
+  "secret": {
+    "metabase": {
+      "displayName": "Metabase-API",
+      "description": "Business Intelligence"
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "function": {
+    "bookshelfGet": {
+      "description": "Bücherregal-Ressource eines Benutzers abrufen"
+    },
+    "bookshelfGetAll": {
+      "description": "Mehrere öffentliche Bücherregale eines Benutzers abrufen"
+    },
+    "bookshelfVolumeAdd": {
+      "description": "Band zu einem Bücherregal hinzufügen"
+    },
+    "bookshelfVolumeClear": {
+      "description": "Alle Bände aus einem Bücherregal entfernen"
+    },
+    "bookshelfVolumeGetAll": {
+      "description": "Mehrere Bände eines Bücherregals für einen Benutzer abrufen"
+    },
+    "bookshelfVolumeMove": {
+      "description": "Band innerhalb eines Bücherregals verschieben"
+    },
+    "bookshelfVolumeRemove": {
+      "description": "Band aus einem Bücherregal entfernen"
+    },
+    "volumeGet": {
+      "description": "Band-Ressource anhand der ID abrufen"
+    },
+    "volumeGetAll": {
+      "description": "Mehrere nach Abfrage gefilterte Bände abrufen"
+    }
+  },
+  "secret": {
+    "googleBooksApp": {
+      "displayName": "Google Books OAuth-App",
+      "description": "OAuth2-App-Client-ID und -Secret für Google Books."
+    }
+  },
+  "variable": {
+    "GOOGLE_BOOKS_BASE_URL": {
+      "displayName": "Google-Books-Basis-URL",
+      "description": "Die Basis-URL der Google-Books-API."
+    }
+  },
+  "credential": {
+    "googleBooks": {
+      "displayName": "Google Books"
+    }
+  }
+}

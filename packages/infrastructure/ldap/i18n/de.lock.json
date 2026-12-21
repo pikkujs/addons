@@ -1,0 +1,90 @@
+{
+  "function.ldapCompare.description": {
+    "en": "7357660b1a41",
+    "by": "machine"
+  },
+  "function.ldapCreate.description": {
+    "en": "e5ccdd43690e",
+    "by": "machine"
+  },
+  "function.ldapDelete.description": {
+    "en": "e200b0dde2e6",
+    "by": "machine"
+  },
+  "function.ldapSearch.description": {
+    "en": "f8ff05cd03aa",
+    "by": "machine"
+  },
+  "function.ldapUpdate.description": {
+    "en": "fb894a453341",
+    "by": "machine"
+  },
+  "node.ldapCompare.displayName": {
+    "en": "1edf1a30aec4",
+    "by": "machine"
+  },
+  "node.ldapCompare.category": {
+    "en": "ce0cff719a94",
+    "by": "machine"
+  },
+  "node.ldapCompare.description": {
+    "en": "7357660b1a41",
+    "by": "machine"
+  },
+  "node.ldapCreate.displayName": {
+    "en": "2883ef5afc2d",
+    "by": "machine"
+  },
+  "node.ldapCreate.category": {
+    "en": "ce0cff719a94",
+    "by": "machine"
+  },
+  "node.ldapCreate.description": {
+    "en": "e5ccdd43690e",
+    "by": "machine"
+  },
+  "node.ldapDelete.displayName": {
+    "en": "02aeaee88865",
+    "by": "machine"
+  },
+  "node.ldapDelete.category": {
+    "en": "ce0cff719a94",
+    "by": "machine"
+  },
+  "node.ldapDelete.description": {
+    "en": "e200b0dde2e6",
+    "by": "machine"
+  },
+  "node.ldapSearch.displayName": {
+    "en": "55ed67cfb983",
+    "by": "machine"
+  },
+  "node.ldapSearch.category": {
+    "en": "ce0cff719a94",
+    "by": "machine"
+  },
+  "node.ldapSearch.description": {
+    "en": "f8ff05cd03aa",
+    "by": "machine"
+  },
+  "node.ldapUpdate.displayName": {
+    "en": "1547e5a8340f",
+    "by": "machine"
+  },
+  "node.ldapUpdate.category": {
+    "en": "ce0cff719a94",
+    "by": "machine"
+  },
+  "node.ldapUpdate.description": {
+    "en": "fb894a453341",
+    "by": "machine"
+  },
+  "secret.secrets.displayName": {
+    "en": "b64c30b12833",
+    "by": "machine"
+  },
+  "secret.secrets.description": {
+    "en": "5cd3b9a762b3",
+    "by": "machine"
+  }
+}

@@ -5,7 +5,6 @@
     "src",
     "types"
   ],
-  "outDir": "./.pikku",
   "addon": {
     "displayName": "Autopilot",
     "description": "Consume the Autopilot marketing automation API",

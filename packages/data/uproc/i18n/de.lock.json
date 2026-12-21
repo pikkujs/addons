@@ -1,0 +1,22 @@
+{
+  "function.perform.description": {
+    "en": "b1e820156b5e",
+    "by": "machine"
+  },
+  "variable.UPROC_BASE_URL.displayName": {
+    "en": "51ddd473637f",
+    "by": "machine"
+  },
+  "variable.UPROC_BASE_URL.description": {
+    "en": "60e768616074",
+    "by": "machine"
+  },
+  "credential.uproc.displayName": {
+    "en": "0869bec1e5f8",
+    "by": "machine"
+  },
+  "credential.uproc.description": {
+    "en": "87d00f026e8c",
+    "by": "machine"
+  }
+}

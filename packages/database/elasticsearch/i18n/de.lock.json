@@ -1,0 +1,54 @@
+{
+  "function.documentCreate.description": {
+    "en": "783ca8f3bc03",
+    "by": "machine"
+  },
+  "function.documentDelete.description": {
+    "en": "96ed4e3bcb92",
+    "by": "machine"
+  },
+  "function.documentGet.description": {
+    "en": "291097d0a554",
+    "by": "machine"
+  },
+  "function.documentGetAll.description": {
+    "en": "9b6b9702df55",
+    "by": "machine"
+  },
+  "function.documentUpdate.description": {
+    "en": "8d723c4c2767",
+    "by": "machine"
+  },
+  "function.indexCreate.description": {
+    "en": "bfaa7139d6f8",
+    "by": "machine"
+  },
+  "function.indexDelete.description": {
+    "en": "77b48331d864",
+    "by": "machine"
+  },
+  "function.indexGet.description": {
+    "en": "aabde568a073",
+    "by": "machine"
+  },
+  "function.indexGetAll.description": {
+    "en": "dd5f1e479e84",
+    "by": "machine"
+  },
+  "variable.ELASTICSEARCH_BASE_URL.displayName": {
+    "en": "f74f59d1c4a3",
+    "by": "machine"
+  },
+  "variable.ELASTICSEARCH_BASE_URL.description": {
+    "en": "0a055d822cfa",
+    "by": "machine"
+  },
+  "credential.elasticsearch.displayName": {
+    "en": "31c819b24cf3",
+    "by": "machine"
+  },
+  "credential.elasticsearch.description": {
+    "en": "2a1b7cb56b16",
+    "by": "machine"
+  }
+}

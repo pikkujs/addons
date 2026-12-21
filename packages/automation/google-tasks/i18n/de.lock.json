@@ -1,0 +1,42 @@
+{
+  "function.taskCreate.description": {
+    "en": "63016e1c1bcb",
+    "by": "machine"
+  },
+  "function.taskDelete.description": {
+    "en": "5813b79f9dde",
+    "by": "machine"
+  },
+  "function.taskGet.description": {
+    "en": "57284e271ab8",
+    "by": "machine"
+  },
+  "function.taskGetAll.description": {
+    "en": "d5a62b80b7b5",
+    "by": "machine"
+  },
+  "function.taskUpdate.description": {
+    "en": "7f324d183a45",
+    "by": "machine"
+  },
+  "secret.googleTasksApp.displayName": {
+    "en": "b1b5f3372b06",
+    "by": "machine"
+  },
+  "secret.googleTasksApp.description": {
+    "en": "cca399486cc0",
+    "by": "machine"
+  },
+  "variable.GOOGLE_TASKS_BASE_URL.displayName": {
+    "en": "74f508f51bee",
+    "by": "machine"
+  },
+  "variable.GOOGLE_TASKS_BASE_URL.description": {
+    "en": "053017bcbbff",
+    "by": "machine"
+  },
+  "credential.googleTasks.displayName": {
+    "en": "ecc7943cf780",
+    "by": "machine"
+  }
+}

@@ -1,0 +1,956 @@
+{
+  "function": {
+    "groupCalendarCalendarViewDelta": {
+      "description": "Ruft eine Menge von Ereignisressourcen ab, die in einer calendarView (einem durch Start- und Enddatum definierten Ereignisbereich) des primären Kalenders des Benutzers hinzugefügt, gelöscht oder aktualisiert wurden. Typischerweise erfordert die Synchronisierung von Ereignissen einer calendarView in einen lokalen Speicher eine Runde mehrerer Delta-Funktionsaufrufe. Der erste Aufruf ist eine vollständige Synchronisierung, und jeder weitere Delta-Aufruf derselben Runde liefert die inkrementellen Änderungen (Hinzufügungen, Löschungen oder Aktualisierungen). So können Sie einen lokalen Speicher der Ereignisse der angegebenen calendarView pflegen und synchronisieren, ohne jedes Mal alle Ereignisse dieses Kalenders vom Server abrufen zu müssen."
+    },
+    "groupCalendarEventAccept": {
+      "description": "Nimmt das angegebene Ereignis in einem Benutzerkalender an."
+    },
+    "groupCalendarEventAttachmentCreateUploadSession": {
+      "description": "Erstellt eine Upload-Sitzung, mit der eine App Bereiche einer Datei schrittweise hochladen kann, um die Datei an das angegebene Outlook-Element anzuhängen. Das Element kann eine Nachricht oder ein Ereignis sein. Verwenden Sie diesen Ansatz, wenn die Dateigröße zwischen 3 MB und 150 MB liegt. Um eine Datei unter 3 MB anzuhängen, führen Sie eine POST-Operation auf der Navigationseigenschaft attachments des Outlook-Elements aus; siehe die Vorgehensweise für eine Nachricht oder für ein Ereignis. Als Teil der Antwort gibt diese Aktion eine Upload-URL zurück, die Sie in nachfolgenden sequenziellen PUT-Abfragen verwenden können. Mit den Request-Headern jeder PUT-Operation legen Sie den genauen Bytebereich fest, der hochgeladen werden soll. So kann die Übertragung fortgesetzt werden, falls die Netzwerkverbindung während des Uploads abbricht. Die folgenden Schritte beschreiben, wie Sie mit einer Upload-Sitzung eine Datei an ein Outlook-Element anhängen: Ein Beispiel finden Sie unter „Große Dateien an Outlook-Nachrichten oder -Ereignisse anhängen“."
+    },
+    "groupCalendarEventCancel": {
+      "description": "Mit dieser Aktion kann der Organisator eines Meetings eine Absagenachricht senden und das Ereignis absagen. Die Aktion verschiebt das Ereignis in den Ordner „Gelöschte Elemente“. Der Organisator kann auch ein einzelnes Vorkommen eines wiederkehrenden Meetings absagen, \r\nindem er die Ereignis-ID des Vorkommens angibt. Ruft ein Teilnehmer diese Aktion auf, erhält er einen Fehler (HTTP 400 Bad Request) mit folgender Fehlermeldung: „Your request can't be completed. You need to be an organizer to cancel a meeting.“ Diese Aktion unterscheidet sich von „Löschen“ dadurch, dass „Absagen“ nur dem Organisator zur Verfügung steht und es ihm ermöglicht, den Teilnehmern eine benutzerdefinierte Nachricht zur Absage zu senden."
+    },
+    "groupCalendarEventDecline": {
+      "description": "Lehnt die Einladung zum angegebenen Ereignis in einem Benutzerkalender ab. Erlaubt das Ereignis Vorschläge für neue Zeiten, kann ein Eingeladener beim Ablehnen eine alternative Zeit vorschlagen, indem er den Parameter proposedNewTime angibt. Weitere Informationen dazu, wie Sie eine Zeit vorschlagen und einen neuen Zeitvorschlag erhalten und annehmen, finden Sie unter „Neue Meetingzeiten vorschlagen“."
+    },
+    "groupCalendarEventDelta": {
+      "description": "Ruft eine Menge von Ereignisressourcen ab, die in einer calendarView (einem durch Start- und Enddatum definierten Ereignisbereich) des primären Kalenders des Benutzers hinzugefügt, gelöscht oder aktualisiert wurden. Typischerweise erfordert die Synchronisierung von Ereignissen einer calendarView in einen lokalen Speicher eine Runde mehrerer Delta-Funktionsaufrufe. Der erste Aufruf ist eine vollständige Synchronisierung, und jeder weitere Delta-Aufruf derselben Runde liefert die inkrementellen Änderungen (Hinzufügungen, Löschungen oder Aktualisierungen). So können Sie einen lokalen Speicher der Ereignisse der angegebenen calendarView pflegen und synchronisieren, ohne jedes Mal alle Ereignisse dieses Kalenders vom Server abrufen zu müssen."
+    },
+    "groupCalendarEventDismissReminder": {
+      "description": "Verwirft eine für ein Ereignis in einem Benutzerkalender ausgelöste Erinnerung."
+    },
+    "groupCalendarEventForward": {
+      "description": "Mit dieser Aktion kann der Organisator oder ein Teilnehmer eines Meeting-Ereignisses die Meetinganfrage an einen neuen Empfänger weiterleiten. Wird das Meeting-Ereignis aus dem Microsoft-365-Postfach eines Teilnehmers an einen anderen Empfänger weitergeleitet, sendet diese Aktion außerdem eine Nachricht, um den Organisator über die Weiterleitung zu informieren, und fügt den Empfänger der Kopie des Meeting-Ereignisses des Organisators hinzu. Diese Komfortfunktion ist bei der Weiterleitung von einem Outlook.com-Konto nicht verfügbar."
+    },
+    "groupCalendarEventGetAttachment": {
+      "description": "Die Sammlung der Anhänge vom Typ FileAttachment, ItemAttachment und referenceAttachment für das Ereignis. Navigationseigenschaft. Schreibgeschützt. Nullable."
+    },
+    "groupCalendarEventGetCalendar": {
+      "description": "Der Kalender, der das Ereignis enthält. Navigationseigenschaft. Schreibgeschützt."
+    },
+    "groupCalendarEventGetExtension": {
+      "description": "Die für das Ereignis definierte Sammlung offener Erweiterungen. Nullable."
+    },
+    "groupCalendarEventInstanceDelta": {
+      "description": "Ruft eine Menge von Ereignisressourcen ab, die in einer calendarView (einem durch Start- und Enddatum definierten Ereignisbereich) des primären Kalenders des Benutzers hinzugefügt, gelöscht oder aktualisiert wurden. Typischerweise erfordert die Synchronisierung von Ereignissen einer calendarView in einen lokalen Speicher eine Runde mehrerer Delta-Funktionsaufrufe. Der erste Aufruf ist eine vollständige Synchronisierung, und jeder weitere Delta-Aufruf derselben Runde liefert die inkrementellen Änderungen (Hinzufügungen, Löschungen oder Aktualisierungen). So können Sie einen lokalen Speicher der Ereignisse der angegebenen calendarView pflegen und synchronisieren, ohne jedes Mal alle Ereignisse dieses Kalenders vom Server abrufen zu müssen."
+    },
+    "groupCalendarEventListAttachment": {
+      "description": "Die Sammlung der Anhänge vom Typ FileAttachment, ItemAttachment und referenceAttachment für das Ereignis. Navigationseigenschaft. Schreibgeschützt. Nullable."
+    },
+    "groupCalendarEventListExtension": {
+      "description": "Die für das Ereignis definierte Sammlung offener Erweiterungen. Nullable."
+    },
+    "groupCalendarEventListInstance": {
+      "description": "Die Vorkommen einer wiederkehrenden Serie, wenn das Ereignis ein Serienmaster ist. Diese Eigenschaft enthält Vorkommen, die Teil des Wiederholungsmusters sind, sowie geänderte Ausnahmen, aber keine aus der Serie abgesagten Vorkommen. Navigationseigenschaft. Schreibgeschützt. Nullable."
+    },
+    "groupCalendarEventSnoozeReminder": {
+      "description": "Verschiebt eine Erinnerung für ein Ereignis in einem Benutzerkalender auf einen neuen Zeitpunkt."
+    },
+    "groupCalendarEventTentativelyAccept": {
+      "description": "Nimmt das angegebene Ereignis in einem Benutzerkalender vorläufig an. Erlaubt das Ereignis Vorschläge für neue Zeiten, kann ein Eingeladener bei der vorläufigen Zusage eine alternative Zeit vorschlagen, indem er den Parameter proposedNewTime angibt. Weitere Informationen dazu, wie Sie eine Zeit vorschlagen und einen neuen Zeitvorschlag erhalten und annehmen, finden Sie unter „Neue Meetingzeiten vorschlagen“."
+    },
+    "groupCalendarGetCalendarPermission": {
+      "description": "Die Berechtigungen der Benutzer, für die der Kalender freigegeben ist."
+    },
+    "groupCalendarGetEvent": {
+      "description": "Die Ereignisse im Kalender. Navigationseigenschaft. Schreibgeschützt."
+    },
+    "groupCalendarGetSchedule": {
+      "description": "Ruft die Frei/Belegt-Verfügbarkeitsinformationen für eine Sammlung von Benutzern, Verteilerlisten oder Ressourcen (Räume oder Ausstattung) für einen angegebenen Zeitraum ab."
+    },
+    "groupCalendarListCalendarPermission": {
+      "description": "Die Berechtigungen der Benutzer, für die der Kalender freigegeben ist."
+    },
+    "groupCalendarListCalendarView": {
+      "description": "Die Kalenderansicht des Kalenders. Navigationseigenschaft. Schreibgeschützt."
+    },
+    "groupCalendarListEvent": {
+      "description": "Die Ereignisse im Kalender. Navigationseigenschaft. Schreibgeschützt."
+    },
+    "groupCalendarUpdateEvent": {
+      "description": "Aktualisiert ein Ereignisobjekt."
+    },
+    "groupCalendarViewDelta": {
+      "description": "Ruft eine Menge von Ereignisressourcen ab, die in einer calendarView (einem durch Start- und Enddatum definierten Ereignisbereich) des primären Kalenders des Benutzers hinzugefügt, gelöscht oder aktualisiert wurden. Typischerweise erfordert die Synchronisierung von Ereignissen einer calendarView in einen lokalen Speicher eine Runde mehrerer Delta-Funktionsaufrufe. Der erste Aufruf ist eine vollständige Synchronisierung, und jeder weitere Delta-Aufruf derselben Runde liefert die inkrementellen Änderungen (Hinzufügungen, Löschungen oder Aktualisierungen). So können Sie einen lokalen Speicher der Ereignisse der angegebenen calendarView pflegen und synchronisieren, ohne jedes Mal alle Ereignisse dieses Kalenders vom Server abrufen zu müssen."
+    },
+    "groupCreateEvent": {
+      "description": "Erstellt mit dieser API ein neues Ereignis."
+    },
+    "groupDeleteEvent": {
+      "description": "Löscht ein Ereignisobjekt."
+    },
+    "groupEventAccept": {
+      "description": "Nimmt das angegebene Ereignis in einem Benutzerkalender an."
+    },
+    "groupEventAttachmentCreateUploadSession": {
+      "description": "Erstellt eine Upload-Sitzung, mit der eine App Bereiche einer Datei schrittweise hochladen kann, um die Datei an das angegebene Outlook-Element anzuhängen. Das Element kann eine Nachricht oder ein Ereignis sein. Verwenden Sie diesen Ansatz, wenn die Dateigröße zwischen 3 MB und 150 MB liegt. Um eine Datei unter 3 MB anzuhängen, führen Sie eine POST-Operation auf der Navigationseigenschaft attachments des Outlook-Elements aus; siehe die Vorgehensweise für eine Nachricht oder für ein Ereignis. Als Teil der Antwort gibt diese Aktion eine Upload-URL zurück, die Sie in nachfolgenden sequenziellen PUT-Abfragen verwenden können. Mit den Request-Headern jeder PUT-Operation legen Sie den genauen Bytebereich fest, der hochgeladen werden soll. So kann die Übertragung fortgesetzt werden, falls die Netzwerkverbindung während des Uploads abbricht. Die folgenden Schritte beschreiben, wie Sie mit einer Upload-Sitzung eine Datei an ein Outlook-Element anhängen: Ein Beispiel finden Sie unter „Große Dateien an Outlook-Nachrichten oder -Ereignisse anhängen“."
+    },
+    "groupEventCancel": {
+      "description": "Mit dieser Aktion kann der Organisator eines Meetings eine Absagenachricht senden und das Ereignis absagen. Die Aktion verschiebt das Ereignis in den Ordner „Gelöschte Elemente“. Der Organisator kann auch ein einzelnes Vorkommen eines wiederkehrenden Meetings absagen, \r\nindem er die Ereignis-ID des Vorkommens angibt. Ruft ein Teilnehmer diese Aktion auf, erhält er einen Fehler (HTTP 400 Bad Request) mit folgender Fehlermeldung: „Your request can't be completed. You need to be an organizer to cancel a meeting.“ Diese Aktion unterscheidet sich von „Löschen“ dadurch, dass „Absagen“ nur dem Organisator zur Verfügung steht und es ihm ermöglicht, den Teilnehmern eine benutzerdefinierte Nachricht zur Absage zu senden."
+    },
+    "groupEventCreateExtension": {
+      "description": "Erstellt eine offene Erweiterung (openTypeExtension-Objekt) und fügt benutzerdefinierte Eigenschaften in einer neuen oder bestehenden Instanz einer Ressource hinzu. Sie können eine offene Erweiterung in einer Ressourceninstanz erstellen und benutzerdefinierte Daten darin in einem einzigen Vorgang speichern, mit Ausnahme bestimmter Ressourcen. Die Tabelle im Abschnitt „Berechtigungen“ listet die Ressourcen auf, die offene Erweiterungen unterstützen."
+    },
+    "groupEventDecline": {
+      "description": "Lehnt die Einladung zum angegebenen Ereignis in einem Benutzerkalender ab. Erlaubt das Ereignis Vorschläge für neue Zeiten, kann ein Eingeladener beim Ablehnen eine alternative Zeit vorschlagen, indem er den Parameter proposedNewTime angibt. Weitere Informationen dazu, wie Sie eine Zeit vorschlagen und einen neuen Zeitvorschlag erhalten und annehmen, finden Sie unter „Neue Meetingzeiten vorschlagen“."
+    },
+    "groupEventDelta": {
+      "description": "Ruft eine Menge von Ereignisressourcen ab, die in einer calendarView (einem durch Start- und Enddatum definierten Ereignisbereich) des primären Kalenders des Benutzers hinzugefügt, gelöscht oder aktualisiert wurden. Typischerweise erfordert die Synchronisierung von Ereignissen einer calendarView in einen lokalen Speicher eine Runde mehrerer Delta-Funktionsaufrufe. Der erste Aufruf ist eine vollständige Synchronisierung, und jeder weitere Delta-Aufruf derselben Runde liefert die inkrementellen Änderungen (Hinzufügungen, Löschungen oder Aktualisierungen). So können Sie einen lokalen Speicher der Ereignisse der angegebenen calendarView pflegen und synchronisieren, ohne jedes Mal alle Ereignisse dieses Kalenders vom Server abrufen zu müssen."
+    },
+    "groupEventDismissReminder": {
+      "description": "Verwirft eine für ein Ereignis in einem Benutzerkalender ausgelöste Erinnerung."
+    },
+    "groupEventForward": {
+      "description": "Mit dieser Aktion kann der Organisator oder ein Teilnehmer eines Meeting-Ereignisses die Meetinganfrage an einen neuen Empfänger weiterleiten. Wird das Meeting-Ereignis aus dem Microsoft-365-Postfach eines Teilnehmers an einen anderen Empfänger weitergeleitet, sendet diese Aktion außerdem eine Nachricht, um den Organisator über die Weiterleitung zu informieren, und fügt den Empfänger der Kopie des Meeting-Ereignisses des Organisators hinzu. Diese Komfortfunktion ist bei der Weiterleitung von einem Outlook.com-Konto nicht verfügbar."
+    },
+    "groupEventGetAttachment": {
+      "description": "Die Sammlung der Anhänge vom Typ FileAttachment, ItemAttachment und referenceAttachment für das Ereignis. Navigationseigenschaft. Schreibgeschützt. Nullable."
+    },
+    "groupEventGetCalendar": {
+      "description": "Der Kalender, der das Ereignis enthält. Navigationseigenschaft. Schreibgeschützt."
+    },
+    "groupEventGetExtension": {
+      "description": "Ruft eine offene Erweiterung (openTypeExtension-Objekt) anhand ihres Namens oder vollqualifizierten Namens ab. Die Tabelle im Abschnitt „Berechtigungen“ listet die Ressourcen auf, die offene Erweiterungen unterstützen. Die folgende Tabelle nennt die drei Szenarien, in denen Sie eine offene Erweiterung aus einer unterstützten Ressourceninstanz abrufen können."
+    },
+    "groupEventInstanceDelta": {
+      "description": "Ruft eine Menge von Ereignisressourcen ab, die in einer calendarView (einem durch Start- und Enddatum definierten Ereignisbereich) des primären Kalenders des Benutzers hinzugefügt, gelöscht oder aktualisiert wurden. Typischerweise erfordert die Synchronisierung von Ereignissen einer calendarView in einen lokalen Speicher eine Runde mehrerer Delta-Funktionsaufrufe. Der erste Aufruf ist eine vollständige Synchronisierung, und jeder weitere Delta-Aufruf derselben Runde liefert die inkrementellen Änderungen (Hinzufügungen, Löschungen oder Aktualisierungen). So können Sie einen lokalen Speicher der Ereignisse der angegebenen calendarView pflegen und synchronisieren, ohne jedes Mal alle Ereignisse dieses Kalenders vom Server abrufen zu müssen."
+    },
+    "groupEventListAttachment": {
+      "description": "Die Sammlung der Anhänge vom Typ FileAttachment, ItemAttachment und referenceAttachment für das Ereignis. Navigationseigenschaft. Schreibgeschützt. Nullable."
+    },
+    "groupEventListExtension": {
+      "description": "Ruft eine offene Erweiterung (openTypeExtension-Objekt) anhand ihres Namens oder vollqualifizierten Namens ab. Die Tabelle im Abschnitt „Berechtigungen“ listet die Ressourcen auf, die offene Erweiterungen unterstützen. Die folgende Tabelle nennt die drei Szenarien, in denen Sie eine offene Erweiterung aus einer unterstützten Ressourceninstanz abrufen können."
+    },
+    "groupEventListInstance": {
+      "description": "Die Vorkommen einer wiederkehrenden Serie, wenn das Ereignis ein Serienmaster ist. Diese Eigenschaft enthält Vorkommen, die Teil des Wiederholungsmusters sind, sowie geänderte Ausnahmen, aber keine aus der Serie abgesagten Vorkommen. Navigationseigenschaft. Schreibgeschützt. Nullable."
+    },
+    "groupEventSnoozeReminder": {
+      "description": "Verschiebt eine Erinnerung für ein Ereignis in einem Benutzerkalender auf einen neuen Zeitpunkt."
+    },
+    "groupEventTentativelyAccept": {
+      "description": "Nimmt das angegebene Ereignis in einem Benutzerkalender vorläufig an. Erlaubt das Ereignis Vorschläge für neue Zeiten, kann ein Eingeladener bei der vorläufigen Zusage eine alternative Zeit vorschlagen, indem er den Parameter proposedNewTime angibt. Weitere Informationen dazu, wie Sie eine Zeit vorschlagen und einen neuen Zeitvorschlag erhalten und annehmen, finden Sie unter „Neue Meetingzeiten vorschlagen“."
+    },
+    "groupGetCalendar": {
+      "description": "Der Kalender der Gruppe. Schreibgeschützt."
+    },
+    "groupGetEvent": {
+      "description": "Ruft ein Ereignisobjekt ab."
+    },
+    "groupListCalendarView": {
+      "description": "Ruft die Vorkommen, Ausnahmen und Einzelinstanzen von Ereignissen in einer durch einen Zeitraum definierten Kalenderansicht aus dem Standardkalender einer Gruppe ab."
+    },
+    "groupListEvent": {
+      "description": "Ruft eine Liste von Ereignisobjekten ab."
+    },
+    "placeAsBuildingDeleteMap": {
+      "description": "Löscht den Plan eines bestimmten Gebäudes."
+    },
+    "placeAsBuildingGetCheckIn": {
+      "description": "Eine Unterressource eines Place-Objekts, die den Check-in-Status eines für den Ort gebuchten Outlook-Kalenderereignisses angibt."
+    },
+    "placeAsBuildingGetMap": {
+      "description": "Ruft den Plan eines Gebäudes im IMDF-Format ab."
+    },
+    "placeAsBuildingListCheckIn": {
+      "description": "Eine Unterressource eines Place-Objekts, die den Check-in-Status eines für den Ort gebuchten Outlook-Kalenderereignisses angibt."
+    },
+    "placeAsBuildingMapGetFootprint": {
+      "description": "Stellt die ungefähre physische Ausdehnung eines referenzierten Gebäudes dar. Entspricht footprint.geojson im IMDF-Format."
+    },
+    "placeAsBuildingMapGetLevel": {
+      "description": "Stellt eine physische Etagenstruktur innerhalb eines Gebäudes dar. Entspricht level.geojson im IMDF-Format."
+    },
+    "placeAsBuildingMapLevelDeleteFixture": {
+      "description": "Löscht ein Ausstattungselement (Fixture) auf einer bestimmten Etage."
+    },
+    "placeAsBuildingMapLevelDeleteUnit": {
+      "description": "Löscht ein unitMap-Objekt."
+    },
+    "placeAsBuildingMapLevelGetFixture": {
+      "description": "Sammlung der Ausstattungselemente (Fixtures, etwa Möbel oder Geräte) auf dieser Ebene. Unterstützt Upsert."
+    },
+    "placeAsBuildingMapLevelGetSection": {
+      "description": "Sammlung der Bereiche (etwa Zonen oder Trennwände) auf dieser Ebene. Unterstützt Upsert."
+    },
+    "placeAsBuildingMapLevelGetUnit": {
+      "description": "Sammlung der Einheiten (etwa Räume oder Büros) auf dieser Ebene. Unterstützt Upsert."
+    },
+    "placeAsBuildingMapLevelListFixture": {
+      "description": "Ruft eine Liste der fixtureMap-Objekte und ihrer Eigenschaften ab."
+    },
+    "placeAsBuildingMapLevelListSection": {
+      "description": "Ruft eine Liste der sectionMap-Objekte und ihrer Eigenschaften ab."
+    },
+    "placeAsBuildingMapLevelListUnit": {
+      "description": "Ruft eine Liste der unitMap-Objekte und ihrer Eigenschaften ab."
+    },
+    "placeAsBuildingMapLevelUpdateFixture": {
+      "description": "Aktualisiert die Eigenschaften eines bestehenden fixtureMap-Objekts im IMDF-Format auf einer bestimmten Etage oder erstellt es, falls es nicht existiert."
+    },
+    "placeAsBuildingMapLevelUpdateUnit": {
+      "description": "Aktualisiert die Eigenschaften eines bestehenden unitMap-Objekts im IMDF-Format auf einer bestimmten Etage oder erstellt es, falls es nicht existiert."
+    },
+    "placeAsBuildingMapListFootprint": {
+      "description": "Ruft eine Liste der footprintMap-Objekte für Gebäudegrundrisse und ihrer Eigenschaften ab."
+    },
+    "placeAsBuildingMapListLevel": {
+      "description": "Ruft eine Liste der levelMap-Objekte und ihrer Eigenschaften ab."
+    },
+    "placeAsDeskGetCheckIn": {
+      "description": "Eine Unterressource eines Place-Objekts, die den Check-in-Status eines für den Ort gebuchten Outlook-Kalenderereignisses angibt."
+    },
+    "placeAsDeskListCheckIn": {
+      "description": "Eine Unterressource eines Place-Objekts, die den Check-in-Status eines für den Ort gebuchten Outlook-Kalenderereignisses angibt."
+    },
+    "placeAsFloorGetCheckIn": {
+      "description": "Eine Unterressource eines Place-Objekts, die den Check-in-Status eines für den Ort gebuchten Outlook-Kalenderereignisses angibt."
+    },
+    "placeAsFloorListCheckIn": {
+      "description": "Eine Unterressource eines Place-Objekts, die den Check-in-Status eines für den Ort gebuchten Outlook-Kalenderereignisses angibt."
+    },
+    "placeAsRoomGetCheckIn": {
+      "description": "Eine Unterressource eines Place-Objekts, die den Check-in-Status eines für den Ort gebuchten Outlook-Kalenderereignisses angibt."
+    },
+    "placeAsRoomListCheckIn": {
+      "description": "Eine Unterressource eines Place-Objekts, die den Check-in-Status eines für den Ort gebuchten Outlook-Kalenderereignisses angibt."
+    },
+    "placeAsRoomListGetCheckIn": {
+      "description": "Eine Unterressource eines Place-Objekts, die den Check-in-Status eines für den Ort gebuchten Outlook-Kalenderereignisses angibt."
+    },
+    "placeAsRoomListListCheckIn": {
+      "description": "Eine Unterressource eines Place-Objekts, die den Check-in-Status eines für den Ort gebuchten Outlook-Kalenderereignisses angibt."
+    },
+    "placeAsRoomListRoomGetCheckIn": {
+      "description": "Eine Unterressource eines Place-Objekts, die den Check-in-Status eines für den Ort gebuchten Outlook-Kalenderereignisses angibt."
+    },
+    "placeAsRoomListRoomListCheckIn": {
+      "description": "Eine Unterressource eines Place-Objekts, die den Check-in-Status eines für den Ort gebuchten Outlook-Kalenderereignisses angibt."
+    },
+    "placeAsRoomListWorkspaceGetCheckIn": {
+      "description": "Eine Unterressource eines Place-Objekts, die den Check-in-Status eines für den Ort gebuchten Outlook-Kalenderereignisses angibt."
+    },
+    "placeAsRoomListWorkspaceListCheckIn": {
+      "description": "Eine Unterressource eines Place-Objekts, die den Check-in-Status eines für den Ort gebuchten Outlook-Kalenderereignisses angibt."
+    },
+    "placeAsSectionGetCheckIn": {
+      "description": "Eine Unterressource eines Place-Objekts, die den Check-in-Status eines für den Ort gebuchten Outlook-Kalenderereignisses angibt."
+    },
+    "placeAsSectionListCheckIn": {
+      "description": "Eine Unterressource eines Place-Objekts, die den Check-in-Status eines für den Ort gebuchten Outlook-Kalenderereignisses angibt."
+    },
+    "placeAsWorkspaceGetCheckIn": {
+      "description": "Eine Unterressource eines Place-Objekts, die den Check-in-Status eines für den Ort gebuchten Outlook-Kalenderereignisses angibt."
+    },
+    "placeAsWorkspaceListCheckIn": {
+      "description": "Eine Unterressource eines Place-Objekts, die den Check-in-Status eines für den Ort gebuchten Outlook-Kalenderereignisses angibt."
+    },
+    "placeCreateCheckIn": {
+      "description": "Erstellt ein neues checkInClaim-Objekt, um den Check-in-Status für einen bestimmten Ort (etwa einen Schreibtisch oder einen Raum) festzuhalten, der einer bestimmten Kalenderreservierung zugeordnet ist. Dieser Check-in bestätigt, dass der reservierte Platz genutzt wird, und verhindert die automatische Freigabe, falls für diesen Ort Richtlinien zur automatischen Freigabe konfiguriert sind."
+    },
+    "placeCreatePlace": {
+      "description": "Erstellt ein neues Place-Objekt. Mit dieser Methode können Sie auch die folgenden untergeordneten Objekttypen erstellen: building, floor, section, room, workspace oder desk."
+    },
+    "placeDeletePlace": {
+      "description": "Löscht ein Place-Objekt. Mit dieser Methode können Sie auch die folgenden untergeordneten Objekttypen löschen: building, floor, section oder desk."
+    },
+    "placeGetCheckIn": {
+      "description": "Liest die Eigenschaften und Beziehungen eines checkInClaim-Objekts. Diese API liefert den Check-in-Status für einen bestimmten Ort (etwa einen Schreibtisch, Raum oder Arbeitsbereich), der einer bestimmten Reservierung zugeordnet ist."
+    },
+    "placeGetPlaceAsBuilding": {
+      "description": "Ruft eine Sammlung der angegebenen Art von Place-Objekten ab, die in einem Mandanten definiert sind. Für einen bestimmten Mandanten können Sie Folgendes tun:\r\n- Alle Gebäude auflisten.\r\n- Alle Etagen auflisten.\r\n- Alle Bereiche auflisten.\r\n- Alle Schreibtische auflisten.\r\n- Alle Räume auflisten.\r\n- Alle Arbeitsbereiche auflisten.\r\n- Alle Raumlisten auflisten.\r\n- Räume einer bestimmten Raumliste auflisten.\r\n- Arbeitsbereiche einer bestimmten Raumliste auflisten."
+    },
+    "placeGetPlaceAsDesk": {
+      "description": "Ruft eine Sammlung der angegebenen Art von Place-Objekten ab, die in einem Mandanten definiert sind. Für einen bestimmten Mandanten können Sie Folgendes tun:\r\n- Alle Gebäude auflisten.\r\n- Alle Etagen auflisten.\r\n- Alle Bereiche auflisten.\r\n- Alle Schreibtische auflisten.\r\n- Alle Räume auflisten.\r\n- Alle Arbeitsbereiche auflisten.\r\n- Alle Raumlisten auflisten.\r\n- Räume einer bestimmten Raumliste auflisten.\r\n- Arbeitsbereiche einer bestimmten Raumliste auflisten."
+    },
+    "placeGetPlaceAsFloor": {
+      "description": "Ruft eine Sammlung der angegebenen Art von Place-Objekten ab, die in einem Mandanten definiert sind. Für einen bestimmten Mandanten können Sie Folgendes tun:\r\n- Alle Gebäude auflisten.\r\n- Alle Etagen auflisten.\r\n- Alle Bereiche auflisten.\r\n- Alle Schreibtische auflisten.\r\n- Alle Räume auflisten.\r\n- Alle Arbeitsbereiche auflisten.\r\n- Alle Raumlisten auflisten.\r\n- Räume einer bestimmten Raumliste auflisten.\r\n- Arbeitsbereiche einer bestimmten Raumliste auflisten."
+    },
+    "placeGetPlaceAsRoom": {
+      "description": "Ruft eine Sammlung der angegebenen Art von Place-Objekten ab, die in einem Mandanten definiert sind. Für einen bestimmten Mandanten können Sie Folgendes tun:\r\n- Alle Gebäude auflisten.\r\n- Alle Etagen auflisten.\r\n- Alle Bereiche auflisten.\r\n- Alle Schreibtische auflisten.\r\n- Alle Räume auflisten.\r\n- Alle Arbeitsbereiche auflisten.\r\n- Alle Raumlisten auflisten.\r\n- Räume einer bestimmten Raumliste auflisten.\r\n- Arbeitsbereiche einer bestimmten Raumliste auflisten."
+    },
+    "placeGetPlaceAsRoomList": {
+      "description": "Liest die Eigenschaften eines anhand seiner ID angegebenen Place-Objekts. Das Place-Objekt kann einer der folgenden Typen sein: Die aufgeführten Ressourcen sind vom Place-Objekt abgeleitet."
+    },
+    "placeGetPlaceAsSection": {
+      "description": "Ruft eine Sammlung der angegebenen Art von Place-Objekten ab, die in einem Mandanten definiert sind. Für einen bestimmten Mandanten können Sie Folgendes tun:\r\n- Alle Gebäude auflisten.\r\n- Alle Etagen auflisten.\r\n- Alle Bereiche auflisten.\r\n- Alle Schreibtische auflisten.\r\n- Alle Räume auflisten.\r\n- Alle Arbeitsbereiche auflisten.\r\n- Alle Raumlisten auflisten.\r\n- Räume einer bestimmten Raumliste auflisten.\r\n- Arbeitsbereiche einer bestimmten Raumliste auflisten."
+    },
+    "placeGetPlaceAsWorkspace": {
+      "description": "Ruft eine Sammlung der angegebenen Art von Place-Objekten ab, die in einem Mandanten definiert sind. Für einen bestimmten Mandanten können Sie Folgendes tun:\r\n- Alle Gebäude auflisten.\r\n- Alle Etagen auflisten.\r\n- Alle Bereiche auflisten.\r\n- Alle Schreibtische auflisten.\r\n- Alle Räume auflisten.\r\n- Alle Arbeitsbereiche auflisten.\r\n- Alle Raumlisten auflisten.\r\n- Räume einer bestimmten Raumliste auflisten.\r\n- Arbeitsbereiche einer bestimmten Raumliste auflisten."
+    },
+    "placeListCheckIn": {
+      "description": "Liest die Eigenschaften und Beziehungen eines checkInClaim-Objekts. Diese API liefert den Check-in-Status für einen bestimmten Ort (etwa einen Schreibtisch, Raum oder Arbeitsbereich), der einer bestimmten Reservierung zugeordnet ist."
+    },
+    "placeListPlaceAsBuilding": {
+      "description": "Ruft eine Sammlung der angegebenen Art von Place-Objekten ab, die in einem Mandanten definiert sind. Für einen bestimmten Mandanten können Sie Folgendes tun:\r\n- Alle Gebäude auflisten.\r\n- Alle Etagen auflisten.\r\n- Alle Bereiche auflisten.\r\n- Alle Schreibtische auflisten.\r\n- Alle Räume auflisten.\r\n- Alle Arbeitsbereiche auflisten.\r\n- Alle Raumlisten auflisten.\r\n- Räume einer bestimmten Raumliste auflisten.\r\n- Arbeitsbereiche einer bestimmten Raumliste auflisten."
+    },
+    "placeListPlaceAsDesk": {
+      "description": "Ruft eine Sammlung der angegebenen Art von Place-Objekten ab, die in einem Mandanten definiert sind. Für einen bestimmten Mandanten können Sie Folgendes tun:\r\n- Alle Gebäude auflisten.\r\n- Alle Etagen auflisten.\r\n- Alle Bereiche auflisten.\r\n- Alle Schreibtische auflisten.\r\n- Alle Räume auflisten.\r\n- Alle Arbeitsbereiche auflisten.\r\n- Alle Raumlisten auflisten.\r\n- Räume einer bestimmten Raumliste auflisten.\r\n- Arbeitsbereiche einer bestimmten Raumliste auflisten."
+    },
+    "placeListPlaceAsFloor": {
+      "description": "Ruft eine Sammlung der angegebenen Art von Place-Objekten ab, die in einem Mandanten definiert sind. Für einen bestimmten Mandanten können Sie Folgendes tun:\r\n- Alle Gebäude auflisten.\r\n- Alle Etagen auflisten.\r\n- Alle Bereiche auflisten.\r\n- Alle Schreibtische auflisten.\r\n- Alle Räume auflisten.\r\n- Alle Arbeitsbereiche auflisten.\r\n- Alle Raumlisten auflisten.\r\n- Räume einer bestimmten Raumliste auflisten.\r\n- Arbeitsbereiche einer bestimmten Raumliste auflisten."
+    },
+    "placeListPlaceAsRoom": {
+      "description": "Ruft eine Sammlung der angegebenen Art von Place-Objekten ab, die in einem Mandanten definiert sind. Für einen bestimmten Mandanten können Sie Folgendes tun:\r\n- Alle Gebäude auflisten.\r\n- Alle Etagen auflisten.\r\n- Alle Bereiche auflisten.\r\n- Alle Schreibtische auflisten.\r\n- Alle Räume auflisten.\r\n- Alle Arbeitsbereiche auflisten.\r\n- Alle Raumlisten auflisten.\r\n- Räume einer bestimmten Raumliste auflisten.\r\n- Arbeitsbereiche einer bestimmten Raumliste auflisten."
+    },
+    "placeListPlaceAsRoomList": {
+      "description": "Liest die Eigenschaften eines anhand seiner ID angegebenen Place-Objekts. Das Place-Objekt kann einer der folgenden Typen sein: Die aufgeführten Ressourcen sind vom Place-Objekt abgeleitet."
+    },
+    "placeListPlaceAsSection": {
+      "description": "Ruft eine Sammlung der angegebenen Art von Place-Objekten ab, die in einem Mandanten definiert sind. Für einen bestimmten Mandanten können Sie Folgendes tun:\r\n- Alle Gebäude auflisten.\r\n- Alle Etagen auflisten.\r\n- Alle Bereiche auflisten.\r\n- Alle Schreibtische auflisten.\r\n- Alle Räume auflisten.\r\n- Alle Arbeitsbereiche auflisten.\r\n- Alle Raumlisten auflisten.\r\n- Räume einer bestimmten Raumliste auflisten.\r\n- Arbeitsbereiche einer bestimmten Raumliste auflisten."
+    },
+    "placeListPlaceAsWorkspace": {
+      "description": "Ruft eine Sammlung der angegebenen Art von Place-Objekten ab, die in einem Mandanten definiert sind. Für einen bestimmten Mandanten können Sie Folgendes tun:\r\n- Alle Gebäude auflisten.\r\n- Alle Etagen auflisten.\r\n- Alle Bereiche auflisten.\r\n- Alle Schreibtische auflisten.\r\n- Alle Räume auflisten.\r\n- Alle Arbeitsbereiche auflisten.\r\n- Alle Raumlisten auflisten.\r\n- Räume einer bestimmten Raumliste auflisten.\r\n- Arbeitsbereiche einer bestimmten Raumliste auflisten."
+    },
+    "placeUpdatePlace": {
+      "description": "Aktualisiert die Eigenschaften eines Place-Objekts, das ein Gebäude, eine Etage, ein Bereich, ein Schreibtisch, ein Raum, ein Arbeitsbereich oder eine roomList sein kann. Den Ort identifizieren Sie über die Eigenschaft id."
+    },
+    "userCalendarCalendarViewDelta": {
+      "description": "Ruft eine Menge von Ereignisressourcen ab, die in einer calendarView (einem durch Start- und Enddatum definierten Ereignisbereich) des primären Kalenders des Benutzers hinzugefügt, gelöscht oder aktualisiert wurden. Typischerweise erfordert die Synchronisierung von Ereignissen einer calendarView in einen lokalen Speicher eine Runde mehrerer Delta-Funktionsaufrufe. Der erste Aufruf ist eine vollständige Synchronisierung, und jeder weitere Delta-Aufruf derselben Runde liefert die inkrementellen Änderungen (Hinzufügungen, Löschungen oder Aktualisierungen). So können Sie einen lokalen Speicher der Ereignisse der angegebenen calendarView pflegen und synchronisieren, ohne jedes Mal alle Ereignisse dieses Kalenders vom Server abrufen zu müssen."
+    },
+    "userCalendarCalendarViewDelta2": {
+      "description": "Ruft eine Menge von Ereignisressourcen ab, die in einer calendarView (einem durch Start- und Enddatum definierten Ereignisbereich) des primären Kalenders des Benutzers hinzugefügt, gelöscht oder aktualisiert wurden. Typischerweise erfordert die Synchronisierung von Ereignissen einer calendarView in einen lokalen Speicher eine Runde mehrerer Delta-Funktionsaufrufe. Der erste Aufruf ist eine vollständige Synchronisierung, und jeder weitere Delta-Aufruf derselben Runde liefert die inkrementellen Änderungen (Hinzufügungen, Löschungen oder Aktualisierungen). So können Sie einen lokalen Speicher der Ereignisse der angegebenen calendarView pflegen und synchronisieren, ohne jedes Mal alle Ereignisse dieses Kalenders vom Server abrufen zu müssen."
+    },
+    "userCalendarDeleteCalendarPermission": {
+      "description": "Löscht calendarPermission."
+    },
+    "userCalendarEventAccept": {
+      "description": "Nimmt das angegebene Ereignis in einem Benutzerkalender an."
+    },
+    "userCalendarEventAccept2": {
+      "description": "Nimmt das angegebene Ereignis in einem Benutzerkalender an."
+    },
+    "userCalendarEventAttachmentCreateUploadSession": {
+      "description": "Erstellt eine Upload-Sitzung, mit der eine App Bereiche einer Datei schrittweise hochladen kann, um die Datei an das angegebene Outlook-Element anzuhängen. Das Element kann eine Nachricht oder ein Ereignis sein. Verwenden Sie diesen Ansatz, wenn die Dateigröße zwischen 3 MB und 150 MB liegt. Um eine Datei unter 3 MB anzuhängen, führen Sie eine POST-Operation auf der Navigationseigenschaft attachments des Outlook-Elements aus; siehe die Vorgehensweise für eine Nachricht oder für ein Ereignis. Als Teil der Antwort gibt diese Aktion eine Upload-URL zurück, die Sie in nachfolgenden sequenziellen PUT-Abfragen verwenden können. Mit den Request-Headern jeder PUT-Operation legen Sie den genauen Bytebereich fest, der hochgeladen werden soll. So kann die Übertragung fortgesetzt werden, falls die Netzwerkverbindung während des Uploads abbricht. Die folgenden Schritte beschreiben, wie Sie mit einer Upload-Sitzung eine Datei an ein Outlook-Element anhängen: Ein Beispiel finden Sie unter „Große Dateien an Outlook-Nachrichten oder -Ereignisse anhängen“."
+    },
+    "userCalendarEventAttachmentCreateUploadSession2": {
+      "description": "Erstellt eine Upload-Sitzung, mit der eine App Bereiche einer Datei schrittweise hochladen kann, um die Datei an das angegebene Outlook-Element anzuhängen. Das Element kann eine Nachricht oder ein Ereignis sein. Verwenden Sie diesen Ansatz, wenn die Dateigröße zwischen 3 MB und 150 MB liegt. Um eine Datei unter 3 MB anzuhängen, führen Sie eine POST-Operation auf der Navigationseigenschaft attachments des Outlook-Elements aus; siehe die Vorgehensweise für eine Nachricht oder für ein Ereignis. Als Teil der Antwort gibt diese Aktion eine Upload-URL zurück, die Sie in nachfolgenden sequenziellen PUT-Abfragen verwenden können. Mit den Request-Headern jeder PUT-Operation legen Sie den genauen Bytebereich fest, der hochgeladen werden soll. So kann die Übertragung fortgesetzt werden, falls die Netzwerkverbindung während des Uploads abbricht. Die folgenden Schritte beschreiben, wie Sie mit einer Upload-Sitzung eine Datei an ein Outlook-Element anhängen: Ein Beispiel finden Sie unter „Große Dateien an Outlook-Nachrichten oder -Ereignisse anhängen“."
+    },
+    "userCalendarEventCancel": {
+      "description": "Mit dieser Aktion kann der Organisator eines Meetings eine Absagenachricht senden und das Ereignis absagen. Die Aktion verschiebt das Ereignis in den Ordner „Gelöschte Elemente“. Der Organisator kann auch ein einzelnes Vorkommen eines wiederkehrenden Meetings absagen, \r\nindem er die Ereignis-ID des Vorkommens angibt. Ruft ein Teilnehmer diese Aktion auf, erhält er einen Fehler (HTTP 400 Bad Request) mit folgender Fehlermeldung: „Your request can't be completed. You need to be an organizer to cancel a meeting.“ Diese Aktion unterscheidet sich von „Löschen“ dadurch, dass „Absagen“ nur dem Organisator zur Verfügung steht und es ihm ermöglicht, den Teilnehmern eine benutzerdefinierte Nachricht zur Absage zu senden."
+    },
+    "userCalendarEventCancel2": {
+      "description": "Mit dieser Aktion kann der Organisator eines Meetings eine Absagenachricht senden und das Ereignis absagen. Die Aktion verschiebt das Ereignis in den Ordner „Gelöschte Elemente“. Der Organisator kann auch ein einzelnes Vorkommen eines wiederkehrenden Meetings absagen, \r\nindem er die Ereignis-ID des Vorkommens angibt. Ruft ein Teilnehmer diese Aktion auf, erhält er einen Fehler (HTTP 400 Bad Request) mit folgender Fehlermeldung: „Your request can't be completed. You need to be an organizer to cancel a meeting.“ Diese Aktion unterscheidet sich von „Löschen“ dadurch, dass „Absagen“ nur dem Organisator zur Verfügung steht und es ihm ermöglicht, den Teilnehmern eine benutzerdefinierte Nachricht zur Absage zu senden."
+    },
+    "userCalendarEventDecline": {
+      "description": "Lehnt die Einladung zum angegebenen Ereignis in einem Benutzerkalender ab. Erlaubt das Ereignis Vorschläge für neue Zeiten, kann ein Eingeladener beim Ablehnen eine alternative Zeit vorschlagen, indem er den Parameter proposedNewTime angibt. Weitere Informationen dazu, wie Sie eine Zeit vorschlagen und einen neuen Zeitvorschlag erhalten und annehmen, finden Sie unter „Neue Meetingzeiten vorschlagen“."
+    },
+    "userCalendarEventDecline2": {
+      "description": "Lehnt die Einladung zum angegebenen Ereignis in einem Benutzerkalender ab. Erlaubt das Ereignis Vorschläge für neue Zeiten, kann ein Eingeladener beim Ablehnen eine alternative Zeit vorschlagen, indem er den Parameter proposedNewTime angibt. Weitere Informationen dazu, wie Sie eine Zeit vorschlagen und einen neuen Zeitvorschlag erhalten und annehmen, finden Sie unter „Neue Meetingzeiten vorschlagen“."
+    },
+    "userCalendarEventDelta": {
+      "description": "Ruft eine Menge von Ereignisressourcen ab, die in einer calendarView (einem durch Start- und Enddatum definierten Ereignisbereich) des primären Kalenders des Benutzers hinzugefügt, gelöscht oder aktualisiert wurden. Typischerweise erfordert die Synchronisierung von Ereignissen einer calendarView in einen lokalen Speicher eine Runde mehrerer Delta-Funktionsaufrufe. Der erste Aufruf ist eine vollständige Synchronisierung, und jeder weitere Delta-Aufruf derselben Runde liefert die inkrementellen Änderungen (Hinzufügungen, Löschungen oder Aktualisierungen). So können Sie einen lokalen Speicher der Ereignisse der angegebenen calendarView pflegen und synchronisieren, ohne jedes Mal alle Ereignisse dieses Kalenders vom Server abrufen zu müssen."
+    },
+    "userCalendarEventDelta2": {
+      "description": "Ruft eine Menge von Ereignisressourcen ab, die in einer calendarView (einem durch Start- und Enddatum definierten Ereignisbereich) des primären Kalenders des Benutzers hinzugefügt, gelöscht oder aktualisiert wurden. Typischerweise erfordert die Synchronisierung von Ereignissen einer calendarView in einen lokalen Speicher eine Runde mehrerer Delta-Funktionsaufrufe. Der erste Aufruf ist eine vollständige Synchronisierung, und jeder weitere Delta-Aufruf derselben Runde liefert die inkrementellen Änderungen (Hinzufügungen, Löschungen oder Aktualisierungen). So können Sie einen lokalen Speicher der Ereignisse der angegebenen calendarView pflegen und synchronisieren, ohne jedes Mal alle Ereignisse dieses Kalenders vom Server abrufen zu müssen."
+    },
+    "userCalendarEventDismissReminder": {
+      "description": "Verwirft eine für ein Ereignis in einem Benutzerkalender ausgelöste Erinnerung."
+    },
+    "userCalendarEventDismissReminder2": {
+      "description": "Verwirft eine für ein Ereignis in einem Benutzerkalender ausgelöste Erinnerung."
+    },
+    "userCalendarEventForward": {
+      "description": "Mit dieser Aktion kann der Organisator oder ein Teilnehmer eines Meeting-Ereignisses die Meetinganfrage an einen neuen Empfänger weiterleiten. Wird das Meeting-Ereignis aus dem Microsoft-365-Postfach eines Teilnehmers an einen anderen Empfänger weitergeleitet, sendet diese Aktion außerdem eine Nachricht, um den Organisator über die Weiterleitung zu informieren, und fügt den Empfänger der Kopie des Meeting-Ereignisses des Organisators hinzu. Diese Komfortfunktion ist bei der Weiterleitung von einem Outlook.com-Konto nicht verfügbar."
+    },
+    "userCalendarEventForward2": {
+      "description": "Mit dieser Aktion kann der Organisator oder ein Teilnehmer eines Meeting-Ereignisses die Meetinganfrage an einen neuen Empfänger weiterleiten. Wird das Meeting-Ereignis aus dem Microsoft-365-Postfach eines Teilnehmers an einen anderen Empfänger weitergeleitet, sendet diese Aktion außerdem eine Nachricht, um den Organisator über die Weiterleitung zu informieren, und fügt den Empfänger der Kopie des Meeting-Ereignisses des Organisators hinzu. Diese Komfortfunktion ist bei der Weiterleitung von einem Outlook.com-Konto nicht verfügbar."
+    },
+    "userCalendarEventGetAttachment": {
+      "description": "Die Sammlung der Anhänge vom Typ FileAttachment, ItemAttachment und referenceAttachment für das Ereignis. Navigationseigenschaft. Schreibgeschützt. Nullable."
+    },
+    "userCalendarEventGetAttachment2": {
+      "description": "Die Sammlung der Anhänge vom Typ FileAttachment, ItemAttachment und referenceAttachment für das Ereignis. Navigationseigenschaft. Schreibgeschützt. Nullable."
+    },
+    "userCalendarEventGetCalendar": {
+      "description": "Der Kalender, der das Ereignis enthält. Navigationseigenschaft. Schreibgeschützt."
+    },
+    "userCalendarEventGetCalendar2": {
+      "description": "Der Kalender, der das Ereignis enthält. Navigationseigenschaft. Schreibgeschützt."
+    },
+    "userCalendarEventGetExtension": {
+      "description": "Die für das Ereignis definierte Sammlung offener Erweiterungen. Nullable."
+    },
+    "userCalendarEventGetExtension2": {
+      "description": "Die für das Ereignis definierte Sammlung offener Erweiterungen. Nullable."
+    },
+    "userCalendarEventInstanceDelta": {
+      "description": "Ruft eine Menge von Ereignisressourcen ab, die in einer calendarView (einem durch Start- und Enddatum definierten Ereignisbereich) des primären Kalenders des Benutzers hinzugefügt, gelöscht oder aktualisiert wurden. Typischerweise erfordert die Synchronisierung von Ereignissen einer calendarView in einen lokalen Speicher eine Runde mehrerer Delta-Funktionsaufrufe. Der erste Aufruf ist eine vollständige Synchronisierung, und jeder weitere Delta-Aufruf derselben Runde liefert die inkrementellen Änderungen (Hinzufügungen, Löschungen oder Aktualisierungen). So können Sie einen lokalen Speicher der Ereignisse der angegebenen calendarView pflegen und synchronisieren, ohne jedes Mal alle Ereignisse dieses Kalenders vom Server abrufen zu müssen."
+    },
+    "userCalendarEventInstanceDelta2": {
+      "description": "Ruft eine Menge von Ereignisressourcen ab, die in einer calendarView (einem durch Start- und Enddatum definierten Ereignisbereich) des primären Kalenders des Benutzers hinzugefügt, gelöscht oder aktualisiert wurden. Typischerweise erfordert die Synchronisierung von Ereignissen einer calendarView in einen lokalen Speicher eine Runde mehrerer Delta-Funktionsaufrufe. Der erste Aufruf ist eine vollständige Synchronisierung, und jeder weitere Delta-Aufruf derselben Runde liefert die inkrementellen Änderungen (Hinzufügungen, Löschungen oder Aktualisierungen). So können Sie einen lokalen Speicher der Ereignisse der angegebenen calendarView pflegen und synchronisieren, ohne jedes Mal alle Ereignisse dieses Kalenders vom Server abrufen zu müssen."
+    },
+    "userCalendarEventListAttachment": {
+      "description": "Die Sammlung der Anhänge vom Typ FileAttachment, ItemAttachment und referenceAttachment für das Ereignis. Navigationseigenschaft. Schreibgeschützt. Nullable."
+    },
+    "userCalendarEventListAttachment2": {
+      "description": "Die Sammlung der Anhänge vom Typ FileAttachment, ItemAttachment und referenceAttachment für das Ereignis. Navigationseigenschaft. Schreibgeschützt. Nullable."
+    },
+    "userCalendarEventListExtension": {
+      "description": "Die für das Ereignis definierte Sammlung offener Erweiterungen. Nullable."
+    },
+    "userCalendarEventListExtension2": {
+      "description": "Die für das Ereignis definierte Sammlung offener Erweiterungen. Nullable."
+    },
+    "userCalendarEventListInstance": {
+      "description": "Die Vorkommen einer wiederkehrenden Serie, wenn das Ereignis ein Serienmaster ist. Diese Eigenschaft enthält Vorkommen, die Teil des Wiederholungsmusters sind, sowie geänderte Ausnahmen, aber keine aus der Serie abgesagten Vorkommen. Navigationseigenschaft. Schreibgeschützt. Nullable."
+    },
+    "userCalendarEventListInstance2": {
+      "description": "Die Vorkommen einer wiederkehrenden Serie, wenn das Ereignis ein Serienmaster ist. Diese Eigenschaft enthält Vorkommen, die Teil des Wiederholungsmusters sind, sowie geänderte Ausnahmen, aber keine aus der Serie abgesagten Vorkommen. Navigationseigenschaft. Schreibgeschützt. Nullable."
+    },
+    "userCalendarEventSnoozeReminder": {
+      "description": "Verschiebt eine Erinnerung für ein Ereignis in einem Benutzerkalender auf einen neuen Zeitpunkt."
+    },
+    "userCalendarEventSnoozeReminder2": {
+      "description": "Verschiebt eine Erinnerung für ein Ereignis in einem Benutzerkalender auf einen neuen Zeitpunkt."
+    },
+    "userCalendarEventTentativelyAccept": {
+      "description": "Nimmt das angegebene Ereignis in einem Benutzerkalender vorläufig an. Erlaubt das Ereignis Vorschläge für neue Zeiten, kann ein Eingeladener bei der vorläufigen Zusage eine alternative Zeit vorschlagen, indem er den Parameter proposedNewTime angibt. Weitere Informationen dazu, wie Sie eine Zeit vorschlagen und einen neuen Zeitvorschlag erhalten und annehmen, finden Sie unter „Neue Meetingzeiten vorschlagen“."
+    },
+    "userCalendarEventTentativelyAccept2": {
+      "description": "Nimmt das angegebene Ereignis in einem Benutzerkalender vorläufig an. Erlaubt das Ereignis Vorschläge für neue Zeiten, kann ein Eingeladener bei der vorläufigen Zusage eine alternative Zeit vorschlagen, indem er den Parameter proposedNewTime angibt. Weitere Informationen dazu, wie Sie eine Zeit vorschlagen und einen neuen Zeitvorschlag erhalten und annehmen, finden Sie unter „Neue Meetingzeiten vorschlagen“."
+    },
+    "userCalendarGetCalendarPermission": {
+      "description": "Ruft das angegebene Berechtigungsobjekt eines freigegebenen Benutzer- oder Gruppenkalenders ab."
+    },
+    "userCalendarGetCalendarPermission2": {
+      "description": "Die Berechtigungen der Benutzer, für die der Kalender freigegeben ist."
+    },
+    "userCalendarGetEvent": {
+      "description": "Die Ereignisse im Kalender. Navigationseigenschaft. Schreibgeschützt."
+    },
+    "userCalendarGetEvent2": {
+      "description": "Die Ereignisse im Kalender. Navigationseigenschaft. Schreibgeschützt."
+    },
+    "userCalendarGetSchedule": {
+      "description": "Ruft die Frei/Belegt-Verfügbarkeitsinformationen für eine Sammlung von Benutzern, Verteilerlisten oder Ressourcen (Räume oder Ausstattung) für einen angegebenen Zeitraum ab."
+    },
+    "userCalendarGetSchedule2": {
+      "description": "Ruft die Frei/Belegt-Verfügbarkeitsinformationen für eine Sammlung von Benutzern, Verteilerlisten oder Ressourcen (Räume oder Ausstattung) für einen angegebenen Zeitraum ab."
+    },
+    "userCalendarGroupCalendarCalendarViewDelta": {
+      "description": "Ruft eine Menge von Ereignisressourcen ab, die in einer calendarView (einem durch Start- und Enddatum definierten Ereignisbereich) des primären Kalenders des Benutzers hinzugefügt, gelöscht oder aktualisiert wurden. Typischerweise erfordert die Synchronisierung von Ereignissen einer calendarView in einen lokalen Speicher eine Runde mehrerer Delta-Funktionsaufrufe. Der erste Aufruf ist eine vollständige Synchronisierung, und jeder weitere Delta-Aufruf derselben Runde liefert die inkrementellen Änderungen (Hinzufügungen, Löschungen oder Aktualisierungen). So können Sie einen lokalen Speicher der Ereignisse der angegebenen calendarView pflegen und synchronisieren, ohne jedes Mal alle Ereignisse dieses Kalenders vom Server abrufen zu müssen."
+    },
+    "userCalendarGroupCalendarEventAccept": {
+      "description": "Nimmt das angegebene Ereignis in einem Benutzerkalender an."
+    },
+    "userCalendarGroupCalendarEventAttachmentCreateUploadSession": {
+      "description": "Erstellt eine Upload-Sitzung, mit der eine App Bereiche einer Datei schrittweise hochladen kann, um die Datei an das angegebene Outlook-Element anzuhängen. Das Element kann eine Nachricht oder ein Ereignis sein. Verwenden Sie diesen Ansatz, wenn die Dateigröße zwischen 3 MB und 150 MB liegt. Um eine Datei unter 3 MB anzuhängen, führen Sie eine POST-Operation auf der Navigationseigenschaft attachments des Outlook-Elements aus; siehe die Vorgehensweise für eine Nachricht oder für ein Ereignis. Als Teil der Antwort gibt diese Aktion eine Upload-URL zurück, die Sie in nachfolgenden sequenziellen PUT-Abfragen verwenden können. Mit den Request-Headern jeder PUT-Operation legen Sie den genauen Bytebereich fest, der hochgeladen werden soll. So kann die Übertragung fortgesetzt werden, falls die Netzwerkverbindung während des Uploads abbricht. Die folgenden Schritte beschreiben, wie Sie mit einer Upload-Sitzung eine Datei an ein Outlook-Element anhängen: Ein Beispiel finden Sie unter „Große Dateien an Outlook-Nachrichten oder -Ereignisse anhängen“."
+    },
+    "userCalendarGroupCalendarEventCancel": {
+      "description": "Mit dieser Aktion kann der Organisator eines Meetings eine Absagenachricht senden und das Ereignis absagen. Die Aktion verschiebt das Ereignis in den Ordner „Gelöschte Elemente“. Der Organisator kann auch ein einzelnes Vorkommen eines wiederkehrenden Meetings absagen, \r\nindem er die Ereignis-ID des Vorkommens angibt. Ruft ein Teilnehmer diese Aktion auf, erhält er einen Fehler (HTTP 400 Bad Request) mit folgender Fehlermeldung: „Your request can't be completed. You need to be an organizer to cancel a meeting.“ Diese Aktion unterscheidet sich von „Löschen“ dadurch, dass „Absagen“ nur dem Organisator zur Verfügung steht und es ihm ermöglicht, den Teilnehmern eine benutzerdefinierte Nachricht zur Absage zu senden."
+    },
+    "userCalendarGroupCalendarEventDecline": {
+      "description": "Lehnt die Einladung zum angegebenen Ereignis in einem Benutzerkalender ab. Erlaubt das Ereignis Vorschläge für neue Zeiten, kann ein Eingeladener beim Ablehnen eine alternative Zeit vorschlagen, indem er den Parameter proposedNewTime angibt. Weitere Informationen dazu, wie Sie eine Zeit vorschlagen und einen neuen Zeitvorschlag erhalten und annehmen, finden Sie unter „Neue Meetingzeiten vorschlagen“."
+    },
+    "userCalendarGroupCalendarEventDelta": {
+      "description": "Ruft eine Menge von Ereignisressourcen ab, die in einer calendarView (einem durch Start- und Enddatum definierten Ereignisbereich) des primären Kalenders des Benutzers hinzugefügt, gelöscht oder aktualisiert wurden. Typischerweise erfordert die Synchronisierung von Ereignissen einer calendarView in einen lokalen Speicher eine Runde mehrerer Delta-Funktionsaufrufe. Der erste Aufruf ist eine vollständige Synchronisierung, und jeder weitere Delta-Aufruf derselben Runde liefert die inkrementellen Änderungen (Hinzufügungen, Löschungen oder Aktualisierungen). So können Sie einen lokalen Speicher der Ereignisse der angegebenen calendarView pflegen und synchronisieren, ohne jedes Mal alle Ereignisse dieses Kalenders vom Server abrufen zu müssen."
+    },
+    "userCalendarGroupCalendarEventDismissReminder": {
+      "description": "Verwirft eine für ein Ereignis in einem Benutzerkalender ausgelöste Erinnerung."
+    },
+    "userCalendarGroupCalendarEventForward": {
+      "description": "Mit dieser Aktion kann der Organisator oder ein Teilnehmer eines Meeting-Ereignisses die Meetinganfrage an einen neuen Empfänger weiterleiten. Wird das Meeting-Ereignis aus dem Microsoft-365-Postfach eines Teilnehmers an einen anderen Empfänger weitergeleitet, sendet diese Aktion außerdem eine Nachricht, um den Organisator über die Weiterleitung zu informieren, und fügt den Empfänger der Kopie des Meeting-Ereignisses des Organisators hinzu. Diese Komfortfunktion ist bei der Weiterleitung von einem Outlook.com-Konto nicht verfügbar."
+    },
+    "userCalendarGroupCalendarEventGetAttachment": {
+      "description": "Die Sammlung der Anhänge vom Typ FileAttachment, ItemAttachment und referenceAttachment für das Ereignis. Navigationseigenschaft. Schreibgeschützt. Nullable."
+    },
+    "userCalendarGroupCalendarEventGetCalendar": {
+      "description": "Der Kalender, der das Ereignis enthält. Navigationseigenschaft. Schreibgeschützt."
+    },
+    "userCalendarGroupCalendarEventGetExtension": {
+      "description": "Die für das Ereignis definierte Sammlung offener Erweiterungen. Nullable."
+    },
+    "userCalendarGroupCalendarEventInstanceDelta": {
+      "description": "Ruft eine Menge von Ereignisressourcen ab, die in einer calendarView (einem durch Start- und Enddatum definierten Ereignisbereich) des primären Kalenders des Benutzers hinzugefügt, gelöscht oder aktualisiert wurden. Typischerweise erfordert die Synchronisierung von Ereignissen einer calendarView in einen lokalen Speicher eine Runde mehrerer Delta-Funktionsaufrufe. Der erste Aufruf ist eine vollständige Synchronisierung, und jeder weitere Delta-Aufruf derselben Runde liefert die inkrementellen Änderungen (Hinzufügungen, Löschungen oder Aktualisierungen). So können Sie einen lokalen Speicher der Ereignisse der angegebenen calendarView pflegen und synchronisieren, ohne jedes Mal alle Ereignisse dieses Kalenders vom Server abrufen zu müssen."
+    },
+    "userCalendarGroupCalendarEventListAttachment": {
+      "description": "Die Sammlung der Anhänge vom Typ FileAttachment, ItemAttachment und referenceAttachment für das Ereignis. Navigationseigenschaft. Schreibgeschützt. Nullable."
+    },
+    "userCalendarGroupCalendarEventListExtension": {
+      "description": "Die für das Ereignis definierte Sammlung offener Erweiterungen. Nullable."
+    },
+    "userCalendarGroupCalendarEventListInstance": {
+      "description": "Die Vorkommen einer wiederkehrenden Serie, wenn das Ereignis ein Serienmaster ist. Diese Eigenschaft enthält Vorkommen, die Teil des Wiederholungsmusters sind, sowie geänderte Ausnahmen, aber keine aus der Serie abgesagten Vorkommen. Navigationseigenschaft. Schreibgeschützt. Nullable."
+    },
+    "userCalendarGroupCalendarEventSnoozeReminder": {
+      "description": "Verschiebt eine Erinnerung für ein Ereignis in einem Benutzerkalender auf einen neuen Zeitpunkt."
+    },
+    "userCalendarGroupCalendarEventTentativelyAccept": {
+      "description": "Nimmt das angegebene Ereignis in einem Benutzerkalender vorläufig an. Erlaubt das Ereignis Vorschläge für neue Zeiten, kann ein Eingeladener bei der vorläufigen Zusage eine alternative Zeit vorschlagen, indem er den Parameter proposedNewTime angibt. Weitere Informationen dazu, wie Sie eine Zeit vorschlagen und einen neuen Zeitvorschlag erhalten und annehmen, finden Sie unter „Neue Meetingzeiten vorschlagen“."
+    },
+    "userCalendarGroupCalendarGetCalendarPermission": {
+      "description": "Die Berechtigungen der Benutzer, für die der Kalender freigegeben ist."
+    },
+    "userCalendarGroupCalendarGetEvent": {
+      "description": "Die Ereignisse im Kalender. Navigationseigenschaft. Schreibgeschützt."
+    },
+    "userCalendarGroupCalendarGetSchedule": {
+      "description": "Ruft die Frei/Belegt-Verfügbarkeitsinformationen für eine Sammlung von Benutzern, Verteilerlisten oder Ressourcen (Räume oder Ausstattung) für einen angegebenen Zeitraum ab."
+    },
+    "userCalendarGroupCalendarListCalendarPermission": {
+      "description": "Die Berechtigungen der Benutzer, für die der Kalender freigegeben ist."
+    },
+    "userCalendarGroupCalendarListCalendarView": {
+      "description": "Die Kalenderansicht des Kalenders. Navigationseigenschaft. Schreibgeschützt."
+    },
+    "userCalendarGroupCalendarListEvent": {
+      "description": "Die Ereignisse im Kalender. Navigationseigenschaft. Schreibgeschützt."
+    },
+    "userCalendarGroupGetCalendar": {
+      "description": "Die Kalender in der Kalendergruppe. Navigationseigenschaft. Schreibgeschützt. Nullable."
+    },
+    "userCalendarGroupListCalendar": {
+      "description": "Die Kalender in der Kalendergruppe. Navigationseigenschaft. Schreibgeschützt. Nullable."
+    },
+    "userCalendarListCalendarPermission": {
+      "description": "Ruft eine Sammlung von calendarPermission-Ressourcen ab, die die Identität und Rollen der Benutzer beschreiben, für die der angegebene Kalender freigegeben oder delegiert wurde. Der Kalender kann hier ein Benutzerkalender oder ein Gruppenkalender sein."
+    },
+    "userCalendarListCalendarPermission2": {
+      "description": "Die Berechtigungen der Benutzer, für die der Kalender freigegeben ist."
+    },
+    "userCalendarListCalendarView": {
+      "description": "Die Kalenderansicht des Kalenders. Navigationseigenschaft. Schreibgeschützt."
+    },
+    "userCalendarListCalendarView2": {
+      "description": "Die Kalenderansicht des Kalenders. Navigationseigenschaft. Schreibgeschützt."
+    },
+    "userCalendarListEvent": {
+      "description": "Die Ereignisse im Kalender. Navigationseigenschaft. Schreibgeschützt."
+    },
+    "userCalendarListEvent2": {
+      "description": "Die Ereignisse im Kalender. Navigationseigenschaft. Schreibgeschützt."
+    },
+    "userCalendarPermanentDelete2": {
+      "description": "Löscht einen Kalenderordner und die darin enthaltenen Ereignisse endgültig und entfernt sie aus dem Postfach. Weitere Informationen zur Aufbewahrung von Elementen finden Sie unter „Aufbewahrung gelöschter Elemente und Kontingente für wiederherstellbare Elemente konfigurieren“."
+    },
+    "userCalendarUpdateCalendarPermission": {
+      "description": "Aktualisiert die Berechtigungen eines bestehenden Freigabeempfängers oder Stellvertreters über das entsprechende <b>calendarPermission</b>-Objekt eines Kalenders."
+    },
+    "userCalendarViewDelta": {
+      "description": "Ruft eine Menge von Ereignisressourcen ab, die in einer calendarView (einem durch Start- und Enddatum definierten Ereignisbereich) des primären Kalenders des Benutzers hinzugefügt, gelöscht oder aktualisiert wurden. Typischerweise erfordert die Synchronisierung von Ereignissen einer calendarView in einen lokalen Speicher eine Runde mehrerer Delta-Funktionsaufrufe. Der erste Aufruf ist eine vollständige Synchronisierung, und jeder weitere Delta-Aufruf derselben Runde liefert die inkrementellen Änderungen (Hinzufügungen, Löschungen oder Aktualisierungen). So können Sie einen lokalen Speicher der Ereignisse der angegebenen calendarView pflegen und synchronisieren, ohne jedes Mal alle Ereignisse dieses Kalenders vom Server abrufen zu müssen."
+    },
+    "userContactDeletePhotoContent": {
+      "description": "Optionales Kontaktbild. Sie können ein Foto für einen Kontakt abrufen oder festlegen."
+    },
+    "userContactDelta": {
+      "description": "Ruft eine Menge von Kontakten ab, die in einem angegebenen Ordner hinzugefügt, gelöscht oder aktualisiert wurden. Ein Delta-Funktionsaufruf für Kontakte in einem Ordner ähnelt einer GET-Anfrage, nur dass Sie durch geeignete Verwendung von Zustandstokens in einem oder mehreren dieser Aufrufe inkrementelle Änderungen der Kontakte in diesem Ordner abfragen können. So können Sie einen lokalen Speicher der Kontakte eines Benutzers pflegen und synchronisieren, ohne jedes Mal die gesamte Kontaktmenge vom Server abrufen zu müssen."
+    },
+    "userContactFolderChildFolderContactDeletePhotoContent": {
+      "description": "Optionales Kontaktbild. Sie können ein Foto für einen Kontakt abrufen oder festlegen."
+    },
+    "userContactFolderChildFolderContactDelta": {
+      "description": "Ruft eine Menge von Kontakten ab, die in einem angegebenen Ordner hinzugefügt, gelöscht oder aktualisiert wurden. Ein Delta-Funktionsaufruf für Kontakte in einem Ordner ähnelt einer GET-Anfrage, nur dass Sie durch geeignete Verwendung von Zustandstokens in einem oder mehreren dieser Aufrufe inkrementelle Änderungen der Kontakte in diesem Ordner abfragen können. So können Sie einen lokalen Speicher der Kontakte eines Benutzers pflegen und synchronisieren, ohne jedes Mal die gesamte Kontaktmenge vom Server abrufen zu müssen."
+    },
+    "userContactFolderChildFolderContactGetExtension": {
+      "description": "Die für den Kontakt definierte Sammlung offener Erweiterungen. Schreibgeschützt. Nullable."
+    },
+    "userContactFolderChildFolderContactGetPhoto": {
+      "description": "Optionales Kontaktbild. Sie können ein Foto für einen Kontakt abrufen oder festlegen."
+    },
+    "userContactFolderChildFolderContactGetPhotoContent": {
+      "description": "Optionales Kontaktbild. Sie können ein Foto für einen Kontakt abrufen oder festlegen."
+    },
+    "userContactFolderChildFolderContactListExtension": {
+      "description": "Die für den Kontakt definierte Sammlung offener Erweiterungen. Schreibgeschützt. Nullable."
+    },
+    "userContactFolderChildFolderContactSetPhotoContent": {
+      "description": "Optionales Kontaktbild. Sie können ein Foto für einen Kontakt abrufen oder festlegen."
+    },
+    "userContactFolderChildFolderDelta": {
+      "description": "Ruft eine Menge von Kontaktordnern ab, die im Postfach des Benutzers hinzugefügt, gelöscht oder entfernt wurden. Ein Delta-Funktionsaufruf für Kontaktordner in einem Postfach ähnelt einer GET-Anfrage, nur dass Sie durch geeignete Verwendung von Zustandstokens in einem oder mehreren dieser Aufrufe inkrementelle Änderungen der Kontaktordner abfragen können. So können Sie einen lokalen Speicher der Kontaktordner eines Benutzers pflegen und synchronisieren, ohne jedes Mal alle Kontaktordner dieses Postfachs vom Server abrufen zu müssen."
+    },
+    "userContactFolderChildFolderGetContact": {
+      "description": "Die Kontakte im Ordner. Navigationseigenschaft. Schreibgeschützt. Nullable."
+    },
+    "userContactFolderChildFolderListContact": {
+      "description": "Die Kontakte im Ordner. Navigationseigenschaft. Schreibgeschützt. Nullable."
+    },
+    "userContactFolderContactDeletePhotoContent": {
+      "description": "Optionales Kontaktbild. Sie können ein Foto für einen Kontakt abrufen oder festlegen."
+    },
+    "userContactFolderContactDelta": {
+      "description": "Ruft eine Menge von Kontakten ab, die in einem angegebenen Ordner hinzugefügt, gelöscht oder aktualisiert wurden. Ein Delta-Funktionsaufruf für Kontakte in einem Ordner ähnelt einer GET-Anfrage, nur dass Sie durch geeignete Verwendung von Zustandstokens in einem oder mehreren dieser Aufrufe inkrementelle Änderungen der Kontakte in diesem Ordner abfragen können. So können Sie einen lokalen Speicher der Kontakte eines Benutzers pflegen und synchronisieren, ohne jedes Mal die gesamte Kontaktmenge vom Server abrufen zu müssen."
+    },
+    "userContactFolderContactGetExtension": {
+      "description": "Die für den Kontakt definierte Sammlung offener Erweiterungen. Schreibgeschützt. Nullable."
+    },
+    "userContactFolderContactGetPhoto": {
+      "description": "Optionales Kontaktbild. Sie können ein Foto für einen Kontakt abrufen oder festlegen."
+    },
+    "userContactFolderContactGetPhotoContent": {
+      "description": "Optionales Kontaktbild. Sie können ein Foto für einen Kontakt abrufen oder festlegen."
+    },
+    "userContactFolderContactListExtension": {
+      "description": "Die für den Kontakt definierte Sammlung offener Erweiterungen. Schreibgeschützt. Nullable."
+    },
+    "userContactFolderContactSetPhotoContent": {
+      "description": "Optionales Kontaktbild. Sie können ein Foto für einen Kontakt abrufen oder festlegen."
+    },
+    "userContactFolderDelta": {
+      "description": "Ruft eine Menge von Kontaktordnern ab, die im Postfach des Benutzers hinzugefügt, gelöscht oder entfernt wurden. Ein Delta-Funktionsaufruf für Kontaktordner in einem Postfach ähnelt einer GET-Anfrage, nur dass Sie durch geeignete Verwendung von Zustandstokens in einem oder mehreren dieser Aufrufe inkrementelle Änderungen der Kontaktordner abfragen können. So können Sie einen lokalen Speicher der Kontaktordner eines Benutzers pflegen und synchronisieren, ohne jedes Mal alle Kontaktordner dieses Postfachs vom Server abrufen zu müssen."
+    },
+    "userContactFolderGetChildFolder": {
+      "description": "Die Sammlung der untergeordneten Ordner im Ordner. Navigationseigenschaft. Schreibgeschützt. Nullable."
+    },
+    "userContactFolderGetContact": {
+      "description": "Die Kontakte im Ordner. Navigationseigenschaft. Schreibgeschützt. Nullable."
+    },
+    "userContactFolderListChildFolder": {
+      "description": "Die Sammlung der untergeordneten Ordner im Ordner. Navigationseigenschaft. Schreibgeschützt. Nullable."
+    },
+    "userContactFolderListContact": {
+      "description": "Die Kontakte im Ordner. Navigationseigenschaft. Schreibgeschützt. Nullable."
+    },
+    "userContactGetExtension": {
+      "description": "Die für den Kontakt definierte Sammlung offener Erweiterungen. Schreibgeschützt. Nullable."
+    },
+    "userContactGetPhoto": {
+      "description": "Optionales Kontaktbild. Sie können ein Foto für einen Kontakt abrufen oder festlegen."
+    },
+    "userContactGetPhotoContent": {
+      "description": "Optionales Kontaktbild. Sie können ein Foto für einen Kontakt abrufen oder festlegen."
+    },
+    "userContactListExtension": {
+      "description": "Die für den Kontakt definierte Sammlung offener Erweiterungen. Schreibgeschützt. Nullable."
+    },
+    "userContactSetPhotoContent": {
+      "description": "Optionales Kontaktbild. Sie können ein Foto für einen Kontakt abrufen oder festlegen."
+    },
+    "userDeleteMessagesContent": {
+      "description": "Der eindeutige Bezeichner einer Entität. Schreibgeschützt."
+    },
+    "userEventAccept": {
+      "description": "Nimmt das angegebene Ereignis in einem Benutzerkalender an."
+    },
+    "userEventAttachmentCreateUploadSession": {
+      "description": "Erstellt eine Upload-Sitzung, mit der eine App Bereiche einer Datei schrittweise hochladen kann, um die Datei an das angegebene Outlook-Element anzuhängen. Das Element kann eine Nachricht oder ein Ereignis sein. Verwenden Sie diesen Ansatz, wenn die Dateigröße zwischen 3 MB und 150 MB liegt. Um eine Datei unter 3 MB anzuhängen, führen Sie eine POST-Operation auf der Navigationseigenschaft attachments des Outlook-Elements aus; siehe die Vorgehensweise für eine Nachricht oder für ein Ereignis. Als Teil der Antwort gibt diese Aktion eine Upload-URL zurück, die Sie in nachfolgenden sequenziellen PUT-Abfragen verwenden können. Mit den Request-Headern jeder PUT-Operation legen Sie den genauen Bytebereich fest, der hochgeladen werden soll. So kann die Übertragung fortgesetzt werden, falls die Netzwerkverbindung während des Uploads abbricht. Die folgenden Schritte beschreiben, wie Sie mit einer Upload-Sitzung eine Datei an ein Outlook-Element anhängen: Ein Beispiel finden Sie unter „Große Dateien an Outlook-Nachrichten oder -Ereignisse anhängen“."
+    },
+    "userEventCancel": {
+      "description": "Mit dieser Aktion kann der Organisator eines Meetings eine Absagenachricht senden und das Ereignis absagen. Die Aktion verschiebt das Ereignis in den Ordner „Gelöschte Elemente“. Der Organisator kann auch ein einzelnes Vorkommen eines wiederkehrenden Meetings absagen, \r\nindem er die Ereignis-ID des Vorkommens angibt. Ruft ein Teilnehmer diese Aktion auf, erhält er einen Fehler (HTTP 400 Bad Request) mit folgender Fehlermeldung: „Your request can't be completed. You need to be an organizer to cancel a meeting.“ Diese Aktion unterscheidet sich von „Löschen“ dadurch, dass „Absagen“ nur dem Organisator zur Verfügung steht und es ihm ermöglicht, den Teilnehmern eine benutzerdefinierte Nachricht zur Absage zu senden."
+    },
+    "userEventDecline": {
+      "description": "Lehnt die Einladung zum angegebenen Ereignis in einem Benutzerkalender ab. Erlaubt das Ereignis Vorschläge für neue Zeiten, kann ein Eingeladener beim Ablehnen eine alternative Zeit vorschlagen, indem er den Parameter proposedNewTime angibt. Weitere Informationen dazu, wie Sie eine Zeit vorschlagen und einen neuen Zeitvorschlag erhalten und annehmen, finden Sie unter „Neue Meetingzeiten vorschlagen“."
+    },
+    "userEventDelta": {
+      "description": "Ruft eine Menge von Ereignisressourcen ab, die in einer calendarView (einem durch Start- und Enddatum definierten Ereignisbereich) des primären Kalenders des Benutzers hinzugefügt, gelöscht oder aktualisiert wurden. Typischerweise erfordert die Synchronisierung von Ereignissen einer calendarView in einen lokalen Speicher eine Runde mehrerer Delta-Funktionsaufrufe. Der erste Aufruf ist eine vollständige Synchronisierung, und jeder weitere Delta-Aufruf derselben Runde liefert die inkrementellen Änderungen (Hinzufügungen, Löschungen oder Aktualisierungen). So können Sie einen lokalen Speicher der Ereignisse der angegebenen calendarView pflegen und synchronisieren, ohne jedes Mal alle Ereignisse dieses Kalenders vom Server abrufen zu müssen."
+    },
+    "userEventDismissReminder": {
+      "description": "Verwirft eine für ein Ereignis in einem Benutzerkalender ausgelöste Erinnerung."
+    },
+    "userEventForward": {
+      "description": "Mit dieser Aktion kann der Organisator oder ein Teilnehmer eines Meeting-Ereignisses die Meetinganfrage an einen neuen Empfänger weiterleiten. Wird das Meeting-Ereignis aus dem Microsoft-365-Postfach eines Teilnehmers an einen anderen Empfänger weitergeleitet, sendet diese Aktion außerdem eine Nachricht, um den Organisator über die Weiterleitung zu informieren, und fügt den Empfänger der Kopie des Meeting-Ereignisses des Organisators hinzu. Diese Komfortfunktion ist bei der Weiterleitung von einem Outlook.com-Konto nicht verfügbar."
+    },
+    "userEventGetAttachment": {
+      "description": "Die Sammlung der Anhänge vom Typ FileAttachment, ItemAttachment und referenceAttachment für das Ereignis. Navigationseigenschaft. Schreibgeschützt. Nullable."
+    },
+    "userEventGetCalendar": {
+      "description": "Der Kalender, der das Ereignis enthält. Navigationseigenschaft. Schreibgeschützt."
+    },
+    "userEventGetExtension": {
+      "description": "Die für das Ereignis definierte Sammlung offener Erweiterungen. Nullable."
+    },
+    "userEventInstanceDelta": {
+      "description": "Ruft eine Menge von Ereignisressourcen ab, die in einer calendarView (einem durch Start- und Enddatum definierten Ereignisbereich) des primären Kalenders des Benutzers hinzugefügt, gelöscht oder aktualisiert wurden. Typischerweise erfordert die Synchronisierung von Ereignissen einer calendarView in einen lokalen Speicher eine Runde mehrerer Delta-Funktionsaufrufe. Der erste Aufruf ist eine vollständige Synchronisierung, und jeder weitere Delta-Aufruf derselben Runde liefert die inkrementellen Änderungen (Hinzufügungen, Löschungen oder Aktualisierungen). So können Sie einen lokalen Speicher der Ereignisse der angegebenen calendarView pflegen und synchronisieren, ohne jedes Mal alle Ereignisse dieses Kalenders vom Server abrufen zu müssen."
+    },
+    "userEventListAttachment": {
+      "description": "Die Sammlung der Anhänge vom Typ FileAttachment, ItemAttachment und referenceAttachment für das Ereignis. Navigationseigenschaft. Schreibgeschützt. Nullable."
+    },
+    "userEventListExtension": {
+      "description": "Die für das Ereignis definierte Sammlung offener Erweiterungen. Nullable."
+    },
+    "userEventListInstance": {
+      "description": "Die Vorkommen einer wiederkehrenden Serie, wenn das Ereignis ein Serienmaster ist. Diese Eigenschaft enthält Vorkommen, die Teil des Wiederholungsmusters sind, sowie geänderte Ausnahmen, aber keine aus der Serie abgesagten Vorkommen. Navigationseigenschaft. Schreibgeschützt. Nullable."
+    },
+    "userEventSnoozeReminder": {
+      "description": "Verschiebt eine Erinnerung für ein Ereignis in einem Benutzerkalender auf einen neuen Zeitpunkt."
+    },
+    "userEventTentativelyAccept": {
+      "description": "Nimmt das angegebene Ereignis in einem Benutzerkalender vorläufig an. Erlaubt das Ereignis Vorschläge für neue Zeiten, kann ein Eingeladener bei der vorläufigen Zusage eine alternative Zeit vorschlagen, indem er den Parameter proposedNewTime angibt. Weitere Informationen dazu, wie Sie eine Zeit vorschlagen und einen neuen Zeitvorschlag erhalten und annehmen, finden Sie unter „Neue Meetingzeiten vorschlagen“."
+    },
+    "userGetCalendar": {
+      "description": "Der primäre Kalender des Benutzers. Schreibgeschützt."
+    },
+    "userGetCalendar2": {
+      "description": "Die Kalender des Benutzers. Schreibgeschützt. Nullable."
+    },
+    "userGetCalendarGroup": {
+      "description": "Die Kalendergruppen des Benutzers. Schreibgeschützt. Nullable."
+    },
+    "userGetContact": {
+      "description": "Die Kontakte des Benutzers. Schreibgeschützt. Nullable."
+    },
+    "userGetContactFolder": {
+      "description": "Die Kontaktordner des Benutzers. Schreibgeschützt. Nullable."
+    },
+    "userGetEvent": {
+      "description": "Die Ereignisse des Benutzers. Standardmäßig werden Ereignisse im Standardkalender angezeigt. Schreibgeschützt. Nullable."
+    },
+    "userGetInferenceClassification": {
+      "description": "Relevanzklassifizierung der Nachrichten des Benutzers anhand ausdrücklicher Festlegungen, die die abgeleitete Relevanz oder Wichtigkeit überschreiben."
+    },
+    "userGetMailFolder": {
+      "description": "Die Postfachordner des Benutzers. Schreibgeschützt. Nullable."
+    },
+    "userGetMessage": {
+      "description": "Die Nachrichten in einem Postfach oder Ordner. Schreibgeschützt. Nullable."
+    },
+    "userGetMessagesContent": {
+      "description": "Der eindeutige Bezeichner einer Entität. Schreibgeschützt."
+    },
+    "userInferenceClassificationGetOverride": {
+      "description": "Eine Reihe von Überschreibungen, mit denen ein Benutzer Nachrichten bestimmter Absender immer auf eine bestimmte Weise klassifizieren kann: Fokussiert oder Andere. Schreibgeschützt. Nullable."
+    },
+    "userInferenceClassificationListOverride": {
+      "description": "Eine Reihe von Überschreibungen, mit denen ein Benutzer Nachrichten bestimmter Absender immer auf eine bestimmte Weise klassifizieren kann: Fokussiert oder Andere. Schreibgeschützt. Nullable."
+    },
+    "userListCalendar": {
+      "description": "Die Kalender des Benutzers. Schreibgeschützt. Nullable."
+    },
+    "userListCalendarGroup": {
+      "description": "Die Kalendergruppen des Benutzers. Schreibgeschützt. Nullable."
+    },
+    "userListCalendarView": {
+      "description": "Die Kalenderansicht des Kalenders. Schreibgeschützt. Nullable."
+    },
+    "userListContact": {
+      "description": "Die Kontakte des Benutzers. Schreibgeschützt. Nullable."
+    },
+    "userListContactFolder": {
+      "description": "Die Kontaktordner des Benutzers. Schreibgeschützt. Nullable."
+    },
+    "userListEvent": {
+      "description": "Die Ereignisse des Benutzers. Standardmäßig werden Ereignisse im Standardkalender angezeigt. Schreibgeschützt. Nullable."
+    },
+    "userListMailFolder": {
+      "description": "Die Postfachordner des Benutzers. Schreibgeschützt. Nullable."
+    },
+    "userListMessage": {
+      "description": "Die Nachrichten in einem Postfach oder Ordner. Schreibgeschützt. Nullable."
+    },
+    "userMailFolderChildFolderCopy": {
+      "description": "Kopiert einen Postfachordner samt Inhalt in einen anderen Postfachordner."
+    },
+    "userMailFolderChildFolderDeleteMessagesContent": {
+      "description": "Der eindeutige Bezeichner einer Entität. Schreibgeschützt."
+    },
+    "userMailFolderChildFolderDelta": {
+      "description": "Ruft eine Menge von Postfachordnern ab, die im Postfach des Benutzers hinzugefügt, gelöscht oder entfernt wurden. Ein Delta-Funktionsaufruf für Postfachordner ähnelt einer GET-Anfrage, nur dass Sie durch geeignete Verwendung von Zustandstokens in einem oder mehreren dieser Aufrufe inkrementelle Änderungen der Postfachordner abfragen können. So können Sie einen lokalen Speicher der Postfachordner eines Benutzers pflegen und synchronisieren, ohne jedes Mal alle Postfachordner dieses Postfachs vom Server abrufen zu müssen."
+    },
+    "userMailFolderChildFolderGetMessage": {
+      "description": "Die Sammlung der Nachrichten im mailFolder."
+    },
+    "userMailFolderChildFolderGetMessageRule": {
+      "description": "Die Sammlung der Regeln, die für den Posteingang des Benutzers gelten."
+    },
+    "userMailFolderChildFolderGetMessagesContent": {
+      "description": "Der eindeutige Bezeichner einer Entität. Schreibgeschützt."
+    },
+    "userMailFolderChildFolderListMessage": {
+      "description": "Die Sammlung der Nachrichten im mailFolder."
+    },
+    "userMailFolderChildFolderListMessageRule": {
+      "description": "Die Sammlung der Regeln, die für den Posteingang des Benutzers gelten."
+    },
+    "userMailFolderChildFolderMessageAttachmentCreateUploadSession": {
+      "description": "Erstellt eine Upload-Sitzung, mit der eine App Bereiche einer Datei schrittweise hochladen kann, um die Datei an das angegebene Outlook-Element anzuhängen. Das Element kann eine Nachricht oder ein Ereignis sein. Verwenden Sie diesen Ansatz, wenn die Dateigröße zwischen 3 MB und 150 MB liegt. Um eine Datei unter 3 MB anzuhängen, führen Sie eine POST-Operation auf der Navigationseigenschaft attachments des Outlook-Elements aus; siehe die Vorgehensweise für eine Nachricht oder für ein Ereignis. Als Teil der Antwort gibt diese Aktion eine Upload-URL zurück, die Sie in nachfolgenden sequenziellen PUT-Abfragen verwenden können. Mit den Request-Headern jeder PUT-Operation legen Sie den genauen Bytebereich fest, der hochgeladen werden soll. So kann die Übertragung fortgesetzt werden, falls die Netzwerkverbindung während des Uploads abbricht. Die folgenden Schritte beschreiben, wie Sie mit einer Upload-Sitzung eine Datei an ein Outlook-Element anhängen: Ein Beispiel finden Sie unter „Große Dateien an Outlook-Nachrichten oder -Ereignisse anhängen“."
+    },
+    "userMailFolderChildFolderMessageCopy": {
+      "description": "Kopiert eine Nachricht in einen Ordner im Postfach des Benutzers."
+    },
+    "userMailFolderChildFolderMessageCreateReply": {
+      "description": "Erstellt einen Entwurf zur Antwort an den Absender einer Nachricht, entweder im JSON- oder im MIME-Format. Bei Verwendung des JSON-Formats:\r\n- Geben Sie entweder comment oder die Eigenschaft body des Parameters message an. Werden beide angegeben, wird der Fehler HTTP 400 Bad Request zurückgegeben.\r\n- Ist in der ursprünglichen Nachricht replyTo angegeben, sollten Sie die Antwort gemäß Internet Message Format (RFC 2822) an die Empfänger in replyTo senden und nicht an die Empfänger in from.\r\n- Sie können den Entwurf später aktualisieren, um Antwortinhalt zum Body hinzuzufügen oder andere Nachrichteneigenschaften zu ändern. Bei Verwendung des MIME-Formats:\r\n- Geben Sie die entsprechenden Internet-Nachrichtenheader und den MIME-Inhalt an, jeweils Base64-codiert im Request-Body.\r\n- Fügen Sie Anhänge und S/MIME-Eigenschaften dem MIME-Inhalt hinzu. Senden Sie die Entwurfsnachricht in einem nachfolgenden Vorgang. Alternativ können Sie in einem einzigen Vorgang auf eine Nachricht antworten."
+    },
+    "userMailFolderChildFolderMessageCreateReplyAll": {
+      "description": "Erstellt einen Entwurf zur Antwort an den Absender und alle Empfänger einer Nachricht, entweder im JSON- oder im MIME-Format. Bei Verwendung des JSON-Formats:\r\n- Geben Sie entweder comment oder die Eigenschaft body des Parameters message an. Werden beide angegeben, wird der Fehler HTTP 400 Bad Request zurückgegeben.\r\n- Gibt die ursprüngliche Nachricht in der Eigenschaft replyTo einen Empfänger an, sollten Sie die Antwort gemäß Internet Message Format (RFC 2822) an die Empfänger in den Eigenschaften replyTo und toRecipients senden und nicht an die Empfänger in den Eigenschaften from und toRecipients.\r\n- Sie können den Entwurf später aktualisieren, um Antwortinhalt zum Body hinzuzufügen oder andere Nachrichteneigenschaften zu ändern. Bei Verwendung des MIME-Formats:\r\n- Geben Sie die entsprechenden Internet-Nachrichtenheader und den MIME-Inhalt an, jeweils Base64-codiert im Request-Body.\r\n- Fügen Sie Anhänge und S/MIME-Eigenschaften dem MIME-Inhalt hinzu. Senden Sie die Entwurfsnachricht in einem nachfolgenden Vorgang. Alternativ können Sie in einer einzigen Aktion allen antworten."
+    },
+    "userMailFolderChildFolderMessageDelta": {
+      "description": "Ruft eine Menge von Nachrichten ab, die in einem angegebenen Ordner hinzugefügt, gelöscht oder aktualisiert wurden. Ein Delta-Funktionsaufruf für Nachrichten in einem Ordner ähnelt einer GET-Anfrage, nur dass Sie durch geeignete Verwendung von Zustandstokens in einem oder mehreren dieser Aufrufe [inkrementelle Änderungen der Nachrichten in diesem Ordner abfragen](/graph/delta-query-messages) können. So können Sie einen lokalen Speicher der Nachrichten eines Benutzers pflegen und synchronisieren, ohne jedes Mal die gesamte Nachrichtenmenge vom Server abrufen zu müssen."
+    },
+    "userMailFolderChildFolderMessageForward": {
+      "description": "Leitet eine Nachricht im JSON- oder MIME-Format weiter. Bei Verwendung des JSON-Formats können Sie:\r\n- Entweder comment oder die Eigenschaft body des Parameters message angeben. Werden beide angegeben, wird der Fehler HTTP 400 Bad Request zurückgegeben.\r\n- Entweder den Parameter toRecipients oder die Eigenschaft toRecipients des Parameters message angeben. Werden beide oder keiner angegeben, wird der Fehler HTTP 400 Bad Request zurückgegeben. Bei Verwendung des MIME-Formats:\r\n- Geben Sie die entsprechenden Internet-Nachrichtenheader und den MIME-Inhalt an, jeweils Base64-codiert im Request-Body.\r\n- Fügen Sie Anhänge und S/MIME-Eigenschaften dem MIME-Inhalt hinzu. Diese Methode speichert die Nachricht im Ordner „Gesendete Elemente“. Alternativ können Sie einen Entwurf zum Weiterleiten einer Nachricht erstellen und ihn später senden."
+    },
+    "userMailFolderChildFolderMessageGetAttachment": {
+      "description": "Die Anhänge vom Typ fileAttachment und itemAttachment der Nachricht."
+    },
+    "userMailFolderChildFolderMessageGetExtension": {
+      "description": "Die für die Nachricht definierte Sammlung offener Erweiterungen. Nullable."
+    },
+    "userMailFolderChildFolderMessageListAttachment": {
+      "description": "Die Anhänge vom Typ fileAttachment und itemAttachment der Nachricht."
+    },
+    "userMailFolderChildFolderMessageListExtension": {
+      "description": "Die für die Nachricht definierte Sammlung offener Erweiterungen. Nullable."
+    },
+    "userMailFolderChildFolderMessageMove": {
+      "description": "Verschiebt eine Nachricht in einen anderen Ordner im Postfach des angegebenen Benutzers. Dabei wird im Zielordner eine neue Kopie der Nachricht erstellt und die ursprüngliche Nachricht entfernt."
+    },
+    "userMailFolderChildFolderMessageReply": {
+      "description": "Antwortet dem Absender einer Nachricht im JSON- oder MIME-Format. Bei Verwendung des JSON-Formats:\r\n* Geben Sie entweder comment oder die Eigenschaft body des Parameters message an. Werden beide angegeben, wird der Fehler HTTP 400 Bad Request zurückgegeben.\r\n* Gibt die ursprüngliche Nachricht in der Eigenschaft replyTo einen Empfänger an, senden Sie die Antwort gemäß Internet Message Format (RFC 2822) an die Empfänger in replyTo und nicht an den Empfänger in der Eigenschaft from. Bei Verwendung des MIME-Formats:\r\n- Geben Sie die entsprechenden Internet-Nachrichtenheader und den MIME-Inhalt an, jeweils Base64-codiert im Request-Body.\r\n- Fügen Sie Anhänge und S/MIME-Eigenschaften dem MIME-Inhalt hinzu. Diese Methode speichert die Nachricht im Ordner „Gesendete Elemente“. Alternativ können Sie einen Entwurf zur Antwort auf eine bestehende Nachricht erstellen und ihn später senden."
+    },
+    "userMailFolderChildFolderMessageReplyAll": {
+      "description": "Antwortet allen Empfängern einer Nachricht im JSON- oder MIME-Format. Bei Verwendung des JSON-Formats:\r\n- Geben Sie entweder comment oder die Eigenschaft body des Parameters message an. Werden beide angegeben, wird der Fehler HTTP 400 Bad Request zurückgegeben.\r\n- Gibt die ursprüngliche Nachricht in der Eigenschaft replyTo einen Empfänger an, senden Sie die Antwort gemäß Internet Message Format (RFC 2822) an die Empfänger in replyTo und nicht an den Empfänger in der Eigenschaft from. Bei Verwendung des MIME-Formats:\r\n- Geben Sie die entsprechenden Internet-Nachrichtenheader und den MIME-Inhalt an, jeweils Base64-codiert im Request-Body.\r\n- Fügen Sie Anhänge und S/MIME-Eigenschaften dem MIME-Inhalt hinzu. Diese Methode speichert die Nachricht im Ordner „Gesendete Elemente“. Alternativ können Sie einen Entwurf zur Antwort an alle erstellen und ihn später senden."
+    },
+    "userMailFolderChildFolderMessageSend": {
+      "description": "Sendet einen bestehenden Nachrichtenentwurf. Der Entwurf kann ein neuer Nachrichtenentwurf, ein Antwortentwurf, ein Entwurf einer Antwort an alle oder ein Weiterleitungsentwurf sein. Diese Methode speichert die Nachricht im Ordner „Gesendete Elemente“. Alternativ können Sie eine neue Nachricht in einem einzigen Vorgang senden."
+    },
+    "userMailFolderChildFolderMove": {
+      "description": "Verschiebt einen Postfachordner samt Inhalt in einen anderen Postfachordner."
+    },
+    "userMailFolderChildFolderSetMessagesContent": {
+      "description": "Der eindeutige Bezeichner einer Entität. Schreibgeschützt."
+    },
+    "userMailFolderCopy": {
+      "description": "Kopiert einen Postfachordner samt Inhalt in einen anderen Postfachordner."
+    },
+    "userMailFolderDeleteMessagesContent": {
+      "description": "Der eindeutige Bezeichner einer Entität. Schreibgeschützt."
+    },
+    "userMailFolderDelta": {
+      "description": "Ruft eine Menge von Postfachordnern ab, die im Postfach des Benutzers hinzugefügt, gelöscht oder entfernt wurden. Ein Delta-Funktionsaufruf für Postfachordner ähnelt einer GET-Anfrage, nur dass Sie durch geeignete Verwendung von Zustandstokens in einem oder mehreren dieser Aufrufe inkrementelle Änderungen der Postfachordner abfragen können. So können Sie einen lokalen Speicher der Postfachordner eines Benutzers pflegen und synchronisieren, ohne jedes Mal alle Postfachordner dieses Postfachs vom Server abrufen zu müssen."
+    },
+    "userMailFolderGetChildFolder": {
+      "description": "Die Sammlung der untergeordneten Ordner im mailFolder."
+    },
+    "userMailFolderGetMessage": {
+      "description": "Die Sammlung der Nachrichten im mailFolder."
+    },
+    "userMailFolderGetMessageRule": {
+      "description": "Die Sammlung der Regeln, die für den Posteingang des Benutzers gelten."
+    },
+    "userMailFolderGetMessagesContent": {
+      "description": "Der eindeutige Bezeichner einer Entität. Schreibgeschützt."
+    },
+    "userMailFolderListChildFolder": {
+      "description": "Die Sammlung der untergeordneten Ordner im mailFolder."
+    },
+    "userMailFolderListMessage": {
+      "description": "Die Sammlung der Nachrichten im mailFolder."
+    },
+    "userMailFolderListMessageRule": {
+      "description": "Die Sammlung der Regeln, die für den Posteingang des Benutzers gelten."
+    },
+    "userMailFolderMessageAttachmentCreateUploadSession": {
+      "description": "Erstellt eine Upload-Sitzung, mit der eine App Bereiche einer Datei schrittweise hochladen kann, um die Datei an das angegebene Outlook-Element anzuhängen. Das Element kann eine Nachricht oder ein Ereignis sein. Verwenden Sie diesen Ansatz, wenn die Dateigröße zwischen 3 MB und 150 MB liegt. Um eine Datei unter 3 MB anzuhängen, führen Sie eine POST-Operation auf der Navigationseigenschaft attachments des Outlook-Elements aus; siehe die Vorgehensweise für eine Nachricht oder für ein Ereignis. Als Teil der Antwort gibt diese Aktion eine Upload-URL zurück, die Sie in nachfolgenden sequenziellen PUT-Abfragen verwenden können. Mit den Request-Headern jeder PUT-Operation legen Sie den genauen Bytebereich fest, der hochgeladen werden soll. So kann die Übertragung fortgesetzt werden, falls die Netzwerkverbindung während des Uploads abbricht. Die folgenden Schritte beschreiben, wie Sie mit einer Upload-Sitzung eine Datei an ein Outlook-Element anhängen: Ein Beispiel finden Sie unter „Große Dateien an Outlook-Nachrichten oder -Ereignisse anhängen“."
+    },
+    "userMailFolderMessageCopy": {
+      "description": "Kopiert eine Nachricht in einen Ordner im Postfach des Benutzers."
+    },
+    "userMailFolderMessageCreateReply": {
+      "description": "Erstellt einen Entwurf zur Antwort an den Absender einer Nachricht, entweder im JSON- oder im MIME-Format. Bei Verwendung des JSON-Formats:\r\n- Geben Sie entweder comment oder die Eigenschaft body des Parameters message an. Werden beide angegeben, wird der Fehler HTTP 400 Bad Request zurückgegeben.\r\n- Ist in der ursprünglichen Nachricht replyTo angegeben, sollten Sie die Antwort gemäß Internet Message Format (RFC 2822) an die Empfänger in replyTo senden und nicht an die Empfänger in from.\r\n- Sie können den Entwurf später aktualisieren, um Antwortinhalt zum Body hinzuzufügen oder andere Nachrichteneigenschaften zu ändern. Bei Verwendung des MIME-Formats:\r\n- Geben Sie die entsprechenden Internet-Nachrichtenheader und den MIME-Inhalt an, jeweils Base64-codiert im Request-Body.\r\n- Fügen Sie Anhänge und S/MIME-Eigenschaften dem MIME-Inhalt hinzu. Senden Sie die Entwurfsnachricht in einem nachfolgenden Vorgang. Alternativ können Sie in einem einzigen Vorgang auf eine Nachricht antworten."
+    },
+    "userMailFolderMessageCreateReplyAll": {
+      "description": "Erstellt einen Entwurf zur Antwort an den Absender und alle Empfänger einer Nachricht, entweder im JSON- oder im MIME-Format. Bei Verwendung des JSON-Formats:\r\n- Geben Sie entweder comment oder die Eigenschaft body des Parameters message an. Werden beide angegeben, wird der Fehler HTTP 400 Bad Request zurückgegeben.\r\n- Gibt die ursprüngliche Nachricht in der Eigenschaft replyTo einen Empfänger an, sollten Sie die Antwort gemäß Internet Message Format (RFC 2822) an die Empfänger in den Eigenschaften replyTo und toRecipients senden und nicht an die Empfänger in den Eigenschaften from und toRecipients.\r\n- Sie können den Entwurf später aktualisieren, um Antwortinhalt zum Body hinzuzufügen oder andere Nachrichteneigenschaften zu ändern. Bei Verwendung des MIME-Formats:\r\n- Geben Sie die entsprechenden Internet-Nachrichtenheader und den MIME-Inhalt an, jeweils Base64-codiert im Request-Body.\r\n- Fügen Sie Anhänge und S/MIME-Eigenschaften dem MIME-Inhalt hinzu. Senden Sie die Entwurfsnachricht in einem nachfolgenden Vorgang. Alternativ können Sie in einer einzigen Aktion allen antworten."
+    },
+    "userMailFolderMessageDelta": {
+      "description": "Ruft eine Menge von Nachrichten ab, die in einem angegebenen Ordner hinzugefügt, gelöscht oder aktualisiert wurden. Ein Delta-Funktionsaufruf für Nachrichten in einem Ordner ähnelt einer GET-Anfrage, nur dass Sie durch geeignete Verwendung von Zustandstokens in einem oder mehreren dieser Aufrufe [inkrementelle Änderungen der Nachrichten in diesem Ordner abfragen](/graph/delta-query-messages) können. So können Sie einen lokalen Speicher der Nachrichten eines Benutzers pflegen und synchronisieren, ohne jedes Mal die gesamte Nachrichtenmenge vom Server abrufen zu müssen."
+    },
+    "userMailFolderMessageForward": {
+      "description": "Leitet eine Nachricht im JSON- oder MIME-Format weiter. Bei Verwendung des JSON-Formats können Sie:\r\n- Entweder comment oder die Eigenschaft body des Parameters message angeben. Werden beide angegeben, wird der Fehler HTTP 400 Bad Request zurückgegeben.\r\n- Entweder den Parameter toRecipients oder die Eigenschaft toRecipients des Parameters message angeben. Werden beide oder keiner angegeben, wird der Fehler HTTP 400 Bad Request zurückgegeben. Bei Verwendung des MIME-Formats:\r\n- Geben Sie die entsprechenden Internet-Nachrichtenheader und den MIME-Inhalt an, jeweils Base64-codiert im Request-Body.\r\n- Fügen Sie Anhänge und S/MIME-Eigenschaften dem MIME-Inhalt hinzu. Diese Methode speichert die Nachricht im Ordner „Gesendete Elemente“. Alternativ können Sie einen Entwurf zum Weiterleiten einer Nachricht erstellen und ihn später senden."
+    },
+    "userMailFolderMessageGetAttachment": {
+      "description": "Die Anhänge vom Typ fileAttachment und itemAttachment der Nachricht."
+    },
+    "userMailFolderMessageGetExtension": {
+      "description": "Die für die Nachricht definierte Sammlung offener Erweiterungen. Nullable."
+    },
+    "userMailFolderMessageListAttachment": {
+      "description": "Die Anhänge vom Typ fileAttachment und itemAttachment der Nachricht."
+    },
+    "userMailFolderMessageListExtension": {
+      "description": "Die für die Nachricht definierte Sammlung offener Erweiterungen. Nullable."
+    },
+    "userMailFolderMessageMove": {
+      "description": "Verschiebt eine Nachricht in einen anderen Ordner im Postfach des angegebenen Benutzers. Dabei wird im Zielordner eine neue Kopie der Nachricht erstellt und die ursprüngliche Nachricht entfernt."
+    },
+    "userMailFolderMessageReply": {
+      "description": "Antwortet dem Absender einer Nachricht im JSON- oder MIME-Format. Bei Verwendung des JSON-Formats:\r\n* Geben Sie entweder comment oder die Eigenschaft body des Parameters message an. Werden beide angegeben, wird der Fehler HTTP 400 Bad Request zurückgegeben.\r\n* Gibt die ursprüngliche Nachricht in der Eigenschaft replyTo einen Empfänger an, senden Sie die Antwort gemäß Internet Message Format (RFC 2822) an die Empfänger in replyTo und nicht an den Empfänger in der Eigenschaft from. Bei Verwendung des MIME-Formats:\r\n- Geben Sie die entsprechenden Internet-Nachrichtenheader und den MIME-Inhalt an, jeweils Base64-codiert im Request-Body.\r\n- Fügen Sie Anhänge und S/MIME-Eigenschaften dem MIME-Inhalt hinzu. Diese Methode speichert die Nachricht im Ordner „Gesendete Elemente“. Alternativ können Sie einen Entwurf zur Antwort auf eine bestehende Nachricht erstellen und ihn später senden."
+    },
+    "userMailFolderMessageReplyAll": {
+      "description": "Antwortet allen Empfängern einer Nachricht im JSON- oder MIME-Format. Bei Verwendung des JSON-Formats:\r\n- Geben Sie entweder comment oder die Eigenschaft body des Parameters message an. Werden beide angegeben, wird der Fehler HTTP 400 Bad Request zurückgegeben.\r\n- Gibt die ursprüngliche Nachricht in der Eigenschaft replyTo einen Empfänger an, senden Sie die Antwort gemäß Internet Message Format (RFC 2822) an die Empfänger in replyTo und nicht an den Empfänger in der Eigenschaft from. Bei Verwendung des MIME-Formats:\r\n- Geben Sie die entsprechenden Internet-Nachrichtenheader und den MIME-Inhalt an, jeweils Base64-codiert im Request-Body.\r\n- Fügen Sie Anhänge und S/MIME-Eigenschaften dem MIME-Inhalt hinzu. Diese Methode speichert die Nachricht im Ordner „Gesendete Elemente“. Alternativ können Sie einen Entwurf zur Antwort an alle erstellen und ihn später senden."
+    },
+    "userMailFolderMessageSend": {
+      "description": "Sendet einen bestehenden Nachrichtenentwurf. Der Entwurf kann ein neuer Nachrichtenentwurf, ein Antwortentwurf, ein Entwurf einer Antwort an alle oder ein Weiterleitungsentwurf sein. Diese Methode speichert die Nachricht im Ordner „Gesendete Elemente“. Alternativ können Sie eine neue Nachricht in einem einzigen Vorgang senden."
+    },
+    "userMailFolderMove": {
+      "description": "Verschiebt einen Postfachordner samt Inhalt in einen anderen Postfachordner."
+    },
+    "userMailFolderSetMessagesContent": {
+      "description": "Der eindeutige Bezeichner einer Entität. Schreibgeschützt."
+    },
+    "userMessageAttachmentCreateUploadSession": {
+      "description": "Erstellt eine Upload-Sitzung, mit der eine App Bereiche einer Datei schrittweise hochladen kann, um die Datei an das angegebene Outlook-Element anzuhängen. Das Element kann eine Nachricht oder ein Ereignis sein. Verwenden Sie diesen Ansatz, wenn die Dateigröße zwischen 3 MB und 150 MB liegt. Um eine Datei unter 3 MB anzuhängen, führen Sie eine POST-Operation auf der Navigationseigenschaft attachments des Outlook-Elements aus; siehe die Vorgehensweise für eine Nachricht oder für ein Ereignis. Als Teil der Antwort gibt diese Aktion eine Upload-URL zurück, die Sie in nachfolgenden sequenziellen PUT-Abfragen verwenden können. Mit den Request-Headern jeder PUT-Operation legen Sie den genauen Bytebereich fest, der hochgeladen werden soll. So kann die Übertragung fortgesetzt werden, falls die Netzwerkverbindung während des Uploads abbricht. Die folgenden Schritte beschreiben, wie Sie mit einer Upload-Sitzung eine Datei an ein Outlook-Element anhängen: Ein Beispiel finden Sie unter „Große Dateien an Outlook-Nachrichten oder -Ereignisse anhängen“."
+    },
+    "userMessageCopy": {
+      "description": "Kopiert eine Nachricht in einen Ordner im Postfach des Benutzers."
+    },
+    "userMessageCreateReply": {
+      "description": "Erstellt einen Entwurf zur Antwort an den Absender einer Nachricht, entweder im JSON- oder im MIME-Format. Bei Verwendung des JSON-Formats:\r\n- Geben Sie entweder comment oder die Eigenschaft body des Parameters message an. Werden beide angegeben, wird der Fehler HTTP 400 Bad Request zurückgegeben.\r\n- Ist in der ursprünglichen Nachricht replyTo angegeben, sollten Sie die Antwort gemäß Internet Message Format (RFC 2822) an die Empfänger in replyTo senden und nicht an die Empfänger in from.\r\n- Sie können den Entwurf später aktualisieren, um Antwortinhalt zum Body hinzuzufügen oder andere Nachrichteneigenschaften zu ändern. Bei Verwendung des MIME-Formats:\r\n- Geben Sie die entsprechenden Internet-Nachrichtenheader und den MIME-Inhalt an, jeweils Base64-codiert im Request-Body.\r\n- Fügen Sie Anhänge und S/MIME-Eigenschaften dem MIME-Inhalt hinzu. Senden Sie die Entwurfsnachricht in einem nachfolgenden Vorgang. Alternativ können Sie in einem einzigen Vorgang auf eine Nachricht antworten."
+    },
+    "userMessageCreateReplyAll": {
+      "description": "Erstellt einen Entwurf zur Antwort an den Absender und alle Empfänger einer Nachricht, entweder im JSON- oder im MIME-Format. Bei Verwendung des JSON-Formats:\r\n- Geben Sie entweder comment oder die Eigenschaft body des Parameters message an. Werden beide angegeben, wird der Fehler HTTP 400 Bad Request zurückgegeben.\r\n- Gibt die ursprüngliche Nachricht in der Eigenschaft replyTo einen Empfänger an, sollten Sie die Antwort gemäß Internet Message Format (RFC 2822) an die Empfänger in den Eigenschaften replyTo und toRecipients senden und nicht an die Empfänger in den Eigenschaften from und toRecipients.\r\n- Sie können den Entwurf später aktualisieren, um Antwortinhalt zum Body hinzuzufügen oder andere Nachrichteneigenschaften zu ändern. Bei Verwendung des MIME-Formats:\r\n- Geben Sie die entsprechenden Internet-Nachrichtenheader und den MIME-Inhalt an, jeweils Base64-codiert im Request-Body.\r\n- Fügen Sie Anhänge und S/MIME-Eigenschaften dem MIME-Inhalt hinzu. Senden Sie die Entwurfsnachricht in einem nachfolgenden Vorgang. Alternativ können Sie in einer einzigen Aktion allen antworten."
+    },
+    "userMessageDelta": {
+      "description": "Ruft eine Menge von Nachrichten ab, die in einem angegebenen Ordner hinzugefügt, gelöscht oder aktualisiert wurden. Ein Delta-Funktionsaufruf für Nachrichten in einem Ordner ähnelt einer GET-Anfrage, nur dass Sie durch geeignete Verwendung von Zustandstokens in einem oder mehreren dieser Aufrufe [inkrementelle Änderungen der Nachrichten in diesem Ordner abfragen](/graph/delta-query-messages) können. So können Sie einen lokalen Speicher der Nachrichten eines Benutzers pflegen und synchronisieren, ohne jedes Mal die gesamte Nachrichtenmenge vom Server abrufen zu müssen."
+    },
+    "userMessageForward": {
+      "description": "Leitet eine Nachricht im JSON- oder MIME-Format weiter. Bei Verwendung des JSON-Formats können Sie:\r\n- Entweder comment oder die Eigenschaft body des Parameters message angeben. Werden beide angegeben, wird der Fehler HTTP 400 Bad Request zurückgegeben.\r\n- Entweder den Parameter toRecipients oder die Eigenschaft toRecipients des Parameters message angeben. Werden beide oder keiner angegeben, wird der Fehler HTTP 400 Bad Request zurückgegeben. Bei Verwendung des MIME-Formats:\r\n- Geben Sie die entsprechenden Internet-Nachrichtenheader und den MIME-Inhalt an, jeweils Base64-codiert im Request-Body.\r\n- Fügen Sie Anhänge und S/MIME-Eigenschaften dem MIME-Inhalt hinzu. Diese Methode speichert die Nachricht im Ordner „Gesendete Elemente“. Alternativ können Sie einen Entwurf zum Weiterleiten einer Nachricht erstellen und ihn später senden."
+    },
+    "userMessageGetAttachment": {
+      "description": "Die Anhänge vom Typ fileAttachment und itemAttachment der Nachricht."
+    },
+    "userMessageGetExtension": {
+      "description": "Die für die Nachricht definierte Sammlung offener Erweiterungen. Nullable."
+    },
+    "userMessageListAttachment": {
+      "description": "Die Anhänge vom Typ fileAttachment und itemAttachment der Nachricht."
+    },
+    "userMessageListExtension": {
+      "description": "Die für die Nachricht definierte Sammlung offener Erweiterungen. Nullable."
+    },
+    "userMessageMove": {
+      "description": "Verschiebt eine Nachricht in einen anderen Ordner im Postfach des angegebenen Benutzers. Dabei wird im Zielordner eine neue Kopie der Nachricht erstellt und die ursprüngliche Nachricht entfernt."
+    },
+    "userMessageReply": {
+      "description": "Antwortet dem Absender einer Nachricht im JSON- oder MIME-Format. Bei Verwendung des JSON-Formats:\r\n* Geben Sie entweder comment oder die Eigenschaft body des Parameters message an. Werden beide angegeben, wird der Fehler HTTP 400 Bad Request zurückgegeben.\r\n* Gibt die ursprüngliche Nachricht in der Eigenschaft replyTo einen Empfänger an, senden Sie die Antwort gemäß Internet Message Format (RFC 2822) an die Empfänger in replyTo und nicht an den Empfänger in der Eigenschaft from. Bei Verwendung des MIME-Formats:\r\n- Geben Sie die entsprechenden Internet-Nachrichtenheader und den MIME-Inhalt an, jeweils Base64-codiert im Request-Body.\r\n- Fügen Sie Anhänge und S/MIME-Eigenschaften dem MIME-Inhalt hinzu. Diese Methode speichert die Nachricht im Ordner „Gesendete Elemente“. Alternativ können Sie einen Entwurf zur Antwort auf eine bestehende Nachricht erstellen und ihn später senden."
+    },
+    "userMessageReplyAll": {
+      "description": "Antwortet allen Empfängern einer Nachricht im JSON- oder MIME-Format. Bei Verwendung des JSON-Formats:\r\n- Geben Sie entweder comment oder die Eigenschaft body des Parameters message an. Werden beide angegeben, wird der Fehler HTTP 400 Bad Request zurückgegeben.\r\n- Gibt die ursprüngliche Nachricht in der Eigenschaft replyTo einen Empfänger an, senden Sie die Antwort gemäß Internet Message Format (RFC 2822) an die Empfänger in replyTo und nicht an den Empfänger in der Eigenschaft from. Bei Verwendung des MIME-Formats:\r\n- Geben Sie die entsprechenden Internet-Nachrichtenheader und den MIME-Inhalt an, jeweils Base64-codiert im Request-Body.\r\n- Fügen Sie Anhänge und S/MIME-Eigenschaften dem MIME-Inhalt hinzu. Diese Methode speichert die Nachricht im Ordner „Gesendete Elemente“. Alternativ können Sie einen Entwurf zur Antwort an alle erstellen und ihn später senden."
+    },
+    "userMessageSend": {
+      "description": "Sendet einen bestehenden Nachrichtenentwurf. Der Entwurf kann ein neuer Nachrichtenentwurf, ein Antwortentwurf, ein Entwurf einer Antwort an alle oder ein Weiterleitungsentwurf sein. Diese Methode speichert die Nachricht im Ordner „Gesendete Elemente“. Alternativ können Sie eine neue Nachricht in einem einzigen Vorgang senden."
+    },
+    "userSendMail": {
+      "description": "Sendet die im Request-Body angegebene Nachricht im JSON- oder MIME-Format. Bei Verwendung des JSON-Formats können Sie im selben sendMail-Aktionsaufruf einen Dateianhang einschließen. Bei Verwendung des MIME-Formats: Diese Methode speichert die Nachricht im Ordner „Gesendete Elemente“. Alternativ können Sie einen Nachrichtenentwurf erstellen, der später gesendet wird. Weitere Informationen zu den Schritten im Backend, bevor eine E-Mail an die Empfänger zugestellt wird, finden Sie hier."
+    },
+    "userSetMessagesContent": {
+      "description": "Der eindeutige Bezeichner einer Entität. Schreibgeschützt."
+    },
+    "microsoftOutlookWebhookReceive": {
+      "description": "Liest einen Microsoft-Outlook-Webhook in Trigger-Ereignisse ein"
+    }
+  },
+  "secret": {
+    "microsoftOutlookApp": {
+      "displayName": "Microsoft Outlook OAuth-App",
+      "description": "OAuth2-App-Client-ID und -Secret für Microsoft Outlook."
+    }
+  },
+  "variable": {
+    "MICROSOFT_OUTLOOK_BASE_URL": {
+      "displayName": "Microsoft-Outlook-Basis-URL",
+      "description": "Die Basis-URL der Microsoft-Outlook-API."
+    }
+  },
+  "credential": {
+    "microsoftOutlook": {
+      "displayName": "Microsoft Outlook",
+      "description": "Microsoft-Outlook-Integration für Pikku"
+    },
+    "microsoftOutlookWebhookSecret": {
+      "displayName": "Microsoft Outlook Webhook-Secret",
+      "description": "Der clientState, der beim Erstellen des Graph-Abonnements angegeben wurde"
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "function.companyReportGet.description": {
+    "en": "fbe0caa1a261",
+    "by": "machine"
+  },
+  "function.employeeCreate.description": {
+    "en": "f0000c8a2bb2",
+    "by": "machine"
+  },
+  "function.employeeDocumentDelete.description": {
+    "en": "b55ce0a022c2",
+    "by": "machine"
+  },
+  "function.employeeDocumentDownload.description": {
+    "en": "725a6558fc34",
+    "by": "machine"
+  },
+  "function.employeeDocumentGetAll.description": {
+    "en": "06127615ca9a",
+    "by": "machine"
+  },
+  "function.employeeDocumentUpdate.description": {
+    "en": "4653cfa7524b",
+    "by": "machine"
+  },
+  "function.employeeDocumentUpload.description": {
+    "en": "3a02d4ebb2cf",
+    "by": "machine"
+  },
+  "function.employeeGet.description": {
+    "en": "5eae4440f0ae",
+    "by": "machine"
+  },
+  "function.employeeGetAll.description": {
+    "en": "263e224c8ea1",
+    "by": "machine"
+  },
+  "function.employeeUpdate.description": {
+    "en": "7f3bac65a482",
+    "by": "machine"
+  },
+  "function.fileDelete.description": {
+    "en": "3b0dcbdf3637",
+    "by": "machine"
+  },
+  "function.fileDownload.description": {
+    "en": "d4a0e5bea20a",
+    "by": "machine"
+  },
+  "function.fileGetAll.description": {
+    "en": "5a05d83179e8",
+    "by": "machine"
+  },
+  "function.fileUpdate.description": {
+    "en": "876a0565cc61",
+    "by": "machine"
+  },
+  "function.fileUpload.description": {
+    "en": "9e620f0321b0",
+    "by": "machine"
+  },
+  "variable.BAMBOO_HR_BASE_URL.displayName": {
+    "en": "257a8b960f8c",
+    "by": "machine"
+  },
+  "variable.BAMBOO_HR_BASE_URL.description": {
+    "en": "c978a04cbd72",
+    "by": "machine"
+  },
+  "credential.bambooHr.displayName": {
+    "en": "60fb8c468fba",
+    "by": "machine"
+  },
+  "credential.bambooHr.description": {
+    "en": "d3d713b73369",
+    "by": "machine"
+  }
+}

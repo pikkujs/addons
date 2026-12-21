@@ -1,0 +1,92 @@
+{
+  "function": {
+    "channelCreate": {
+      "description": "Erstellt einen neuen Channel in einer Guild"
+    },
+    "channelDelete": {
+      "description": "Löscht einen Channel"
+    },
+    "channelGet": {
+      "description": "Ruft einen Channel anhand der ID ab"
+    },
+    "memberList": {
+      "description": "Listet die Mitglieder einer Guild auf"
+    },
+    "memberRoleAdd": {
+      "description": "Fügt einem Guild-Mitglied eine Rolle hinzu"
+    },
+    "memberRoleRemove": {
+      "description": "Entfernt eine Rolle von einem Guild-Mitglied"
+    },
+    "messageDelete": {
+      "description": "Löscht eine Nachricht aus einem Channel"
+    },
+    "messageGet": {
+      "description": "Ruft eine bestimmte Nachricht aus einem Channel ab"
+    },
+    "messageReact": {
+      "description": "Fügt einer Nachricht eine Reaktion hinzu"
+    },
+    "messageSend": {
+      "description": "Sendet eine Nachricht an einen Channel"
+    }
+  },
+  "node": {
+    "channelCreate": {
+      "displayName": "Channel erstellen",
+      "category": "Channel",
+      "description": "Erstellt einen neuen Channel in einer Guild"
+    },
+    "channelDelete": {
+      "displayName": "Channel löschen",
+      "category": "Channel",
+      "description": "Löscht einen Channel"
+    },
+    "channelGet": {
+      "displayName": "Channel abrufen",
+      "category": "Channel",
+      "description": "Ruft einen Channel anhand der ID ab"
+    },
+    "memberList": {
+      "displayName": "Mitglieder auflisten",
+      "category": "Mitglied",
+      "description": "Listet die Mitglieder einer Guild auf"
+    },
+    "memberRoleAdd": {
+      "displayName": "Rolle zu Mitglied hinzufügen",
+      "category": "Mitglied",
+      "description": "Fügt einem Guild-Mitglied eine Rolle hinzu"
+    },
+    "memberRoleRemove": {
+      "displayName": "Rolle von Mitglied entfernen",
+      "category": "Mitglied",
+      "description": "Entfernt eine Rolle von einem Guild-Mitglied"
+    },
+    "messageDelete": {
+      "displayName": "Nachricht löschen",
+      "category": "Nachricht",
+      "description": "Löscht eine Nachricht aus einem Channel"
+    },
+    "messageGet": {
+      "displayName": "Nachricht abrufen",
+      "category": "Nachricht",
+      "description": "Ruft eine bestimmte Nachricht aus einem Channel ab"
+    },
+    "messageReact": {
+      "displayName": "Auf Nachricht reagieren",
+      "category": "Nachricht",
+      "description": "Fügt einer Nachricht eine Reaktion hinzu"
+    },
+    "messageSend": {
+      "displayName": "Nachricht senden",
+      "category": "Nachricht",
+      "description": "Sendet eine Nachricht an einen Channel"
+    }
+  },
+  "secret": {
+    "bot_token": {
+      "displayName": "Discord-Bot-Token",
+      "description": "Discord-Bot-Token"
+    }
+  }
+}

@@ -1,0 +1,543 @@
+{
+  "function": {
+    "adminAppsApprove": {
+      "description": "Genehmigt eine App für die Installation in einem Workspace."
+    },
+    "adminAppsApprovedList": {
+      "description": "Listet genehmigte Apps für eine Organisation oder einen Workspace auf."
+    },
+    "adminAppsRequestsList": {
+      "description": "Listet App-Anfragen für ein Team bzw. einen Workspace auf."
+    },
+    "adminAppsRestrict": {
+      "description": "Schränkt eine App für die Installation in einem Workspace ein."
+    },
+    "adminAppsRestrictedList": {
+      "description": "Listet eingeschränkte Apps für eine Organisation oder einen Workspace auf."
+    },
+    "adminConversationsArchive": {
+      "description": "Archiviert einen öffentlichen oder privaten Channel."
+    },
+    "adminConversationsConvertToPrivate": {
+      "description": "Wandelt einen öffentlichen Channel in einen privaten Channel um."
+    },
+    "adminConversationsCreate": {
+      "description": "Erstellt eine öffentliche oder private Channel-basierte Konversation."
+    },
+    "adminConversationsDelete": {
+      "description": "Löscht einen öffentlichen oder privaten Channel."
+    },
+    "adminConversationsDisconnectShared": {
+      "description": "Trennt einen verbundenen Channel von einem oder mehreren Workspaces."
+    },
+    "adminConversationsEkmListOriginalConnectedChannelInfo": {
+      "description": "Listet alle getrennten Channels auf – also Channels, die einst mit anderen Workspaces verbunden waren und dann getrennt wurden – sowie die zugehörigen ursprünglichen Channel-IDs für den Schlüsselwiderruf mit EKM."
+    },
+    "adminConversationsGetConversationPrefs": {
+      "description": "Ruft die Konversationseinstellungen eines öffentlichen oder privaten Channels ab."
+    },
+    "adminConversationsGetTeams": {
+      "description": "Ruft alle Workspaces ab, mit denen ein bestimmter öffentlicher oder privater Channel innerhalb dieser Enterprise-Organisation verbunden ist."
+    },
+    "adminConversationsInvite": {
+      "description": "Lädt einen Benutzer in einen öffentlichen oder privaten Channel ein."
+    },
+    "adminConversationsRename": {
+      "description": "Benennt einen öffentlichen oder privaten Channel um."
+    },
+    "adminConversationsRestrictAccessAddGroup": {
+      "description": "Fügt eine Allowlist von IDP-Gruppen für den Zugriff auf einen Channel hinzu"
+    },
+    "adminConversationsRestrictAccessListGroups": {
+      "description": "Listet alle mit einem Channel verknüpften IDP-Gruppen auf"
+    },
+    "adminConversationsRestrictAccessRemoveGroup": {
+      "description": "Entfernt eine mit einem privaten Channel verknüpfte IDP-Gruppe"
+    },
+    "adminConversationsSearch": {
+      "description": "Sucht öffentliche oder private Channels in einer Enterprise-Organisation."
+    },
+    "adminConversationsSetConversationPrefs": {
+      "description": "Legt die Schreibberechtigungen für einen öffentlichen oder privaten Channel fest."
+    },
+    "adminConversationsSetTeams": {
+      "description": "Legt die Workspaces einer Enterprise-Grid-Organisation fest, die mit einem öffentlichen oder privaten Channel verbunden sind."
+    },
+    "adminConversationsUnarchive": {
+      "description": "Stellt einen öffentlichen oder privaten Channel aus dem Archiv wieder her."
+    },
+    "adminEmojiAdd": {
+      "description": "Fügt ein Emoji hinzu."
+    },
+    "adminEmojiAddAlias": {
+      "description": "Fügt einen Emoji-Alias hinzu."
+    },
+    "adminEmojiList": {
+      "description": "Listet Emojis einer Enterprise-Grid-Organisation auf."
+    },
+    "adminEmojiRemove": {
+      "description": "Entfernt ein Emoji in einer gesamten Enterprise-Grid-Organisation"
+    },
+    "adminEmojiRename": {
+      "description": "Benennt ein Emoji um."
+    },
+    "adminInviteRequestsApprove": {
+      "description": "Genehmigt eine Einladungsanfrage für einen Workspace."
+    },
+    "adminInviteRequestsApprovedList": {
+      "description": "Listet alle genehmigten Einladungsanfragen für Workspaces auf."
+    },
+    "adminInviteRequestsDeniedList": {
+      "description": "Listet alle abgelehnten Einladungsanfragen für Workspaces auf."
+    },
+    "adminInviteRequestsDeny": {
+      "description": "Lehnt eine Einladungsanfrage für einen Workspace ab."
+    },
+    "adminInviteRequestsList": {
+      "description": "Listet alle ausstehenden Einladungsanfragen für Workspaces auf."
+    },
+    "adminTeamsAdminsList": {
+      "description": "Listet alle Administratoren eines bestimmten Workspaces auf."
+    },
+    "adminTeamsCreate": {
+      "description": "Erstellt ein Enterprise-Team."
+    },
+    "adminTeamsList": {
+      "description": "Listet alle Teams einer Enterprise-Organisation auf"
+    },
+    "adminTeamsOwnersList": {
+      "description": "Listet alle Eigentümer eines bestimmten Workspaces auf."
+    },
+    "adminTeamsSettingsInfo": {
+      "description": "Ruft Informationen zu den Einstellungen eines Workspaces ab"
+    },
+    "adminTeamsSettingsSetDefaultChannels": {
+      "description": "Legt die Standard-Channels eines Workspaces fest."
+    },
+    "adminTeamsSettingsSetDescription": {
+      "description": "Legt die Beschreibung eines bestimmten Workspaces fest."
+    },
+    "adminTeamsSettingsSetDiscoverability": {
+      "description": "Eine API-Methode, mit der Administratoren die Auffindbarkeit eines bestimmten Workspaces festlegen können"
+    },
+    "adminTeamsSettingsSetIcon": {
+      "description": "Legt das Symbol eines Workspaces fest."
+    },
+    "adminTeamsSettingsSetName": {
+      "description": "Legt den Namen eines bestimmten Workspaces fest."
+    },
+    "adminUsergroupsAddChannels": {
+      "description": "Fügt einer IDP-Gruppe einen oder mehrere Standard-Channels hinzu."
+    },
+    "adminUsergroupsAddTeams": {
+      "description": "Ordnet einer organisationsweiten IDP-Gruppe einen oder mehrere Standard-Workspaces zu."
+    },
+    "adminUsergroupsListChannels": {
+      "description": "Listet die mit einer IDP-Gruppe (Benutzergruppe) auf Organisationsebene verknüpften Channels auf."
+    },
+    "adminUsergroupsRemoveChannels": {
+      "description": "Entfernt einen oder mehrere Standard-Channels aus einer IDP-Gruppe (Benutzergruppe) auf Organisationsebene."
+    },
+    "adminUsersAssign": {
+      "description": "Fügt einen Enterprise-Benutzer zu einem Workspace hinzu."
+    },
+    "adminUsersInvite": {
+      "description": "Lädt einen Benutzer in einen Workspace ein."
+    },
+    "adminUsersList": {
+      "description": "Listet die Benutzer eines Workspaces auf"
+    },
+    "adminUsersRemove": {
+      "description": "Entfernt einen Benutzer aus einem Workspace."
+    },
+    "adminUsersSessionInvalidate": {
+      "description": "Macht eine einzelne Sitzung eines Benutzers anhand der session_id ungültig"
+    },
+    "adminUsersSessionReset": {
+      "description": "Löscht alle gültigen Sitzungen auf allen Geräten eines bestimmten Benutzers"
+    },
+    "adminUsersSetAdmin": {
+      "description": "Macht einen bestehenden Gast, regulären Benutzer oder Eigentümer zum Administrator."
+    },
+    "adminUsersSetExpiration": {
+      "description": "Legt ein Ablaufdatum für einen Gastbenutzer fest"
+    },
+    "adminUsersSetOwner": {
+      "description": "Macht einen bestehenden Gast, regulären Benutzer oder Administrator zum Workspace-Eigentümer."
+    },
+    "adminUsersSetRegular": {
+      "description": "Macht einen bestehenden Gastbenutzer, Administrator oder Eigentümer zum regulären Benutzer."
+    },
+    "apiTest": {
+      "description": "Prüft den aufrufenden API-Code."
+    },
+    "appsEventAuthorizationsList": {
+      "description": "Ruft eine Liste der Autorisierungen für den angegebenen Ereigniskontext ab. Jede Autorisierung steht für eine App-Installation, für die das Ereignis sichtbar ist."
+    },
+    "appsPermissionsInfo": {
+      "description": "Gibt eine Liste der Berechtigungen zurück, die diese App in einem Team hat."
+    },
+    "appsPermissionsRequest": {
+      "description": "Ermöglicht es einer App, zusätzliche Scopes anzufordern"
+    },
+    "appsPermissionsResourcesList": {
+      "description": "Gibt eine Liste der Ressourcenfreigaben zurück, die diese App in einem Team hat."
+    },
+    "appsPermissionsScopesList": {
+      "description": "Gibt eine Liste der Scopes zurück, die diese App in einem Team hat."
+    },
+    "appsPermissionsUsersList": {
+      "description": "Gibt eine Liste der Benutzerfreigaben und der zugehörigen Scopes zurück, die diese App in einem Team hat."
+    },
+    "appsPermissionsUsersRequest": {
+      "description": "Ermöglicht es einer App, einen Berechtigungsdialog auszulösen, um der App Zugriff auf einen Benutzer-Scope zu gewähren."
+    },
+    "appsUninstall": {
+      "description": "Deinstalliert Ihre App aus einem Workspace."
+    },
+    "authRevoke": {
+      "description": "Widerruft ein Token."
+    },
+    "authTest": {
+      "description": "Prüft Authentifizierung und Identität."
+    },
+    "botsInfo": {
+      "description": "Ruft Informationen zu einem Bot-Benutzer ab."
+    },
+    "callsAdd": {
+      "description": "Registriert einen neuen Anruf."
+    },
+    "callsEnd": {
+      "description": "Beendet einen Anruf."
+    },
+    "callsInfo": {
+      "description": "Gibt Informationen zu einem Anruf zurück."
+    },
+    "callsParticipantsAdd": {
+      "description": "Registriert neue Teilnehmer, die einem Anruf hinzugefügt wurden."
+    },
+    "callsParticipantsRemove": {
+      "description": "Registriert Teilnehmer, die aus einem Anruf entfernt wurden."
+    },
+    "callsUpdate": {
+      "description": "Aktualisiert Informationen zu einem Anruf."
+    },
+    "chatDelete": {
+      "description": "Löscht eine Nachricht."
+    },
+    "chatDeleteScheduledMessage": {
+      "description": "Löscht eine ausstehende geplante Nachricht aus der Warteschlange."
+    },
+    "chatGetPermalink": {
+      "description": "Ruft eine Permalink-URL für eine bestimmte vorhandene Nachricht ab"
+    },
+    "chatMeMessage": {
+      "description": "Teilt eine Me-Nachricht in einem Channel."
+    },
+    "chatPostEphemeral": {
+      "description": "Sendet eine flüchtige Nachricht an einen Benutzer in einem Channel."
+    },
+    "chatPostMessage": {
+      "description": "Sendet eine Nachricht an einen Channel."
+    },
+    "chatScheduleMessage": {
+      "description": "Plant das Senden einer Nachricht an einen Channel."
+    },
+    "chatScheduledMessagesList": {
+      "description": "Gibt eine Liste geplanter Nachrichten zurück."
+    },
+    "chatUnfurl": {
+      "description": "Stellt benutzerdefiniertes Unfurl-Verhalten für von Benutzern geposteten URLs bereit"
+    },
+    "chatUpdate": {
+      "description": "Aktualisiert eine Nachricht."
+    },
+    "conversationsArchive": {
+      "description": "Archiviert eine Konversation."
+    },
+    "conversationsClose": {
+      "description": "Schließt eine Direktnachricht oder Direktnachricht mit mehreren Personen."
+    },
+    "conversationsCreate": {
+      "description": "Startet eine öffentliche oder private Channel-basierte Konversation"
+    },
+    "conversationsHistory": {
+      "description": "Ruft den Verlauf von Nachrichten und Ereignissen einer Konversation ab."
+    },
+    "conversationsInfo": {
+      "description": "Ruft Informationen zu einer Konversation ab."
+    },
+    "conversationsInvite": {
+      "description": "Lädt Benutzer in einen Channel ein."
+    },
+    "conversationsJoin": {
+      "description": "Tritt einer bestehenden Konversation bei."
+    },
+    "conversationsKick": {
+      "description": "Entfernt einen Benutzer aus einer Konversation."
+    },
+    "conversationsLeave": {
+      "description": "Verlässt eine Konversation."
+    },
+    "conversationsList": {
+      "description": "Listet alle Channels eines Slack-Teams auf."
+    },
+    "conversationsMark": {
+      "description": "Setzt den Lesezeiger in einem Channel."
+    },
+    "conversationsMembers": {
+      "description": "Ruft die Mitglieder einer Konversation ab."
+    },
+    "conversationsOpen": {
+      "description": "Öffnet oder setzt eine Direktnachricht oder Direktnachricht mit mehreren Personen fort."
+    },
+    "conversationsRename": {
+      "description": "Benennt eine Konversation um."
+    },
+    "conversationsReplies": {
+      "description": "Ruft einen Thread von Nachrichten ab, die in einer Konversation gepostet wurden"
+    },
+    "conversationsSetPurpose": {
+      "description": "Legt den Zweck einer Konversation fest."
+    },
+    "conversationsSetTopic": {
+      "description": "Legt das Thema einer Konversation fest."
+    },
+    "conversationsUnarchive": {
+      "description": "Macht die Archivierung einer Konversation rückgängig."
+    },
+    "dialogOpen": {
+      "description": "Öffnet einen Dialog mit einem Benutzer"
+    },
+    "dndEndDnd": {
+      "description": "Beendet die Bitte-nicht-stören-Sitzung des aktuellen Benutzers sofort."
+    },
+    "dndEndSnooze": {
+      "description": "Beendet den Snooze-Modus des aktuellen Benutzers sofort."
+    },
+    "dndInfo": {
+      "description": "Ruft den aktuellen Bitte-nicht-stören-Status eines Benutzers ab."
+    },
+    "dndSetSnooze": {
+      "description": "Schaltet den Bitte-nicht-stören-Modus für den aktuellen Benutzer ein oder ändert seine Dauer."
+    },
+    "dndTeamInfo": {
+      "description": "Ruft den Bitte-nicht-stören-Status für bis zu 50 Benutzer eines Teams ab."
+    },
+    "emojiList": {
+      "description": "Listet benutzerdefinierte Emojis eines Teams auf."
+    },
+    "filesCommentsDelete": {
+      "description": "Löscht einen bestehenden Kommentar zu einer Datei."
+    },
+    "filesDelete": {
+      "description": "Löscht eine Datei."
+    },
+    "filesInfo": {
+      "description": "Ruft Informationen zu einer Datei ab."
+    },
+    "filesList": {
+      "description": "Listet Dateien für ein Team, in einem Channel oder von einem Benutzer mit angewendeten Filtern auf."
+    },
+    "filesRemoteAdd": {
+      "description": "Fügt eine Datei aus einem Remote-Dienst hinzu"
+    },
+    "filesRemoteInfo": {
+      "description": "Ruft Informationen zu einer in Slack hinzugefügten Remote-Datei ab"
+    },
+    "filesRemoteList": {
+      "description": "Ruft Informationen zu einer in Slack hinzugefügten Remote-Datei ab"
+    },
+    "filesRemoteRemove": {
+      "description": "Entfernt eine Remote-Datei."
+    },
+    "filesRemoteShare": {
+      "description": "Teilt eine Remote-Datei in einem Channel."
+    },
+    "filesRemoteUpdate": {
+      "description": "Aktualisiert eine bestehende Remote-Datei."
+    },
+    "filesRevokePublicURL": {
+      "description": "Widerruft den öffentlichen/externen Freigabezugriff auf eine Datei"
+    },
+    "filesSharedPublicURL": {
+      "description": "Aktiviert eine Datei für die öffentliche/externe Freigabe."
+    },
+    "filesUpload": {
+      "description": "Lädt eine Datei hoch oder erstellt sie."
+    },
+    "migrationExchange": {
+      "description": "Ordnet bei Enterprise-Grid-Workspaces lokale Benutzer-IDs globalen Benutzer-IDs zu"
+    },
+    "oauthAccess": {
+      "description": "Tauscht einen temporären OAuth-Verifizierungscode gegen ein Zugriffstoken ein."
+    },
+    "oauthToken": {
+      "description": "Tauscht einen temporären OAuth-Verifizierungscode gegen ein Workspace-Token ein."
+    },
+    "oauthV2Access": {
+      "description": "Tauscht einen temporären OAuth-Verifizierungscode gegen ein Zugriffstoken ein."
+    },
+    "pinsAdd": {
+      "description": "Pinnt ein Element an einen Channel an."
+    },
+    "pinsList": {
+      "description": "Listet die an einen Channel angepinnten Elemente auf."
+    },
+    "pinsRemove": {
+      "description": "Löst die Anheftung eines Elements an einem Channel."
+    },
+    "reactionsAdd": {
+      "description": "Fügt einem Element eine Reaktion hinzu."
+    },
+    "reactionsGet": {
+      "description": "Ruft die Reaktionen auf ein Element ab."
+    },
+    "reactionsList": {
+      "description": "Listet die von einem Benutzer abgegebenen Reaktionen auf."
+    },
+    "reactionsRemove": {
+      "description": "Entfernt eine Reaktion von einem Element."
+    },
+    "remindersAdd": {
+      "description": "Erstellt eine Erinnerung."
+    },
+    "remindersComplete": {
+      "description": "Markiert eine Erinnerung als erledigt."
+    },
+    "remindersDelete": {
+      "description": "Löscht eine Erinnerung."
+    },
+    "remindersInfo": {
+      "description": "Ruft Informationen zu einer Erinnerung ab."
+    },
+    "remindersList": {
+      "description": "Listet alle von oder für einen bestimmten Benutzer erstellten Erinnerungen auf."
+    },
+    "rtmConnect": {
+      "description": "Startet eine Real-Time-Messaging-Sitzung."
+    },
+    "searchMessages": {
+      "description": "Sucht nach Nachrichten, die einer Abfrage entsprechen."
+    },
+    "starsAdd": {
+      "description": "Markiert ein Element mit einem Stern."
+    },
+    "starsList": {
+      "description": "Listet die Sterne eines Benutzers auf."
+    },
+    "starsRemove": {
+      "description": "Entfernt den Stern von einem Element."
+    },
+    "teamAccessLogs": {
+      "description": "Ruft die Zugriffsprotokolle des aktuellen Teams ab."
+    },
+    "teamBillableInfo": {
+      "description": "Ruft Informationen zu den abrechenbaren Benutzern des aktuellen Teams ab."
+    },
+    "teamInfo": {
+      "description": "Ruft Informationen zum aktuellen Team ab."
+    },
+    "teamIntegrationLogs": {
+      "description": "Ruft die Integrationsprotokolle des aktuellen Teams ab."
+    },
+    "teamProfileGet": {
+      "description": "Ruft das Profil eines Teams ab."
+    },
+    "usergroupsCreate": {
+      "description": "Benutzergruppe erstellen"
+    },
+    "usergroupsDisable": {
+      "description": "Eine bestehende Benutzergruppe deaktivieren"
+    },
+    "usergroupsEnable": {
+      "description": "Benutzergruppe aktivieren"
+    },
+    "usergroupsList": {
+      "description": "Listet alle Benutzergruppen eines Teams auf"
+    },
+    "usergroupsUpdate": {
+      "description": "Aktualisiert eine bestehende Benutzergruppe"
+    },
+    "usergroupsUsersList": {
+      "description": "Listet alle Benutzer einer Benutzergruppe auf"
+    },
+    "usergroupsUsersUpdate": {
+      "description": "Aktualisiert die Benutzerliste einer Benutzergruppe"
+    },
+    "usersConversations": {
+      "description": "Listet Konversationen auf, auf die der aufrufende Benutzer zugreifen darf."
+    },
+    "usersDeletePhoto": {
+      "description": "Löscht das Profilfoto des Benutzers"
+    },
+    "usersGetPresence": {
+      "description": "Ruft Präsenzinformationen eines Benutzers ab."
+    },
+    "usersIdentity": {
+      "description": "Ruft die Identität eines Benutzers ab."
+    },
+    "usersInfo": {
+      "description": "Ruft Informationen zu einem Benutzer ab."
+    },
+    "usersList": {
+      "description": "Listet alle Benutzer eines Slack-Teams auf."
+    },
+    "usersLookupByEmail": {
+      "description": "Sucht einen Benutzer anhand einer E-Mail-Adresse."
+    },
+    "usersProfileGet": {
+      "description": "Ruft die Profilinformationen eines Benutzers ab."
+    },
+    "usersProfileSet": {
+      "description": "Legt die Profilinformationen eines Benutzers fest."
+    },
+    "usersSetActive": {
+      "description": "Markierte einen Benutzer als aktiv. Veraltet und ohne Funktion."
+    },
+    "usersSetPhoto": {
+      "description": "Legt das Profilfoto des Benutzers fest"
+    },
+    "usersSetPresence": {
+      "description": "Setzt die Präsenz eines Benutzers manuell."
+    },
+    "viewsOpen": {
+      "description": "Öffnet eine Ansicht für einen Benutzer."
+    },
+    "viewsPublish": {
+      "description": "Veröffentlicht eine statische Ansicht für einen Benutzer."
+    },
+    "viewsPush": {
+      "description": "Legt eine Ansicht auf den Stapel einer Stammansicht."
+    },
+    "viewsUpdate": {
+      "description": "Aktualisiert eine bestehende Ansicht."
+    },
+    "workflowsStepCompleted": {
+      "description": "Zeigt an, dass der Schritt einer App in einem Workflow erfolgreich ausgeführt wurde."
+    },
+    "workflowsStepFailed": {
+      "description": "Zeigt an, dass der Schritt einer App in einem Workflow nicht ausgeführt werden konnte."
+    },
+    "workflowsUpdateStep": {
+      "description": "Aktualisiert die Konfiguration eines Workflow-Erweiterungsschritts."
+    }
+  },
+  "secret": {
+    "slackApp": {
+      "displayName": "Slack OAuth-App",
+      "description": "OAuth2-App-Client-ID und -Secret für Slack."
+    }
+  },
+  "variable": {
+    "SLACK_BASE_URL": {
+      "displayName": "Slack-Basis-URL",
+      "description": "Die Basis-URL der Slack-API."
+    }
+  },
+  "credential": {
+    "slack": {
+      "displayName": "Slack"
+    }
+  }
+}

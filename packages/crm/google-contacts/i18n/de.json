@@ -1,0 +1,36 @@
+{
+  "function": {
+    "contactCreate": {
+      "description": "Kontakt erstellen"
+    },
+    "contactDelete": {
+      "description": "Kontakt löschen"
+    },
+    "contactGet": {
+      "description": "Kontakt abrufen"
+    },
+    "contactGetAll": {
+      "description": "Mehrere Kontakte abrufen"
+    },
+    "contactUpdate": {
+      "description": "Kontakt aktualisieren"
+    }
+  },
+  "secret": {
+    "googleContactsApp": {
+      "displayName": "Google Contacts OAuth-App",
+      "description": "OAuth2-App-Client-ID und -Secret für Google Contacts."
+    }
+  },
+  "variable": {
+    "GOOGLE_CONTACTS_BASE_URL": {
+      "displayName": "Google-Contacts-Basis-URL",
+      "description": "Die Basis-URL der Google-Contacts-API."
+    }
+  },
+  "credential": {
+    "googleContacts": {
+      "displayName": "Google Contacts"
+    }
+  }
+}

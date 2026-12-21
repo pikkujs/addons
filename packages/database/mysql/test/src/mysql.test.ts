@@ -5,8 +5,8 @@ import assert from 'node:assert/strict'
 import { MySqlContainer } from '@testcontainers/mysql'
 import { stopSingletonServices } from '@pikku/core/utils'
 import { rpcService } from '@pikku/core/rpc'
-import { LocalVariablesService, LocalSecretService } from '@pikku/core/services'
 import { createSingletonServices } from './services.js'
+import { createPlatformServices } from './platform.js'
 
 test('mysql external package', async () => {
   const container = await new MySqlContainer('mysql:8')
@@ -18,20 +18,24 @@ test('mysql external package', async () => {
     .start()
 
   try {
-    const variables = new LocalVariablesService({
-      MYSQL_PARAMS: JSON.stringify({
-        host: container.getHost(),
-        port: String(container.getPort()),
-        database: container.getDatabase(),
-      }),
-    })
-    const secrets = new LocalSecretService(variables)
-    await secrets.setSecret('MYSQL_CREDENTIALS', {
+    const platformServices = await createPlatformServices(
+      {
+        MYSQL_PARAMS: JSON.stringify({
+          host: container.getHost(),
+          port: String(container.getPort()),
+          database: container.getDatabase(),
+          allowPublicKeyRetrieval: 'true',
+        }),
+      },
+      {},
+      { requiredServices: [] }
+    )
+    await platformServices.secrets!.setSecret('MYSQL_CREDENTIALS', {
       user: container.getUsername(),
       password: container.getUserPassword(),
     })
 
-    const singletonServices = await createSingletonServices({}, { variables, secrets })
+    const singletonServices = await createSingletonServices({}, platformServices)
     const rpc = rpcService.getContextRPCService(singletonServices as any, {})
 
     try {

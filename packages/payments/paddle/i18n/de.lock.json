@@ -1,0 +1,82 @@
+{
+  "function.productsList.description": {
+    "en": "34a2e73af64e",
+    "by": "machine"
+  },
+  "function.subscriptionsList.description": {
+    "en": "b8fba3cfd5b8",
+    "by": "machine"
+  },
+  "function.transactionsList.description": {
+    "en": "cd468b550c0f",
+    "by": "machine"
+  },
+  "function.paddleWebhookCheck.description": {
+    "en": "3d135a1babd2",
+    "by": "machine"
+  },
+  "function.paddleWebhookSetup.description": {
+    "en": "2c8f3c45adc3",
+    "by": "machine"
+  },
+  "function.paddleWebhookTeardown.description": {
+    "en": "76d6b6eb5b8c",
+    "by": "machine"
+  },
+  "function.paddleWebhookReceive.description": {
+    "en": "5fc9fcbaaca8",
+    "by": "machine"
+  },
+  "node.productsList.displayName": {
+    "en": "e61a38fa2959",
+    "by": "machine"
+  },
+  "node.productsList.category": {
+    "en": "4edc8bfafc6b",
+    "by": "machine"
+  },
+  "node.productsList.description": {
+    "en": "34a2e73af64e",
+    "by": "machine"
+  },
+  "node.subscriptionsList.displayName": {
+    "en": "68775733f89e",
+    "by": "machine"
+  },
+  "node.subscriptionsList.category": {
+    "en": "a151f2e912fe",
+    "by": "machine"
+  },
+  "node.subscriptionsList.description": {
+    "en": "b8fba3cfd5b8",
+    "by": "machine"
+  },
+  "node.transactionsList.displayName": {
+    "en": "2ecd10554539",
+    "by": "machine"
+  },
+  "node.transactionsList.category": {
+    "en": "3e5136fd4b11",
+    "by": "machine"
+  },
+  "node.transactionsList.description": {
+    "en": "cd468b550c0f",
+    "by": "machine"
+  },
+  "secret.paddle.displayName": {
+    "en": "4f4c29ea721c",
+    "by": "machine"
+  },
+  "secret.paddle.description": {
+    "en": "034e520879f5",
+    "by": "machine"
+  },
+  "credential.paddleWebhookSecret.displayName": {
+    "en": "90d0e243433e",
+    "by": "machine"
+  },
+  "credential.paddleWebhookSecret.description": {
+    "en": "ea23d24a30fd",
+    "by": "machine"
+  }
+}

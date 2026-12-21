@@ -1,0 +1,22 @@
+{
+  "function.shipmentGet.description": {
+    "en": "b84cc5394d87",
+    "by": "machine"
+  },
+  "variable.DHL_BASE_URL.displayName": {
+    "en": "b3f2975c11e3",
+    "by": "machine"
+  },
+  "variable.DHL_BASE_URL.description": {
+    "en": "d7ffc1058907",
+    "by": "machine"
+  },
+  "credential.dhl.displayName": {
+    "en": "34bcf900ceb1",
+    "by": "machine"
+  },
+  "credential.dhl.description": {
+    "en": "3c9dbf0708f1",
+    "by": "machine"
+  }
+}

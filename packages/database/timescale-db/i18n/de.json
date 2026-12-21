@@ -1,0 +1,25 @@
+{
+  "function": {
+    "executeQuery": {
+      "description": "Abfrage ausführen"
+    },
+    "insert": {
+      "description": "Einfügen"
+    },
+    "update": {
+      "description": "Aktualisieren"
+    }
+  },
+  "variable": {
+    "TIMESCALE_DB_BASE_URL": {
+      "displayName": "timescaledb-Basis-URL",
+      "description": "Die Basis-URL der timescaledb-API."
+    }
+  },
+  "credential": {
+    "timescaleDb": {
+      "displayName": "timescaledb",
+      "description": "timescaledb-Addon"
+    }
+  }
+}

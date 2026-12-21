@@ -1,0 +1,34 @@
+{
+  "function.lightDelete.description": {
+    "en": "30cddf0f21a9",
+    "by": "machine"
+  },
+  "function.lightGet.description": {
+    "en": "a8c8d4316d6c",
+    "by": "machine"
+  },
+  "function.lightGetAll.description": {
+    "en": "1b1f5b017c59",
+    "by": "machine"
+  },
+  "function.lightUpdate.description": {
+    "en": "8033eb0118a7",
+    "by": "machine"
+  },
+  "variable.PHILIPS_HUE_BASE_URL.displayName": {
+    "en": "874e0b0d7597",
+    "by": "machine"
+  },
+  "variable.PHILIPS_HUE_BASE_URL.description": {
+    "en": "a507659603d2",
+    "by": "machine"
+  },
+  "credential.philipsHue.displayName": {
+    "en": "a22b6ef33efc",
+    "by": "machine"
+  },
+  "credential.philipsHue.description": {
+    "en": "38369436d706",
+    "by": "machine"
+  }
+}

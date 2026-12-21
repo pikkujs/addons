@@ -1,0 +1,70 @@
+{
+  "function": {
+    "imageBlur": {
+      "description": "Wendet einen Gaußschen Weichzeichner auf ein Bild an"
+    },
+    "imageComposite": {
+      "description": "Legt ein Bild über ein anderes (Composite/Overlay)"
+    },
+    "imageConvert": {
+      "description": "Konvertiert ein Bild in ein anderes Format"
+    },
+    "imageCrop": {
+      "description": "Schneidet einen Bereich aus einem Bild aus"
+    },
+    "imageFlip": {
+      "description": "Spiegelt ein Bild horizontal oder vertikal"
+    },
+    "imageMetadata": {
+      "description": "Ruft Bildmetadaten ab (Abmessungen, Format usw.)"
+    },
+    "imageResize": {
+      "description": "Ändert die Größe eines Bildes"
+    },
+    "imageRotate": {
+      "description": "Dreht ein Bild um einen bestimmten Winkel"
+    }
+  },
+  "node": {
+    "imageBlur": {
+      "displayName": "Bild weichzeichnen",
+      "category": "Bild",
+      "description": "Wendet einen Gaußschen Weichzeichner auf ein Bild an"
+    },
+    "imageComposite": {
+      "displayName": "Bilder überlagern",
+      "category": "Bild",
+      "description": "Legt ein Bild über ein anderes (Composite/Overlay)"
+    },
+    "imageConvert": {
+      "displayName": "Bild konvertieren",
+      "category": "Bild",
+      "description": "Konvertiert ein Bild in ein anderes Format"
+    },
+    "imageCrop": {
+      "displayName": "Bild zuschneiden",
+      "category": "Bild",
+      "description": "Schneidet einen Bereich aus einem Bild aus"
+    },
+    "imageFlip": {
+      "displayName": "Bild spiegeln",
+      "category": "Bild",
+      "description": "Spiegelt ein Bild horizontal oder vertikal"
+    },
+    "imageMetadata": {
+      "displayName": "Bildmetadaten",
+      "category": "Bild",
+      "description": "Ruft Bildmetadaten ab (Abmessungen, Format usw.)"
+    },
+    "imageResize": {
+      "displayName": "Bildgröße ändern",
+      "category": "Bild",
+      "description": "Ändert die Größe eines Bildes"
+    },
+    "imageRotate": {
+      "displayName": "Bild drehen",
+      "category": "Bild",
+      "description": "Dreht ein Bild um einen bestimmten Winkel"
+    }
+  }
+}

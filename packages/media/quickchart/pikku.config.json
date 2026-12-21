@@ -5,7 +5,6 @@
     "src",
     "types"
   ],
-  "outDir": "./.pikku",
   "addon": {
     "displayName": "QuickChart",
     "description": "Create chart images via the QuickChart API",

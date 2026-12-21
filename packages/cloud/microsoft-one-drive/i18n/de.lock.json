@@ -1,0 +1,102 @@
+{
+  "function.fileCopy.description": {
+    "en": "3a3a52d22bc4",
+    "by": "machine"
+  },
+  "function.fileDelete.description": {
+    "en": "53d0a1b27aa9",
+    "by": "machine"
+  },
+  "function.fileDownload.description": {
+    "en": "fd0202f39afc",
+    "by": "machine"
+  },
+  "function.fileGet.description": {
+    "en": "ed7fdcde8781",
+    "by": "machine"
+  },
+  "function.fileMove.description": {
+    "en": "998aaa518107",
+    "by": "machine"
+  },
+  "function.fileRename.description": {
+    "en": "62acbcd019fc",
+    "by": "machine"
+  },
+  "function.fileSearch.description": {
+    "en": "179fed85ec50",
+    "by": "machine"
+  },
+  "function.fileShare.description": {
+    "en": "5c754c87267e",
+    "by": "machine"
+  },
+  "function.fileUpload.description": {
+    "en": "e44f3a85acf5",
+    "by": "machine"
+  },
+  "function.folderCreate.description": {
+    "en": "1eb7094d7b31",
+    "by": "machine"
+  },
+  "function.folderDelete.description": {
+    "en": "23ea98e3d449",
+    "by": "machine"
+  },
+  "function.folderGetChildren.description": {
+    "en": "a7acc3a007a4",
+    "by": "machine"
+  },
+  "function.folderMove.description": {
+    "en": "5233bc8231bf",
+    "by": "machine"
+  },
+  "function.folderRename.description": {
+    "en": "7f02355e4fe7",
+    "by": "machine"
+  },
+  "function.folderSearch.description": {
+    "en": "b2132d5f1a39",
+    "by": "machine"
+  },
+  "function.folderShare.description": {
+    "en": "61889682a06a",
+    "by": "machine"
+  },
+  "function.microsoftOneDriveWebhookReceive.description": {
+    "en": "a2dab8b149b5",
+    "by": "machine"
+  },
+  "secret.microsoftOneDriveApp.displayName": {
+    "en": "fea8ec6c3530",
+    "by": "machine"
+  },
+  "secret.microsoftOneDriveApp.description": {
+    "en": "c2f348bf9c39",
+    "by": "machine"
+  },
+  "variable.MICROSOFT_ONE_DRIVE_BASE_URL.displayName": {
+    "en": "e94c7b1b9a8c",
+    "by": "machine"
+  },
+  "variable.MICROSOFT_ONE_DRIVE_BASE_URL.description": {
+    "en": "bcdb7a3809a1",
+    "by": "machine"
+  },
+  "credential.microsoftOneDrive.displayName": {
+    "en": "c0db93702eb3",
+    "by": "machine"
+  },
+  "credential.microsoftOneDrive.description": {
+    "en": "e0a9c2be3b1d",
+    "by": "machine"
+  },
+  "credential.microsoftOneDriveWebhookSecret.displayName": {
+    "en": "c3c6941a8ba6",
+    "by": "machine"
+  },
+  "credential.microsoftOneDriveWebhookSecret.description": {
+    "en": "5854da58582f",
+    "by": "machine"
+  }
+}

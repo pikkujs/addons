@@ -1,0 +1,42 @@
+{
+  "function.agentDelete.description": {
+    "en": "ace091449810",
+    "by": "machine"
+  },
+  "function.agentGet.description": {
+    "en": "595936efbb21",
+    "by": "machine"
+  },
+  "function.agentGetAll.description": {
+    "en": "42b721e93746",
+    "by": "machine"
+  },
+  "function.agentGetOutput.description": {
+    "en": "53fd7721ba58",
+    "by": "machine"
+  },
+  "function.agentLaunch.description": {
+    "en": "67cb965a10d9",
+    "by": "machine"
+  },
+  "function.agentLaunchSync.description": {
+    "en": "0128ad4e787b",
+    "by": "machine"
+  },
+  "variable.PHANTOMBUSTER_BASE_URL.displayName": {
+    "en": "7505b52a76fe",
+    "by": "machine"
+  },
+  "variable.PHANTOMBUSTER_BASE_URL.description": {
+    "en": "b9492234cf0a",
+    "by": "machine"
+  },
+  "credential.phantombuster.displayName": {
+    "en": "abbbc74ded3a",
+    "by": "machine"
+  },
+  "credential.phantombuster.description": {
+    "en": "77e636e7c268",
+    "by": "machine"
+  }
+}

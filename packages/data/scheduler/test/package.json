@@ -1,0 +1,28 @@
+{
+  "name": "@pikku/test-scheduler",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --import tsx --test src/*.test.ts",
+    "typecheck": "tsc --noEmit -p .",
+    "coverage": "node --import tsx --test --experimental-test-coverage src/*.test.ts"
+  },
+  "dependencies": {
+    "@pikku/addon-scheduler": "workspace:*",
+    "@pikku/core": "^0.12.171",
+    "@pikku/kysely": "^0.13.51"
+  },
+  "devDependencies": {
+    "@pikku/schema-cfworker": "^0.12.10",
+    "@testcontainers/postgresql": "^10",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^26",
+    "@types/pg": "^8.15.0",
+    "@typescript/native": "npm:typescript@^7.1.2",
+    "better-sqlite3": "^13.0.3",
+    "kysely": "^0.29.10",
+    "pg": "^8.16.0",
+    "tsx": "^4",
+    "zod": "^4"
+  }
+}

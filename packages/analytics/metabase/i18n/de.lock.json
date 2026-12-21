@@ -1,0 +1,74 @@
+{
+  "function.dashboardsGet.description": {
+    "en": "3ae62ab493e9",
+    "by": "machine"
+  },
+  "function.dashboardsList.description": {
+    "en": "415d882fa6ce",
+    "by": "machine"
+  },
+  "function.questionsGet.description": {
+    "en": "708326c5da0c",
+    "by": "machine"
+  },
+  "function.questionsList.description": {
+    "en": "2b5746e0dbd4",
+    "by": "machine"
+  },
+  "node.dashboardsGet.displayName": {
+    "en": "6beacbd4a64f",
+    "by": "machine"
+  },
+  "node.dashboardsGet.category": {
+    "en": "94c116ee118a",
+    "by": "machine"
+  },
+  "node.dashboardsGet.description": {
+    "en": "3ae62ab493e9",
+    "by": "machine"
+  },
+  "node.dashboardsList.displayName": {
+    "en": "65cdc964ab7f",
+    "by": "machine"
+  },
+  "node.dashboardsList.category": {
+    "en": "94c116ee118a",
+    "by": "machine"
+  },
+  "node.dashboardsList.description": {
+    "en": "415d882fa6ce",
+    "by": "machine"
+  },
+  "node.questionsGet.displayName": {
+    "en": "3fab34257fe7",
+    "by": "machine"
+  },
+  "node.questionsGet.category": {
+    "en": "94c116ee118a",
+    "by": "machine"
+  },
+  "node.questionsGet.description": {
+    "en": "708326c5da0c",
+    "by": "machine"
+  },
+  "node.questionsList.displayName": {
+    "en": "b99bd45c72ea",
+    "by": "machine"
+  },
+  "node.questionsList.category": {
+    "en": "94c116ee118a",
+    "by": "machine"
+  },
+  "node.questionsList.description": {
+    "en": "2b5746e0dbd4",
+    "by": "machine"
+  },
+  "secret.metabase.displayName": {
+    "en": "9a7456266386",
+    "by": "machine"
+  },
+  "secret.metabase.description": {
+    "en": "fdf7cfff8c90",
+    "by": "machine"
+  }
+}

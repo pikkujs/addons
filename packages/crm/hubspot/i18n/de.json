@@ -1,0 +1,252 @@
+{
+  "function": {
+    "companyCreate": {
+      "description": "Erstellt ein neues HubSpot-Unternehmen"
+    },
+    "companyDelete": {
+      "description": "Löscht (archiviert) ein HubSpot-Unternehmen"
+    },
+    "companyGet": {
+      "description": "Ruft ein HubSpot-Unternehmen anhand der ID ab"
+    },
+    "companyList": {
+      "description": "Listet alle HubSpot-Unternehmen auf"
+    },
+    "companySearchByDomain": {
+      "description": "Sucht HubSpot-Unternehmen anhand der Domain"
+    },
+    "companyUpdate": {
+      "description": "Aktualisiert ein HubSpot-Unternehmen"
+    },
+    "contactListAdd": {
+      "description": "Fügt Kontakte zu einer HubSpot-Kontaktliste hinzu"
+    },
+    "contactListRemove": {
+      "description": "Entfernt Kontakte aus einer HubSpot-Kontaktliste"
+    },
+    "contactDelete": {
+      "description": "Löscht (archiviert) einen HubSpot-Kontakt"
+    },
+    "contactGet": {
+      "description": "Ruft einen HubSpot-Kontakt anhand der ID ab"
+    },
+    "contactList": {
+      "description": "Listet alle HubSpot-Kontakte auf"
+    },
+    "contactSearch": {
+      "description": "Durchsucht HubSpot-Kontakte"
+    },
+    "contactUpsert": {
+      "description": "Erstellt oder aktualisiert einen HubSpot-Kontakt anhand der E-Mail-Adresse"
+    },
+    "dealCreate": {
+      "description": "Erstellt einen neuen HubSpot-Deal"
+    },
+    "dealDelete": {
+      "description": "Löscht (archiviert) einen HubSpot-Deal"
+    },
+    "dealGet": {
+      "description": "Ruft einen HubSpot-Deal anhand der ID ab"
+    },
+    "dealList": {
+      "description": "Listet alle HubSpot-Deals auf"
+    },
+    "dealSearch": {
+      "description": "Durchsucht HubSpot-Deals"
+    },
+    "dealUpdate": {
+      "description": "Aktualisiert einen HubSpot-Deal"
+    },
+    "engagementCreate": {
+      "description": "Erstellt ein HubSpot-Engagement (Anruf, E-Mail, Meeting oder Aufgabe)"
+    },
+    "engagementDelete": {
+      "description": "Löscht ein HubSpot-Engagement"
+    },
+    "engagementGet": {
+      "description": "Ruft ein HubSpot-Engagement anhand der ID ab"
+    },
+    "engagementList": {
+      "description": "Listet alle HubSpot-Engagements auf"
+    },
+    "formGetFields": {
+      "description": "Ruft die Felder eines HubSpot-Formulars ab"
+    },
+    "formSubmit": {
+      "description": "Übermittelt Daten an ein HubSpot-Formular"
+    },
+    "ticketCreate": {
+      "description": "Erstellt ein neues HubSpot-Ticket"
+    },
+    "ticketDelete": {
+      "description": "Löscht (archiviert) ein HubSpot-Ticket"
+    },
+    "ticketGet": {
+      "description": "Ruft ein HubSpot-Ticket anhand der ID ab"
+    },
+    "ticketList": {
+      "description": "Listet alle HubSpot-Tickets auf"
+    },
+    "ticketUpdate": {
+      "description": "Aktualisiert ein HubSpot-Ticket"
+    }
+  },
+  "node": {
+    "companyCreate": {
+      "displayName": "Unternehmen erstellen",
+      "category": "Unternehmen",
+      "description": "Erstellt ein neues HubSpot-Unternehmen"
+    },
+    "companyDelete": {
+      "displayName": "Unternehmen löschen",
+      "category": "Unternehmen",
+      "description": "Löscht (archiviert) ein HubSpot-Unternehmen"
+    },
+    "companyGet": {
+      "displayName": "Unternehmen abrufen",
+      "category": "Unternehmen",
+      "description": "Ruft ein HubSpot-Unternehmen anhand der ID ab"
+    },
+    "companyList": {
+      "displayName": "Unternehmen auflisten",
+      "category": "Unternehmen",
+      "description": "Listet alle HubSpot-Unternehmen auf"
+    },
+    "companySearchByDomain": {
+      "displayName": "Unternehmen nach Domain suchen",
+      "category": "Unternehmen",
+      "description": "Sucht HubSpot-Unternehmen anhand der Domain"
+    },
+    "companyUpdate": {
+      "displayName": "Unternehmen aktualisieren",
+      "category": "Unternehmen",
+      "description": "Aktualisiert ein HubSpot-Unternehmen"
+    },
+    "contactListAdd": {
+      "displayName": "Zu Kontaktliste hinzufügen",
+      "category": "Kontaktlisten",
+      "description": "Fügt Kontakte zu einer HubSpot-Kontaktliste hinzu"
+    },
+    "contactListRemove": {
+      "displayName": "Aus Kontaktliste entfernen",
+      "category": "Kontaktlisten",
+      "description": "Entfernt Kontakte aus einer HubSpot-Kontaktliste"
+    },
+    "contactDelete": {
+      "displayName": "Kontakt löschen",
+      "category": "Kontakte",
+      "description": "Löscht (archiviert) einen HubSpot-Kontakt"
+    },
+    "contactGet": {
+      "displayName": "Kontakt abrufen",
+      "category": "Kontakte",
+      "description": "Ruft einen HubSpot-Kontakt anhand der ID ab"
+    },
+    "contactList": {
+      "displayName": "Kontakte auflisten",
+      "category": "Kontakte",
+      "description": "Listet alle HubSpot-Kontakte auf"
+    },
+    "contactSearch": {
+      "displayName": "Kontakte suchen",
+      "category": "Kontakte",
+      "description": "Durchsucht HubSpot-Kontakte"
+    },
+    "contactUpsert": {
+      "displayName": "Kontakt per Upsert schreiben",
+      "category": "Kontakte",
+      "description": "Erstellt oder aktualisiert einen HubSpot-Kontakt anhand der E-Mail-Adresse"
+    },
+    "dealCreate": {
+      "displayName": "Deal erstellen",
+      "category": "Deals",
+      "description": "Erstellt einen neuen HubSpot-Deal"
+    },
+    "dealDelete": {
+      "displayName": "Deal löschen",
+      "category": "Deals",
+      "description": "Löscht (archiviert) einen HubSpot-Deal"
+    },
+    "dealGet": {
+      "displayName": "Deal abrufen",
+      "category": "Deals",
+      "description": "Ruft einen HubSpot-Deal anhand der ID ab"
+    },
+    "dealList": {
+      "displayName": "Deals auflisten",
+      "category": "Deals",
+      "description": "Listet alle HubSpot-Deals auf"
+    },
+    "dealSearch": {
+      "displayName": "Deals suchen",
+      "category": "Deals",
+      "description": "Durchsucht HubSpot-Deals"
+    },
+    "dealUpdate": {
+      "displayName": "Deal aktualisieren",
+      "category": "Deals",
+      "description": "Aktualisiert einen HubSpot-Deal"
+    },
+    "engagementCreate": {
+      "displayName": "Engagement erstellen",
+      "category": "Engagements",
+      "description": "Erstellt ein HubSpot-Engagement (Anruf, E-Mail, Meeting oder Aufgabe)"
+    },
+    "engagementDelete": {
+      "displayName": "Engagement löschen",
+      "category": "Engagements",
+      "description": "Löscht ein HubSpot-Engagement"
+    },
+    "engagementGet": {
+      "displayName": "Engagement abrufen",
+      "category": "Engagements",
+      "description": "Ruft ein HubSpot-Engagement anhand der ID ab"
+    },
+    "engagementList": {
+      "displayName": "Engagements auflisten",
+      "category": "Engagements",
+      "description": "Listet alle HubSpot-Engagements auf"
+    },
+    "formGetFields": {
+      "displayName": "Formularfelder abrufen",
+      "category": "Formulare",
+      "description": "Ruft die Felder eines HubSpot-Formulars ab"
+    },
+    "formSubmit": {
+      "displayName": "Formular absenden",
+      "category": "Formulare",
+      "description": "Übermittelt Daten an ein HubSpot-Formular"
+    },
+    "ticketCreate": {
+      "displayName": "Ticket erstellen",
+      "category": "Tickets",
+      "description": "Erstellt ein neues HubSpot-Ticket"
+    },
+    "ticketDelete": {
+      "displayName": "Ticket löschen",
+      "category": "Tickets",
+      "description": "Löscht (archiviert) ein HubSpot-Ticket"
+    },
+    "ticketGet": {
+      "displayName": "Ticket abrufen",
+      "category": "Tickets",
+      "description": "Ruft ein HubSpot-Ticket anhand der ID ab"
+    },
+    "ticketList": {
+      "displayName": "Tickets auflisten",
+      "category": "Tickets",
+      "description": "Listet alle HubSpot-Tickets auf"
+    },
+    "ticketUpdate": {
+      "displayName": "Ticket aktualisieren",
+      "category": "Tickets",
+      "description": "Aktualisiert ein HubSpot-Ticket"
+    }
+  },
+  "secret": {
+    "api_key": {
+      "displayName": "HubSpot-API-Schlüssel",
+      "description": "HubSpot-Zugriffstoken für Private Apps"
+    }
+  }
+}

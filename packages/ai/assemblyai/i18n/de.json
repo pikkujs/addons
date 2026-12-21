@@ -1,0 +1,100 @@
+{
+  "function": {
+    "uploadFile": {
+      "description": "Lädt eine Audiodatei zur Transkription zu AssemblyAI hoch"
+    },
+    "createStreamingToken": {
+      "description": "Erstellt ein temporäres Token für clientseitige Echtzeit-Streaming-Transkription"
+    },
+    "createTranscript": {
+      "description": "Erstellt ein neues Transkript aus einer Audio-URL"
+    },
+    "deleteTranscript": {
+      "description": "Löscht ein Transkript anhand der ID"
+    },
+    "getParagraphs": {
+      "description": "Ruft die Absätze eines abgeschlossenen Transkripts ab"
+    },
+    "getRedactedAudio": {
+      "description": "Ruft die URL des geschwärzten Audios für ein PII-geschwärztes Transkript ab"
+    },
+    "getSentences": {
+      "description": "Ruft die Sätze eines abgeschlossenen Transkripts ab"
+    },
+    "getSubtitles": {
+      "description": "Ruft die Untertitel eines abgeschlossenen Transkripts im SRT- oder VTT-Format ab"
+    },
+    "getTranscript": {
+      "description": "Ruft ein Transkript anhand der ID ab"
+    },
+    "listTranscripts": {
+      "description": "Listet alle Transkripte auf"
+    },
+    "wordSearch": {
+      "description": "Sucht nach Wörtern in einem abgeschlossenen Transkript"
+    }
+  },
+  "node": {
+    "uploadFile": {
+      "displayName": "Datei hochladen",
+      "category": "Datei",
+      "description": "Lädt eine Audiodatei zur Transkription zu AssemblyAI hoch"
+    },
+    "createStreamingToken": {
+      "displayName": "Streaming-Token erstellen",
+      "category": "Streaming",
+      "description": "Erstellt ein temporäres Token für clientseitige Echtzeit-Streaming-Transkription"
+    },
+    "createTranscript": {
+      "displayName": "Transkript erstellen",
+      "category": "Transkript",
+      "description": "Erstellt ein neues Transkript aus einer Audio-URL"
+    },
+    "deleteTranscript": {
+      "displayName": "Transkript löschen",
+      "category": "Transkript",
+      "description": "Löscht ein Transkript anhand der ID"
+    },
+    "getParagraphs": {
+      "displayName": "Absätze abrufen",
+      "category": "Transkript",
+      "description": "Ruft die Absätze eines abgeschlossenen Transkripts ab"
+    },
+    "getRedactedAudio": {
+      "displayName": "Geschwärztes Audio abrufen",
+      "category": "Transkript",
+      "description": "Ruft die URL des geschwärzten Audios für ein PII-geschwärztes Transkript ab"
+    },
+    "getSentences": {
+      "displayName": "Sätze abrufen",
+      "category": "Transkript",
+      "description": "Ruft die Sätze eines abgeschlossenen Transkripts ab"
+    },
+    "getSubtitles": {
+      "displayName": "Untertitel abrufen",
+      "category": "Transkript",
+      "description": "Ruft die Untertitel eines abgeschlossenen Transkripts im SRT- oder VTT-Format ab"
+    },
+    "getTranscript": {
+      "displayName": "Transkript abrufen",
+      "category": "Transkript",
+      "description": "Ruft ein Transkript anhand der ID ab"
+    },
+    "listTranscripts": {
+      "displayName": "Transkripte auflisten",
+      "category": "Transkript",
+      "description": "Listet alle Transkripte auf"
+    },
+    "wordSearch": {
+      "displayName": "Wortsuche",
+      "category": "Transkript",
+      "description": "Sucht nach Wörtern in einem abgeschlossenen Transkript"
+    }
+  },
+  "secret": {
+    "api_key": {
+      "displayName": "AssemblyAI-API-Schlüssel",
+      "description": "AssemblyAI-API-Schlüssel für Speech-to-Text"
+    }
+  }
+}

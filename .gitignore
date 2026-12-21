@@ -148,3 +148,5 @@ vite.config.ts.timestamp-*
 
 # Playwright MCP session output
 .playwright-mcp/
+.upgrade-report/
+.i18n-work/

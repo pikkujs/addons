@@ -1,0 +1,45 @@
+{
+  "function": {
+    "formsGet": {
+      "description": "Details eines bestimmten Formulars abrufen"
+    },
+    "formsList": {
+      "description": "Alle Formstack-Formulare auflisten"
+    },
+    "submissionsList": {
+      "description": "Einsendungen eines Formulars auflisten"
+    },
+    "formstackWebhookReceive": {
+      "description": "Liest einen Formstack-Webhook in Trigger-Ereignisse ein"
+    }
+  },
+  "node": {
+    "formsGet": {
+      "displayName": "Formular abrufen",
+      "category": "Formulare",
+      "description": "Details eines bestimmten Formulars abrufen"
+    },
+    "formsList": {
+      "displayName": "Formulare auflisten",
+      "category": "Formulare",
+      "description": "Alle Formstack-Formulare auflisten"
+    },
+    "submissionsList": {
+      "displayName": "Einsendungen auflisten",
+      "category": "Formulare",
+      "description": "Einsendungen eines Formulars auflisten"
+    }
+  },
+  "secret": {
+    "formstack": {
+      "displayName": "Formstack-API",
+      "description": "Formularersteller"
+    }
+  },
+  "credential": {
+    "formstackWebhookSecret": {
+      "displayName": "Formstack Webhook-Secret",
+      "description": "Der Handshake-Schlüssel des Webhooks"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "function.identifyUser.description": {
+    "en": "b5af4ef820d6",
+    "by": "machine"
+  },
+  "function.trackEvent.description": {
+    "en": "8d4a5fbb84cb",
+    "by": "machine"
+  },
+  "node.identifyUser.displayName": {
+    "en": "a00543cb545b",
+    "by": "machine"
+  },
+  "node.identifyUser.category": {
+    "en": "94c116ee118a",
+    "by": "machine"
+  },
+  "node.identifyUser.description": {
+    "en": "b5af4ef820d6",
+    "by": "machine"
+  },
+  "node.trackEvent.displayName": {
+    "en": "cd91c82fb377",
+    "by": "machine"
+  },
+  "node.trackEvent.category": {
+    "en": "94c116ee118a",
+    "by": "machine"
+  },
+  "node.trackEvent.description": {
+    "en": "8d4a5fbb84cb",
+    "by": "machine"
+  },
+  "secret.segment.displayName": {
+    "en": "1537011e83ec",
+    "by": "machine"
+  },
+  "secret.segment.description": {
+    "en": "790a8d9c04e2",
+    "by": "machine"
+  }
+}

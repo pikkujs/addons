@@ -1,0 +1,28 @@
+{
+  "function": {
+    "chatPostMessage": {
+      "description": "Veröffentlicht eine Nachricht in einem Channel oder als Direktnachricht"
+    },
+    "dmMessages": {
+      "description": "Ruft eine Liste von Direktnachrichten ab"
+    },
+    "subscriptionsGet": {
+      "description": "Ruft eine Liste von Abonnements ab"
+    },
+    "subscriptionsRead": {
+      "description": "Markiert ein Abonnement als gelesen"
+    }
+  },
+  "variable": {
+    "ROCKETCHAT_BASE_URL": {
+      "displayName": "RocketChat-Basis-URL",
+      "description": "Die Basis-URL der RocketChat-API."
+    }
+  },
+  "credential": {
+    "rocketchat": {
+      "displayName": "RocketChat",
+      "description": "RocketChat-Integration für Pikku"
+    }
+  }
+}

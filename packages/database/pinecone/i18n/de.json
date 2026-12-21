@@ -1,0 +1,50 @@
+{
+  "function": {
+    "ingest": {
+      "description": "Bettet Text-Chunks ein (über den aiEmbedding-Service) und schreibt sie per Upsert in einen Pinecone-Index"
+    },
+    "query": {
+      "description": "Bettet eine Textabfrage ein (über den aiEmbedding-Service) und durchsucht einen Pinecone-Index in einem Aufruf"
+    },
+    "search": {
+      "description": "Durchsucht einen Pinecone-Index anhand eines vorberechneten Embedding-Vektors"
+    },
+    "upsert": {
+      "description": "Schreibt Embedding-Vektoren per Upsert in einen Pinecone-Index"
+    }
+  },
+  "node": {
+    "ingest": {
+      "displayName": "Einlesen",
+      "category": "Schreiben",
+      "description": "Bettet Text-Chunks ein (über den aiEmbedding-Service) und schreibt sie per Upsert in einen Pinecone-Index"
+    },
+    "query": {
+      "displayName": "Abfrage",
+      "category": "Suche",
+      "description": "Bettet eine Textabfrage ein (über den aiEmbedding-Service) und durchsucht einen Pinecone-Index in einem Aufruf"
+    },
+    "search": {
+      "displayName": "Vektorsuche",
+      "category": "Suche",
+      "description": "Durchsucht einen Pinecone-Index anhand eines vorberechneten Embedding-Vektors"
+    },
+    "upsert": {
+      "displayName": "Upsert",
+      "category": "Schreiben",
+      "description": "Schreibt Embedding-Vektoren per Upsert in einen Pinecone-Index"
+    }
+  },
+  "secret": {
+    "apiKey": {
+      "displayName": "Pinecone-API-Schlüssel",
+      "description": "API-Schlüssel für Pinecone"
+    }
+  },
+  "variable": {
+    "host": {
+      "displayName": "Pinecone-Host",
+      "description": "URL des Pinecone-Index-Hosts (Data Plane)"
+    }
+  }
+}

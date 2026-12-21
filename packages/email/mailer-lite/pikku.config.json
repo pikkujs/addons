@@ -5,7 +5,6 @@
     "src",
     "types"
   ],
-  "outDir": "./.pikku",
   "addon": {
     "displayName": "MailerLite",
     "description": "Consume the MailerLite email marketing API",

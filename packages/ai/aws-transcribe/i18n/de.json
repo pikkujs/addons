@@ -1,0 +1,28 @@
+{
+  "function": {
+    "transcriptionJobCreate": {
+      "description": "Transkriptionsauftrag erstellen"
+    },
+    "transcriptionJobDelete": {
+      "description": "Transkriptionsauftrag löschen"
+    },
+    "transcriptionJobGet": {
+      "description": "Transkriptionsauftrag abrufen"
+    },
+    "transcriptionJobGetAll": {
+      "description": "Mehrere Transkriptionsaufträge abrufen"
+    }
+  },
+  "variable": {
+    "AWS_TRANSCRIBE_BASE_URL": {
+      "displayName": "AWS-Transcribe-Basis-URL",
+      "description": "Die Basis-URL der AWS-Transcribe-API."
+    }
+  },
+  "credential": {
+    "awsTranscribe": {
+      "displayName": "AWS Transcribe",
+      "description": "Sendet Daten an AWS Transcribe"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "function": {
+    "readPdf": {
+      "description": "Extrahiert Text und Metadaten aus einer PDF-Datei"
+    }
+  },
+  "node": {
+    "readPdf": {
+      "displayName": "PDF lesen",
+      "category": "Parsen",
+      "description": "Extrahiert Text und Metadaten aus einer PDF-Datei"
+    }
+  }
+}

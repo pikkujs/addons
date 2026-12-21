@@ -1,0 +1,74 @@
+{
+  "function.ollamaEmbedMany.description": {
+    "en": "5c457d5cf8c2",
+    "by": "machine"
+  },
+  "function.ollamaEmbed.description": {
+    "en": "7b3702f34916",
+    "by": "machine"
+  },
+  "function.ollamaGenerateObject.description": {
+    "en": "e16d9bd56f35",
+    "by": "machine"
+  },
+  "function.ollamaGenerateText.description": {
+    "en": "bc04abe54840",
+    "by": "machine"
+  },
+  "node.ollamaEmbedMany.displayName": {
+    "en": "edbea76c0070",
+    "by": "machine"
+  },
+  "node.ollamaEmbedMany.category": {
+    "en": "f3bcb899f008",
+    "by": "machine"
+  },
+  "node.ollamaEmbedMany.description": {
+    "en": "5c457d5cf8c2",
+    "by": "machine"
+  },
+  "node.ollamaEmbed.displayName": {
+    "en": "0ecf5416dc71",
+    "by": "machine"
+  },
+  "node.ollamaEmbed.category": {
+    "en": "f3bcb899f008",
+    "by": "machine"
+  },
+  "node.ollamaEmbed.description": {
+    "en": "7b3702f34916",
+    "by": "machine"
+  },
+  "node.ollamaGenerateObject.displayName": {
+    "en": "35c946981e45",
+    "by": "machine"
+  },
+  "node.ollamaGenerateObject.category": {
+    "en": "71988c4d8e08",
+    "by": "machine"
+  },
+  "node.ollamaGenerateObject.description": {
+    "en": "e16d9bd56f35",
+    "by": "machine"
+  },
+  "node.ollamaGenerateText.displayName": {
+    "en": "2f22b96d5d6c",
+    "by": "machine"
+  },
+  "node.ollamaGenerateText.category": {
+    "en": "71988c4d8e08",
+    "by": "machine"
+  },
+  "node.ollamaGenerateText.description": {
+    "en": "bc04abe54840",
+    "by": "machine"
+  },
+  "variable.ollama_base_url.displayName": {
+    "en": "e043b31f6afa",
+    "by": "machine"
+  },
+  "variable.ollama_base_url.description": {
+    "en": "d33a7db24587",
+    "by": "machine"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "function": {
+    "transcribeVerbose": {
+      "description": "Transkribiert Audio mit Zeitstempeln und Segmenten mit Whisper ASR"
+    },
+    "transcribe": {
+      "description": "Transkribiert Audio mit Whisper ASR in Text"
+    },
+    "translate": {
+      "description": "Übersetzt Audio mit Whisper ASR ins Englische"
+    }
+  },
+  "node": {
+    "transcribeVerbose": {
+      "displayName": "Audio transkribieren (ausführlich)",
+      "category": "Sprache",
+      "description": "Transkribiert Audio mit Zeitstempeln und Segmenten mit Whisper ASR"
+    },
+    "transcribe": {
+      "displayName": "Audio transkribieren",
+      "category": "Sprache",
+      "description": "Transkribiert Audio mit Whisper ASR in Text"
+    },
+    "translate": {
+      "displayName": "Audio übersetzen",
+      "category": "Sprache",
+      "description": "Übersetzt Audio mit Whisper ASR ins Englische"
+    }
+  },
+  "variable": {
+    "whisper_asr_base_url": {
+      "displayName": "Whisper-ASR-Basis-URL",
+      "description": "Basis-URL des Whisper-ASR-Webdienstes"
+    }
+  }
+}

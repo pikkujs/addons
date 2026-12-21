@@ -5,7 +5,6 @@
     "src",
     "types"
   ],
-  "outDir": "./.pikku",
   "addon": {
     "displayName": "Phantombuster",
     "description": "Consume the Phantombuster API to launch and manage agents",

@@ -1,0 +1,219 @@
+{
+  "function": {
+    "getCart": {
+      "description": "Ruft einen Warenkorb anhand des Tokens ab und öffnet einen neuen, wenn das Token fehlt oder bereits ausgecheckt wurde"
+    },
+    "setCartItem": {
+      "description": "Legt die Menge einer Variante in einem Warenkorb fest und entfernt die Position, wenn die Menge null ist"
+    },
+    "attachPaymentToInvoice": {
+      "description": "Verknüpft einen PaymentIntent mit einer Stripe-Rechnung"
+    },
+    "cancelPaymentIntent": {
+      "description": "Storniert einen Stripe-PaymentIntent"
+    },
+    "createBankTransferIntent": {
+      "description": "Erstellt für einen Käufer einen PaymentIntent vom Typ customer_balance (EU-Banküberweisung)"
+    },
+    "createCartCheckout": {
+      "description": "Erstellt aus einem Warenkorb eine Stripe-Checkout-Sitzung und erfasst eine ausstehende Bestellung mit ihren Positionen"
+    },
+    "createCheckout": {
+      "description": "Erstellt eine Stripe-Checkout-Sitzung für eine Einmalzahlung und erfasst eine ausstehende Bestellung, die der Webhook später abschließt"
+    },
+    "getBankTransferInstructions": {
+      "description": "Liest die Zahlungsanweisungen eines PaymentIntents für Banküberweisungen aus"
+    },
+    "updateInvoice": {
+      "description": "Aktualisiert Beschreibung/Metadaten einer Stripe-Rechnung"
+    },
+    "voidInvoice": {
+      "description": "Storniert eine Stripe-Rechnung"
+    },
+    "captureOrder": {
+      "description": "Zieht eine manuell autorisierte Bestellung ein, vollständig oder mit einem geringeren als dem autorisierten Betrag"
+    },
+    "fulfillOrder": {
+      "description": "Markiert eine bezahlte Bestellung als versendet und erfasst die Tracking-Details"
+    },
+    "getOrder": {
+      "description": "Ruft eine Bestellung mit ihren Positionen und der Lieferadresse ab"
+    },
+    "listOrders": {
+      "description": "Listet erfasste Zahlungsbestellungen auf, die neuesten zuerst"
+    },
+    "refundOrder": {
+      "description": "Erstattet eine Bestellung über Stripe vollständig oder teilweise, optional mit Wiedereinlagerung der Artikel"
+    },
+    "archiveProduct": {
+      "description": "Archiviert ein Produkt und seine Varianten und blendet sie im Shop aus, ohne vergangene Bestellungen zu beeinträchtigen"
+    },
+    "listProducts": {
+      "description": "Listet Katalogprodukte mit ihren Varianten und dem Lagerstatus auf"
+    },
+    "saveProduct": {
+      "description": "Erstellt oder aktualisiert ein Produkt und seine Varianten und schreibt die Änderungen nach Stripe durch"
+    },
+    "unarchiveProduct": {
+      "description": "Stellt ein Produkt und seine Varianten aus dem Archiv wieder her und zeigt sie wieder im Shop an"
+    },
+    "listShippingRates": {
+      "description": "Listet die beim Checkout angebotenen Versandtarife auf"
+    },
+    "saveShippingRate": {
+      "description": "Erstellt oder ersetzt einen beim Checkout angebotenen Versandtarif und schreibt die Änderung nach Stripe durch"
+    },
+    "createInstallmentSchedule": {
+      "description": "Erstellt einen Ratenzahlungsplan als Stripe-Subscription-Schedule für einen Gesamtbetrag"
+    },
+    "receiveStripeWebhook": {
+      "description": "Verifiziert einen Stripe-Webhook und liest ihn in Trigger-Ereignisse ein"
+    },
+    "applyStripeWebhookEvent": {
+      "description": "Wendet ein verifiziertes Stripe-Ereignis auf die Zahlungstabellen an und ignoriert bereits verarbeitete Ereignisse"
+    }
+  },
+  "node": {
+    "getCart": {
+      "displayName": "Warenkorb abrufen",
+      "category": "Warenkorb",
+      "description": "Ruft einen Warenkorb anhand des Tokens ab und öffnet einen neuen, wenn das Token fehlt oder bereits ausgecheckt wurde"
+    },
+    "setCartItem": {
+      "displayName": "Warenkorbposition setzen",
+      "category": "Warenkorb",
+      "description": "Legt die Menge einer Variante in einem Warenkorb fest und entfernt die Position, wenn die Menge null ist"
+    },
+    "attachPaymentToInvoice": {
+      "displayName": "Zahlung mit Rechnung verknüpfen",
+      "category": "Checkout",
+      "description": "Verknüpft einen PaymentIntent mit einer Stripe-Rechnung"
+    },
+    "cancelPaymentIntent": {
+      "displayName": "Payment Intent stornieren",
+      "category": "Checkout",
+      "description": "Storniert einen Stripe-PaymentIntent"
+    },
+    "createBankTransferIntent": {
+      "displayName": "Banküberweisungs-Intent erstellen",
+      "category": "Checkout",
+      "description": "Erstellt für einen Käufer einen PaymentIntent vom Typ customer_balance (EU-Banküberweisung)"
+    },
+    "createCartCheckout": {
+      "displayName": "Warenkorb auschecken",
+      "category": "Checkout",
+      "description": "Erstellt aus einem Warenkorb eine Stripe-Checkout-Sitzung und erfasst eine ausstehende Bestellung mit ihren Positionen"
+    },
+    "createCheckout": {
+      "displayName": "Checkout erstellen",
+      "category": "Checkout",
+      "description": "Erstellt eine Stripe-Checkout-Sitzung für eine Einmalzahlung und erfasst eine ausstehende Bestellung, die der Webhook später abschließt"
+    },
+    "getBankTransferInstructions": {
+      "displayName": "Banküberweisungsanweisungen abrufen",
+      "category": "Checkout",
+      "description": "Liest die Zahlungsanweisungen eines PaymentIntents für Banküberweisungen aus"
+    },
+    "updateInvoice": {
+      "displayName": "Rechnung aktualisieren",
+      "category": "Checkout",
+      "description": "Aktualisiert Beschreibung/Metadaten einer Stripe-Rechnung"
+    },
+    "voidInvoice": {
+      "displayName": "Rechnung stornieren",
+      "category": "Checkout",
+      "description": "Storniert eine Stripe-Rechnung"
+    },
+    "captureOrder": {
+      "displayName": "Bestellung einziehen",
+      "category": "Bestellungen",
+      "description": "Zieht eine manuell autorisierte Bestellung ein, vollständig oder mit einem geringeren als dem autorisierten Betrag"
+    },
+    "fulfillOrder": {
+      "displayName": "Bestellung ausliefern",
+      "category": "Bestellungen",
+      "description": "Markiert eine bezahlte Bestellung als versendet und erfasst die Tracking-Details"
+    },
+    "getOrder": {
+      "displayName": "Bestellung abrufen",
+      "category": "Bestellungen",
+      "description": "Ruft eine Bestellung mit ihren Positionen und der Lieferadresse ab"
+    },
+    "listOrders": {
+      "displayName": "Bestellungen auflisten",
+      "category": "Bestellungen",
+      "description": "Listet erfasste Zahlungsbestellungen auf, die neuesten zuerst"
+    },
+    "refundOrder": {
+      "displayName": "Bestellung erstatten",
+      "category": "Bestellungen",
+      "description": "Erstattet eine Bestellung über Stripe vollständig oder teilweise, optional mit Wiedereinlagerung der Artikel"
+    },
+    "archiveProduct": {
+      "displayName": "Produkt archivieren",
+      "category": "Katalog",
+      "description": "Archiviert ein Produkt und seine Varianten und blendet sie im Shop aus, ohne vergangene Bestellungen zu beeinträchtigen"
+    },
+    "listProducts": {
+      "displayName": "Produkte auflisten",
+      "category": "Katalog",
+      "description": "Listet Katalogprodukte mit ihren Varianten und dem Lagerstatus auf"
+    },
+    "saveProduct": {
+      "displayName": "Produkt speichern",
+      "category": "Katalog",
+      "description": "Erstellt oder aktualisiert ein Produkt und seine Varianten und schreibt die Änderungen nach Stripe durch"
+    },
+    "unarchiveProduct": {
+      "displayName": "Produkt aus dem Archiv wiederherstellen",
+      "category": "Katalog",
+      "description": "Stellt ein Produkt und seine Varianten aus dem Archiv wieder her und zeigt sie wieder im Shop an"
+    },
+    "listShippingRates": {
+      "displayName": "Versandtarife auflisten",
+      "category": "Versand",
+      "description": "Listet die beim Checkout angebotenen Versandtarife auf"
+    },
+    "saveShippingRate": {
+      "displayName": "Versandtarif speichern",
+      "category": "Versand",
+      "description": "Erstellt oder ersetzt einen beim Checkout angebotenen Versandtarif und schreibt die Änderung nach Stripe durch"
+    },
+    "createInstallmentSchedule": {
+      "displayName": "Ratenplan erstellen",
+      "category": "Checkout",
+      "description": "Erstellt einen Ratenzahlungsplan als Stripe-Subscription-Schedule für einen Gesamtbetrag"
+    }
+  },
+  "secret": {
+    "secret_key": {
+      "displayName": "Stripe-Secret-Key"
+    },
+    "webhook_secret": {
+      "displayName": "Stripe-Webhook-Signatur-Secret",
+      "description": "Signatur-Secret für den registrierten Webhook-Endpunkt. Ist es nicht gesetzt, lehnt der Empfänger jeden Aufrufer ab, und der Zahlungsstatus wird nur bei der Weiterleitung aktualisiert."
+    }
+  },
+  "variable": {
+    "api_url": {
+      "displayName": "Stripe-API-URL",
+      "description": "Überschreibt die Basis-URL der Stripe-API. Für lokale Tests gegen einen Stripe-Mock."
+    },
+    "api_version": {
+      "displayName": "Stripe-API-Version",
+      "description": "Fixiert die bei jeder Anfrage gesendete Stripe-API-Version. Ist sie nicht gesetzt, verwendet Stripe die Standardversion des Kontos, die sich zwischen einer Sandbox und dem Live-Konto, das sie beansprucht, unterscheiden kann."
+    },
+    "accounts": {
+      "displayName": "Stripe-Konten",
+      "description": "JSON-Map von Konto-Schlüssel → secretId des Stripe-Secret-Keys dieses Kontos (z. B. {\"cc-eu\":\"STRIPE_CC_EU_SECRET_KEY\"}). Ist sie nicht gesetzt, wird ein einzelnes Konto verwendet."
+    },
+    "webhook_secrets": {
+      "displayName": "Stripe-Webhook-Secrets",
+      "description": "JSON-Map von Konto-Schlüssel → secretId des Webhook-Signatur-Secrets dieses Kontos. Ist sie nicht gesetzt, wird ein einzelnes Konto verwendet."
+    },
+    "account_by_country": {
+      "displayName": "Stripe-Konto nach Land",
+      "description": "JSON-Map von Ländercode → Konto-Schlüssel (z. B. {\"de\":\"cc-eu\",\"gb\":\"cc-gb\"}), mit der das Konto einer Organisation anhand ihres Landes ausgewählt wird."
+    }
+  }
+}

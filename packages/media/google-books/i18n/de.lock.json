@@ -1,0 +1,58 @@
+{
+  "function.bookshelfGet.description": {
+    "en": "96b383b9620c",
+    "by": "machine"
+  },
+  "function.bookshelfGetAll.description": {
+    "en": "6a494abbd72c",
+    "by": "machine"
+  },
+  "function.bookshelfVolumeAdd.description": {
+    "en": "565686fa6e52",
+    "by": "machine"
+  },
+  "function.bookshelfVolumeClear.description": {
+    "en": "98f563a11590",
+    "by": "machine"
+  },
+  "function.bookshelfVolumeGetAll.description": {
+    "en": "a1b6e346c669",
+    "by": "machine"
+  },
+  "function.bookshelfVolumeMove.description": {
+    "en": "f5f9d3145f56",
+    "by": "machine"
+  },
+  "function.bookshelfVolumeRemove.description": {
+    "en": "9041e4b657d7",
+    "by": "machine"
+  },
+  "function.volumeGet.description": {
+    "en": "6b158fae1814",
+    "by": "machine"
+  },
+  "function.volumeGetAll.description": {
+    "en": "61b550bc45c3",
+    "by": "machine"
+  },
+  "secret.googleBooksApp.displayName": {
+    "en": "4db3894a23bb",
+    "by": "machine"
+  },
+  "secret.googleBooksApp.description": {
+    "en": "9a8c15b71409",
+    "by": "machine"
+  },
+  "variable.GOOGLE_BOOKS_BASE_URL.displayName": {
+    "en": "f71095b6a7f2",
+    "by": "machine"
+  },
+  "variable.GOOGLE_BOOKS_BASE_URL.description": {
+    "en": "092bdb8ffc81",
+    "by": "machine"
+  },
+  "credential.googleBooks.displayName": {
+    "en": "8a341a41d06e",
+    "by": "machine"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "function": {
+    "companyReportGet": {
+      "description": "Unternehmensbericht abrufen"
+    },
+    "employeeCreate": {
+      "description": "Mitarbeiter erstellen"
+    },
+    "employeeDocumentDelete": {
+      "description": "Mitarbeiterdokument löschen"
+    },
+    "employeeDocumentDownload": {
+      "description": "Mitarbeiterdokument herunterladen"
+    },
+    "employeeDocumentGetAll": {
+      "description": "Mehrere Mitarbeiterdokumente abrufen"
+    },
+    "employeeDocumentUpdate": {
+      "description": "Mitarbeiterdokument aktualisieren"
+    },
+    "employeeDocumentUpload": {
+      "description": "Mitarbeiterdokument hochladen"
+    },
+    "employeeGet": {
+      "description": "Mitarbeiter abrufen"
+    },
+    "employeeGetAll": {
+      "description": "Mehrere Mitarbeiter abrufen"
+    },
+    "employeeUpdate": {
+      "description": "Mitarbeiter aktualisieren"
+    },
+    "fileDelete": {
+      "description": "Unternehmensdatei löschen"
+    },
+    "fileDownload": {
+      "description": "Unternehmensdatei herunterladen"
+    },
+    "fileGetAll": {
+      "description": "Mehrere Unternehmensdateien abrufen"
+    },
+    "fileUpdate": {
+      "description": "Unternehmensdatei aktualisieren"
+    },
+    "fileUpload": {
+      "description": "Unternehmensdatei hochladen"
+    }
+  },
+  "variable": {
+    "BAMBOO_HR_BASE_URL": {
+      "displayName": "BambooHR-Basis-URL",
+      "description": "Die Basis-URL der BambooHR-API."
+    }
+  },
+  "credential": {
+    "bambooHr": {
+      "displayName": "BambooHR",
+      "description": "Nutzt die BambooHR-HR-API"
+    }
+  }
+}

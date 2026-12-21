@@ -1,0 +1,65 @@
+{
+  "function": {
+    "campaignDelete": {
+      "description": "Kampagne löschen"
+    },
+    "campaignGet": {
+      "description": "Kampagne abrufen"
+    },
+    "campaignGetAll": {
+      "description": "Mehrere Kampagnen abrufen"
+    },
+    "campaignReplicate": {
+      "description": "Kampagne replizieren"
+    },
+    "campaignResend": {
+      "description": "Kampagne erneut an Nicht-Öffner senden"
+    },
+    "campaignSend": {
+      "description": "Kampagne senden"
+    },
+    "listGroupGetAll": {
+      "description": "Mehrere Gruppen einer Interessenkategorie abrufen"
+    },
+    "memberCreate": {
+      "description": "Neues Mitglied in einer Liste erstellen"
+    },
+    "memberDelete": {
+      "description": "Mitglied einer Liste löschen"
+    },
+    "memberGet": {
+      "description": "Mitglied einer Liste abrufen"
+    },
+    "memberGetAll": {
+      "description": "Mehrere Mitglieder einer Liste abrufen"
+    },
+    "memberTagCreate": {
+      "description": "Tags zu einem Listenmitglied hinzufügen"
+    },
+    "memberTagDelete": {
+      "description": "Tags von einem Listenmitglied entfernen"
+    },
+    "memberUpdate": {
+      "description": "Mitglied einer Liste aktualisieren"
+    },
+    "mailchimpWebhookReceive": {
+      "description": "Liest einen Mailchimp-Webhook in Trigger-Ereignisse ein"
+    }
+  },
+  "variable": {
+    "MAILCHIMP_BASE_URL": {
+      "displayName": "Mailchimp-Basis-URL",
+      "description": "Die Basis-URL der Mailchimp-API."
+    }
+  },
+  "credential": {
+    "mailchimp": {
+      "displayName": "Mailchimp",
+      "description": "Nutzt die Mailchimp Marketing API"
+    },
+    "mailchimpWebhookSecret": {
+      "displayName": "Mailchimp Webhook-Secret",
+      "description": "Ein frei gewähltes Token, das der Webhook-URL als ?token= angehängt wird"
+    }
+  }
+}

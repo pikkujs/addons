@@ -1,0 +1,22 @@
+{
+  "function.smsSend.description": {
+    "en": "385c63cd2f37",
+    "by": "machine"
+  },
+  "variable.MSG91_BASE_URL.displayName": {
+    "en": "285c47479b52",
+    "by": "machine"
+  },
+  "variable.MSG91_BASE_URL.description": {
+    "en": "dccb3e992b22",
+    "by": "machine"
+  },
+  "credential.msg91.displayName": {
+    "en": "88fa6a61cab4",
+    "by": "machine"
+  },
+  "credential.msg91.description": {
+    "en": "be3fe57f3a61",
+    "by": "machine"
+  }
+}

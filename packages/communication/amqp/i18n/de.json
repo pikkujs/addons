@@ -1,0 +1,19 @@
+{
+  "function": {
+    "sendMessage": {
+      "description": "Sendet eine Rohnachricht über AMQP"
+    }
+  },
+  "variable": {
+    "AMQP_BASE_URL": {
+      "displayName": "AMQP-Basis-URL",
+      "description": "Die Basis-URL der AMQP-API."
+    }
+  },
+  "credential": {
+    "amqp": {
+      "displayName": "AMQP",
+      "description": "AMQP-Sender-Integration für Pikku"
+    }
+  }
+}

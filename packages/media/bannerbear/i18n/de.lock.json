@@ -1,0 +1,34 @@
+{
+  "function.imageCreate.description": {
+    "en": "1b3b1e58b7a9",
+    "by": "machine"
+  },
+  "function.imageGet.description": {
+    "en": "ae60de38d632",
+    "by": "machine"
+  },
+  "function.templateGet.description": {
+    "en": "ea36ee75ba27",
+    "by": "machine"
+  },
+  "function.templateGetAll.description": {
+    "en": "a249b2df7cba",
+    "by": "machine"
+  },
+  "variable.BANNERBEAR_BASE_URL.displayName": {
+    "en": "5a8dc2b683e9",
+    "by": "machine"
+  },
+  "variable.BANNERBEAR_BASE_URL.description": {
+    "en": "b3db44a3a4a4",
+    "by": "machine"
+  },
+  "credential.bannerbear.displayName": {
+    "en": "f2f980b6c41e",
+    "by": "machine"
+  },
+  "credential.bannerbear.description": {
+    "en": "8579bbb33001",
+    "by": "machine"
+  }
+}

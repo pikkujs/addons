@@ -1,0 +1,234 @@
+{
+  "function": {
+    "draftCreate": {
+      "description": "Erstellt einen neuen E-Mail-Entwurf"
+    },
+    "draftDelete": {
+      "description": "Löscht einen Entwurf"
+    },
+    "draftGet": {
+      "description": "Ruft einen bestimmten Entwurf anhand der ID ab"
+    },
+    "draftList": {
+      "description": "Listet die Entwürfe im Postfach auf"
+    },
+    "labelCreate": {
+      "description": "Erstellt ein neues Label"
+    },
+    "labelDelete": {
+      "description": "Löscht ein Label"
+    },
+    "labelGet": {
+      "description": "Ruft ein bestimmtes Label anhand der ID ab"
+    },
+    "labelList": {
+      "description": "Listet alle Labels im Postfach auf"
+    },
+    "messageAddLabel": {
+      "description": "Fügt einer Nachricht Labels hinzu"
+    },
+    "messageDelete": {
+      "description": "Löscht eine Nachricht oder verschiebt sie in den Papierkorb"
+    },
+    "messageGetAttachment": {
+      "description": "Ruft einen Anhang einer Nachricht ab"
+    },
+    "messageGet": {
+      "description": "Ruft eine bestimmte Nachricht anhand der ID ab"
+    },
+    "messageList": {
+      "description": "Listet die Nachrichten im Postfach auf"
+    },
+    "messageMarkRead": {
+      "description": "Markiert eine Nachricht als gelesen"
+    },
+    "messageMarkUnread": {
+      "description": "Markiert eine Nachricht als ungelesen"
+    },
+    "onMessage": {
+      "title": "Gmail-Nachricht empfangen",
+      "description": "Löst aus, wenn in Gmail eine neue Nachricht empfangen wird"
+    },
+    "messageRemoveLabel": {
+      "description": "Entfernt Labels von einer Nachricht"
+    },
+    "messageReply": {
+      "description": "Sendet eine Antwort auf eine bestehende Nachricht"
+    },
+    "messageSend": {
+      "description": "Sendet eine E-Mail über Gmail"
+    },
+    "threadAddLabel": {
+      "description": "Fügt allen Nachrichten eines Threads Labels hinzu"
+    },
+    "threadDelete": {
+      "description": "Löscht einen Thread sofort und endgültig"
+    },
+    "threadGet": {
+      "description": "Ruft einen bestimmten Thread anhand der ID mit allen Nachrichten ab"
+    },
+    "threadList": {
+      "description": "Listet die Threads im Postfach auf"
+    },
+    "threadRemoveLabel": {
+      "description": "Entfernt Labels von allen Nachrichten eines Threads"
+    },
+    "threadReply": {
+      "description": "Sendet eine Antwort auf die letzte Nachricht eines Threads"
+    },
+    "threadTrash": {
+      "description": "Verschiebt einen Thread in den Papierkorb"
+    },
+    "threadUntrash": {
+      "description": "Stellt einen Thread aus dem Papierkorb wieder her"
+    }
+  },
+  "node": {
+    "draftCreate": {
+      "displayName": "Entwurf erstellen",
+      "category": "Entwürfe",
+      "description": "Erstellt einen neuen E-Mail-Entwurf"
+    },
+    "draftDelete": {
+      "displayName": "Entwurf löschen",
+      "category": "Entwürfe",
+      "description": "Löscht einen Entwurf"
+    },
+    "draftGet": {
+      "displayName": "Entwurf abrufen",
+      "category": "Entwürfe",
+      "description": "Ruft einen bestimmten Entwurf anhand der ID ab"
+    },
+    "draftList": {
+      "displayName": "Entwürfe auflisten",
+      "category": "Entwürfe",
+      "description": "Listet die Entwürfe im Postfach auf"
+    },
+    "labelCreate": {
+      "displayName": "Label erstellen",
+      "category": "Labels",
+      "description": "Erstellt ein neues Label"
+    },
+    "labelDelete": {
+      "displayName": "Label löschen",
+      "category": "Labels",
+      "description": "Löscht ein Label"
+    },
+    "labelGet": {
+      "displayName": "Label abrufen",
+      "category": "Labels",
+      "description": "Ruft ein bestimmtes Label anhand der ID ab"
+    },
+    "labelList": {
+      "displayName": "Labels auflisten",
+      "category": "Labels",
+      "description": "Listet alle Labels im Postfach auf"
+    },
+    "messageAddLabel": {
+      "displayName": "Label zu Nachricht hinzufügen",
+      "category": "Nachrichten",
+      "description": "Fügt einer Nachricht Labels hinzu"
+    },
+    "messageDelete": {
+      "displayName": "Nachricht löschen",
+      "category": "Nachrichten",
+      "description": "Löscht eine Nachricht oder verschiebt sie in den Papierkorb"
+    },
+    "messageGetAttachment": {
+      "displayName": "Anhang abrufen",
+      "category": "Nachrichten",
+      "description": "Ruft einen Anhang einer Nachricht ab"
+    },
+    "messageGet": {
+      "displayName": "Nachricht abrufen",
+      "category": "Nachrichten",
+      "description": "Ruft eine bestimmte Nachricht anhand der ID ab"
+    },
+    "messageList": {
+      "displayName": "Nachrichten auflisten",
+      "category": "Nachrichten",
+      "description": "Listet die Nachrichten im Postfach auf"
+    },
+    "messageMarkRead": {
+      "displayName": "Nachricht als gelesen markieren",
+      "category": "Nachrichten",
+      "description": "Markiert eine Nachricht als gelesen"
+    },
+    "messageMarkUnread": {
+      "displayName": "Nachricht als ungelesen markieren",
+      "category": "Nachrichten",
+      "description": "Markiert eine Nachricht als ungelesen"
+    },
+    "onMessage": {
+      "displayName": "Bei Nachrichteneingang",
+      "category": "Nachrichten",
+      "description": "Löst aus, wenn in Gmail eine neue Nachricht empfangen wird"
+    },
+    "messageRemoveLabel": {
+      "displayName": "Label von Nachricht entfernen",
+      "category": "Nachrichten",
+      "description": "Entfernt Labels von einer Nachricht"
+    },
+    "messageReply": {
+      "displayName": "Auf Nachricht antworten",
+      "category": "Nachrichten",
+      "description": "Sendet eine Antwort auf eine bestehende Nachricht"
+    },
+    "messageSend": {
+      "displayName": "E-Mail senden",
+      "category": "Nachrichten",
+      "description": "Sendet eine E-Mail über Gmail"
+    },
+    "threadAddLabel": {
+      "displayName": "Label zu Thread hinzufügen",
+      "category": "Threads",
+      "description": "Fügt allen Nachrichten eines Threads Labels hinzu"
+    },
+    "threadDelete": {
+      "displayName": "Thread löschen",
+      "category": "Threads",
+      "description": "Löscht einen Thread sofort und endgültig"
+    },
+    "threadGet": {
+      "displayName": "Thread abrufen",
+      "category": "Threads",
+      "description": "Ruft einen bestimmten Thread anhand der ID mit allen Nachrichten ab"
+    },
+    "threadList": {
+      "displayName": "Threads auflisten",
+      "category": "Threads",
+      "description": "Listet die Threads im Postfach auf"
+    },
+    "threadRemoveLabel": {
+      "displayName": "Label von Thread entfernen",
+      "category": "Threads",
+      "description": "Entfernt Labels von allen Nachrichten eines Threads"
+    },
+    "threadReply": {
+      "displayName": "Auf Thread antworten",
+      "category": "Threads",
+      "description": "Sendet eine Antwort auf die letzte Nachricht eines Threads"
+    },
+    "threadTrash": {
+      "displayName": "Thread in den Papierkorb verschieben",
+      "category": "Threads",
+      "description": "Verschiebt einen Thread in den Papierkorb"
+    },
+    "threadUntrash": {
+      "displayName": "Thread aus dem Papierkorb wiederherstellen",
+      "category": "Threads",
+      "description": "Stellt einen Thread aus dem Papierkorb wieder her"
+    }
+  },
+  "secret": {
+    "gmailOAuthApp": {
+      "displayName": "Gmail OAuth-App",
+      "description": "OAuth2-App-Client-ID und -Secret für Gmail."
+    }
+  },
+  "credential": {
+    "gmailOAuth": {
+      "displayName": "Gmail"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "function": {
+    "incidentsGet": {
+      "description": "Ruft die Details eines PagerDuty-Incidents ab"
+    },
+    "incidentsList": {
+      "description": "Listet PagerDuty-Incidents auf"
+    },
+    "servicesList": {
+      "description": "Listet PagerDuty-Services auf"
+    },
+    "pagerdutyWebhookCheck": {
+      "description": "Prüft das PagerDuty-Webhook-Abonnement dieses Deployments"
+    },
+    "pagerdutyWebhookSetup": {
+      "description": "Erstellt oder aktualisiert das PagerDuty-Webhook-Abonnement dieses Deployments"
+    },
+    "pagerdutyWebhookTeardown": {
+      "description": "Löscht das PagerDuty-Webhook-Abonnement dieses Deployments"
+    },
+    "pagerdutyWebhookReceive": {
+      "description": "Liest einen PagerDuty-Webhook in Trigger-Ereignisse ein"
+    }
+  },
+  "node": {
+    "incidentsGet": {
+      "displayName": "Incident abrufen",
+      "category": "Incidents",
+      "description": "Ruft die Details eines PagerDuty-Incidents ab"
+    },
+    "incidentsList": {
+      "displayName": "Incidents auflisten",
+      "category": "Incidents",
+      "description": "Listet PagerDuty-Incidents auf"
+    },
+    "servicesList": {
+      "displayName": "Services auflisten",
+      "category": "Services",
+      "description": "Listet PagerDuty-Services auf"
+    }
+  },
+  "secret": {
+    "pagerduty": {
+      "displayName": "PagerDuty-API",
+      "description": "Incident-Management"
+    }
+  },
+  "credential": {
+    "pagerdutyWebhookSecret": {
+      "displayName": "PagerDuty Webhook-Secret",
+      "description": "Das Secret des Webhook-Abonnements"
+    }
+  }
+}

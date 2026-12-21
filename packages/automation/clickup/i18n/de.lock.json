@@ -1,0 +1,206 @@
+{
+  "function.checklistCreate.description": {
+    "en": "b6f9475b31ab",
+    "by": "machine"
+  },
+  "function.checklistDelete.description": {
+    "en": "7199e1dd297a",
+    "by": "machine"
+  },
+  "function.checklistUpdate.description": {
+    "en": "fd6397c6ac15",
+    "by": "machine"
+  },
+  "function.commentCreate.description": {
+    "en": "88e6f4ef2c5f",
+    "by": "machine"
+  },
+  "function.commentDelete.description": {
+    "en": "1d259a2948c3",
+    "by": "machine"
+  },
+  "function.commentGetAll.description": {
+    "en": "825533eddcdc",
+    "by": "machine"
+  },
+  "function.commentUpdate.description": {
+    "en": "6f436418165b",
+    "by": "machine"
+  },
+  "function.folderCreate.description": {
+    "en": "fe90667a21e8",
+    "by": "machine"
+  },
+  "function.folderDelete.description": {
+    "en": "f1c66cb48086",
+    "by": "machine"
+  },
+  "function.folderGet.description": {
+    "en": "c89187aaf5bf",
+    "by": "machine"
+  },
+  "function.folderGetAll.description": {
+    "en": "88567df3c970",
+    "by": "machine"
+  },
+  "function.folderUpdate.description": {
+    "en": "37bb59a5ab18",
+    "by": "machine"
+  },
+  "function.goalCreate.description": {
+    "en": "5856c5d3ce0b",
+    "by": "machine"
+  },
+  "function.goalDelete.description": {
+    "en": "b92eb259c6aa",
+    "by": "machine"
+  },
+  "function.goalGet.description": {
+    "en": "d58580694dfe",
+    "by": "machine"
+  },
+  "function.goalGetAll.description": {
+    "en": "1e30a9325f2b",
+    "by": "machine"
+  },
+  "function.goalUpdate.description": {
+    "en": "4c322336fc7f",
+    "by": "machine"
+  },
+  "function.listCreate.description": {
+    "en": "da09f58c5f66",
+    "by": "machine"
+  },
+  "function.listCustomFields.description": {
+    "en": "f48bc25eb45b",
+    "by": "machine"
+  },
+  "function.listDelete.description": {
+    "en": "8f060e6c0bba",
+    "by": "machine"
+  },
+  "function.listGet.description": {
+    "en": "ec8d9fb6c845",
+    "by": "machine"
+  },
+  "function.listGetAll.description": {
+    "en": "0e8995011e1c",
+    "by": "machine"
+  },
+  "function.listMember.description": {
+    "en": "e93ab0b7db53",
+    "by": "machine"
+  },
+  "function.listUpdate.description": {
+    "en": "b6ca7ad76412",
+    "by": "machine"
+  },
+  "function.spaceTagCreate.description": {
+    "en": "61e76ac69443",
+    "by": "machine"
+  },
+  "function.spaceTagDelete.description": {
+    "en": "44476c14394d",
+    "by": "machine"
+  },
+  "function.spaceTagGetAll.description": {
+    "en": "522a40c755ab",
+    "by": "machine"
+  },
+  "function.spaceTagUpdate.description": {
+    "en": "03a85055c639",
+    "by": "machine"
+  },
+  "function.taskCreate.description": {
+    "en": "2ee64b0d5601",
+    "by": "machine"
+  },
+  "function.taskDelete.description": {
+    "en": "340ffed6afd2",
+    "by": "machine"
+  },
+  "function.taskGet.description": {
+    "en": "62433755e57b",
+    "by": "machine"
+  },
+  "function.taskGetAll.description": {
+    "en": "a100a2698232",
+    "by": "machine"
+  },
+  "function.taskMember.description": {
+    "en": "5f02c44a83d3",
+    "by": "machine"
+  },
+  "function.taskSetCustomField.description": {
+    "en": "b6700e3420f7",
+    "by": "machine"
+  },
+  "function.taskTagAdd.description": {
+    "en": "bae96c234353",
+    "by": "machine"
+  },
+  "function.taskTagRemove.description": {
+    "en": "d832f7a3133f",
+    "by": "machine"
+  },
+  "function.taskUpdate.description": {
+    "en": "e99982c9c3b6",
+    "by": "machine"
+  },
+  "function.timeEntryCreate.description": {
+    "en": "55c1260c8f33",
+    "by": "machine"
+  },
+  "function.timeEntryDelete.description": {
+    "en": "b09231ab90c6",
+    "by": "machine"
+  },
+  "function.timeEntryGet.description": {
+    "en": "ff58146b680d",
+    "by": "machine"
+  },
+  "function.timeEntryGetAll.description": {
+    "en": "f2284b23f5f2",
+    "by": "machine"
+  },
+  "function.timeEntryStart.description": {
+    "en": "ef3702fc9e43",
+    "by": "machine"
+  },
+  "function.timeEntryStop.description": {
+    "en": "9aabbfe34945",
+    "by": "machine"
+  },
+  "function.timeEntryUpdate.description": {
+    "en": "8918f59bb87f",
+    "by": "machine"
+  },
+  "function.clickupWebhookReceive.description": {
+    "en": "9acf9b88cb70",
+    "by": "machine"
+  },
+  "variable.CLICKUP_BASE_URL.displayName": {
+    "en": "e5868a28c042",
+    "by": "machine"
+  },
+  "variable.CLICKUP_BASE_URL.description": {
+    "en": "5724595a1c3b",
+    "by": "machine"
+  },
+  "credential.clickup.displayName": {
+    "en": "95ce1ec7edce",
+    "by": "machine"
+  },
+  "credential.clickup.description": {
+    "en": "073621da52e0",
+    "by": "machine"
+  },
+  "credential.clickupWebhookSecret.displayName": {
+    "en": "5f5cb8e60bd3",
+    "by": "machine"
+  },
+  "credential.clickupWebhookSecret.description": {
+    "en": "e6133c1fec3e",
+    "by": "machine"
+  }
+}

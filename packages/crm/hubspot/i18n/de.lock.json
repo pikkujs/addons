@@ -1,0 +1,490 @@
+{
+  "function.companyCreate.description": {
+    "en": "14b5ca297a30",
+    "by": "machine"
+  },
+  "function.companyDelete.description": {
+    "en": "144c9ac6c017",
+    "by": "machine"
+  },
+  "function.companyGet.description": {
+    "en": "a37cf8f21149",
+    "by": "machine"
+  },
+  "function.companyList.description": {
+    "en": "d2dc492f6114",
+    "by": "machine"
+  },
+  "function.companySearchByDomain.description": {
+    "en": "90af779348a7",
+    "by": "machine"
+  },
+  "function.companyUpdate.description": {
+    "en": "1087b0180d6a",
+    "by": "machine"
+  },
+  "function.contactListAdd.description": {
+    "en": "d85440f838d5",
+    "by": "machine"
+  },
+  "function.contactListRemove.description": {
+    "en": "7587f295d9c3",
+    "by": "machine"
+  },
+  "function.contactDelete.description": {
+    "en": "72a0cbb5fea3",
+    "by": "machine"
+  },
+  "function.contactGet.description": {
+    "en": "7629a7c3ca7b",
+    "by": "machine"
+  },
+  "function.contactList.description": {
+    "en": "c095db132cf6",
+    "by": "machine"
+  },
+  "function.contactSearch.description": {
+    "en": "4990389f8c91",
+    "by": "machine"
+  },
+  "function.contactUpsert.description": {
+    "en": "e2902ca03aef",
+    "by": "machine"
+  },
+  "function.dealCreate.description": {
+    "en": "2bf477352685",
+    "by": "machine"
+  },
+  "function.dealDelete.description": {
+    "en": "960a73013d79",
+    "by": "machine"
+  },
+  "function.dealGet.description": {
+    "en": "e50b6aba1f36",
+    "by": "machine"
+  },
+  "function.dealList.description": {
+    "en": "87af3599c619",
+    "by": "machine"
+  },
+  "function.dealSearch.description": {
+    "en": "2b935edcd77e",
+    "by": "machine"
+  },
+  "function.dealUpdate.description": {
+    "en": "bd0d9b2eb329",
+    "by": "machine"
+  },
+  "function.engagementCreate.description": {
+    "en": "cf5d02cfb967",
+    "by": "machine"
+  },
+  "function.engagementDelete.description": {
+    "en": "934b8d13a6a8",
+    "by": "machine"
+  },
+  "function.engagementGet.description": {
+    "en": "a67b3564051f",
+    "by": "machine"
+  },
+  "function.engagementList.description": {
+    "en": "d683e9420dcc",
+    "by": "machine"
+  },
+  "function.formGetFields.description": {
+    "en": "8e47b8dd5345",
+    "by": "machine"
+  },
+  "function.formSubmit.description": {
+    "en": "0ddf9992baa2",
+    "by": "machine"
+  },
+  "function.ticketCreate.description": {
+    "en": "71037822a8ed",
+    "by": "machine"
+  },
+  "function.ticketDelete.description": {
+    "en": "298a3ce9b222",
+    "by": "machine"
+  },
+  "function.ticketGet.description": {
+    "en": "2ac6447d602f",
+    "by": "machine"
+  },
+  "function.ticketList.description": {
+    "en": "ab635d6210c2",
+    "by": "machine"
+  },
+  "function.ticketUpdate.description": {
+    "en": "a05cea53743e",
+    "by": "machine"
+  },
+  "node.companyCreate.displayName": {
+    "en": "2364cb566d7b",
+    "by": "machine"
+  },
+  "node.companyCreate.category": {
+    "en": "4923413b40d7",
+    "by": "machine"
+  },
+  "node.companyCreate.description": {
+    "en": "14b5ca297a30",
+    "by": "machine"
+  },
+  "node.companyDelete.displayName": {
+    "en": "9a4095a2471d",
+    "by": "machine"
+  },
+  "node.companyDelete.category": {
+    "en": "4923413b40d7",
+    "by": "machine"
+  },
+  "node.companyDelete.description": {
+    "en": "144c9ac6c017",
+    "by": "machine"
+  },
+  "node.companyGet.displayName": {
+    "en": "d91ccdd8afe9",
+    "by": "machine"
+  },
+  "node.companyGet.category": {
+    "en": "4923413b40d7",
+    "by": "machine"
+  },
+  "node.companyGet.description": {
+    "en": "a37cf8f21149",
+    "by": "machine"
+  },
+  "node.companyList.displayName": {
+    "en": "28bc54e7ed12",
+    "by": "machine"
+  },
+  "node.companyList.category": {
+    "en": "4923413b40d7",
+    "by": "machine"
+  },
+  "node.companyList.description": {
+    "en": "d2dc492f6114",
+    "by": "machine"
+  },
+  "node.companySearchByDomain.displayName": {
+    "en": "7e4b44c4b1ae",
+    "by": "machine"
+  },
+  "node.companySearchByDomain.category": {
+    "en": "4923413b40d7",
+    "by": "machine"
+  },
+  "node.companySearchByDomain.description": {
+    "en": "90af779348a7",
+    "by": "machine"
+  },
+  "node.companyUpdate.displayName": {
+    "en": "5eaae017e267",
+    "by": "machine"
+  },
+  "node.companyUpdate.category": {
+    "en": "4923413b40d7",
+    "by": "machine"
+  },
+  "node.companyUpdate.description": {
+    "en": "1087b0180d6a",
+    "by": "machine"
+  },
+  "node.contactListAdd.displayName": {
+    "en": "1b0982ffd20c",
+    "by": "machine"
+  },
+  "node.contactListAdd.category": {
+    "en": "d393c437516f",
+    "by": "machine"
+  },
+  "node.contactListAdd.description": {
+    "en": "d85440f838d5",
+    "by": "machine"
+  },
+  "node.contactListRemove.displayName": {
+    "en": "cabfb869fec1",
+    "by": "machine"
+  },
+  "node.contactListRemove.category": {
+    "en": "d393c437516f",
+    "by": "machine"
+  },
+  "node.contactListRemove.description": {
+    "en": "7587f295d9c3",
+    "by": "machine"
+  },
+  "node.contactDelete.displayName": {
+    "en": "326d43c1ecee",
+    "by": "machine"
+  },
+  "node.contactDelete.category": {
+    "en": "b450645debe2",
+    "by": "machine"
+  },
+  "node.contactDelete.description": {
+    "en": "72a0cbb5fea3",
+    "by": "machine"
+  },
+  "node.contactGet.displayName": {
+    "en": "f767f7ebffb0",
+    "by": "machine"
+  },
+  "node.contactGet.category": {
+    "en": "b450645debe2",
+    "by": "machine"
+  },
+  "node.contactGet.description": {
+    "en": "7629a7c3ca7b",
+    "by": "machine"
+  },
+  "node.contactList.displayName": {
+    "en": "5c31508a10bd",
+    "by": "machine"
+  },
+  "node.contactList.category": {
+    "en": "b450645debe2",
+    "by": "machine"
+  },
+  "node.contactList.description": {
+    "en": "c095db132cf6",
+    "by": "machine"
+  },
+  "node.contactSearch.displayName": {
+    "en": "dea2d650289b",
+    "by": "machine"
+  },
+  "node.contactSearch.category": {
+    "en": "b450645debe2",
+    "by": "machine"
+  },
+  "node.contactSearch.description": {
+    "en": "4990389f8c91",
+    "by": "machine"
+  },
+  "node.contactUpsert.displayName": {
+    "en": "d44435abcd2c",
+    "by": "machine"
+  },
+  "node.contactUpsert.category": {
+    "en": "b450645debe2",
+    "by": "machine"
+  },
+  "node.contactUpsert.description": {
+    "en": "e2902ca03aef",
+    "by": "machine"
+  },
+  "node.dealCreate.displayName": {
+    "en": "254f4654d5c0",
+    "by": "machine"
+  },
+  "node.dealCreate.category": {
+    "en": "145603eb8a0b",
+    "by": "machine"
+  },
+  "node.dealCreate.description": {
+    "en": "2bf477352685",
+    "by": "machine"
+  },
+  "node.dealDelete.displayName": {
+    "en": "563e332d73ab",
+    "by": "machine"
+  },
+  "node.dealDelete.category": {
+    "en": "145603eb8a0b",
+    "by": "machine"
+  },
+  "node.dealDelete.description": {
+    "en": "960a73013d79",
+    "by": "machine"
+  },
+  "node.dealGet.displayName": {
+    "en": "d62fa144d106",
+    "by": "machine"
+  },
+  "node.dealGet.category": {
+    "en": "145603eb8a0b",
+    "by": "machine"
+  },
+  "node.dealGet.description": {
+    "en": "e50b6aba1f36",
+    "by": "machine"
+  },
+  "node.dealList.displayName": {
+    "en": "46cde6602b75",
+    "by": "machine"
+  },
+  "node.dealList.category": {
+    "en": "145603eb8a0b",
+    "by": "machine"
+  },
+  "node.dealList.description": {
+    "en": "87af3599c619",
+    "by": "machine"
+  },
+  "node.dealSearch.displayName": {
+    "en": "a92e9052a647",
+    "by": "machine"
+  },
+  "node.dealSearch.category": {
+    "en": "145603eb8a0b",
+    "by": "machine"
+  },
+  "node.dealSearch.description": {
+    "en": "2b935edcd77e",
+    "by": "machine"
+  },
+  "node.dealUpdate.displayName": {
+    "en": "a0c4f7b0e540",
+    "by": "machine"
+  },
+  "node.dealUpdate.category": {
+    "en": "145603eb8a0b",
+    "by": "machine"
+  },
+  "node.dealUpdate.description": {
+    "en": "bd0d9b2eb329",
+    "by": "machine"
+  },
+  "node.engagementCreate.displayName": {
+    "en": "b1b061d64e49",
+    "by": "machine"
+  },
+  "node.engagementCreate.category": {
+    "en": "6777744dafe2",
+    "by": "machine"
+  },
+  "node.engagementCreate.description": {
+    "en": "cf5d02cfb967",
+    "by": "machine"
+  },
+  "node.engagementDelete.displayName": {
+    "en": "f272cbe6bf1f",
+    "by": "machine"
+  },
+  "node.engagementDelete.category": {
+    "en": "6777744dafe2",
+    "by": "machine"
+  },
+  "node.engagementDelete.description": {
+    "en": "934b8d13a6a8",
+    "by": "machine"
+  },
+  "node.engagementGet.displayName": {
+    "en": "22eb8174976d",
+    "by": "machine"
+  },
+  "node.engagementGet.category": {
+    "en": "6777744dafe2",
+    "by": "machine"
+  },
+  "node.engagementGet.description": {
+    "en": "a67b3564051f",
+    "by": "machine"
+  },
+  "node.engagementList.displayName": {
+    "en": "4451f57e2d36",
+    "by": "machine"
+  },
+  "node.engagementList.category": {
+    "en": "6777744dafe2",
+    "by": "machine"
+  },
+  "node.engagementList.description": {
+    "en": "d683e9420dcc",
+    "by": "machine"
+  },
+  "node.formGetFields.displayName": {
+    "en": "b7443885a837",
+    "by": "machine"
+  },
+  "node.formGetFields.category": {
+    "en": "858451263b1b",
+    "by": "machine"
+  },
+  "node.formGetFields.description": {
+    "en": "8e47b8dd5345",
+    "by": "machine"
+  },
+  "node.formSubmit.displayName": {
+    "en": "1a42336e51c0",
+    "by": "machine"
+  },
+  "node.formSubmit.category": {
+    "en": "858451263b1b",
+    "by": "machine"
+  },
+  "node.formSubmit.description": {
+    "en": "0ddf9992baa2",
+    "by": "machine"
+  },
+  "node.ticketCreate.displayName": {
+    "en": "853e0ee0bd63",
+    "by": "machine"
+  },
+  "node.ticketCreate.category": {
+    "en": "3d131368b433",
+    "by": "machine"
+  },
+  "node.ticketCreate.description": {
+    "en": "71037822a8ed",
+    "by": "machine"
+  },
+  "node.ticketDelete.displayName": {
+    "en": "9581210b78fa",
+    "by": "machine"
+  },
+  "node.ticketDelete.category": {
+    "en": "3d131368b433",
+    "by": "machine"
+  },
+  "node.ticketDelete.description": {
+    "en": "298a3ce9b222",
+    "by": "machine"
+  },
+  "node.ticketGet.displayName": {
+    "en": "4fe3051cb0a9",
+    "by": "machine"
+  },
+  "node.ticketGet.category": {
+    "en": "3d131368b433",
+    "by": "machine"
+  },
+  "node.ticketGet.description": {
+    "en": "2ac6447d602f",
+    "by": "machine"
+  },
+  "node.ticketList.displayName": {
+    "en": "509e2258ce41",
+    "by": "machine"
+  },
+  "node.ticketList.category": {
+    "en": "3d131368b433",
+    "by": "machine"
+  },
+  "node.ticketList.description": {
+    "en": "ab635d6210c2",
+    "by": "machine"
+  },
+  "node.ticketUpdate.displayName": {
+    "en": "aede0793fbfe",
+    "by": "machine"
+  },
+  "node.ticketUpdate.category": {
+    "en": "3d131368b433",
+    "by": "machine"
+  },
+  "node.ticketUpdate.description": {
+    "en": "a05cea53743e",
+    "by": "machine"
+  },
+  "secret.api_key.displayName": {
+    "en": "3ee60c3655c5",
+    "by": "machine"
+  },
+  "secret.api_key.description": {
+    "en": "d6a17e04c649",
+    "by": "machine"
+  }
+}

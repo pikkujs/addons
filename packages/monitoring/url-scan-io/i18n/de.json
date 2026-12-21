@@ -1,0 +1,25 @@
+{
+  "function": {
+    "scanGet": {
+      "description": "Scan abrufen"
+    },
+    "scanGetAll": {
+      "description": "Alle Scans abrufen"
+    },
+    "scanPerform": {
+      "description": "Scan durchführen"
+    }
+  },
+  "variable": {
+    "URL_SCAN_IO_BASE_URL": {
+      "displayName": "urlscanio-Basis-URL",
+      "description": "Die Basis-URL der urlscanio-API."
+    }
+  },
+  "credential": {
+    "urlScanIo": {
+      "displayName": "urlscanio",
+      "description": "urlscanio-Addon"
+    }
+  }
+}

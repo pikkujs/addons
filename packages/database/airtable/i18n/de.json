@@ -1,0 +1,69 @@
+{
+  "function": {
+    "createRecord": {
+      "description": "Erstellt einen neuen Datensatz in einer Airtable-Tabelle"
+    },
+    "deleteRecord": {
+      "description": "Löscht einen Datensatz aus einer Airtable-Tabelle"
+    },
+    "getRecord": {
+      "description": "Ruft einen einzelnen Datensatz aus einer Airtable-Tabelle ab"
+    },
+    "listRecordItems": {
+      "description": "Listet Datensätze auf und gibt pro Datensatz ein abgeflachtes Objekt zurück (id + createdTime + Felder auf oberster Ebene), bereit zum Iterieren."
+    },
+    "listRecords": {
+      "description": "Listet Datensätze einer Airtable-Tabelle auf"
+    },
+    "updateRecord": {
+      "description": "Aktualisiert einen Datensatz in einer Airtable-Tabelle"
+    },
+    "airtableWebhookReceive": {
+      "description": "Liest einen Airtable-Webhook in Trigger-Ereignisse ein"
+    }
+  },
+  "node": {
+    "createRecord": {
+      "displayName": "Datensatz erstellen",
+      "category": "Datenbank",
+      "description": "Erstellt einen neuen Datensatz in einer Airtable-Tabelle"
+    },
+    "deleteRecord": {
+      "displayName": "Datensatz löschen",
+      "category": "Datenbank",
+      "description": "Löscht einen Datensatz aus einer Airtable-Tabelle"
+    },
+    "getRecord": {
+      "displayName": "Datensatz abrufen",
+      "category": "Datenbank",
+      "description": "Ruft einen einzelnen Datensatz aus einer Airtable-Tabelle ab"
+    },
+    "listRecordItems": {
+      "displayName": "Datensatzelemente auflisten",
+      "category": "Datenbank",
+      "description": "Listet Datensätze auf und gibt pro Datensatz ein abgeflachtes Objekt zurück (id + createdTime + Felder auf oberster Ebene), bereit zum Iterieren."
+    },
+    "listRecords": {
+      "displayName": "Datensätze auflisten",
+      "category": "Datenbank",
+      "description": "Listet Datensätze einer Airtable-Tabelle auf"
+    },
+    "updateRecord": {
+      "displayName": "Datensatz aktualisieren",
+      "category": "Datenbank",
+      "description": "Aktualisiert einen Datensatz in einer Airtable-Tabelle"
+    }
+  },
+  "secret": {
+    "api_key": {
+      "displayName": "Airtable-API-Schlüssel",
+      "description": "Airtable Personal Access Token"
+    }
+  },
+  "credential": {
+    "airtableWebhookSecret": {
+      "displayName": "Airtable Webhook-Secret",
+      "description": "Das macSecretBase64, das Airtable beim Erstellen des Webhooks zurückgegeben hat"
+    }
+  }
+}

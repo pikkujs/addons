@@ -1,0 +1,19 @@
+{
+  "function": {
+    "getSynonyms": {
+      "description": "Synonyme abrufen"
+    }
+  },
+  "variable": {
+    "OPEN_THESAURUS_BASE_URL": {
+      "displayName": "openthesaurus-Basis-URL",
+      "description": "Die Basis-URL der openthesaurus-API."
+    }
+  },
+  "credential": {
+    "openThesaurus": {
+      "displayName": "openthesaurus",
+      "description": "openthesaurus-Addon"
+    }
+  }
+}

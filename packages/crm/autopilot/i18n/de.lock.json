@@ -1,0 +1,62 @@
+{
+  "function.contactDelete.description": {
+    "en": "981f5a05a032",
+    "by": "machine"
+  },
+  "function.contactGet.description": {
+    "en": "2f70f9c1edf7",
+    "by": "machine"
+  },
+  "function.contactGetAll.description": {
+    "en": "8fb6903afc19",
+    "by": "machine"
+  },
+  "function.contactJourneyAdd.description": {
+    "en": "882507e91466",
+    "by": "machine"
+  },
+  "function.contactListAdd.description": {
+    "en": "e9ee864be9f4",
+    "by": "machine"
+  },
+  "function.contactListExist.description": {
+    "en": "a2d2b3580511",
+    "by": "machine"
+  },
+  "function.contactListGetAll.description": {
+    "en": "8952c50b3305",
+    "by": "machine"
+  },
+  "function.contactListRemove.description": {
+    "en": "0ed319416f53",
+    "by": "machine"
+  },
+  "function.contactUpsert.description": {
+    "en": "dd6219ddf9e6",
+    "by": "machine"
+  },
+  "function.listCreate.description": {
+    "en": "8655268cfab7",
+    "by": "machine"
+  },
+  "function.listGetAll.description": {
+    "en": "209796a27ce9",
+    "by": "machine"
+  },
+  "variable.AUTOPILOT_BASE_URL.displayName": {
+    "en": "bed69424faa1",
+    "by": "machine"
+  },
+  "variable.AUTOPILOT_BASE_URL.description": {
+    "en": "2f3985330771",
+    "by": "machine"
+  },
+  "credential.autopilot.displayName": {
+    "en": "0c62cfcf5c72",
+    "by": "machine"
+  },
+  "credential.autopilot.description": {
+    "en": "3132a078e020",
+    "by": "machine"
+  }
+}

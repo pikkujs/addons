@@ -1,5 +1,13 @@
 # @pikku/addon-whatsapp
 
+## 0.2.2
+
+### Patch Changes
+
+- 9ab77c6: Ships German (`de`) translations of the addon's titles, descriptions and secret, variable and credential names in `i18n/de.json`.
+- 6c007fc: Build with the latest @pikku/cli and @pikku/core; drop the removed `outDir` config key.
+- 4f33dc7: Declare how Studio connects each WhatsApp gateway, with `definePlugin` `gateways` (`src/screens.ts`) and an English catalog in `messages/en.json`. `whatsapp` asks for `WHATSAPP_CREDENTIALS`, shows the Callback URL and verify token, and waits for Meta's verification and a first message. `baileys` shows a QR code to scan and waits for a first message. A `wireGateway` must use `platform: 'whatsapp'` or `platform: 'baileys'` to pick these up, and the app wires the addon with `ui: true`.
+
 ## 0.2.1
 
 ### Patch Changes

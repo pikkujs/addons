@@ -1,0 +1,19 @@
+{
+  "function": {
+    "chartCreate": {
+      "description": "Rendert ein Diagrammbild aus einer Chart.js-Konfiguration"
+    }
+  },
+  "variable": {
+    "QUICKCHART_BASE_URL": {
+      "displayName": "QuickChart-Basis-URL",
+      "description": "Die Basis-URL der QuickChart-API."
+    }
+  },
+  "credential": {
+    "quickchart": {
+      "displayName": "QuickChart",
+      "description": "Diagrammbilder über die QuickChart-API erstellen"
+    }
+  }
+}

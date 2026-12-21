@@ -1,4 +1,4 @@
-import { pikkuSessionlessFunc } from '#pikku/addon/function'
+import { pikkuSessionlessFunc } from '#pikku/function'
 
 export const onUpdate = pikkuSessionlessFunc<
   { update_id: number; message?: any; callback_query?: any },

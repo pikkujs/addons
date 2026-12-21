@@ -1,0 +1,26 @@
+{
+  "function.smsSend.description": {
+    "en": "385c63cd2f37",
+    "by": "machine"
+  },
+  "function.voiceSend.description": {
+    "en": "9047d56f0f07",
+    "by": "machine"
+  },
+  "variable.MOCEAN_BASE_URL.displayName": {
+    "en": "edf967a88c11",
+    "by": "machine"
+  },
+  "variable.MOCEAN_BASE_URL.description": {
+    "en": "43e282d4e012",
+    "by": "machine"
+  },
+  "credential.mocean.displayName": {
+    "en": "699c051752ef",
+    "by": "machine"
+  },
+  "credential.mocean.description": {
+    "en": "851daad4bf1b",
+    "by": "machine"
+  }
+}

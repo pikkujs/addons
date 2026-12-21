@@ -1,6 +1,6 @@
 {
   "name": "@pikku/addon-stripe",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "type": "module",
   "imports": {
     "#pikku/*.js": "./dist/.pikku/*.js",
@@ -21,7 +21,8 @@
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "i18n"
   ],
   "scripts": {
     "prebuild": "pikku all",
@@ -31,18 +32,18 @@
     "test": "cd test && bun run test"
   },
   "dependencies": {
-    "stripe": "^17.0.0"
+    "stripe": "^23.4.0"
   },
   "peerDependencies": {
-    "@pikku/core": "^0.12.166",
+    "@pikku/core": "^0.12.171",
     "zod": "^4"
   },
   "devDependencies": {
-    "@pikku/cli": "^0.12.221",
-    "@pikku/core": "^0.12.166",
+    "@pikku/cli": "^0.12.225",
+    "@pikku/core": "^0.12.171",
     "@standard-schema/spec": "^1.1.0",
-    "@types/node": "^24",
-    "@typescript/native": "npm:typescript@^7.0.2",
+    "@types/node": "^26",
+    "@typescript/native": "npm:typescript@^7.1.2",
     "zod": "^4"
   }
 }

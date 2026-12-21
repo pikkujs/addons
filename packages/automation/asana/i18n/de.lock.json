@@ -1,0 +1,122 @@
+{
+  "function.projectCreate.description": {
+    "en": "1fe259cd9e7b",
+    "by": "machine"
+  },
+  "function.projectDelete.description": {
+    "en": "ba2bd130f598",
+    "by": "machine"
+  },
+  "function.projectGet.description": {
+    "en": "b1c1bf05c333",
+    "by": "machine"
+  },
+  "function.projectGetAll.description": {
+    "en": "e820dca41763",
+    "by": "machine"
+  },
+  "function.projectUpdate.description": {
+    "en": "449ee32752ba",
+    "by": "machine"
+  },
+  "function.subtaskCreate.description": {
+    "en": "6dc6242087ff",
+    "by": "machine"
+  },
+  "function.subtaskGetAll.description": {
+    "en": "39689d13f395",
+    "by": "machine"
+  },
+  "function.taskCommentAdd.description": {
+    "en": "987cd358d836",
+    "by": "machine"
+  },
+  "function.taskCommentRemove.description": {
+    "en": "1d4bf5adf0a5",
+    "by": "machine"
+  },
+  "function.taskCreate.description": {
+    "en": "2ee64b0d5601",
+    "by": "machine"
+  },
+  "function.taskDelete.description": {
+    "en": "340ffed6afd2",
+    "by": "machine"
+  },
+  "function.taskGet.description": {
+    "en": "62433755e57b",
+    "by": "machine"
+  },
+  "function.taskGetAll.description": {
+    "en": "a100a2698232",
+    "by": "machine"
+  },
+  "function.taskMove.description": {
+    "en": "d4a102aeae36",
+    "by": "machine"
+  },
+  "function.taskProjectAdd.description": {
+    "en": "1476ddee6fb1",
+    "by": "machine"
+  },
+  "function.taskProjectRemove.description": {
+    "en": "e05c809579cf",
+    "by": "machine"
+  },
+  "function.taskSearch.description": {
+    "en": "b3a7e01debb0",
+    "by": "machine"
+  },
+  "function.taskTagAdd.description": {
+    "en": "bae96c234353",
+    "by": "machine"
+  },
+  "function.taskTagRemove.description": {
+    "en": "d832f7a3133f",
+    "by": "machine"
+  },
+  "function.taskUpdate.description": {
+    "en": "e99982c9c3b6",
+    "by": "machine"
+  },
+  "function.userGet.description": {
+    "en": "ae023302efe3",
+    "by": "machine"
+  },
+  "function.userGetAll.description": {
+    "en": "42793d15a477",
+    "by": "machine"
+  },
+  "function.asanaWebhookCreate.description": {
+    "en": "bff7cd50f0a0",
+    "by": "machine"
+  },
+  "function.asanaWebhookReceive.description": {
+    "en": "a97742976e59",
+    "by": "machine"
+  },
+  "variable.ASANA_BASE_URL.displayName": {
+    "en": "671ef51c7536",
+    "by": "machine"
+  },
+  "variable.ASANA_BASE_URL.description": {
+    "en": "a8f12c91095f",
+    "by": "machine"
+  },
+  "credential.asana.displayName": {
+    "en": "ca96ecb62e7b",
+    "by": "machine"
+  },
+  "credential.asana.description": {
+    "en": "096a09d26f14",
+    "by": "machine"
+  },
+  "credential.asanaWebhookSecret.displayName": {
+    "en": "deda97d92dab",
+    "by": "machine"
+  },
+  "credential.asanaWebhookSecret.description": {
+    "en": "21ec5da9c958",
+    "by": "machine"
+  }
+}

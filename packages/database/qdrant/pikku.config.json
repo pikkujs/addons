@@ -5,7 +5,6 @@
     "src",
     "types"
   ],
-  "outDir": "./.pikku",
   "addon": {
     "displayName": "Qdrant",
     "description": "Vector search over a Qdrant collection — embed a query and retrieve the nearest matches",

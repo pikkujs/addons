@@ -1,0 +1,175 @@
+{
+  "function": {
+    "clientCreate": {
+      "description": "Kunden erstellen"
+    },
+    "clientDelete": {
+      "description": "Kunden löschen"
+    },
+    "clientGet": {
+      "description": "Kunden abrufen"
+    },
+    "clientGetAll": {
+      "description": "Kunden auflisten"
+    },
+    "clientUpdate": {
+      "description": "Kunden aktualisieren"
+    },
+    "companyGet": {
+      "description": "Unternehmen abrufen"
+    },
+    "contactCreate": {
+      "description": "Kontakt erstellen"
+    },
+    "contactDelete": {
+      "description": "Kontakt löschen"
+    },
+    "contactGet": {
+      "description": "Kontakt abrufen"
+    },
+    "contactGetAll": {
+      "description": "Alle Kontakte abrufen"
+    },
+    "contactUpdate": {
+      "description": "Kontakt aktualisieren"
+    },
+    "estimateCreate": {
+      "description": "Angebot erstellen"
+    },
+    "estimateDelete": {
+      "description": "Angebot löschen"
+    },
+    "estimateGet": {
+      "description": "Angebot abrufen"
+    },
+    "estimateGetAll": {
+      "description": "Alle Angebote abrufen"
+    },
+    "estimateUpdate": {
+      "description": "Angebot aktualisieren"
+    },
+    "expenseCreate": {
+      "description": "Ausgabe erstellen"
+    },
+    "expenseDelete": {
+      "description": "Ausgabe löschen"
+    },
+    "expenseGet": {
+      "description": "Ausgabe abrufen"
+    },
+    "expenseGetAll": {
+      "description": "Alle Ausgaben abrufen"
+    },
+    "expenseUpdate": {
+      "description": "Ausgabe aktualisieren"
+    },
+    "invoiceCreate": {
+      "description": "Rechnung erstellen"
+    },
+    "invoiceDelete": {
+      "description": "Rechnung löschen"
+    },
+    "invoiceGet": {
+      "description": "Rechnung abrufen"
+    },
+    "invoiceGetAll": {
+      "description": "Alle Rechnungen abrufen"
+    },
+    "invoiceUpdate": {
+      "description": "Rechnung aktualisieren"
+    },
+    "projectCreate": {
+      "description": "Projekt erstellen"
+    },
+    "projectDelete": {
+      "description": "Projekt löschen"
+    },
+    "projectGet": {
+      "description": "Projekt abrufen"
+    },
+    "projectGetAll": {
+      "description": "Alle Projekte abrufen"
+    },
+    "projectUpdate": {
+      "description": "Projekt aktualisieren"
+    },
+    "taskCreate": {
+      "description": "Aufgabe erstellen"
+    },
+    "taskDelete": {
+      "description": "Aufgabe löschen"
+    },
+    "taskGet": {
+      "description": "Aufgabe abrufen"
+    },
+    "taskGetAll": {
+      "description": "Alle Aufgaben abrufen"
+    },
+    "taskUpdate": {
+      "description": "Aufgabe aktualisieren"
+    },
+    "timeEntryCreateByDuration": {
+      "description": "Zeiteintrag nach Dauer erstellen"
+    },
+    "timeEntryCreateByStartEnd": {
+      "description": "Zeiteintrag nach Start und Ende erstellen"
+    },
+    "timeEntryDelete": {
+      "description": "Zeiteintrag löschen"
+    },
+    "timeEntryDeleteExternal": {
+      "description": "Externen Zeiteintrag löschen"
+    },
+    "timeEntryGet": {
+      "description": "Zeiteintrag abrufen"
+    },
+    "timeEntryGetAll": {
+      "description": "Alle Zeiteinträge abrufen"
+    },
+    "timeEntryRestartTime": {
+      "description": "Zeiteintrag neu starten"
+    },
+    "timeEntryStopTime": {
+      "description": "Zeiteintrag stoppen"
+    },
+    "timeEntryUpdate": {
+      "description": "Zeiteintrag aktualisieren"
+    },
+    "userCreate": {
+      "description": "Benutzer erstellen"
+    },
+    "userDelete": {
+      "description": "Benutzer löschen"
+    },
+    "userGet": {
+      "description": "Benutzer abrufen"
+    },
+    "userGetAll": {
+      "description": "Alle Benutzer abrufen"
+    },
+    "userMe": {
+      "description": "Eigener Benutzer"
+    },
+    "userUpdate": {
+      "description": "Benutzer aktualisieren"
+    }
+  },
+  "secret": {
+    "harvestApp": {
+      "displayName": "Harvest OAuth-App",
+      "description": "OAuth2-App-Client-ID und -Secret für Harvest."
+    }
+  },
+  "variable": {
+    "HARVEST_BASE_URL": {
+      "displayName": "Harvest-Basis-URL",
+      "description": "Die Basis-URL der Harvest-API."
+    }
+  },
+  "credential": {
+    "harvest": {
+      "displayName": "Harvest",
+      "description": "Harvest-Addon"
+    }
+  }
+}

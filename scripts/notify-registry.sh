@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Notify the pikkufabric registries that a package was published to npm. Fabric
+# Notify the registries that a package was published to npm. The registry
 # fetches the published tarball, stores it in R2, and indexes it (the
-# `ingestPackage` endpoint). REGISTRY_API_KEY is a fabric API token — it's
+# `ingestPackage` endpoint). REGISTRY_API_KEY is an API token — it's
 # resolved (sha256 -> apiToken table) to the publishing org/user, who the
 # ingested package is then attributed to.
 #
@@ -29,14 +29,14 @@ fi
 name="$1"
 version="${2:-}"
 
-# Omit version when not provided — fabric resolves the `latest` dist-tag.
+# Omit version when not provided — the registry resolves the `latest` dist-tag.
 if [ -n "$version" ]; then
   payload="{\"packageName\":\"$name\",\"version\":\"$version\"}"
 else
   payload="{\"packageName\":\"$name\"}"
 fi
 
-# npm propagation lags after publish: fabric's ingest fetches the package doc
+# npm propagation lags after publish: the registry's ingest fetches the package doc
 # from registry.npmjs.org, which 404s until npm's read path catches up. That's
 # usually seconds, but the first package of a batch has repeatedly needed ~20s+
 # (a 3x10s budget once ran out one attempt short and stranded a package). Back

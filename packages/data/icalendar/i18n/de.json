@@ -1,0 +1,20 @@
+{
+  "function": {
+    "icalendarCreate": {
+      "description": "Erzeugt eine iCalendar-Datei (.ics)"
+    }
+  },
+  "node": {
+    "icalendarCreate": {
+      "displayName": "iCalendar erstellen",
+      "category": "Daten",
+      "description": "Erzeugt eine iCalendar-Datei (.ics)"
+    }
+  },
+  "variable": {
+    "icalendar_variable": {
+      "displayName": "iCalendar-Variable",
+      "description": "TODO: Diese Variable beschreiben"
+    }
+  }
+}

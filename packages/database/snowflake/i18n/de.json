@@ -1,0 +1,25 @@
+{
+  "function": {
+    "executeQuery": {
+      "description": "SQL-Abfrage ausführen"
+    },
+    "insert": {
+      "description": "Zeilen in eine Tabelle einfügen"
+    },
+    "update": {
+      "description": "Zeilen in einer Tabelle aktualisieren"
+    }
+  },
+  "variable": {
+    "SNOWFLAKE_BASE_URL": {
+      "displayName": "Snowflake-Basis-URL",
+      "description": "Die Basis-URL der Snowflake-API."
+    }
+  },
+  "credential": {
+    "snowflake": {
+      "displayName": "Snowflake",
+      "description": "SQL-Abfragen ausführen sowie Zeilen in Snowflake einfügen und aktualisieren"
+    }
+  }
+}

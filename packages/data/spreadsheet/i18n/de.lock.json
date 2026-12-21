@@ -1,0 +1,66 @@
+{
+  "function.csvToJson.description": {
+    "en": "192cb93a66ea",
+    "by": "machine"
+  },
+  "function.jsonToCsv.description": {
+    "en": "9654f462ad61",
+    "by": "machine"
+  },
+  "function.jsonToXlsx.description": {
+    "en": "a2a38ef7bec6",
+    "by": "machine"
+  },
+  "function.xlsxToJson.description": {
+    "en": "1c63161b77ae",
+    "by": "machine"
+  },
+  "node.csvToJson.displayName": {
+    "en": "3ed0542f5ca4",
+    "by": "machine"
+  },
+  "node.csvToJson.category": {
+    "en": "eb6b42f54c42",
+    "by": "machine"
+  },
+  "node.csvToJson.description": {
+    "en": "192cb93a66ea",
+    "by": "machine"
+  },
+  "node.jsonToCsv.displayName": {
+    "en": "6f1e3d970633",
+    "by": "machine"
+  },
+  "node.jsonToCsv.category": {
+    "en": "eb6b42f54c42",
+    "by": "machine"
+  },
+  "node.jsonToCsv.description": {
+    "en": "9654f462ad61",
+    "by": "machine"
+  },
+  "node.jsonToXlsx.displayName": {
+    "en": "75b1dc14ed80",
+    "by": "machine"
+  },
+  "node.jsonToXlsx.category": {
+    "en": "b338f6776fab",
+    "by": "machine"
+  },
+  "node.jsonToXlsx.description": {
+    "en": "a2a38ef7bec6",
+    "by": "machine"
+  },
+  "node.xlsxToJson.displayName": {
+    "en": "468d2f286f5a",
+    "by": "machine"
+  },
+  "node.xlsxToJson.category": {
+    "en": "b338f6776fab",
+    "by": "machine"
+  },
+  "node.xlsxToJson.description": {
+    "en": "1c63161b77ae",
+    "by": "machine"
+  }
+}

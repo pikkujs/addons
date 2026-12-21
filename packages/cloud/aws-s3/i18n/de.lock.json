@@ -1,0 +1,66 @@
+{
+  "function.bucketCreate.description": {
+    "en": "8b3cc131440b",
+    "by": "machine"
+  },
+  "function.bucketDelete.description": {
+    "en": "12daf415196d",
+    "by": "machine"
+  },
+  "function.bucketGetAll.description": {
+    "en": "c2b064fab16a",
+    "by": "machine"
+  },
+  "function.bucketSearch.description": {
+    "en": "06e504de86f4",
+    "by": "machine"
+  },
+  "function.fileCopy.description": {
+    "en": "3a3a52d22bc4",
+    "by": "machine"
+  },
+  "function.fileDelete.description": {
+    "en": "53d0a1b27aa9",
+    "by": "machine"
+  },
+  "function.fileDownload.description": {
+    "en": "fd0202f39afc",
+    "by": "machine"
+  },
+  "function.fileGetAll.description": {
+    "en": "72486bfc28b8",
+    "by": "machine"
+  },
+  "function.fileUpload.description": {
+    "en": "e44f3a85acf5",
+    "by": "machine"
+  },
+  "function.folderCreate.description": {
+    "en": "1eb7094d7b31",
+    "by": "machine"
+  },
+  "function.folderDelete.description": {
+    "en": "23ea98e3d449",
+    "by": "machine"
+  },
+  "function.folderGetAll.description": {
+    "en": "54abf8b6b938",
+    "by": "machine"
+  },
+  "variable.AWS_S3_BASE_URL.displayName": {
+    "en": "2d151816d020",
+    "by": "machine"
+  },
+  "variable.AWS_S3_BASE_URL.description": {
+    "en": "02b92b105d8e",
+    "by": "machine"
+  },
+  "credential.awsS3.displayName": {
+    "en": "84d31b115118",
+    "by": "machine"
+  },
+  "credential.awsS3.description": {
+    "en": "9a4d83dc0703",
+    "by": "machine"
+  }
+}

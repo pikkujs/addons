@@ -1,0 +1,229 @@
+{
+  "function": {
+    "callbackAnswerInlineQuery": {
+      "description": "Sendet Antworten auf eine Inline-Anfrage eines Inline-Bots"
+    },
+    "callbackAnswerQuery": {
+      "description": "Sendet eine Antwort auf eine Callback-Anfrage einer Inline-Tastatur"
+    },
+    "chatGetAdministrators": {
+      "description": "Ruft eine Liste der Administratoren eines Chats ab"
+    },
+    "chatGetMember": {
+      "description": "Ruft Informationen zu einem Mitglied eines Chats ab"
+    },
+    "chatGet": {
+      "description": "Ruft aktuelle Informationen zu einem Chat ab"
+    },
+    "chatLeave": {
+      "description": "Verlässt eine Gruppe, Supergruppe oder einen Channel"
+    },
+    "chatSetDescription": {
+      "description": "Ändert die Beschreibung einer Gruppe, Supergruppe oder eines Channels"
+    },
+    "chatSetTitle": {
+      "description": "Ändert den Titel einer Gruppe, Supergruppe oder eines Channels"
+    },
+    "fileGet": {
+      "description": "Ruft Basisinformationen zu einer Datei ab und bereitet sie zum Herunterladen vor"
+    },
+    "messageDelete": {
+      "description": "Löscht eine Nachricht aus einem Chat"
+    },
+    "messageEdit": {
+      "description": "Bearbeitet eine Textnachricht"
+    },
+    "messagePin": {
+      "description": "Pinnt eine Nachricht in einem Chat an"
+    },
+    "messageSendAnimation": {
+      "description": "Sendet eine Animation (GIF oder H.264/MPEG-4-AVC-Video ohne Ton) an einen Chat"
+    },
+    "messageSendAudio": {
+      "description": "Sendet eine Audiodatei an einen Chat"
+    },
+    "messageSendChatAction": {
+      "description": "Sendet eine Chat-Aktion (Tippanzeige, Upload usw.), um die Aktivität des Bots anzuzeigen"
+    },
+    "messageSendDocument": {
+      "description": "Sendet ein Dokument an einen Chat"
+    },
+    "messageSendLocation": {
+      "description": "Sendet einen Standort an einen Chat"
+    },
+    "messageSendMediaGroup": {
+      "description": "Sendet eine Gruppe von Fotos oder Videos als Album"
+    },
+    "messageSendPhoto": {
+      "description": "Sendet ein Foto an einen Chat"
+    },
+    "messageSendSticker": {
+      "description": "Sendet einen Sticker an einen Chat"
+    },
+    "messageSendVideo": {
+      "description": "Sendet eine Videodatei an einen Chat"
+    },
+    "messageSend": {
+      "description": "Sendet eine Textnachricht an einen Chat"
+    },
+    "messageUnpin": {
+      "description": "Löst die Anheftung einer Nachricht in einem Chat"
+    },
+    "onUpdate": {
+      "title": "Telegram-Update",
+      "description": "Löst aus, wenn ein Telegram-Update empfangen wird (Nachricht, Callback-Anfrage, Inline-Anfrage usw.)"
+    },
+    "telegramWebhookCheck": {
+      "description": "Prüft den Telegram-Webhook des Bots"
+    },
+    "telegramWebhookSetup": {
+      "description": "Richtet den Telegram-Webhook des Bots auf dieses Deployment aus"
+    },
+    "telegramWebhookTeardown": {
+      "description": "Entfernt den Telegram-Webhook des Bots, wenn er auf dieses Deployment verweist"
+    },
+    "telegramWebhookReceive": {
+      "description": "Liest einen Telegram-Webhook in Trigger-Ereignisse ein"
+    }
+  },
+  "node": {
+    "callbackAnswerInlineQuery": {
+      "displayName": "Inline-Anfrage beantworten",
+      "category": "Callback",
+      "description": "Sendet Antworten auf eine Inline-Anfrage eines Inline-Bots"
+    },
+    "callbackAnswerQuery": {
+      "displayName": "Callback-Anfrage beantworten",
+      "category": "Callback",
+      "description": "Sendet eine Antwort auf eine Callback-Anfrage einer Inline-Tastatur"
+    },
+    "chatGetAdministrators": {
+      "displayName": "Chat-Administratoren abrufen",
+      "category": "Chat",
+      "description": "Ruft eine Liste der Administratoren eines Chats ab"
+    },
+    "chatGetMember": {
+      "displayName": "Chat-Mitglied abrufen",
+      "category": "Chat",
+      "description": "Ruft Informationen zu einem Mitglied eines Chats ab"
+    },
+    "chatGet": {
+      "displayName": "Chat abrufen",
+      "category": "Chat",
+      "description": "Ruft aktuelle Informationen zu einem Chat ab"
+    },
+    "chatLeave": {
+      "displayName": "Chat verlassen",
+      "category": "Chat",
+      "description": "Verlässt eine Gruppe, Supergruppe oder einen Channel"
+    },
+    "chatSetDescription": {
+      "displayName": "Chat-Beschreibung festlegen",
+      "category": "Chat",
+      "description": "Ändert die Beschreibung einer Gruppe, Supergruppe oder eines Channels"
+    },
+    "chatSetTitle": {
+      "displayName": "Chat-Titel festlegen",
+      "category": "Chat",
+      "description": "Ändert den Titel einer Gruppe, Supergruppe oder eines Channels"
+    },
+    "fileGet": {
+      "displayName": "Datei abrufen",
+      "category": "Datei",
+      "description": "Ruft Basisinformationen zu einer Datei ab und bereitet sie zum Herunterladen vor"
+    },
+    "messageDelete": {
+      "displayName": "Nachricht löschen",
+      "category": "Nachricht",
+      "description": "Löscht eine Nachricht aus einem Chat"
+    },
+    "messageEdit": {
+      "displayName": "Nachricht bearbeiten",
+      "category": "Nachricht",
+      "description": "Bearbeitet eine Textnachricht"
+    },
+    "messagePin": {
+      "displayName": "Nachricht anpinnen",
+      "category": "Nachricht",
+      "description": "Pinnt eine Nachricht in einem Chat an"
+    },
+    "messageSendAnimation": {
+      "displayName": "Animation senden",
+      "category": "Nachricht",
+      "description": "Sendet eine Animation (GIF oder H.264/MPEG-4-AVC-Video ohne Ton) an einen Chat"
+    },
+    "messageSendAudio": {
+      "displayName": "Audio senden",
+      "category": "Nachricht",
+      "description": "Sendet eine Audiodatei an einen Chat"
+    },
+    "messageSendChatAction": {
+      "displayName": "Chat-Aktion senden",
+      "category": "Nachricht",
+      "description": "Sendet eine Chat-Aktion (Tippanzeige, Upload usw.), um die Aktivität des Bots anzuzeigen"
+    },
+    "messageSendDocument": {
+      "displayName": "Dokument senden",
+      "category": "Nachricht",
+      "description": "Sendet ein Dokument an einen Chat"
+    },
+    "messageSendLocation": {
+      "displayName": "Standort senden",
+      "category": "Nachricht",
+      "description": "Sendet einen Standort an einen Chat"
+    },
+    "messageSendMediaGroup": {
+      "displayName": "Mediengruppe senden",
+      "category": "Nachricht",
+      "description": "Sendet eine Gruppe von Fotos oder Videos als Album"
+    },
+    "messageSendPhoto": {
+      "displayName": "Foto senden",
+      "category": "Nachricht",
+      "description": "Sendet ein Foto an einen Chat"
+    },
+    "messageSendSticker": {
+      "displayName": "Sticker senden",
+      "category": "Nachricht",
+      "description": "Sendet einen Sticker an einen Chat"
+    },
+    "messageSendVideo": {
+      "displayName": "Video senden",
+      "category": "Nachricht",
+      "description": "Sendet eine Videodatei an einen Chat"
+    },
+    "messageSend": {
+      "displayName": "Nachricht senden",
+      "category": "Nachricht",
+      "description": "Sendet eine Textnachricht an einen Chat"
+    },
+    "messageUnpin": {
+      "displayName": "Nachricht lösen",
+      "category": "Nachricht",
+      "description": "Löst die Anheftung einer Nachricht in einem Chat"
+    },
+    "onUpdate": {
+      "displayName": "Telegram-Trigger",
+      "category": "Trigger",
+      "description": "Löst aus, wenn ein Telegram-Update empfangen wird (Nachricht, Callback-Anfrage, Inline-Anfrage usw.)"
+    }
+  },
+  "secret": {
+    "bot_token": {
+      "displayName": "Telegram-Bot-Token",
+      "description": "Telegram-Bot-Token von @BotFather"
+    }
+  },
+  "variable": {
+    "telegram_base_url": {
+      "displayName": "Telegram-Basis-URL",
+      "description": "Benutzerdefinierte Basis-URL für die Telegram Bot API (optional)"
+    }
+  },
+  "credential": {
+    "telegramWebhookSecret": {
+      "displayName": "Telegram Webhook-Secret",
+      "description": "Das an setWebhook übergebene secret_token"
+    }
+  }
+}

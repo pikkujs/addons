@@ -1,0 +1,182 @@
+{
+  "function.sentryEventGetMany.description": {
+    "en": "973651813362",
+    "by": "machine"
+  },
+  "function.sentryEventGet.description": {
+    "en": "895e22da6cb2",
+    "by": "machine"
+  },
+  "function.sentryIssueDelete.description": {
+    "en": "d39d2b4b6aed",
+    "by": "machine"
+  },
+  "function.sentryIssueGetMany.description": {
+    "en": "5fd0972d1673",
+    "by": "machine"
+  },
+  "function.sentryIssueGet.description": {
+    "en": "769b9a64c315",
+    "by": "machine"
+  },
+  "function.sentryIssueUpdate.description": {
+    "en": "efae4aec14df",
+    "by": "machine"
+  },
+  "function.sentryOrgCreate.description": {
+    "en": "2eda301bc09b",
+    "by": "machine"
+  },
+  "function.sentryOrgGetMany.description": {
+    "en": "c84ffc01e19a",
+    "by": "machine"
+  },
+  "function.sentryOrgGet.description": {
+    "en": "08f557552022",
+    "by": "machine"
+  },
+  "function.sentryOrgUpdate.description": {
+    "en": "77fc4ca3a54a",
+    "by": "machine"
+  },
+  "function.sentryWebhookReceive.description": {
+    "en": "4dd23b4f6b53",
+    "by": "machine"
+  },
+  "node.sentryEventGetMany.displayName": {
+    "en": "7f3e6e4e942f",
+    "by": "machine"
+  },
+  "node.sentryEventGetMany.category": {
+    "en": "8d14f6e72de8",
+    "by": "machine"
+  },
+  "node.sentryEventGetMany.description": {
+    "en": "973651813362",
+    "by": "machine"
+  },
+  "node.sentryEventGet.displayName": {
+    "en": "5864e3bcf0ec",
+    "by": "machine"
+  },
+  "node.sentryEventGet.category": {
+    "en": "8d14f6e72de8",
+    "by": "machine"
+  },
+  "node.sentryEventGet.description": {
+    "en": "895e22da6cb2",
+    "by": "machine"
+  },
+  "node.sentryIssueDelete.displayName": {
+    "en": "0ccbbe6c749e",
+    "by": "machine"
+  },
+  "node.sentryIssueDelete.category": {
+    "en": "666067dd376e",
+    "by": "machine"
+  },
+  "node.sentryIssueDelete.description": {
+    "en": "d39d2b4b6aed",
+    "by": "machine"
+  },
+  "node.sentryIssueGetMany.displayName": {
+    "en": "d1fad67dd661",
+    "by": "machine"
+  },
+  "node.sentryIssueGetMany.category": {
+    "en": "666067dd376e",
+    "by": "machine"
+  },
+  "node.sentryIssueGetMany.description": {
+    "en": "5fd0972d1673",
+    "by": "machine"
+  },
+  "node.sentryIssueGet.displayName": {
+    "en": "a8ae8d643706",
+    "by": "machine"
+  },
+  "node.sentryIssueGet.category": {
+    "en": "666067dd376e",
+    "by": "machine"
+  },
+  "node.sentryIssueGet.description": {
+    "en": "769b9a64c315",
+    "by": "machine"
+  },
+  "node.sentryIssueUpdate.displayName": {
+    "en": "c7f6077cab90",
+    "by": "machine"
+  },
+  "node.sentryIssueUpdate.category": {
+    "en": "666067dd376e",
+    "by": "machine"
+  },
+  "node.sentryIssueUpdate.description": {
+    "en": "efae4aec14df",
+    "by": "machine"
+  },
+  "node.sentryOrgCreate.displayName": {
+    "en": "e27f45404fb5",
+    "by": "machine"
+  },
+  "node.sentryOrgCreate.category": {
+    "en": "2730183d6b77",
+    "by": "machine"
+  },
+  "node.sentryOrgCreate.description": {
+    "en": "2eda301bc09b",
+    "by": "machine"
+  },
+  "node.sentryOrgGetMany.displayName": {
+    "en": "5ece1b505772",
+    "by": "machine"
+  },
+  "node.sentryOrgGetMany.category": {
+    "en": "2730183d6b77",
+    "by": "machine"
+  },
+  "node.sentryOrgGetMany.description": {
+    "en": "c84ffc01e19a",
+    "by": "machine"
+  },
+  "node.sentryOrgGet.displayName": {
+    "en": "f11189c1e337",
+    "by": "machine"
+  },
+  "node.sentryOrgGet.category": {
+    "en": "2730183d6b77",
+    "by": "machine"
+  },
+  "node.sentryOrgGet.description": {
+    "en": "08f557552022",
+    "by": "machine"
+  },
+  "node.sentryOrgUpdate.displayName": {
+    "en": "9be27949324c",
+    "by": "machine"
+  },
+  "node.sentryOrgUpdate.category": {
+    "en": "2730183d6b77",
+    "by": "machine"
+  },
+  "node.sentryOrgUpdate.description": {
+    "en": "77fc4ca3a54a",
+    "by": "machine"
+  },
+  "secret.secrets.displayName": {
+    "en": "ce82ed7d06ea",
+    "by": "machine"
+  },
+  "secret.secrets.description": {
+    "en": "c3522bc0889a",
+    "by": "machine"
+  },
+  "credential.sentryWebhookSecret.displayName": {
+    "en": "0d1653686e88",
+    "by": "machine"
+  },
+  "credential.sentryWebhookSecret.description": {
+    "en": "10fd4024571c",
+    "by": "machine"
+  }
+}

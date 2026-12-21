@@ -1,0 +1,14 @@
+{
+  "function": {
+    "rssFeedRead": {
+      "description": "Liest und parst einen RSS- oder Atom-Feed"
+    }
+  },
+  "node": {
+    "rssFeedRead": {
+      "displayName": "RSS-Feed lesen",
+      "category": "Daten",
+      "description": "Liest und parst einen RSS- oder Atom-Feed"
+    }
+  }
+}

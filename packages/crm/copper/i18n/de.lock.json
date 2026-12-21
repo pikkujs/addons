@@ -1,0 +1,146 @@
+{
+  "function.companyCreate.description": {
+    "en": "4d7679556859",
+    "by": "machine"
+  },
+  "function.companyDelete.description": {
+    "en": "456809bef080",
+    "by": "machine"
+  },
+  "function.companyGet.description": {
+    "en": "699e6f8fe7fe",
+    "by": "machine"
+  },
+  "function.companyGetAll.description": {
+    "en": "1a9fe3f43a5f",
+    "by": "machine"
+  },
+  "function.companyUpdate.description": {
+    "en": "a611fe095812",
+    "by": "machine"
+  },
+  "function.customerSourceGetAll.description": {
+    "en": "0eefd926acbe",
+    "by": "machine"
+  },
+  "function.leadCreate.description": {
+    "en": "1d32e624d699",
+    "by": "machine"
+  },
+  "function.leadDelete.description": {
+    "en": "87335d5f6aee",
+    "by": "machine"
+  },
+  "function.leadGet.description": {
+    "en": "4fb59cd9d98f",
+    "by": "machine"
+  },
+  "function.leadGetAll.description": {
+    "en": "6ab8eca25f4a",
+    "by": "machine"
+  },
+  "function.leadUpdate.description": {
+    "en": "9ea0be293d85",
+    "by": "machine"
+  },
+  "function.opportunityCreate.description": {
+    "en": "cba0bca9e7e8",
+    "by": "machine"
+  },
+  "function.opportunityDelete.description": {
+    "en": "4e868c2da34b",
+    "by": "machine"
+  },
+  "function.opportunityGet.description": {
+    "en": "9edfd7523c86",
+    "by": "machine"
+  },
+  "function.opportunityGetAll.description": {
+    "en": "0891c783eabb",
+    "by": "machine"
+  },
+  "function.opportunityUpdate.description": {
+    "en": "58f8e868e674",
+    "by": "machine"
+  },
+  "function.personCreate.description": {
+    "en": "0076e8b99e7b",
+    "by": "machine"
+  },
+  "function.personDelete.description": {
+    "en": "569e5e234eee",
+    "by": "machine"
+  },
+  "function.personGet.description": {
+    "en": "443a200131e9",
+    "by": "machine"
+  },
+  "function.personGetAll.description": {
+    "en": "59c1126b3c3c",
+    "by": "machine"
+  },
+  "function.personUpdate.description": {
+    "en": "344d73cddaa9",
+    "by": "machine"
+  },
+  "function.projectCreate.description": {
+    "en": "c52af048cebf",
+    "by": "machine"
+  },
+  "function.projectDelete.description": {
+    "en": "3a462fe9dc2f",
+    "by": "machine"
+  },
+  "function.projectGet.description": {
+    "en": "653c7f8ed128",
+    "by": "machine"
+  },
+  "function.projectGetAll.description": {
+    "en": "f92de5a1165e",
+    "by": "machine"
+  },
+  "function.projectUpdate.description": {
+    "en": "b2779bc475e8",
+    "by": "machine"
+  },
+  "function.taskCreate.description": {
+    "en": "187858b28c93",
+    "by": "machine"
+  },
+  "function.taskDelete.description": {
+    "en": "5813b79f9dde",
+    "by": "machine"
+  },
+  "function.taskGet.description": {
+    "en": "b342d92620e5",
+    "by": "machine"
+  },
+  "function.taskGetAll.description": {
+    "en": "99f58e5022f2",
+    "by": "machine"
+  },
+  "function.taskUpdate.description": {
+    "en": "7f324d183a45",
+    "by": "machine"
+  },
+  "function.userGetAll.description": {
+    "en": "9029730603e0",
+    "by": "machine"
+  },
+  "variable.COPPER_BASE_URL.displayName": {
+    "en": "9ef48bb417a4",
+    "by": "machine"
+  },
+  "variable.COPPER_BASE_URL.description": {
+    "en": "21ef28e537c7",
+    "by": "machine"
+  },
+  "credential.copper.displayName": {
+    "en": "d35b0efe2128",
+    "by": "machine"
+  },
+  "credential.copper.description": {
+    "en": "4a7e901b44c2",
+    "by": "machine"
+  }
+}

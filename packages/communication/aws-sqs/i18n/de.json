@@ -1,0 +1,19 @@
+{
+  "function": {
+    "sendMessage": {
+      "description": "Nachricht senden"
+    }
+  },
+  "variable": {
+    "AWS_SQS_BASE_URL": {
+      "displayName": "awssqs-Basis-URL",
+      "description": "Die Basis-URL der awssqs-API."
+    }
+  },
+  "credential": {
+    "awsSqs": {
+      "displayName": "awssqs",
+      "description": "awssqs-Addon"
+    }
+  }
+}

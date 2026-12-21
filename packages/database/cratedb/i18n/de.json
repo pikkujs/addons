@@ -1,0 +1,25 @@
+{
+  "function": {
+    "executeQuery": {
+      "description": "SQL-Abfrage ausführen"
+    },
+    "insert": {
+      "description": "Zeilen in eine Tabelle einfügen"
+    },
+    "update": {
+      "description": "Zeilen in einer Tabelle aktualisieren"
+    }
+  },
+  "variable": {
+    "CRATEDB_BASE_URL": {
+      "displayName": "CrateDB-Basis-URL",
+      "description": "Die Basis-URL der CrateDB-API."
+    }
+  },
+  "credential": {
+    "cratedb": {
+      "displayName": "CrateDB",
+      "description": "Daten in CrateDB hinzufügen und aktualisieren"
+    }
+  }
+}

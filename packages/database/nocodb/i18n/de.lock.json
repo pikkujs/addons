@@ -1,0 +1,1086 @@
+{
+  "function.actionTriggerButton.description": {
+    "en": "f6f8564b3b02",
+    "by": "machine"
+  },
+  "function.aiCompletion.description": {
+    "en": "ba72fd0c01e0",
+    "by": "machine"
+  },
+  "function.aiDataExtract.description": {
+    "en": "dd973239c2ea",
+    "by": "machine"
+  },
+  "function.aiDataFill.description": {
+    "en": "3cda076b4a8a",
+    "by": "machine"
+  },
+  "function.aiDataGenerate.description": {
+    "en": "5d3e4b4a07e0",
+    "by": "machine"
+  },
+  "function.aiSchema.description": {
+    "en": "fb607c232409",
+    "by": "machine"
+  },
+  "function.aiSchemaCreate.description": {
+    "en": "fb607c232409",
+    "by": "machine"
+  },
+  "function.aiUtils.description": {
+    "en": "7ed1cfd40c7a",
+    "by": "machine"
+  },
+  "function.apiTokenCreate.description": {
+    "en": "1e7303bc1e9e",
+    "by": "machine"
+  },
+  "function.apiTokenDelete.description": {
+    "en": "b020f2316451",
+    "by": "machine"
+  },
+  "function.apiTokenList.description": {
+    "en": "4285c28a2243",
+    "by": "machine"
+  },
+  "function.authBaseUserAdd.description": {
+    "en": "4b9a6e32d622",
+    "by": "machine"
+  },
+  "function.authBaseUserList.description": {
+    "en": "5556ebb81436",
+    "by": "machine"
+  },
+  "function.authBaseUserRemove.description": {
+    "en": "c8bb7758bb14",
+    "by": "machine"
+  },
+  "function.authBaseUserResendInvite.description": {
+    "en": "71cbcafde454",
+    "by": "machine"
+  },
+  "function.authBaseUserUpdate.description": {
+    "en": "1c51c00c4a2a",
+    "by": "machine"
+  },
+  "function.authEmailValidate.description": {
+    "en": "1add853602e1",
+    "by": "machine"
+  },
+  "function.authMe.description": {
+    "en": "05c420a5ba17",
+    "by": "machine"
+  },
+  "function.authPasswordChange.description": {
+    "en": "116eb402fd29",
+    "by": "machine"
+  },
+  "function.authPasswordForgot.description": {
+    "en": "92408aa08ebd",
+    "by": "machine"
+  },
+  "function.authPasswordReset.description": {
+    "en": "f91e1ef11215",
+    "by": "machine"
+  },
+  "function.authPasswordResetTokenValidate.description": {
+    "en": "479afb94b14f",
+    "by": "machine"
+  },
+  "function.authSignin.description": {
+    "en": "1ce3309041af",
+    "by": "machine"
+  },
+  "function.authSignout.description": {
+    "en": "05bf300c4f91",
+    "by": "machine"
+  },
+  "function.authSignup.description": {
+    "en": "bd2938036df8",
+    "by": "machine"
+  },
+  "function.authTokenRefresh.description": {
+    "en": "2a3e44b26279",
+    "by": "machine"
+  },
+  "function.authorize.description": {
+    "en": "3df8c47f12c1",
+    "by": "machine"
+  },
+  "function.baseCost.description": {
+    "en": "bbeb227ac10d",
+    "by": "machine"
+  },
+  "function.baseCreate.description": {
+    "en": "15d71ccf75a8",
+    "by": "machine"
+  },
+  "function.baseDelete.description": {
+    "en": "ea9bbe691b81",
+    "by": "machine"
+  },
+  "function.baseDuplicate.description": {
+    "en": "5ccaed7bdc14",
+    "by": "machine"
+  },
+  "function.baseDuplicateShared.description": {
+    "en": "9558c678ab72",
+    "by": "machine"
+  },
+  "function.baseHasEmptyOrNullFilters.description": {
+    "en": "452c8eb3d5d9",
+    "by": "machine"
+  },
+  "function.baseList.description": {
+    "en": "c7229090b8f8",
+    "by": "machine"
+  },
+  "function.baseMetaDiffGet.description": {
+    "en": "2a3bab91121b",
+    "by": "machine"
+  },
+  "function.baseMetaDiffSync.description": {
+    "en": "176435408010",
+    "by": "machine"
+  },
+  "function.baseMetaGet.description": {
+    "en": "636711c188fa",
+    "by": "machine"
+  },
+  "function.baseModelVisibilityList.description": {
+    "en": "50364184cbe0",
+    "by": "machine"
+  },
+  "function.baseModelVisibilitySet.description": {
+    "en": "50364184cbe0",
+    "by": "machine"
+  },
+  "function.baseRead.description": {
+    "en": "ec937ff89ebd",
+    "by": "machine"
+  },
+  "function.baseSharedBaseCreate.description": {
+    "en": "5327bf077288",
+    "by": "machine"
+  },
+  "function.baseSharedBaseDisable.description": {
+    "en": "6d77581af422",
+    "by": "machine"
+  },
+  "function.baseSharedBaseGet.description": {
+    "en": "03610feed9d1",
+    "by": "machine"
+  },
+  "function.baseSharedBaseUpdate.description": {
+    "en": "41eb70b06011",
+    "by": "machine"
+  },
+  "function.baseSourceDuplicate.description": {
+    "en": "5ccaed7bdc14",
+    "by": "machine"
+  },
+  "function.baseUpdate.description": {
+    "en": "a6f1801152fd",
+    "by": "machine"
+  },
+  "function.dbCalendarViewRowCount.description": {
+    "en": "bd487e5ee5c1",
+    "by": "machine"
+  },
+  "function.dbCalendarViewRowList.description": {
+    "en": "82615e06c010",
+    "by": "machine"
+  },
+  "function.dbDataTableAggregate.description": {
+    "en": "e93efeb96fb4",
+    "by": "machine"
+  },
+  "function.dbDataTableBulkAggregate.description": {
+    "en": "516a6059216f",
+    "by": "machine"
+  },
+  "function.dbDataTableBulkGroupList.description": {
+    "en": "4ac62c1ea1af",
+    "by": "machine"
+  },
+  "function.dbDataTableBulkList.description": {
+    "en": "9995cfeb0425",
+    "by": "machine"
+  },
+  "function.dbDataTableRowAttachmentDownload.description": {
+    "en": "a6efd7e7dd67",
+    "by": "machine"
+  },
+  "function.dbDataTableRowCount.description": {
+    "en": "3fcf877e234d",
+    "by": "machine"
+  },
+  "function.dbDataTableRowCreate.description": {
+    "en": "0c311bf7636a",
+    "by": "machine"
+  },
+  "function.dbDataTableRowDelete.description": {
+    "en": "0c311bf7636a",
+    "by": "machine"
+  },
+  "function.dbDataTableRowList.description": {
+    "en": "3d55e971265c",
+    "by": "machine"
+  },
+  "function.dbDataTableRowMove.description": {
+    "en": "9a2f98202e54",
+    "by": "machine"
+  },
+  "function.dbDataTableRowNestedLink.description": {
+    "en": "a4eb622c8a3c",
+    "by": "machine"
+  },
+  "function.dbDataTableRowNestedList.description": {
+    "en": "67225303c7a5",
+    "by": "machine"
+  },
+  "function.dbDataTableRowNestedListCopyPasteOrDeleteAll.description": {
+    "en": "9a4dbf30d33c",
+    "by": "machine"
+  },
+  "function.dbDataTableRowNestedUnlink.description": {
+    "en": "0c311bf7636a",
+    "by": "machine"
+  },
+  "function.dbDataTableRowRead.description": {
+    "en": "faed7ca2086e",
+    "by": "machine"
+  },
+  "function.dbDataTableRowUpdate.description": {
+    "en": "0c311bf7636a",
+    "by": "machine"
+  },
+  "function.dbLinksTableRead.description": {
+    "en": "566cd463088f",
+    "by": "machine"
+  },
+  "function.dbTableColumnBulk.description": {
+    "en": "c51b9d63a168",
+    "by": "machine"
+  },
+  "function.dbTableColumnCreate.description": {
+    "en": "8b0e36c1c13e",
+    "by": "machine"
+  },
+  "function.dbTableColumnDelete.description": {
+    "en": "e5d46429cbed",
+    "by": "machine"
+  },
+  "function.dbTableColumnGet.description": {
+    "en": "586fcc0a5eb4",
+    "by": "machine"
+  },
+  "function.dbTableColumnHash.description": {
+    "en": "0794d1cc24a9",
+    "by": "machine"
+  },
+  "function.dbTableColumnPrimaryColumnSet.description": {
+    "en": "bb5f9389fb0d",
+    "by": "machine"
+  },
+  "function.dbTableColumnUpdate.description": {
+    "en": "f91d4867e2b3",
+    "by": "machine"
+  },
+  "function.dbTableCreate.description": {
+    "en": "29ae4d1efb88",
+    "by": "machine"
+  },
+  "function.dbTableDelete.description": {
+    "en": "1dbce402c085",
+    "by": "machine"
+  },
+  "function.dbTableDuplicate.description": {
+    "en": "ff3406ff43c5",
+    "by": "machine"
+  },
+  "function.dbTableFilterChildrenRead.description": {
+    "en": "a29df76a6ed6",
+    "by": "machine"
+  },
+  "function.dbTableFilterCreate.description": {
+    "en": "ad332fb2c65a",
+    "by": "machine"
+  },
+  "function.dbTableFilterDelete.description": {
+    "en": "22fdd0d18e93",
+    "by": "machine"
+  },
+  "function.dbTableFilterGet.description": {
+    "en": "c70cd81076dc",
+    "by": "machine"
+  },
+  "function.dbTableFilterRead.description": {
+    "en": "e4dd75c5828d",
+    "by": "machine"
+  },
+  "function.dbTableFilterUpdate.description": {
+    "en": "5801c5a1acba",
+    "by": "machine"
+  },
+  "function.dbTableList.description": {
+    "en": "fe3dc912d100",
+    "by": "machine"
+  },
+  "function.dbTableRead.description": {
+    "en": "77574c601e2d",
+    "by": "machine"
+  },
+  "function.dbTableReorder.description": {
+    "en": "978815e26f83",
+    "by": "machine"
+  },
+  "function.dbTableRowBulkCreate.description": {
+    "en": "2e9d50f113a7",
+    "by": "machine"
+  },
+  "function.dbTableRowBulkDelete.description": {
+    "en": "51bc04b871d7",
+    "by": "machine"
+  },
+  "function.dbTableRowBulkDeleteAll.description": {
+    "en": "7096be4d8f1c",
+    "by": "machine"
+  },
+  "function.dbTableRowBulkUpdate.description": {
+    "en": "c1266d99ffbe",
+    "by": "machine"
+  },
+  "function.dbTableRowBulkUpdateAll.description": {
+    "en": "ed3743dd59eb",
+    "by": "machine"
+  },
+  "function.dbTableRowBulkUpsert.description": {
+    "en": "d0669201c1ec",
+    "by": "machine"
+  },
+  "function.dbTableRowCreate.description": {
+    "en": "0c311bf7636a",
+    "by": "machine"
+  },
+  "function.dbTableRowDelete.description": {
+    "en": "ba24b3748834",
+    "by": "machine"
+  },
+  "function.dbTableRowExist.description": {
+    "en": "17e2b876ce7c",
+    "by": "machine"
+  },
+  "function.dbTableRowFindOne.description": {
+    "en": "08c5ae28b339",
+    "by": "machine"
+  },
+  "function.dbTableRowGroupBy.description": {
+    "en": "c4693a0e6e72",
+    "by": "machine"
+  },
+  "function.dbTableRowGroupByCount.description": {
+    "en": "30d0579d49f8",
+    "by": "machine"
+  },
+  "function.dbTableRowGroupedDataList.description": {
+    "en": "455d57afbc3d",
+    "by": "machine"
+  },
+  "function.dbTableRowList.description": {
+    "en": "1fa4cbeca1ea",
+    "by": "machine"
+  },
+  "function.dbTableRowNestedAdd.description": {
+    "en": "f6d90e50a4df",
+    "by": "machine"
+  },
+  "function.dbTableRowNestedChildrenExcludedList.description": {
+    "en": "946cfb9ee2b8",
+    "by": "machine"
+  },
+  "function.dbTableRowNestedList.description": {
+    "en": "0288f934d088",
+    "by": "machine"
+  },
+  "function.dbTableRowNestedRemove.description": {
+    "en": "c74570c1c4d6",
+    "by": "machine"
+  },
+  "function.dbTableRowRead.description": {
+    "en": "c57ca423079c",
+    "by": "machine"
+  },
+  "function.dbTableRowUpdate.description": {
+    "en": "527df724afb1",
+    "by": "machine"
+  },
+  "function.dbTableSortCreate.description": {
+    "en": "2d3a05390576",
+    "by": "machine"
+  },
+  "function.dbTableSortDelete.description": {
+    "en": "bfe5aa3242d0",
+    "by": "machine"
+  },
+  "function.dbTableSortGet.description": {
+    "en": "206aed3d5ad0",
+    "by": "machine"
+  },
+  "function.dbTableSortList.description": {
+    "en": "0915e6d7193d",
+    "by": "machine"
+  },
+  "function.dbTableSortUpdate.description": {
+    "en": "38f12a48a9f4",
+    "by": "machine"
+  },
+  "function.dbTableUpdate.description": {
+    "en": "6bf5f9f41296",
+    "by": "machine"
+  },
+  "function.dbTableWebhookCreate.description": {
+    "en": "342f75c8f239",
+    "by": "machine"
+  },
+  "function.dbTableWebhookDelete.description": {
+    "en": "8000a08544c8",
+    "by": "machine"
+  },
+  "function.dbTableWebhookFilterCreate.description": {
+    "en": "7bb92e4ddead",
+    "by": "machine"
+  },
+  "function.dbTableWebhookFilterRead.description": {
+    "en": "eca399051bb6",
+    "by": "machine"
+  },
+  "function.dbTableWebhookList.description": {
+    "en": "17c1c8055f45",
+    "by": "machine"
+  },
+  "function.dbTableWebhookLogsList.description": {
+    "en": "0924d8980450",
+    "by": "machine"
+  },
+  "function.dbTableWebhookSamplePayloadGet.description": {
+    "en": "9f7e82afa769",
+    "by": "machine"
+  },
+  "function.dbTableWebhookTest.description": {
+    "en": "471f88e319f7",
+    "by": "machine"
+  },
+  "function.dbTableWebhookTrigger.description": {
+    "en": "72d10a7ae8c2",
+    "by": "machine"
+  },
+  "function.dbTableWebhookUpdate.description": {
+    "en": "31ccaee29539",
+    "by": "machine"
+  },
+  "function.dbViewCalendarCreate.description": {
+    "en": "ecd5abba743c",
+    "by": "machine"
+  },
+  "function.dbViewCalendarRead.description": {
+    "en": "b9b59c95ebd4",
+    "by": "machine"
+  },
+  "function.dbViewCalendarUpdate.description": {
+    "en": "70d4e0fdd7fb",
+    "by": "machine"
+  },
+  "function.dbViewColumnCreate.description": {
+    "en": "cf2fe852df59",
+    "by": "machine"
+  },
+  "function.dbViewColumnList.description": {
+    "en": "062f5c177443",
+    "by": "machine"
+  },
+  "function.dbViewColumnUpdate.description": {
+    "en": "e598fae06868",
+    "by": "machine"
+  },
+  "function.dbViewDelete.description": {
+    "en": "190a864afa1f",
+    "by": "machine"
+  },
+  "function.dbViewFormColumnUpdate.description": {
+    "en": "34f7bc039604",
+    "by": "machine"
+  },
+  "function.dbViewFormCreate.description": {
+    "en": "cbea06afad6e",
+    "by": "machine"
+  },
+  "function.dbViewFormRead.description": {
+    "en": "bd757f7fe35c",
+    "by": "machine"
+  },
+  "function.dbViewFormUpdate.description": {
+    "en": "17948bee3f60",
+    "by": "machine"
+  },
+  "function.dbViewGalleryRead.description": {
+    "en": "177521b3cfd9",
+    "by": "machine"
+  },
+  "function.dbViewGalleryUpdate.description": {
+    "en": "a6be82001352",
+    "by": "machine"
+  },
+  "function.dbViewGridColumnUpdate.description": {
+    "en": "a08a774c42f2",
+    "by": "machine"
+  },
+  "function.dbViewGridColumnsList.description": {
+    "en": "d2cc4ff70c32",
+    "by": "machine"
+  },
+  "function.dbViewGridCreate.description": {
+    "en": "ae33fcdad41d",
+    "by": "machine"
+  },
+  "function.dbViewGridUpdate.description": {
+    "en": "796a4e53c635",
+    "by": "machine"
+  },
+  "function.dbViewHideAllColumn.description": {
+    "en": "ce772ec7b8de",
+    "by": "machine"
+  },
+  "function.dbViewKanbanCreate.description": {
+    "en": "f15208dd308a",
+    "by": "machine"
+  },
+  "function.dbViewKanbanRead.description": {
+    "en": "ef111c567f57",
+    "by": "machine"
+  },
+  "function.dbViewKanbanUpdate.description": {
+    "en": "01bdc2e7cdd6",
+    "by": "machine"
+  },
+  "function.dbViewList.description": {
+    "en": "e627430c6e78",
+    "by": "machine"
+  },
+  "function.dbViewMapCreate.description": {
+    "en": "14cd6d5a9047",
+    "by": "machine"
+  },
+  "function.dbViewMapRead.description": {
+    "en": "61acdba41e62",
+    "by": "machine"
+  },
+  "function.dbViewMapUpdate.description": {
+    "en": "b2c24223c1cd",
+    "by": "machine"
+  },
+  "function.dbViewRowCount.description": {
+    "en": "e6e6931f3de8",
+    "by": "machine"
+  },
+  "function.dbViewRowCreate.description": {
+    "en": "c456ed53dffe",
+    "by": "machine"
+  },
+  "function.dbViewRowDelete.description": {
+    "en": "13bfadff5685",
+    "by": "machine"
+  },
+  "function.dbViewRowExist.description": {
+    "en": "17e2b876ce7c",
+    "by": "machine"
+  },
+  "function.dbViewRowFindOne.description": {
+    "en": "2ca76dcc0462",
+    "by": "machine"
+  },
+  "function.dbViewRowGroupBy.description": {
+    "en": "edf7a8e26906",
+    "by": "machine"
+  },
+  "function.dbViewRowGroupByCount.description": {
+    "en": "bd986ab29a4c",
+    "by": "machine"
+  },
+  "function.dbViewRowGroupedDataList.description": {
+    "en": "455d57afbc3d",
+    "by": "machine"
+  },
+  "function.dbViewRowList.description": {
+    "en": "5349b8ddfa3c",
+    "by": "machine"
+  },
+  "function.dbViewRowRead.description": {
+    "en": "4dbf748b3410",
+    "by": "machine"
+  },
+  "function.dbViewRowUpdate.description": {
+    "en": "ebe4584de82d",
+    "by": "machine"
+  },
+  "function.dbViewShareCreate.description": {
+    "en": "f05726a007a5",
+    "by": "machine"
+  },
+  "function.dbViewShareDelete.description": {
+    "en": "bf7067b70841",
+    "by": "machine"
+  },
+  "function.dbViewShareList.description": {
+    "en": "c50345a3d223",
+    "by": "machine"
+  },
+  "function.dbViewShareUpdate.description": {
+    "en": "b2f8763bf9ff",
+    "by": "machine"
+  },
+  "function.dbViewShowAllColumn.description": {
+    "en": "5cfe9a46ba15",
+    "by": "machine"
+  },
+  "function.dbViewUpdate.description": {
+    "en": "fcf65444dc9a",
+    "by": "machine"
+  },
+  "function.deleteViewRowColor.description": {
+    "en": "4ded241cb359",
+    "by": "machine"
+  },
+  "function.duplicateColumn.description": {
+    "en": "cf615f2ccc13",
+    "by": "machine"
+  },
+  "function.exportData.description": {
+    "en": "83cc839660ef",
+    "by": "machine"
+  },
+  "function.extensionsCreate.description": {
+    "en": "4a27555f4580",
+    "by": "machine"
+  },
+  "function.extensionsDelete.description": {
+    "en": "ed9f6ae26f12",
+    "by": "machine"
+  },
+  "function.extensionsList.description": {
+    "en": "4211301843c7",
+    "by": "machine"
+  },
+  "function.extensionsRead.description": {
+    "en": "4e2127cc0fa4",
+    "by": "machine"
+  },
+  "function.extensionsUpdate.description": {
+    "en": "7b0378a94da8",
+    "by": "machine"
+  },
+  "function.getApiV2PublicOauthClient.description": {
+    "en": "07f4a93d3c83",
+    "by": "machine"
+  },
+  "function.getViewRowColor.description": {
+    "en": "d6e87397f29b",
+    "by": "machine"
+  },
+  "function.integrationCreate.description": {
+    "en": "d139dec6b6e5",
+    "by": "machine"
+  },
+  "function.integrationDelete.description": {
+    "en": "95bdc38eaf46",
+    "by": "machine"
+  },
+  "function.integrationList.description": {
+    "en": "11d4b052ecf3",
+    "by": "machine"
+  },
+  "function.integrationRead.description": {
+    "en": "8f10723fd24f",
+    "by": "machine"
+  },
+  "function.integrationSetDefault.description": {
+    "en": "73e96f960ec4",
+    "by": "machine"
+  },
+  "function.integrationStore.description": {
+    "en": "aeb302d6bfc1",
+    "by": "machine"
+  },
+  "function.integrationUpdate.description": {
+    "en": "41179849e5ad",
+    "by": "machine"
+  },
+  "function.integrationsEndpoint.description": {
+    "en": "586eef952221",
+    "by": "machine"
+  },
+  "function.integrationsInfo.description": {
+    "en": "4a0b7cd262b6",
+    "by": "machine"
+  },
+  "function.integrationsList.description": {
+    "en": "0aaca5c45b3f",
+    "by": "machine"
+  },
+  "function.internalGetOperation.description": {
+    "en": "0682ffa03c82",
+    "by": "machine"
+  },
+  "function.internalPostOperation.description": {
+    "en": "0682ffa03c82",
+    "by": "machine"
+  },
+  "function.jobsList.description": {
+    "en": "4ad40aafa2f9",
+    "by": "machine"
+  },
+  "function.jobsListen.description": {
+    "en": "562e2ca3deb2",
+    "by": "machine"
+  },
+  "function.notificationDelete.description": {
+    "en": "511c885008e4",
+    "by": "machine"
+  },
+  "function.notificationList.description": {
+    "en": "cd74057712e8",
+    "by": "machine"
+  },
+  "function.notificationMarkAllAsRead.description": {
+    "en": "87e6c2a922e2",
+    "by": "machine"
+  },
+  "function.notificationPoll.description": {
+    "en": "2dd916357a1f",
+    "by": "machine"
+  },
+  "function.notificationUpdate.description": {
+    "en": "04a8197ef042",
+    "by": "machine"
+  },
+  "function.orgAppSettingsGet.description": {
+    "en": "1238f999a866",
+    "by": "machine"
+  },
+  "function.orgAppSettingsSet.description": {
+    "en": "20c7c6eb7936",
+    "by": "machine"
+  },
+  "function.orgLicenseGet.description": {
+    "en": "333c7f551544",
+    "by": "machine"
+  },
+  "function.orgLicenseSet.description": {
+    "en": "20acd253b911",
+    "by": "machine"
+  },
+  "function.orgTokensCreate.description": {
+    "en": "af90011fff53",
+    "by": "machine"
+  },
+  "function.orgTokensDelete.description": {
+    "en": "da8f4e1b1c6a",
+    "by": "machine"
+  },
+  "function.orgTokensList.description": {
+    "en": "eac975bb4ff3",
+    "by": "machine"
+  },
+  "function.orgUsersAdd.description": {
+    "en": "44fda007e339",
+    "by": "machine"
+  },
+  "function.orgUsersDelete.description": {
+    "en": "94e96d20cc3b",
+    "by": "machine"
+  },
+  "function.orgUsersFollowerCreate.description": {
+    "en": "e95534f5af72",
+    "by": "machine"
+  },
+  "function.orgUsersFollowerDelete.description": {
+    "en": "3f196c3de9bd",
+    "by": "machine"
+  },
+  "function.orgUsersFollowerList.description": {
+    "en": "341919a7354a",
+    "by": "machine"
+  },
+  "function.orgUsersFollowingList.description": {
+    "en": "3bd342e63f97",
+    "by": "machine"
+  },
+  "function.orgUsersGeneratePasswordResetToken.description": {
+    "en": "e64cae6ac4ee",
+    "by": "machine"
+  },
+  "function.orgUsersGetByUsername.description": {
+    "en": "c9e0c6ec75a6",
+    "by": "machine"
+  },
+  "function.orgUsersIsFollowing.description": {
+    "en": "60e736c8d8eb",
+    "by": "machine"
+  },
+  "function.orgUsersList.description": {
+    "en": "8939dd642643",
+    "by": "machine"
+  },
+  "function.orgUsersProfileCreate.description": {
+    "en": "d7fa064aea35",
+    "by": "machine"
+  },
+  "function.orgUsersProfileGet.description": {
+    "en": "83aa3d3a8d03",
+    "by": "machine"
+  },
+  "function.orgUsersProfileUpdate.description": {
+    "en": "4ff69cdbe0ea",
+    "by": "machine"
+  },
+  "function.orgUsersResendInvite.description": {
+    "en": "6742a29762a8",
+    "by": "machine"
+  },
+  "function.orgUsersUpdate.description": {
+    "en": "370558f55e3b",
+    "by": "machine"
+  },
+  "function.pluginList.description": {
+    "en": "26dae2aaeac4",
+    "by": "machine"
+  },
+  "function.pluginRead.description": {
+    "en": "96a1ce3cb029",
+    "by": "machine"
+  },
+  "function.pluginStatus.description": {
+    "en": "ceaf38c00012",
+    "by": "machine"
+  },
+  "function.pluginTest.description": {
+    "en": "4e35f0e2a02b",
+    "by": "machine"
+  },
+  "function.pluginUpdate.description": {
+    "en": "424c3414b52d",
+    "by": "machine"
+  },
+  "function.pluginWebhookList.description": {
+    "en": "08ff586163fc",
+    "by": "machine"
+  },
+  "function.publicDataAttachmentDownload.description": {
+    "en": "0cf3d7dad909",
+    "by": "machine"
+  },
+  "function.publicDataCalendarRowList.description": {
+    "en": "82615e06c010",
+    "by": "machine"
+  },
+  "function.publicDataCreate.description": {
+    "en": "c8a11df59b4d",
+    "by": "machine"
+  },
+  "function.publicDataGroupBy.description": {
+    "en": "56ceaf4c400a",
+    "by": "machine"
+  },
+  "function.publicDataGroupByCount.description": {
+    "en": "30d0579d49f8",
+    "by": "machine"
+  },
+  "function.publicDataList.description": {
+    "en": "a01987fc41b8",
+    "by": "machine"
+  },
+  "function.publicDataNestedList.description": {
+    "en": "93cee109bddb",
+    "by": "machine"
+  },
+  "function.publicDataRelationList.description": {
+    "en": "fec156c56e95",
+    "by": "machine"
+  },
+  "function.publicDataTableAggregate.description": {
+    "en": "e93efeb96fb4",
+    "by": "machine"
+  },
+  "function.publicDataTableBulkAggregate.description": {
+    "en": "75505786c7a1",
+    "by": "machine"
+  },
+  "function.publicDataTableBulkDataList.description": {
+    "en": "ab5a9bcd9374",
+    "by": "machine"
+  },
+  "function.publicDataTableBulkGroup.description": {
+    "en": "1b3e7218f875",
+    "by": "machine"
+  },
+  "function.publicDbViewRowCount.description": {
+    "en": "e6e6931f3de8",
+    "by": "machine"
+  },
+  "function.publicExportData.description": {
+    "en": "83cc839660ef",
+    "by": "machine"
+  },
+  "function.publicGroupedDataList.description": {
+    "en": "91797693f653",
+    "by": "machine"
+  },
+  "function.publicSharedBaseGet.description": {
+    "en": "b324dc0b6b6c",
+    "by": "machine"
+  },
+  "function.publicSharedViewMetaGet.description": {
+    "en": "6fc42d1eaccc",
+    "by": "machine"
+  },
+  "function.sourceCreate.description": {
+    "en": "385b6f0b7ee3",
+    "by": "machine"
+  },
+  "function.sourceDelete.description": {
+    "en": "171f13861bed",
+    "by": "machine"
+  },
+  "function.sourceList.description": {
+    "en": "3c1285c2dd67",
+    "by": "machine"
+  },
+  "function.sourceMetaDiffGet.description": {
+    "en": "3d4cbc51fee6",
+    "by": "machine"
+  },
+  "function.sourceMetaDiffSync.description": {
+    "en": "5ba02643e94f",
+    "by": "machine"
+  },
+  "function.sourceRead.description": {
+    "en": "702a04e4cb08",
+    "by": "machine"
+  },
+  "function.sourceUpdate.description": {
+    "en": "8b8cc09d050f",
+    "by": "machine"
+  },
+  "function.storageUpload.description": {
+    "en": "dacea186cf5b",
+    "by": "machine"
+  },
+  "function.storageUploadByUrl.description": {
+    "en": "15a856dbc425",
+    "by": "machine"
+  },
+  "function.tableCreate.description": {
+    "en": "85c35cdf799f",
+    "by": "machine"
+  },
+  "function.tableList.description": {
+    "en": "05b8b1b21ab9",
+    "by": "machine"
+  },
+  "function.userProfileUpdate.description": {
+    "en": "6403200601ea",
+    "by": "machine"
+  },
+  "function.utilsAggregatedMetaInfo.description": {
+    "en": "4baa46d421eb",
+    "by": "machine"
+  },
+  "function.utilsAppHealth.description": {
+    "en": "3a093b992877",
+    "by": "machine"
+  },
+  "function.utilsAppInfo.description": {
+    "en": "56b1d5ac59f3",
+    "by": "machine"
+  },
+  "function.utilsAppVersion.description": {
+    "en": "79b5183a1535",
+    "by": "machine"
+  },
+  "function.utilsAxiosRequestMake.description": {
+    "en": "1a24af6aa9e6",
+    "by": "machine"
+  },
+  "function.utilsCacheDelete.description": {
+    "en": "442311f6ac9b",
+    "by": "machine"
+  },
+  "function.utilsCacheGet.description": {
+    "en": "853f776749d2",
+    "by": "machine"
+  },
+  "function.utilsCommandPalette.description": {
+    "en": "410d330a572a",
+    "by": "machine"
+  },
+  "function.utilsCommentCount.description": {
+    "en": "ddc43bc978ff",
+    "by": "machine"
+  },
+  "function.utilsCommentDelete.description": {
+    "en": "e43811a17028",
+    "by": "machine"
+  },
+  "function.utilsCommentList.description": {
+    "en": "c7e182e8dcd9",
+    "by": "machine"
+  },
+  "function.utilsCommentRow.description": {
+    "en": "9549093733a0",
+    "by": "machine"
+  },
+  "function.utilsCommentUpdate.description": {
+    "en": "11f22c7ea734",
+    "by": "machine"
+  },
+  "function.utilsErrorReport.description": {
+    "en": "52a9e45e60df",
+    "by": "machine"
+  },
+  "function.utilsTestConnection.description": {
+    "en": "9c86825e560b",
+    "by": "machine"
+  },
+  "function.utilsUrlToConfig.description": {
+    "en": "e7d2adcf928b",
+    "by": "machine"
+  },
+  "function.nocodbWebhookReceive.description": {
+    "en": "9a79857109db",
+    "by": "machine"
+  },
+  "variable.NOCODB_BASE_URL.displayName": {
+    "en": "b96a2bee5f27",
+    "by": "machine"
+  },
+  "variable.NOCODB_BASE_URL.description": {
+    "en": "644bbdaf34a6",
+    "by": "machine"
+  },
+  "credential.nocodb.displayName": {
+    "en": "8464c6d87c48",
+    "by": "machine"
+  },
+  "credential.nocodb.description": {
+    "en": "e37f97e21944",
+    "by": "machine"
+  },
+  "credential.nocodbWebhookSecret.displayName": {
+    "en": "e5db4c30ac91",
+    "by": "machine"
+  },
+  "credential.nocodbWebhookSecret.description": {
+    "en": "bd24c79fac2d",
+    "by": "machine"
+  }
+}

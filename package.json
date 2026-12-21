@@ -7,6 +7,7 @@
   "scripts": {
     "pikku": "scripts/foreach-addon.sh --all -- bun run pikku",
     "build": "scripts/foreach-addon.sh --all -- bun run build",
+    "lint:secrets": "node scripts/lint-secret-docs.mjs",
     "tsc": "bun run --filter '*' tsc",
     "test:incidents": "node --test packages/*/*/test/incident-sink.test.mjs",
     "test": "bun run --filter '*' test",
@@ -18,10 +19,10 @@
   },
   "packageManager": "bun@1.4.2",
   "devDependencies": {
-    "@better-auth/core": "^1.7.2",
-    "@changesets/cli": "^3.0.3",
-    "better-auth": "^1.6.0",
-    "node-gyp": "^12.2.0"
+    "@better-auth/core": "^1.7.31",
+    "@changesets/cli": "^3.2.0",
+    "better-auth": "^1.7.31",
+    "node-gyp": "^13.2.0"
   },
   "trustedDependencies": [
     "sweph"

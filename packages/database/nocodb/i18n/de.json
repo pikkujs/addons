@@ -1,0 +1,815 @@
+{
+  "function": {
+    "actionTriggerButton": {
+      "description": "Eine Button-Aktion auslösen"
+    },
+    "aiCompletion": {
+      "description": "KI-Completion"
+    },
+    "aiDataExtract": {
+      "description": "KI-Daten aus der Eingabe extrahieren"
+    },
+    "aiDataFill": {
+      "description": "KI-Daten für angegebene Zeilen ausfüllen"
+    },
+    "aiDataGenerate": {
+      "description": "KI-Daten für angegebene Zeilen generieren"
+    },
+    "aiSchema": {
+      "description": "KI-Schema"
+    },
+    "aiSchemaCreate": {
+      "description": "KI-Schema"
+    },
+    "aiUtils": {
+      "description": "KI-Hilfsfunktionen"
+    },
+    "apiTokenCreate": {
+      "description": "API-Token in einer Base erstellen"
+    },
+    "apiTokenDelete": {
+      "description": "Angegebenes API-Token in der Base löschen"
+    },
+    "apiTokenList": {
+      "description": "API-Tokens der angegebenen Base auflisten"
+    },
+    "authBaseUserAdd": {
+      "description": "Benutzer erstellen und zur angegebenen Base hinzufügen"
+    },
+    "authBaseUserList": {
+      "description": "Alle Benutzer der angegebenen Base auflisten."
+    },
+    "authBaseUserRemove": {
+      "description": "Löscht einen bestimmten Benutzer in einer bestimmten Base. Nur für Super Admins. Zugriff mit API-Tokens wird blockiert."
+    },
+    "authBaseUserResendInvite": {
+      "description": "Einladung an einen bestimmten Benutzer erneut senden"
+    },
+    "authBaseUserUpdate": {
+      "description": "Aktualisiert einen bestimmten Benutzer in einer bestimmten Base. Nur für Super Admins. Zugriff mit API-Tokens wird blockiert."
+    },
+    "authEmailValidate": {
+      "description": "API zur Verifizierung der E-Mail-Adresse; das an die E-Mail-Adresse des Benutzers gesendete Token muss übergeben werden."
+    },
+    "authMe": {
+      "description": "Gibt Informationen zum authentifizierten Benutzer zurück"
+    },
+    "authPasswordChange": {
+      "description": "Ändert das Passwort des authentifizierten Benutzers auf ein neues."
+    },
+    "authPasswordForgot": {
+      "description": "Sendet dem Benutzer eine E-Mail mit einer Reset-URL."
+    },
+    "authPasswordReset": {
+      "description": "Aktualisiert das Benutzerpasswort mithilfe eines Reset-Tokens."
+    },
+    "authPasswordResetTokenValidate": {
+      "description": "Validiert das Token der Passwort-Reset-URL."
+    },
+    "authSignin": {
+      "description": "Authentifiziert einen bestehenden Benutzer mit E-Mail-Adresse und Passwort. Bei erfolgreicher Anmeldung wird ein JWT-Zugriffstoken zurückgegeben."
+    },
+    "authSignout": {
+      "description": "Löscht das Refresh-Token aus der Datenbank und dem Cookie."
+    },
+    "authSignup": {
+      "description": "Erstellt einen neuen Benutzer mit der angegebenen E-Mail-Adresse und dem Passwort; der erste Benutzer wird als Super Admin markiert."
+    },
+    "authTokenRefresh": {
+      "description": "Erstellt ein neues Refresh-Token und JWT-Auth-Token für den Benutzer. Das Refresh-Token wird als Cookie gesendet, das JWT-Auth-Token ist im Response-Body enthalten."
+    },
+    "authorize": {
+      "description": "Verarbeitet eine OAuth-Autorisierungsanfrage mit Zustimmung bzw. Ablehnung des Benutzers"
+    },
+    "baseCost": {
+      "description": "Basiskosten berechnen"
+    },
+    "baseCreate": {
+      "description": "Neue Base erstellen"
+    },
+    "baseDelete": {
+      "description": "Angegebene Base löschen"
+    },
+    "baseDuplicate": {
+      "description": "Base duplizieren"
+    },
+    "baseDuplicateShared": {
+      "description": "Geteilte Base duplizieren"
+    },
+    "baseHasEmptyOrNullFilters": {
+      "description": "Prüft, ob eine Base leere und Null-Filter enthält. Wird bei „NULL und LEER im Filter anzeigen“ in den Base-Einstellungen verwendet."
+    },
+    "baseList": {
+      "description": "Alle Base-Metadaten auflisten"
+    },
+    "baseMetaDiffGet": {
+      "description": "Metadatenunterschied zwischen NC_DB und externen Datenquellen abrufen"
+    },
+    "baseMetaDiffSync": {
+      "description": "Metadatenunterschied zwischen NC_DB und externen Datenquellen synchronisieren"
+    },
+    "baseMetaGet": {
+      "description": "Ruft Informationen wie Node-Version, Architektur, Plattform, Docker-Status, rootdb und Paketversion einer bestimmten Base ab"
+    },
+    "baseModelVisibilityList": {
+      "description": "Ansichten abhängig von der Benutzerrolle ausblenden bzw. anzeigen"
+    },
+    "baseModelVisibilitySet": {
+      "description": "Ansichten abhängig von der Benutzerrolle ausblenden bzw. anzeigen"
+    },
+    "baseRead": {
+      "description": "Informationen einer bestimmten Base abrufen"
+    },
+    "baseSharedBaseCreate": {
+      "description": "Geteilte Base erstellen"
+    },
+    "baseSharedBaseDisable": {
+      "description": "Geteilte Base löschen"
+    },
+    "baseSharedBaseGet": {
+      "description": "Geteilte Base abrufen"
+    },
+    "baseSharedBaseUpdate": {
+      "description": "Geteilte Base aktualisieren"
+    },
+    "baseSourceDuplicate": {
+      "description": "Base duplizieren"
+    },
+    "baseUpdate": {
+      "description": "Angegebene Base aktualisieren"
+    },
+    "dbCalendarViewRowCount": {
+      "description": "Anzahl der Tabellenansichtszeilen, gruppiert nach Datum, abrufen"
+    },
+    "dbCalendarViewRowList": {
+      "description": "Alle Zeilen in der Kalenderansicht einer Tabelle auflisten"
+    },
+    "dbDataTableAggregate": {
+      "description": "Aggregierte Daten aus einer bestimmten Tabelle lesen"
+    },
+    "dbDataTableBulkAggregate": {
+      "description": "Aggregierte Massendaten aus einer bestimmten Tabelle mit angegebenen Filtern lesen"
+    },
+    "dbDataTableBulkGroupList": {
+      "description": "Gruppierte Massendaten aus einer bestimmten Tabelle mit angegebenen Filtern lesen"
+    },
+    "dbDataTableBulkList": {
+      "description": "Massendaten aus einer bestimmten Tabelle mit angegebenen Filtern lesen"
+    },
+    "dbDataTableRowAttachmentDownload": {
+      "description": "Anhang aus einer bestimmten Zeile herunterladen"
+    },
+    "dbDataTableRowCount": {
+      "description": "Anzahl der Zeilen in einer bestimmten Tabelle"
+    },
+    "dbDataTableRowCreate": {
+      "description": "Neue Zeile in einer bestimmten Tabelle und Base erstellen."
+    },
+    "dbDataTableRowDelete": {
+      "description": "Neue Zeile in einer bestimmten Tabelle und Base erstellen."
+    },
+    "dbDataTableRowList": {
+      "description": "Alle Tabellenzeilen einer bestimmten Tabelle auflisten"
+    },
+    "dbDataTableRowMove": {
+      "description": "Tabellenzeile an eine neue Position verschieben"
+    },
+    "dbDataTableRowNestedLink": {
+      "description": "Verknüpfung mit der Zeile erstellen."
+    },
+    "dbDataTableRowNestedList": {
+      "description": "Verknüpfte Zeilen einer bestimmten Links/LinkToAnotherRecord-Spalte"
+    },
+    "dbDataTableRowNestedListCopyPasteOrDeleteAll": {
+      "description": "Verknüpfungen aus einer Zelle kopieren und in eine andere Zelle einfügen oder alle Datensätze aus der Zelle löschen"
+    },
+    "dbDataTableRowNestedUnlink": {
+      "description": "Neue Zeile in einer bestimmten Tabelle und Base erstellen."
+    },
+    "dbDataTableRowRead": {
+      "description": "Tabellenzeile einer bestimmten Tabelle abrufen"
+    },
+    "dbDataTableRowUpdate": {
+      "description": "Neue Zeile in einer bestimmten Tabelle und Base erstellen."
+    },
+    "dbLinksTableRead": {
+      "description": "Tabellenmetadaten anhand der ID der verknüpften Spalte und der Tabellen-ID lesen"
+    },
+    "dbTableColumnBulk": {
+      "description": "Spalten gesammelt erstellen, aktualisieren und löschen"
+    },
+    "dbTableColumnCreate": {
+      "description": "Neue Spalte in einer bestimmten Tabelle erstellen"
+    },
+    "dbTableColumnDelete": {
+      "description": "Bestehende Spalte anhand der Spalten-ID löschen"
+    },
+    "dbTableColumnGet": {
+      "description": "Bestehende Spalte anhand der Spalten-ID abrufen"
+    },
+    "dbTableColumnHash": {
+      "description": "Spalten-Hash einer Tabelle abrufen"
+    },
+    "dbTableColumnPrimaryColumnSet": {
+      "description": "Primärwert für eine bestimmte Spalte festlegen"
+    },
+    "dbTableColumnUpdate": {
+      "description": "Bestehende Spalte anhand der Spalten-ID aktualisieren"
+    },
+    "dbTableCreate": {
+      "description": "Neue Tabelle in einer bestimmten Base erstellen"
+    },
+    "dbTableDelete": {
+      "description": "Tabellenmetadaten anhand der Tabellen-ID löschen"
+    },
+    "dbTableDuplicate": {
+      "description": "Tabelle duplizieren"
+    },
+    "dbTableFilterChildrenRead": {
+      "description": "Untergeordnete Elemente einer Filtergruppe anhand der Gruppen-ID abrufen"
+    },
+    "dbTableFilterCreate": {
+      "description": "Filterdaten in einer bestimmten Ansicht aktualisieren"
+    },
+    "dbTableFilterDelete": {
+      "description": "Filterdaten anhand einer Filter-ID löschen"
+    },
+    "dbTableFilterGet": {
+      "description": "Filterdaten anhand einer Filter-ID abrufen"
+    },
+    "dbTableFilterRead": {
+      "description": "Filterdaten in einer bestimmten Ansicht abrufen"
+    },
+    "dbTableFilterUpdate": {
+      "description": "Filterdaten anhand einer Filter-ID aktualisieren"
+    },
+    "dbTableList": {
+      "description": "Alle Tabellen einer bestimmten Base auflisten"
+    },
+    "dbTableRead": {
+      "description": "Tabellenmetadaten anhand der Tabellen-ID lesen"
+    },
+    "dbTableReorder": {
+      "description": "Reihenfolge der angegebenen Tabelle aktualisieren"
+    },
+    "dbTableRowBulkCreate": {
+      "description": "Tabellenzeilen gesammelt in einem Schritt einfügen."
+    },
+    "dbTableRowBulkDelete": {
+      "description": "Tabellenzeilen anhand von IDs gesammelt löschen"
+    },
+    "dbTableRowBulkDeleteAll": {
+      "description": "Alle Tabellenzeilen gesammelt löschen, wenn die Bedingung erfüllt ist"
+    },
+    "dbTableRowBulkUpdate": {
+      "description": "Tabellenzeilen anhand von IDs gesammelt aktualisieren"
+    },
+    "dbTableRowBulkUpdateAll": {
+      "description": "Alle Tabellenzeilen gesammelt aktualisieren, wenn die Bedingung erfüllt ist"
+    },
+    "dbTableRowBulkUpsert": {
+      "description": "Tabellenzeilen gesammelt in einem Schritt per Upsert schreiben."
+    },
+    "dbTableRowCreate": {
+      "description": "Neue Zeile in einer bestimmten Tabelle und Base erstellen."
+    },
+    "dbTableRowDelete": {
+      "description": "Tabellenzeile löschen"
+    },
+    "dbTableRowExist": {
+      "description": "Prüfen, ob eine Zeile mit dem angegebenen Primärschlüssel existiert"
+    },
+    "dbTableRowFindOne": {
+      "description": "Erstes Ergebnis der Ziel-Tabellenzeile zurückgeben"
+    },
+    "dbTableRowGroupBy": {
+      "description": "Nach der angegebenen Abfrage gruppiertes Ergebnis abrufen"
+    },
+    "dbTableRowGroupByCount": {
+      "description": "Anzahl der Gruppen der angegebenen Abfrage abrufen"
+    },
+    "dbTableRowGroupedDataList": {
+      "description": "Nach Spalten-ID gruppierte Daten abrufen. Wird in der Kanban-Ansicht verwendet."
+    },
+    "dbTableRowList": {
+      "description": "Alle Tabellenzeilen einer bestimmten Tabelle und Base auflisten"
+    },
+    "dbTableRowNestedAdd": {
+      "description": "Neue Zeile für verschachtelte Beziehungen erstellen"
+    },
+    "dbTableRowNestedChildrenExcludedList": {
+      "description": "Tabellenzeilen abrufen, aber ohne die untergeordneten und übergeordneten Elemente des aktuellen Datensatzes"
+    },
+    "dbTableRowNestedList": {
+      "description": "Alle Zeilen verschachtelter Beziehungen auflisten"
+    },
+    "dbTableRowNestedRemove": {
+      "description": "Zeile für verschachtelte Beziehungen löschen"
+    },
+    "dbTableRowRead": {
+      "description": "Tabellenzeile anhand der Zeilen-ID abrufen"
+    },
+    "dbTableRowUpdate": {
+      "description": "Tabellenzeile aktualisieren"
+    },
+    "dbTableSortCreate": {
+      "description": "Sortierdaten in einer bestimmten Ansicht aktualisieren"
+    },
+    "dbTableSortDelete": {
+      "description": "Sortierdaten anhand der Sortier-ID löschen"
+    },
+    "dbTableSortGet": {
+      "description": "Sortierdaten anhand der Sortier-ID abrufen"
+    },
+    "dbTableSortList": {
+      "description": "Alle Sortierdaten einer bestimmten Ansicht auflisten"
+    },
+    "dbTableSortUpdate": {
+      "description": "Sortierdaten anhand der Sortier-ID aktualisieren"
+    },
+    "dbTableUpdate": {
+      "description": "Tabellenmetadaten anhand der Tabellen-ID aktualisieren"
+    },
+    "dbTableWebhookCreate": {
+      "description": "Hook in der angegebenen Tabelle erstellen"
+    },
+    "dbTableWebhookDelete": {
+      "description": "Bestehenden Hook anhand seiner ID löschen"
+    },
+    "dbTableWebhookFilterCreate": {
+      "description": "Filter in einem bestimmten Hook erstellen"
+    },
+    "dbTableWebhookFilterRead": {
+      "description": "Filterdaten in einem bestimmten Hook abrufen"
+    },
+    "dbTableWebhookList": {
+      "description": "Alle Hook-Datensätze der angegebenen Tabelle auflisten"
+    },
+    "dbTableWebhookLogsList": {
+      "description": "Protokolldaten eines bestimmten Hooks auflisten"
+    },
+    "dbTableWebhookSamplePayloadGet": {
+      "description": "Beispiel-Payload des Hooks abrufen"
+    },
+    "dbTableWebhookTest": {
+      "description": "Hook in der angegebenen Tabelle testen"
+    },
+    "dbTableWebhookTrigger": {
+      "description": "Manuellen Webhook auslösen"
+    },
+    "dbTableWebhookUpdate": {
+      "description": "Bestehenden Hook anhand seiner ID aktualisieren"
+    },
+    "dbViewCalendarCreate": {
+      "description": "Neue Kalenderansicht erstellen"
+    },
+    "dbViewCalendarRead": {
+      "description": "Kalenderansichtsdaten anhand der Kalender-ID abrufen"
+    },
+    "dbViewCalendarUpdate": {
+      "description": "Kalenderansichtsdaten anhand der Kalender-ID aktualisieren"
+    },
+    "dbViewColumnCreate": {
+      "description": "Neue Spalte in einer bestimmten Ansicht erstellen"
+    },
+    "dbViewColumnList": {
+      "description": "Alle Spalten anhand der Ansichts-ID auflisten"
+    },
+    "dbViewColumnUpdate": {
+      "description": "Spalte in einer Ansicht aktualisieren"
+    },
+    "dbViewDelete": {
+      "description": "Ansicht anhand der Ansichts-ID löschen."
+    },
+    "dbViewFormColumnUpdate": {
+      "description": "Formularspalte(n) anhand der Formularansicht-Spalten-ID aktualisieren"
+    },
+    "dbViewFormCreate": {
+      "description": "Neue Formularansicht in einer bestimmten Tabelle erstellen"
+    },
+    "dbViewFormRead": {
+      "description": "Formulardaten anhand der Formular-ID abrufen"
+    },
+    "dbViewFormUpdate": {
+      "description": "Formulardaten anhand der Formular-ID aktualisieren"
+    },
+    "dbViewGalleryRead": {
+      "description": "Galerieansichtsdaten anhand der Galerie-ID abrufen"
+    },
+    "dbViewGalleryUpdate": {
+      "description": "Galerieansichtsdaten anhand der Galerie-ID aktualisieren"
+    },
+    "dbViewGridColumnUpdate": {
+      "description": "Rasterspalte(n) im angegebenen Raster aktualisieren"
+    },
+    "dbViewGridColumnsList": {
+      "description": "Alle Spalten im angegebenen Raster auflisten"
+    },
+    "dbViewGridCreate": {
+      "description": "Neue Rasteransicht in einer bestimmten Tabelle erstellen"
+    },
+    "dbViewGridUpdate": {
+      "description": "Rasteransicht aktualisieren"
+    },
+    "dbViewHideAllColumn": {
+      "description": "Alle Spalten einer bestimmten Ansicht ausblenden"
+    },
+    "dbViewKanbanCreate": {
+      "description": "Neue Kanban-Ansicht erstellen"
+    },
+    "dbViewKanbanRead": {
+      "description": "Kanban-Ansichtsdaten anhand der Kanban-ID abrufen"
+    },
+    "dbViewKanbanUpdate": {
+      "description": "Kanban-Ansichtsdaten anhand der Kanban-ID aktualisieren"
+    },
+    "dbViewList": {
+      "description": "Alle Ansichten einer bestimmten Tabelle auflisten."
+    },
+    "dbViewMapCreate": {
+      "description": "Neue Kartenansicht erstellen"
+    },
+    "dbViewMapRead": {
+      "description": "Kartenansichtsdaten anhand der Karten-ID abrufen"
+    },
+    "dbViewMapUpdate": {
+      "description": "Kartenansichtsdaten anhand der Karten-ID aktualisieren"
+    },
+    "dbViewRowCount": {
+      "description": "Anzahl der Zeilen in der angegebenen Tabellenansicht zählen"
+    },
+    "dbViewRowCreate": {
+      "description": "Neue Zeile in der angegebenen Tabellenansicht erstellen"
+    },
+    "dbViewRowDelete": {
+      "description": "Ziel-Zeile der Tabellenansicht löschen"
+    },
+    "dbViewRowExist": {
+      "description": "Prüfen, ob eine Zeile mit dem angegebenen Primärschlüssel existiert"
+    },
+    "dbViewRowFindOne": {
+      "description": "Erstes Ergebnis der Tabellenansichtszeilen mit der angegebenen Abfrage zurückgeben"
+    },
+    "dbViewRowGroupBy": {
+      "description": "Nach der angegebenen Abfrage gruppierte Tabellenansichtszeilen abrufen"
+    },
+    "dbViewRowGroupByCount": {
+      "description": "Nach Anzahl der angegebenen Abfrage gruppierte Tabellenansichtszeilen abrufen"
+    },
+    "dbViewRowGroupedDataList": {
+      "description": "Nach Spalten-ID gruppierte Daten abrufen. Wird in der Kanban-Ansicht verwendet."
+    },
+    "dbViewRowList": {
+      "description": "Alle Tabellenansichtszeilen auflisten"
+    },
+    "dbViewRowRead": {
+      "description": "Ziel-Zeile der Tabellenansicht abrufen"
+    },
+    "dbViewRowUpdate": {
+      "description": "Ziel-Zeile der Tabellenansicht aktualisieren"
+    },
+    "dbViewShareCreate": {
+      "description": "Geteilte Ansicht in einer bestimmten Ansicht erstellen."
+    },
+    "dbViewShareDelete": {
+      "description": "Geteilte Ansicht in einer bestimmten Ansicht löschen."
+    },
+    "dbViewShareList": {
+      "description": "Alle geteilten Ansichten einer bestimmten Tabelle auflisten"
+    },
+    "dbViewShareUpdate": {
+      "description": "Geteilte Ansicht in einer bestimmten Ansicht aktualisieren."
+    },
+    "dbViewShowAllColumn": {
+      "description": "Alle Spalten einer bestimmten Ansicht anzeigen"
+    },
+    "dbViewUpdate": {
+      "description": "Ansicht anhand der Ansichts-ID aktualisieren."
+    },
+    "deleteViewRowColor": {
+      "description": "Zeilenfarbinformationen aus der Ansicht löschen."
+    },
+    "duplicateColumn": {
+      "description": "Spalte duplizieren"
+    },
+    "exportData": {
+      "description": "Export als Job auslösen"
+    },
+    "extensionsCreate": {
+      "description": "Neue Erweiterung für eine bestimmte Base erstellen"
+    },
+    "extensionsDelete": {
+      "description": "Erweiterung löschen"
+    },
+    "extensionsList": {
+      "description": "Alle Erweiterungen einer bestimmten Base abrufen"
+    },
+    "extensionsRead": {
+      "description": "Erweiterungsdetails abrufen"
+    },
+    "extensionsUpdate": {
+      "description": "Erweiterungsdetails aktualisieren"
+    },
+    "getApiV2PublicOauthClient": {
+      "description": "Öffentliche Informationen zu einem OAuth-Client für die Autorisierungsanzeige abrufen"
+    },
+    "getViewRowColor": {
+      "description": "Zeilenfarbinformationen aus der Ansicht abrufen."
+    },
+    "integrationCreate": {
+      "description": "Integration erstellen"
+    },
+    "integrationDelete": {
+      "description": "Integration löschen"
+    },
+    "integrationList": {
+      "description": "Integrationen auflisten"
+    },
+    "integrationRead": {
+      "description": "Integration lesen"
+    },
+    "integrationSetDefault": {
+      "description": "Integration als Kategorie-Standard festlegen"
+    },
+    "integrationStore": {
+      "description": "Integration speichern"
+    },
+    "integrationUpdate": {
+      "description": "Integration aktualisieren"
+    },
+    "integrationsEndpoint": {
+      "description": "Bereitgestellten Integrationsendpunkt aufrufen"
+    },
+    "integrationsInfo": {
+      "description": "Informationen zur Integration abrufen"
+    },
+    "integrationsList": {
+      "description": "Verfügbare Integrationen auflisten"
+    },
+    "internalGetOperation": {
+      "description": "Interne Operation auslösen"
+    },
+    "internalPostOperation": {
+      "description": "Interne Operation auslösen"
+    },
+    "jobsList": {
+      "description": "Liste der Jobs einer bestimmten Base für den Benutzer abrufen"
+    },
+    "jobsListen": {
+      "description": "Auf Job-Ereignisse lauschen"
+    },
+    "notificationDelete": {
+      "description": "Benachrichtigung löschen"
+    },
+    "notificationList": {
+      "description": "Benachrichtigungen auflisten"
+    },
+    "notificationMarkAllAsRead": {
+      "description": "Alle Benachrichtigungen als gelesen markieren"
+    },
+    "notificationPoll": {
+      "description": "Benachrichtigungen abfragen (Polling)"
+    },
+    "notificationUpdate": {
+      "description": "Benachrichtigung aktualisieren"
+    },
+    "orgAppSettingsGet": {
+      "description": "Anwendungseinstellungen abrufen. Nur für Super Admins."
+    },
+    "orgAppSettingsSet": {
+      "description": "Anwendungseinstellungen aktualisieren. Nur für Super Admins."
+    },
+    "orgLicenseGet": {
+      "description": "Lizenzschlüssel der Anwendung abrufen. Nur für Super Admins."
+    },
+    "orgLicenseSet": {
+      "description": "Lizenzschlüssel der Anwendung festlegen. Nur für Super Admins."
+    },
+    "orgTokensCreate": {
+      "description": "Organisations-API-Token erstellen. Zugriff mit API-Tokens wird blockiert."
+    },
+    "orgTokensDelete": {
+      "description": "Organisations-API-Token löschen. Zugriff mit API-Tokens wird blockiert."
+    },
+    "orgTokensList": {
+      "description": "Alle Organisations-API-Tokens auflisten. Zugriff mit API-Tokens wird blockiert."
+    },
+    "orgUsersAdd": {
+      "description": "Organisationsbenutzer erstellen. Nur für Super Admins. Zugriff mit API-Tokens wird blockiert."
+    },
+    "orgUsersDelete": {
+      "description": "Organisationsbenutzer anhand der Benutzer-ID löschen. Nur für Super Admins. Zugriff mit API-Tokens wird blockiert."
+    },
+    "orgUsersFollowerCreate": {
+      "description": "Follower-Beziehung eines Organisationsbenutzers erstellen (Folgen)"
+    },
+    "orgUsersFollowerDelete": {
+      "description": "Follower-Beziehung eines Organisationsbenutzers löschen (Entfolgen)"
+    },
+    "orgUsersFollowerList": {
+      "description": "Follower eines Organisationsbenutzers auflisten"
+    },
+    "orgUsersFollowingList": {
+      "description": "Gefolgte Benutzer eines Organisationsbenutzers auflisten"
+    },
+    "orgUsersGeneratePasswordResetToken": {
+      "description": "Passwort-Reset-Token für einen Organisationsbenutzer generieren. Nur für Super Admins. Zugriff mit API-Tokens wird blockiert."
+    },
+    "orgUsersGetByUsername": {
+      "description": "Organisationsbenutzer anhand des Benutzernamens abrufen"
+    },
+    "orgUsersIsFollowing": {
+      "description": "Prüfen, ob ein Organisationsbenutzer jemandem folgt"
+    },
+    "orgUsersList": {
+      "description": "Alle Organisationsbenutzer auflisten. Nur für Super Admins. Zugriff mit API-Tokens wird blockiert."
+    },
+    "orgUsersProfileCreate": {
+      "description": "Profil eines Organisationsbenutzers erstellen"
+    },
+    "orgUsersProfileGet": {
+      "description": "Profil eines Organisationsbenutzers abrufen"
+    },
+    "orgUsersProfileUpdate": {
+      "description": "Profil eines Organisationsbenutzers aktualisieren"
+    },
+    "orgUsersResendInvite": {
+      "description": "Einladung an einen bestimmten Benutzer erneut senden. Nur für Super Admins. Zugriff mit API-Tokens wird blockiert."
+    },
+    "orgUsersUpdate": {
+      "description": "Organisationsbenutzer anhand der Benutzer-ID aktualisieren. Nur für Super Admins. Zugriff mit API-Tokens wird blockiert."
+    },
+    "pluginList": {
+      "description": "Alle Plugins auflisten"
+    },
+    "pluginRead": {
+      "description": "Plugin-Daten anhand der ID abrufen"
+    },
+    "pluginStatus": {
+      "description": "Prüfen, ob ein Plugin aktiv ist"
+    },
+    "pluginTest": {
+      "description": "Testen, ob das Plugin mit den angegebenen Konfigurationen funktioniert"
+    },
+    "pluginUpdate": {
+      "description": "Plugin-Daten anhand der ID aktualisieren"
+    },
+    "pluginWebhookList": {
+      "description": "Alle Webhook-Plugins auflisten"
+    },
+    "publicDataAttachmentDownload": {
+      "description": "Anhang aus einer geteilten Ansicht herunterladen"
+    },
+    "publicDataCalendarRowList": {
+      "description": "Alle Zeilen in der Kalenderansicht einer Tabelle auflisten"
+    },
+    "publicDataCreate": {
+      "description": "Neue Zeile für die Ziel-geteilte-Ansicht erstellen"
+    },
+    "publicDataGroupBy": {
+      "description": "Alle Zeilen einer geteilten Ansicht, gruppiert nach einer Spalte, auflisten"
+    },
+    "publicDataGroupByCount": {
+      "description": "Anzahl der Gruppen der angegebenen Abfrage abrufen"
+    },
+    "publicDataList": {
+      "description": "Alle Zeilen einer geteilten Ansicht auflisten"
+    },
+    "publicDataNestedList": {
+      "description": "Alle verschachtelten Listendaten in einer bestimmten geteilten Ansicht auflisten"
+    },
+    "publicDataRelationList": {
+      "description": "Verschachtelte Datenbeziehung auflisten"
+    },
+    "publicDataTableAggregate": {
+      "description": "Aggregierte Daten aus einer bestimmten Tabelle lesen"
+    },
+    "publicDataTableBulkAggregate": {
+      "description": "Aggregierte Massendaten aus einer bestimmten Tabelle mit den angegebenen Filtern lesen"
+    },
+    "publicDataTableBulkDataList": {
+      "description": "Massendaten aus einer bestimmten Tabelle mit den angegebenen Filtern lesen"
+    },
+    "publicDataTableBulkGroup": {
+      "description": "Gruppierte Massendaten aus einer bestimmten Tabelle mit den angegebenen Filtern lesen"
+    },
+    "publicDbViewRowCount": {
+      "description": "Anzahl der Zeilen in der angegebenen Tabellenansicht zählen"
+    },
+    "publicExportData": {
+      "description": "Export als Job auslösen"
+    },
+    "publicGroupedDataList": {
+      "description": "Gruppierte Daten einer geteilten Ansicht auflisten"
+    },
+    "publicSharedBaseGet": {
+      "description": "Metadaten der geteilten Quelle abrufen"
+    },
+    "publicSharedViewMetaGet": {
+      "description": "Metadaten der geteilten Ansicht abrufen"
+    },
+    "sourceCreate": {
+      "description": "Neue Quelle in einer bestimmten Base erstellen"
+    },
+    "sourceDelete": {
+      "description": "Quelldetails einer bestimmten Base löschen"
+    },
+    "sourceList": {
+      "description": "Quellenliste einer Base abrufen"
+    },
+    "sourceMetaDiffGet": {
+      "description": "Metadatenunterschied zwischen NC_DB und externen Datenquellen in einer bestimmten Quelle abrufen"
+    },
+    "sourceMetaDiffSync": {
+      "description": "Metadatenunterschied zwischen NC_DB und externen Datenquellen in einer bestimmten Quelle synchronisieren"
+    },
+    "sourceRead": {
+      "description": "Quelldetails einer bestimmten Base abrufen"
+    },
+    "sourceUpdate": {
+      "description": "Quelldetails einer bestimmten Base aktualisieren"
+    },
+    "storageUpload": {
+      "description": "Anhang hochladen"
+    },
+    "storageUploadByUrl": {
+      "description": "Anhang per URL hochladen. Wird bei der Airtable-Migration verwendet."
+    },
+    "tableCreate": {
+      "description": "Neue Tabelle in einer bestimmten Base und Quelle erstellen"
+    },
+    "tableList": {
+      "description": "Alle Tabellen einer bestimmten Base und Quelle auflisten"
+    },
+    "userProfileUpdate": {
+      "description": "Benutzerprofil aktualisieren"
+    },
+    "utilsAggregatedMetaInfo": {
+      "description": "Aggregierte Metainformationen wie tableCount, dbViewCount, viewCount usw. abrufen"
+    },
+    "utilsAppHealth": {
+      "description": "Gesundheitsstatus der Anwendung abrufen"
+    },
+    "utilsAppInfo": {
+      "description": "Anwendungsinformationen wie authType, defaultLimit, version usw. abrufen"
+    },
+    "utilsAppVersion": {
+      "description": "Anwendungsversion abrufen"
+    },
+    "utilsAxiosRequestMake": {
+      "description": "Generischer Axios-Aufruf"
+    },
+    "utilsCacheDelete": {
+      "description": "Alle Schlüssel-Wert-Paare in NocoCache löschen"
+    },
+    "utilsCacheGet": {
+      "description": "Alle Schlüssel-Wert-Paare in NocoCache abrufen"
+    },
+    "utilsCommandPalette": {
+      "description": "Dynamische Vorschläge für die Befehlspalette abhängig vom Scope abrufen"
+    },
+    "utilsCommentCount": {
+      "description": "Gibt die Anzahl der Kommentare der angegebenen Abfrage zurück."
+    },
+    "utilsCommentDelete": {
+      "description": "Kommentar löschen"
+    },
+    "utilsCommentList": {
+      "description": "Alle Kommentare auflisten"
+    },
+    "utilsCommentRow": {
+      "description": "Neuen Kommentar in einer Zeile erstellen."
+    },
+    "utilsCommentUpdate": {
+      "description": "Kommentar aktualisieren"
+    },
+    "utilsErrorReport": {
+      "description": "Fehlerberichte"
+    },
+    "utilsTestConnection": {
+      "description": "Datenbankverbindung testen"
+    },
+    "utilsUrlToConfig": {
+      "description": "XC-URL aus JDBC extrahieren und in Verbindungskonfiguration parsen"
+    },
+    "nocodbWebhookReceive": {
+      "description": "Liest einen NocoDB-Webhook in Trigger-Ereignisse ein"
+    }
+  },
+  "variable": {
+    "NOCODB_BASE_URL": {
+      "displayName": "NocoDB-Basis-URL",
+      "description": "Die Basis-URL der NocoDB-API."
+    }
+  },
+  "credential": {
+    "nocodb": {
+      "displayName": "NocoDB",
+      "description": "NocoDB-Integration für Pikku"
+    },
+    "nocodbWebhookSecret": {
+      "displayName": "NocoDB Webhook-Secret",
+      "description": "Der Wert eines Headers, der dem NocoDB-Webhook als X-Webhook-Token hinzugefügt wird"
+    }
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "function.contactDelete.description": {
+    "en": "0193d60fca6f",
+    "by": "machine"
+  },
+  "function.contactGet.description": {
+    "en": "787c59036679",
+    "by": "machine"
+  },
+  "function.contactList.description": {
+    "en": "028b09b42135",
+    "by": "machine"
+  },
+  "function.contactUpsert.description": {
+    "en": "10d01fb4078f",
+    "by": "machine"
+  },
+  "function.listCreate.description": {
+    "en": "59a5c2b0ec79",
+    "by": "machine"
+  },
+  "function.listDelete.description": {
+    "en": "b4ccd467d733",
+    "by": "machine"
+  },
+  "function.listGet.description": {
+    "en": "861623d1c3be",
+    "by": "machine"
+  },
+  "function.listList.description": {
+    "en": "7e139b2eccc5",
+    "by": "machine"
+  },
+  "function.listUpdate.description": {
+    "en": "c32c3f728370",
+    "by": "machine"
+  },
+  "function.mailSend.description": {
+    "en": "a668acbc953d",
+    "by": "machine"
+  },
+  "function.sendgridWebhookCheck.description": {
+    "en": "192b1a91aae2",
+    "by": "machine"
+  },
+  "function.sendgridWebhookSetup.description": {
+    "en": "7a62b3b8548d",
+    "by": "machine"
+  },
+  "function.sendgridWebhookTeardown.description": {
+    "en": "052bb6c0e0bd",
+    "by": "machine"
+  },
+  "function.sendgridWebhookReceive.description": {
+    "en": "5c602e0f9eed",
+    "by": "machine"
+  },
+  "node.contactDelete.displayName": {
+    "en": "f988de6aa2e6",
+    "by": "machine"
+  },
+  "node.contactDelete.category": {
+    "en": "b450645debe2",
+    "by": "machine"
+  },
+  "node.contactDelete.description": {
+    "en": "0193d60fca6f",
+    "by": "machine"
+  },
+  "node.contactGet.displayName": {
+    "en": "f767f7ebffb0",
+    "by": "machine"
+  },
+  "node.contactGet.category": {
+    "en": "b450645debe2",
+    "by": "machine"
+  },
+  "node.contactGet.description": {
+    "en": "787c59036679",
+    "by": "machine"
+  },
+  "node.contactList.displayName": {
+    "en": "5c31508a10bd",
+    "by": "machine"
+  },
+  "node.contactList.category": {
+    "en": "b450645debe2",
+    "by": "machine"
+  },
+  "node.contactList.description": {
+    "en": "028b09b42135",
+    "by": "machine"
+  },
+  "node.contactUpsert.displayName": {
+    "en": "41ea63f3ae64",
+    "by": "machine"
+  },
+  "node.contactUpsert.category": {
+    "en": "b450645debe2",
+    "by": "machine"
+  },
+  "node.contactUpsert.description": {
+    "en": "10d01fb4078f",
+    "by": "machine"
+  },
+  "node.listCreate.displayName": {
+    "en": "71926daeade2",
+    "by": "machine"
+  },
+  "node.listCreate.category": {
+    "en": "308d5a0903f2",
+    "by": "machine"
+  },
+  "node.listCreate.description": {
+    "en": "59a5c2b0ec79",
+    "by": "machine"
+  },
+  "node.listDelete.displayName": {
+    "en": "ed620ecff0da",
+    "by": "machine"
+  },
+  "node.listDelete.category": {
+    "en": "308d5a0903f2",
+    "by": "machine"
+  },
+  "node.listDelete.description": {
+    "en": "b4ccd467d733",
+    "by": "machine"
+  },
+  "node.listGet.displayName": {
+    "en": "2d6c47bf41b1",
+    "by": "machine"
+  },
+  "node.listGet.category": {
+    "en": "308d5a0903f2",
+    "by": "machine"
+  },
+  "node.listGet.description": {
+    "en": "861623d1c3be",
+    "by": "machine"
+  },
+  "node.listList.displayName": {
+    "en": "0660ed8ececd",
+    "by": "machine"
+  },
+  "node.listList.category": {
+    "en": "308d5a0903f2",
+    "by": "machine"
+  },
+  "node.listList.description": {
+    "en": "7e139b2eccc5",
+    "by": "machine"
+  },
+  "node.listUpdate.displayName": {
+    "en": "bdeea08d255a",
+    "by": "machine"
+  },
+  "node.listUpdate.category": {
+    "en": "308d5a0903f2",
+    "by": "machine"
+  },
+  "node.listUpdate.description": {
+    "en": "c32c3f728370",
+    "by": "machine"
+  },
+  "node.mailSend.displayName": {
+    "en": "5908bccf2211",
+    "by": "machine"
+  },
+  "node.mailSend.category": {
+    "en": "07ed6ccf6bf6",
+    "by": "machine"
+  },
+  "node.mailSend.description": {
+    "en": "a668acbc953d",
+    "by": "machine"
+  },
+  "secret.api_key.displayName": {
+    "en": "c987069cbcc7",
+    "by": "machine"
+  },
+  "credential.sendgridWebhookSecret.displayName": {
+    "en": "dcd8f892068f",
+    "by": "machine"
+  },
+  "credential.sendgridWebhookSecret.description": {
+    "en": "84805fd1105d",
+    "by": "machine"
+  }
+}

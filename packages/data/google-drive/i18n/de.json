@@ -1,0 +1,172 @@
+{
+  "function": {
+    "aboutGet": {
+      "description": "Ruft Informationen über den Benutzer, sein Drive und die Systemfunktionen ab."
+    },
+    "changesGetStartPageToken": {
+      "description": "Ruft das Start-pageToken zum Auflisten künftiger Änderungen ab."
+    },
+    "changesList": {
+      "description": "Listet die Änderungen für einen Benutzer oder ein geteiltes Laufwerk auf."
+    },
+    "changesWatch": {
+      "description": "Abonniert Änderungen für einen Benutzer. Um diese Methode zu verwenden, müssen Sie den Query-Parameter pageToken angeben."
+    },
+    "channelsStop": {
+      "description": "Beendet die Überwachung von Ressourcen über diesen Channel"
+    },
+    "commentsCreate": {
+      "description": "Erstellt einen Kommentar zu einer Datei."
+    },
+    "commentsDelete": {
+      "description": "Löscht einen Kommentar."
+    },
+    "commentsGet": {
+      "description": "Ruft einen Kommentar anhand der ID ab."
+    },
+    "commentsList": {
+      "description": "Listet die Kommentare einer Datei auf."
+    },
+    "commentsUpdate": {
+      "description": "Aktualisiert einen Kommentar mit Patch-Semantik."
+    },
+    "drivesCreate": {
+      "description": "Erstellt ein geteiltes Laufwerk."
+    },
+    "drivesDelete": {
+      "description": "Löscht ein geteiltes Laufwerk, für das der Benutzer Organisator ist, endgültig. Das geteilte Laufwerk darf keine Elemente enthalten, die nicht im Papierkorb liegen."
+    },
+    "drivesGet": {
+      "description": "Ruft die Metadaten eines geteilten Laufwerks anhand der ID ab."
+    },
+    "drivesHide": {
+      "description": "Blendet ein geteiltes Laufwerk in der Standardansicht aus."
+    },
+    "drivesList": {
+      "description": "Listet die geteilten Laufwerke des Benutzers auf."
+    },
+    "drivesUnhide": {
+      "description": "Stellt ein geteiltes Laufwerk in der Standardansicht wieder her."
+    },
+    "drivesUpdate": {
+      "description": "Aktualisiert die Metadaten eines geteilten Laufwerks."
+    },
+    "filesCopy": {
+      "description": "Erstellt eine Kopie einer Datei und wendet angeforderte Updates mit Patch-Semantik an. Ordner können nicht kopiert werden."
+    },
+    "filesCreate": {
+      "description": "Erstellt eine Datei."
+    },
+    "filesDelete": {
+      "description": "Löscht eine dem Benutzer gehörende Datei endgültig, ohne sie in den Papierkorb zu verschieben. Gehört die Datei zu einem geteilten Laufwerk, muss der Benutzer Organisator des übergeordneten Elements sein. Ist das Ziel ein Ordner, werden auch alle dem Benutzer gehörenden untergeordneten Elemente gelöscht."
+    },
+    "filesEmptyTrash": {
+      "description": "Löscht alle Dateien des Benutzers im Papierkorb endgültig."
+    },
+    "filesExport": {
+      "description": "Exportiert ein Google-Workspace-Dokument in den angeforderten MIME-Typ und gibt die exportierten Bytes zurück. Beachten Sie, dass der exportierte Inhalt auf 10 MB begrenzt ist."
+    },
+    "filesGenerateIds": {
+      "description": "Erzeugt eine Reihe von Datei-IDs, die in Erstellungs- oder Kopieranfragen angegeben werden können."
+    },
+    "filesGet": {
+      "description": "Ruft die Metadaten oder den Inhalt einer Datei anhand der ID ab."
+    },
+    "filesList": {
+      "description": "Listet Dateien auf oder durchsucht sie."
+    },
+    "filesListLabels": {
+      "description": "Listet die Labels einer Datei auf."
+    },
+    "filesModifyLabels": {
+      "description": "Ändert die Menge der Labels einer Datei."
+    },
+    "filesUpdate": {
+      "description": "Aktualisiert die Metadaten und/oder den Inhalt einer Datei. Füllen Sie beim Aufruf dieser Methode nur die Felder der Anfrage aus, die Sie ändern möchten. Beim Aktualisieren von Feldern können sich einige Felder automatisch ändern, etwa modifiedDate. Diese Methode unterstützt Patch-Semantik."
+    },
+    "filesWatch": {
+      "description": "Abonniert Änderungen an einer Datei."
+    },
+    "permissionsCreate": {
+      "description": "Erstellt eine Berechtigung für eine Datei oder ein geteiltes Laufwerk. Weitere Informationen zum Erstellen von Berechtigungen finden Sie unter „Dateien, Ordner und Laufwerke freigeben“."
+    },
+    "permissionsDelete": {
+      "description": "Löscht eine Berechtigung."
+    },
+    "permissionsGet": {
+      "description": "Ruft eine Berechtigung anhand der ID ab."
+    },
+    "permissionsList": {
+      "description": "Listet die Berechtigungen einer Datei oder eines geteilten Laufwerks auf."
+    },
+    "permissionsUpdate": {
+      "description": "Aktualisiert eine Berechtigung mit Patch-Semantik."
+    },
+    "repliesCreate": {
+      "description": "Erstellt eine Antwort auf einen Kommentar."
+    },
+    "repliesDelete": {
+      "description": "Löscht eine Antwort."
+    },
+    "repliesGet": {
+      "description": "Ruft eine Antwort anhand der ID ab."
+    },
+    "repliesList": {
+      "description": "Listet die Antworten auf einen Kommentar auf."
+    },
+    "repliesUpdate": {
+      "description": "Aktualisiert eine Antwort mit Patch-Semantik."
+    },
+    "revisionsDelete": {
+      "description": "Löscht eine Dateiversion endgültig. Sie können nur Revisionen von Dateien mit binärem Inhalt in Google Drive löschen, wie Bilder oder Videos. Revisionen anderer Dateien wie Google Docs oder Sheets sowie die letzte verbleibende Dateiversion können nicht gelöscht werden."
+    },
+    "revisionsGet": {
+      "description": "Ruft die Metadaten oder den Inhalt einer Revision anhand der ID ab."
+    },
+    "revisionsList": {
+      "description": "Listet die Revisionen einer Datei auf."
+    },
+    "revisionsUpdate": {
+      "description": "Aktualisiert eine Revision mit Patch-Semantik."
+    },
+    "teamdrivesCreate": {
+      "description": "Veraltet, verwenden Sie stattdessen drives.create."
+    },
+    "teamdrivesDelete": {
+      "description": "Veraltet, verwenden Sie stattdessen drives.delete."
+    },
+    "teamdrivesGet": {
+      "description": "Veraltet, verwenden Sie stattdessen drives.get."
+    },
+    "teamdrivesList": {
+      "description": "Veraltet, verwenden Sie stattdessen drives.list."
+    },
+    "teamdrivesUpdate": {
+      "description": "Veraltet, verwenden Sie stattdessen drives.update"
+    },
+    "googleDriveWebhookReceive": {
+      "description": "Liest einen Google-Drive-Webhook in Trigger-Ereignisse ein"
+    }
+  },
+  "secret": {
+    "googleDriveApp": {
+      "displayName": "Google Drive OAuth-App",
+      "description": "OAuth2-App-Client-ID und -Secret für Google Drive."
+    }
+  },
+  "variable": {
+    "GOOGLE_DRIVE_BASE_URL": {
+      "displayName": "Google-Drive-Basis-URL",
+      "description": "Die Basis-URL der Google-Drive-API."
+    }
+  },
+  "credential": {
+    "googleDrive": {
+      "displayName": "Google Drive"
+    },
+    "googleDriveWebhookSecret": {
+      "displayName": "Google Drive Webhook-Secret",
+      "description": "Das Token, das beim Öffnen des Push-Channels angegeben wurde"
+    }
+  }
+}

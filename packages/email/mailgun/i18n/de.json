@@ -1,0 +1,29 @@
+{
+  "function": {
+    "messagesSend": {
+      "description": "Sendet eine E-Mail über Mailgun"
+    },
+    "mailgunWebhookReceive": {
+      "description": "Liest einen Mailgun-Webhook in Trigger-Ereignisse ein"
+    }
+  },
+  "node": {
+    "messagesSend": {
+      "displayName": "E-Mail senden",
+      "category": "Nachrichten",
+      "description": "Sendet eine E-Mail über Mailgun"
+    }
+  },
+  "secret": {
+    "mailgun": {
+      "displayName": "Mailgun-API",
+      "description": "E-Mail-Zustelldienst"
+    }
+  },
+  "credential": {
+    "mailgunWebhookSecret": {
+      "displayName": "Mailgun Webhook-Secret",
+      "description": "Der HTTP-Webhook-Signaturschlüssel des Kontos"
+    }
+  }
+}
