@@ -47,7 +47,7 @@ Register a tracker on a single event if one ticket per problem is required. Regi
 
 ## Reconcile a failed delivery
 
-Each successful write returns a provider reference. A provider receipt means the provider accepted the request. Human acknowledgement is a separate action. PagerDuty uses the same incident key for all transitions and Elasticsearch uses a distinct document ID per delivery. For the other sinks an uncertain send stops automatic retries. Check the destination using its reference or correlation ID. Only replay after confirming the original operation did not succeed. Keep the reviewer identity and reason with the replay command.
+Each successful write returns a provider reference. A provider receipt means the provider accepted the request. Human acknowledgement is a separate action. Elasticsearch uses a distinct document ID per delivery. Use a stable concrete index for replay. For all other sinks an uncertain send stops automatic retries. PagerDuty uses the same incident key for all transitions. [PagerDuty deduplicates alerts while the incident remains unresolved](https://docs.pagerduty.com/incident-management/incidents/alerts). Retrying a trigger after an operator resolves the provider incident can page the team again. Check the destination using its reference or correlation ID. Only replay after confirming the original operation did not succeed. Keep the reviewer identity and reason with the replay command.
 
 Use a separate test account for vendor acceptance. Check permissions, instance-specific workflow states and an actual receipt before enabling a live route. No vendor account is needed for the local suite.
 

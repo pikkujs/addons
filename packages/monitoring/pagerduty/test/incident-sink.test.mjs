@@ -23,6 +23,7 @@ test('PagerDuty correlates the incident through escalation, acknowledgement and 
     source: 'shop',
     region: 'eu',
   })
+  assert.equal(sink.idempotent, false)
   for (const action of ['declared', 'escalated', 'acknowledged', 'resolved']) {
     const receipt = await sink.write(
       { ...event, event: 'incident.' + action },

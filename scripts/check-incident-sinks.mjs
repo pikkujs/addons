@@ -134,6 +134,16 @@ now += 5000
 const restarted = boot()
 await restarted.flush()
 assert.equal(signl4Calls, 1)
+assert.equal(calls.length, 1)
+const pending = (await restarted.deliveries()).find((d) => d.destination === 'pd')
+assert.equal(pending.status, 'failed')
+assert.equal(pending.ambiguous, true)
+await assert.rejects(restarted.retry(pending.id), /Confirm the provider outcome/)
+await restarted.retry(pending.id, {
+  principalId: 'ops',
+  reason: 'Confirmed no trigger reached the provider',
+})
+await restarted.flush()
 assert.equal(calls.length, 2)
 assert.deepEqual(calls[0], calls[1])
 const [incident] = await restarted.inbox()
@@ -153,5 +163,5 @@ assert.equal(
   2
 )
 console.log(
-  'Nine public factories satisfy IncidentSink. Restart, retry, ambiguous receipt and resolution passed.'
+  'Nine public factories satisfy IncidentSink. Restart, reviewed replay, ambiguous receipt and resolution passed.'
 )

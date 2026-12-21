@@ -23,7 +23,7 @@ export function createPagerDutyIncidentSink(options: PagerDutyIncidentOptions) {
       : 'https://events.pagerduty.com/v2/enqueue'
   return {
     id,
-    idempotent: true,
+    idempotent: false,
     async write(event: PagerDutyEvent, deliveryId: string) {
       const action =
         event.event === 'incident.acknowledged'
