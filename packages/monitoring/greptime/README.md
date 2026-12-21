@@ -22,6 +22,11 @@ wireAddon({
 
 Without `PIKKU_GREPTIME_URL` the app refuses to start; there is no in-memory fallback.
 
+For incident scans, `rootSpans` accepts a `completed` interval in milliseconds
+alongside the request start range. Both include `since` and exclude `until`.
+Greptime applies them before the row limit and rounds duration to the nearest
+millisecond as it does when returning the span.
+
 Writes go in as OTLP/HTTP, reads come out as SQL over HTTP. To run the real-database
 tests, start a GreptimeDB v1.3.0 (`greptime standalone start`, OTLP on) and run
 `GREPTIME_URL=http://127.0.0.1:4000 bun test test/unit`; the header of
