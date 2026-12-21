@@ -11,6 +11,34 @@
         "node-gyp": "^13.2.0",
       },
     },
+    "packages/ai/ai": {
+      "name": "@pikku/addon-ai",
+      "version": "0.0.1",
+      "devDependencies": {
+        "@pikku/cli": "^0.12.225",
+        "@pikku/core": "^0.12.171",
+        "@standard-schema/spec": "^1.1.0",
+        "typescript": "7.1.2",
+      },
+      "peerDependencies": {
+        "@pikku/core": "^0.12.171",
+        "zod": "^4",
+      },
+    },
+    "packages/ai/ai/test": {
+      "name": "@pikku/test-ai",
+      "dependencies": {
+        "@pikku/addon-ai": "workspace:*",
+        "@pikku/core": "^0.12.171",
+      },
+      "devDependencies": {
+        "@pikku/cli": "^0.12.225",
+        "@types/node": "^26",
+        "tsx": "^4",
+        "typescript": "7.1.2",
+        "zod": "4.6.5",
+      },
+    },
     "packages/ai/assemblyai": {
       "name": "@pikku/addon-assemblyai",
       "version": "0.1.9",
@@ -6532,6 +6560,8 @@
 
     "@pikku/addon-agile-crm": ["@pikku/addon-agile-crm@workspace:packages/crm/agile-crm"],
 
+    "@pikku/addon-ai": ["@pikku/addon-ai@workspace:packages/ai/ai"],
+
     "@pikku/addon-ai-whisper-asr": ["@pikku/addon-ai-whisper-asr@workspace:packages/ai/whisper-asr"],
 
     "@pikku/addon-airtable": ["@pikku/addon-airtable@workspace:packages/database/airtable"],
@@ -7037,6 +7067,8 @@
     "@pikku/test": ["@pikku/test@0.12.4", "", { "peerDependencies": { "@pikku/core": "^0.12.170" } }, "sha512-xpeBw0jbq0Edw7Qommqdm88J4ON3EH5BSS6dlmOjb6DAo/lLzTrFHO8vuxbj+lqByhRTJU4aEBmIdSoiJ9D/bA=="],
 
     "@pikku/test-agile-crm": ["@pikku/test-agile-crm@workspace:packages/crm/agile-crm/test"],
+
+    "@pikku/test-ai": ["@pikku/test-ai@workspace:packages/ai/ai/test"],
 
     "@pikku/test-airtop": ["@pikku/test-airtop@workspace:packages/automation/airtop/test"],
 
@@ -8703,6 +8735,8 @@
     "typed-function": ["typed-function@4.2.2", "", {}, "sha512-VwaXim9Gp1bngi/q3do8hgttYn2uC3MoT/gfuMWylnj1IeZBUAyPddHZlo1K05BDoj8DYPpMdiHqH1dDYdJf2A=="],
 
     "typed-inject": ["typed-inject@5.0.0", "", {}, "sha512-0Ql2ORqBORLMdAW89TQKZsb1PQkFGImFfVmncXWe7a+AA3+7dh7Se9exxZowH4kbnlvKEFkMxUYdHUpjYWFJaA=="],
+
+    "typescript": ["typescript@7.1.2", "", { "optionalDependencies": { "@typescript/typescript-aix-ppc64": "7.1.2", "@typescript/typescript-android-arm64": "7.1.2", "@typescript/typescript-darwin-arm64": "7.1.2", "@typescript/typescript-darwin-x64": "7.1.2", "@typescript/typescript-freebsd-arm64": "7.1.2", "@typescript/typescript-freebsd-x64": "7.1.2", "@typescript/typescript-linux-arm": "7.1.2", "@typescript/typescript-linux-arm64": "7.1.2", "@typescript/typescript-linux-loong64": "7.1.2", "@typescript/typescript-linux-mips64el": "7.1.2", "@typescript/typescript-linux-ppc64": "7.1.2", "@typescript/typescript-linux-riscv64": "7.1.2", "@typescript/typescript-linux-s390x": "7.1.2", "@typescript/typescript-linux-x64": "7.1.2", "@typescript/typescript-netbsd-arm64": "7.1.2", "@typescript/typescript-netbsd-x64": "7.1.2", "@typescript/typescript-openbsd-arm64": "7.1.2", "@typescript/typescript-openbsd-x64": "7.1.2", "@typescript/typescript-sunos-x64": "7.1.2", "@typescript/typescript-win32-arm64": "7.1.2", "@typescript/typescript-win32-x64": "7.1.2" }, "bin": { "tsc": "bin/tsc" } }, "sha512-cdQgy9zeZD9/O33DgeCRmRCC2Krndfwy28I/iE3smiIe94nXIxVHOHTWDa/uVFOXVjsUlc6IWAgtn7cGAVIEog=="],
 
     "uc.micro": ["uc.micro@3.0.0", "", {}, "sha512-U3PppEkleoTnIfi8BozMx3yju3qc/L6SwqWo2Sw+54PX+PX0q9I+r1Um5HCmqD7n9VDX5/v3vQH/AjA6deDdtw=="],
 
