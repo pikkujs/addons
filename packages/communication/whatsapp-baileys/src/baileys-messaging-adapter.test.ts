@@ -133,10 +133,7 @@ describe('BaileysMessagingAdapter', () => {
       assert.ok(result)
       assert.equal(result.senderId, '120363123456789@g.us')
       assert.equal(result.text, 'Hello group!')
-      assert.equal(
-        result.metadata?.participant,
-        '491234567890@s.whatsapp.net'
-      )
+      assert.equal(result.metadata?.participant, '491234567890@s.whatsapp.net')
       assert.equal(result.metadata?.pushName, 'Alice')
     })
   })
@@ -216,4 +213,19 @@ describe('BaileysMessagingAdapter', () => {
       })
     })
   })
+})
+
+test('ignores missing sender IDs and normalizes optional Baileys metadata', () => {
+  const adapter = new BaileysMessagingAdapter()
+  const message = { conversation: 'hi' }
+  assert.equal(adapter.parse({ key: {}, message }), null)
+  const incoming = adapter.parse({
+    key: { remoteJid: '123@s.whatsapp.net', id: 'm1' },
+    message,
+    pushName: null,
+  })
+  assert.ok(incoming)
+  const name: string | undefined = incoming.metadata.pushName
+  assert.equal(name, undefined)
+  assert.equal(incoming.metadata.messageId, 'm1')
 })

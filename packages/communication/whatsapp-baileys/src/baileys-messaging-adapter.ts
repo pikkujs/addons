@@ -4,9 +4,27 @@ import type {
   OutboundMessage,
 } from '@pikku/core/messaging'
 import type { BaileysAdapterOptions } from './baileys.types.js'
-import { useMultiFileAuthState } from '@whiskeysockets/baileys'
+import {
+  useMultiFileAuthState,
+  type AnyMessageContent,
+} from '@whiskeysockets/baileys'
 import makeWASocket from '@whiskeysockets/baileys'
 import qrcode from 'qrcode-terminal'
+
+/** Routing and contact information from a linked WhatsApp device. */
+export interface BaileysInboundMessage extends InboundMessage {
+  metadata: {
+    messageId?: string
+    participant?: string
+    pushName?: string
+  }
+}
+
+/** Use the installed Baileys client's native content types for rich replies. */
+export type BaileysOutboundMessage = OutboundMessage<AnyMessageContent>
+
+const optionalString = (value: unknown) =>
+  typeof value === 'string' ? value : undefined
 
 /**
  * Baileys-based WhatsApp messaging adapter (listener type).
@@ -28,7 +46,10 @@ import qrcode from 'qrcode-terminal'
  * await messagingService.start()
  * ```
  */
-export class BaileysMessagingAdapter implements MessagingAdapter {
+export class BaileysMessagingAdapter implements MessagingAdapter<
+  BaileysInboundMessage,
+  BaileysOutboundMessage
+> {
   readonly name = 'baileys'
 
   private sock: any = null
@@ -43,7 +64,7 @@ export class BaileysMessagingAdapter implements MessagingAdapter {
    * Parse a Baileys messages.upsert event item into an InboundMessage.
    * Returns null for messages that should be ignored (bot's own replies, status broadcasts, empty).
    */
-  parse(data: unknown): InboundMessage | null {
+  parse(data: unknown): BaileysInboundMessage | null {
     const msg = data as Record<string, any>
     if (!msg?.key || !msg.message) {
       return null
@@ -59,7 +80,8 @@ export class BaileysMessagingAdapter implements MessagingAdapter {
       return null
     }
 
-    const senderId = msg.key.remoteJid as string
+    const senderId = msg.key.remoteJid
+    if (typeof senderId !== 'string' || !senderId) return null
     const message = msg.message
 
     // Skip protocol/system messages (key exchange, history sync, etc.)
@@ -89,12 +111,12 @@ export class BaileysMessagingAdapter implements MessagingAdapter {
 
     return {
       senderId,
-      text,
+      text: typeof text === 'string' ? text : '',
       raw: msg,
       metadata: {
-        messageId: msg.key.id,
-        participant: msg.key.participant,
-        pushName: msg.pushName,
+        messageId: optionalString(msg.key.id),
+        participant: optionalString(msg.key.participant),
+        pushName: optionalString(msg.pushName),
       },
     }
   }
@@ -102,16 +124,15 @@ export class BaileysMessagingAdapter implements MessagingAdapter {
   /**
    * Send a message to a WhatsApp user via Baileys.
    */
-  async send(
-    senderId: string,
-    message: OutboundMessage
-  ): Promise<void> {
+  async send(senderId: string, message: BaileysOutboundMessage): Promise<void> {
     if (!this.sock) {
       throw new Error('Baileys adapter is not connected')
     }
 
     if (message.text) {
-      const result = await this.sock.sendMessage(senderId, { text: message.text })
+      const result = await this.sock.sendMessage(senderId, {
+        text: message.text,
+      })
       if (result?.key?.id) this.sentMessageIds.add(result.key.id)
     }
 
@@ -219,8 +240,7 @@ export class BaileysMessagingAdapter implements MessagingAdapter {
         }
 
         if (update.connection === 'close') {
-          const statusCode =
-            update.lastDisconnect?.error?.output?.statusCode
+          const statusCode = update.lastDisconnect?.error?.output?.statusCode
           // DisconnectReason.loggedOut === 401
           if (statusCode !== 401) {
             // Reconnect

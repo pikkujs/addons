@@ -280,3 +280,27 @@ describe('WhatsAppMessagingAdapter', () => {
     })
   })
 })
+
+test('ignores a Cloud API message without a sender or message ID', () => {
+  const { service } = createMockWhatsappService()
+  const adapter = new WhatsAppMessagingAdapter(service, 'token', 'secret')
+  const parse = (message: unknown) =>
+    adapter.parse({
+      object: 'whatsapp_business_account',
+      entry: [
+        { changes: [{ field: 'messages', value: { messages: [message] } }] },
+      ],
+    })
+  assert.equal(parse({ type: 'text', from: '123' }), null)
+  assert.equal(parse({ type: 'text', id: 'm1' }), null)
+  const incoming = parse({
+    type: 'text',
+    id: 'm2',
+    from: '123',
+    timestamp: 123,
+  })
+  assert.ok(incoming)
+  const id: string = incoming.metadata.messageId
+  assert.equal(id, 'm2')
+  assert.equal(incoming.metadata.timestamp, undefined)
+})

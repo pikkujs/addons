@@ -23,6 +23,10 @@ wireMessaging({
 
 Return an outbound message from the handler or call `wire.messaging.reply({ text })` to reply to its sender.
 
+## Handler types
+
+Use `InboundMessage` and `OutboundMessage` from `@pikku/core/messaging` for a shared text handler. For provider-specific behavior, import `WhatsAppInboundMessage` and `WhatsAppOutboundMessage` from this package. The message ID and message type are required. The contact name and phone number ID are optional. The reply type checks Cloud API content such as templates, images and reactions.
+
 ### Webhook signature verification
 
 Every inbound message delivery is authenticated against Meta's

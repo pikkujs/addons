@@ -41,6 +41,10 @@ await listeners.stop()
 
 The adapter prints the pairing code to the terminal by default. Pass an `onQR` callback in the adapter options to display it elsewhere. Keep the authentication directory private and persist it between restarts.
 
+## Handler types
+
+Use `InboundMessage` and `OutboundMessage` from `@pikku/core/messaging` for a shared text handler. For provider-specific behavior, import `BaileysInboundMessage` and `BaileysOutboundMessage` from this package. The message ID, group participant and push name are optional. Rich replies use `AnyMessageContent` from the installed Baileys client.
+
 ## Dependencies
 
 - `@whiskeysockets/baileys` — peer dependency
