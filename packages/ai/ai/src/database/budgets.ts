@@ -68,6 +68,8 @@ export async function resolveRoute(ctx: Context, model: string) {
   if (!row) deny('not_found')
   const route = validateRoute(JSON.parse(row.config))
   if (!route.enabled || route.id !== model) deny('forbidden')
+  if (ctx.routeAvailable && !ctx.routeAvailable(tenant.id, route))
+    deny('not_found')
   return { route, revision: row.revision }
 }
 

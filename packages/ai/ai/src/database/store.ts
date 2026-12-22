@@ -20,7 +20,13 @@ export type Actor = {
   grants: Grants
   session: GatewaySession
 }
-export type Context = { trx: Tx; tenant: Tenant; now: number; actor: Actor }
+export type Context = {
+  trx: Tx
+  tenant: Tenant
+  now: number
+  actor: Actor
+  routeAvailable?: Installation['routeAvailable']
+}
 export type AccountContext = {
   session: GatewaySession
   run: <T>(
@@ -185,7 +191,13 @@ export function scoped(
         session.ai.tenantId
       )
       const actor = await verify(trx, tenant, now, session, scope)
-      return operation({ tenant, actor, now, trx })
+      return operation({
+        tenant,
+        actor,
+        now,
+        trx,
+        routeAvailable: installation.routeAvailable,
+      })
     })
   return { session, run, finish: (operation) => run(undefined, operation) }
 }

@@ -13,3 +13,5 @@ Add bounded usage exports, fenced expiry, audited settlement and correction, and
 Support crash-safe local owner provisioning with a host vault shared across replicas. Let hosts issue keys and update ownership atomically, and retire only fully reconciled tenants.
 
 Pin an inference alias inside admission, return idempotent usage receipts and support fenced writer transfer and rollback on a shared database.
+
+Allow a host to restrict admission and discovery to locally configured targets. Include an open-source standalone Bun host with scoped management reads, Chat and Responses inference, webhook maintenance and an operator verification suite.

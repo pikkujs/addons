@@ -1,0 +1,60 @@
+name: AI gateway
+on:
+  pull_request:
+    paths:
+      - packages/ai/ai/**
+      - .github/workflows/ai-gateway.yml
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: local-only
+        ports:
+          - 5432/tcp
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s
+          --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.5.0
+      - run: bun install --frozen-lockfile --ignore-scripts
+      - working-directory: packages/ai/ai
+        run: |
+          bun run build
+          bun run test
+      - working-directory: packages/ai/ai/test
+        env:
+          PIKKU_AI_TEST_PG: postgresql://postgres:local-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/postgres
+          PIKKU_AI_TEST_WEBHOOK: '1'
+        run: |
+          bun run test
+          bun run test:schema
+      - working-directory: packages/ai/ai/gateway
+        env:
+          PIKKU_AI_TEST_LOOPBACK: '1'
+        run: |
+          bun run pikku
+          bun run verify
+          bun run bundle
+          docker build --tag pikku-gateway:test .
+          mkdir -m 700 "$RUNNER_TEMP/ai-store"
+          echo '{"installationId":"ci","writerId":"ci-1"}' > "$RUNNER_TEMP/ai-store/gateway.json"
+          for command in init check; do
+            docker run --rm --network none --user "$(id -u):$(id -g)" \
+              -v "$RUNNER_TEMP/ai-store:/data" pikku-gateway:test "$command" /data
+          done

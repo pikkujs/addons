@@ -269,3 +269,13 @@ Verify the original bytes with `verifyUsageWebhook` before consuming the
 event. Allow old and current keys during rotation. A replay signs a new
 timestamp for the same event. Use the same durable receipt path for callbacks
 and feed reads. Only acknowledge after the event or inbox entry commits.
+
+## Run the standalone host
+
+The [Bun gateway](gateway/README.md) mounts this addon in a separate process.
+It includes a private operator CLI, independent inference and management
+listeners, and a [compatibility and benchmark report](gateway/QUALIFICATION.md).
+The optional installation callback `routeAvailable` restricts discovery and
+admission to targets bound on this host. Leave it unset for ordinary embedded
+operation. Use `writerCheckpoint` and `transferWriter` only from a trusted
+provisioning process with the current owner credential.

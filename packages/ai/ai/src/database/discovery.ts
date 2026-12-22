@@ -194,6 +194,8 @@ export function discovery(context: AccountContext) {
         for (const row of rows.slice(0, 500)) {
           const route = validateRoute(JSON.parse(row.config))
           if (!route.enabled || route.id !== row.id) continue
+          if (ctx.routeAvailable && !ctx.routeAvailable(ctx.tenant.id, route))
+            continue
           try {
             await priceFor(ctx, route)
             models.push(capabilities(route))

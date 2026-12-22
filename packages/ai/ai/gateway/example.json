@@ -1,0 +1,26 @@
+{
+  "installationId": "demo",
+  "writerId": "local-1",
+  "port": 8787,
+  "adminPort": 8788,
+  "bindings": [
+    {
+      "tenantId": "demo",
+      "baseURL": "http://127.0.0.1:8080/v1",
+      "route": {
+        "id": "local",
+        "provider": "local.chat",
+        "upstreamModel": "local-test",
+        "credentialRef": "local",
+        "enabled": true,
+        "mode": "local",
+        "payer": "local",
+        "cache": "none",
+        "maxInputTokens": 2048,
+        "maxOutputTokens": 256,
+        "capabilities": ["chat", "stream"],
+        "timeoutMs": 60000
+      }
+    }
+  ]
+}

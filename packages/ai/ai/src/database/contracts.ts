@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import type { UsageWebhooks } from './delivery.js'
-import { identifier } from '../catalog.js'
+import { identifier, type ModelRoute } from '../catalog.js'
 
 export const gatewayScopes = [
   'gateway:inference:invoke',
@@ -82,6 +82,8 @@ export type Installation = {
   installationId: string
   writerId: string
   webhooks?: UsageWebhooks
+  /** Optional synchronous host allowlist, shared by discovery and admission. */
+  routeAvailable?: (tenantId: string, route: Readonly<ModelRoute>) => boolean
   /** Optional explicit database clock override for deterministic simulations. */
   now?: () => number
 }
