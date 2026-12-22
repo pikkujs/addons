@@ -163,6 +163,10 @@ export async function verify(
   return { key, session, grants }
 }
 
+export function transaction<T>(db: DB, run: (trx: Tx) => Promise<T>) {
+  return db.isTransaction ? run(db as Tx) : db.transaction().execute(run)
+}
+
 export function scoped(
   db: DB,
   installation: Installation,
@@ -174,7 +178,7 @@ export function scoped(
     scope: GatewayScope | undefined,
     operation: (ctx: Context) => Promise<T>
   ) =>
-    db.transaction().execute(async (trx) => {
+    transaction(db, async (trx) => {
       const { tenant, now } = await guard(
         trx,
         installation,
@@ -191,9 +195,9 @@ export async function issue(
   tenantId: string,
   keyId: string,
   subjectId: string,
-  issuedAt: number
+  issuedAt: number,
+  token = newToken()
 ) {
-  const token = newToken()
   const leaseId = id('lease')
   await trx
     .insertInto('aiLease')
@@ -212,12 +216,15 @@ export async function issue(
 
 /** For the trusted local provisioning path only. Never exposed as an addon function. */
 export function bootstrap(db: DB, installation: Installation, grants: Grants) {
-  return async (input: { tenantId: string; subjectId: string }) => {
+  return async (
+    input: { tenantId: string; subjectId: string },
+    saved?: string
+  ) => {
     const tenantId = identifier.parse(input.tenantId)
     const subjectId = identifier.parse(input.subjectId)
     return db.transaction().execute(async (trx) => {
       const now = await timestamp(trx, installation)
-      await trx
+      const inserted = await trx
         .insertInto('aiTenant')
         .values({
           id: tenantId,
@@ -230,7 +237,13 @@ export function bootstrap(db: DB, installation: Installation, grants: Grants) {
           activePriceVersion: null,
           createdAt: now,
         })
-        .execute()
+        .onConflict((oc) => oc.column('id').doNothing())
+        .returning('id')
+        .executeTakeFirst()
+      if (!inserted) {
+        if (saved) return
+        deny('version_conflict')
+      }
       if (subjectId === 'tenant') deny('invalid_request')
       await trx
         .insertInto('aiSubject')
@@ -244,7 +257,8 @@ export function bootstrap(db: DB, installation: Installation, grants: Grants) {
         tenantId,
         keyId,
         subjectId,
-        now
+        now,
+        saved
       )
       await trx
         .insertInto('aiKey')

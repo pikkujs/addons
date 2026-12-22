@@ -1,7 +1,12 @@
+import { z } from 'zod'
+import type { Kysely, Transaction } from 'kysely'
+import type { GatewayTables } from '../../db/tables.js'
 import { verifyDelegation } from './delegation.js'
 import { identifier } from '../catalog.js'
 import {
   deny,
+  reason,
+  idempotencyKey,
   gatewayScopes,
   GrantsSchema,
   type GatewaySession,
@@ -17,11 +22,15 @@ import { feed } from './feed.js'
 import { accounting } from './accounting.js'
 import {
   bootstrap,
+  command,
+  ownerOnly,
+  newToken,
   checked,
   digest,
   guard,
   scoped,
   activeLease,
+  transaction,
   type DB,
 } from './store.js'
 export type { GatewayTables } from '../../db/tables.js'
@@ -29,14 +38,114 @@ export * from './contracts.js'
 export * from './usage-event.js'
 export { verifyUsageWebhook, type UsageWebhooks } from './delivery.js'
 
+const Retirement = z.strictObject({
+  idempotencyKey,
+  reason,
+  through: z.number().int().nonnegative(),
+})
+
 /** One instance per host database. Use the same writer identity on all active replicas. */
-export function createGateway(db: DB, options: Installation) {
+export function createGateway<Host extends GatewayTables>(
+  db: Kysely<Host>,
+  options: Installation
+) {
+  if (db.isTransaction) deny('invalid_request')
+  const installation = Object.freeze({ ...options })
+  // Kysely 0.29.6 is invariant in its table map. Expose the checked
+  // subset only, retaining the host connection, schema and plugins.
+  const root = openGateway(db as unknown as DB, installation)
+  return {
+    ...root,
+    /** Share an ownership transaction with a trusted host. Never expose
+     * inference or external delivery before the surrounding commit. */
+    async manage<T extends GatewayTables>(trx: Transaction<T>, token: string) {
+      if (!trx.isTransaction) deny('invalid_request')
+      const host = openGateway(trx as unknown as DB, installation)
+      const session = await host.authenticate(token)
+      if (!host.isProvisioner(session)) deny('forbidden')
+      const {
+        importPrices,
+        activatePrices,
+        putRoute,
+        createKey,
+        updateKey,
+        rotateKey,
+        revokeKey,
+        getKey,
+        getRoute,
+        listRoutes,
+        applyPolicy,
+      } = host.forSession(session)
+      return {
+        session,
+        importPrices,
+        activatePrices,
+        putRoute,
+        createKey,
+        updateKey,
+        rotateKey,
+        revokeKey,
+        getKey,
+        getRoute,
+        listRoutes,
+        applyPolicy,
+        /** Archive the tenant only after the host has consumed every accounting event. */
+        retire(raw: z.input<typeof Retirement>) {
+          const input = Retirement.parse(raw)
+          const context = scoped(trx as unknown as DB, installation, session)
+          return command(
+            context,
+            'gateway:keys:manage',
+            'retire',
+            input,
+            async (ctx) => {
+              ownerOnly(ctx)
+              const { tenant, trx } = ctx
+              if (tenant.position !== input.through) deny('version_conflict')
+              const open = await trx
+                .selectFrom('aiAttempt')
+                .select('id')
+                .where('tenantId', '=', tenant.id)
+                .where('state', 'not in', [
+                  'settled',
+                  'written_off',
+                  'not_dispatched',
+                ])
+                .executeTakeFirst()
+              const pending = await trx
+                .selectFrom('aiPublication')
+                .select('id')
+                .where('tenantId', '=', tenant.id)
+                .where('state', 'not in', ['queued', 'cancelled'])
+                .executeTakeFirst()
+              if (open || pending) deny('version_conflict')
+              await trx
+                .updateTable('aiTenant')
+                .set({ state: 'retired' })
+                .where('id', '=', tenant.id)
+                .execute()
+              return { through: tenant.position }
+            }
+          )
+        },
+        async identify(credential: string) {
+          const { ai } = await host.authenticate(credential)
+          if (ai.tenantId !== session.ai.tenantId) deny('forbidden')
+          return ai
+        },
+      }
+    },
+  }
+}
+
+function openGateway(db: DB, options: Installation) {
   const installation = Object.freeze({
     ...options,
     installationId: identifier.parse(options.installationId),
     writerId: identifier.parse(options.writerId),
   })
   const sessions = new WeakMap<GatewaySession['ai'], string[] | null>()
+  const provisioners = new WeakSet<GatewaySession['ai']>()
   const administrators = new WeakSet<GatewaySession['ai']>()
   async function authenticate(token: string): Promise<GatewaySession> {
     if (typeof token !== 'string' || !/^pkai_[a-f0-9]{64}$/.test(token))
@@ -49,7 +158,7 @@ export function createGateway(db: DB, options: Installation) {
       .executeTakeFirst()
     if (!lease) deny('unauthorized')
     const { tenantId, keyId, subjectId } = lease
-    return db.transaction().execute(async (trx) => {
+    return transaction(db, async (trx) => {
       const { tenant, now } = await guard(trx, installation, tenantId)
       const key = await trx
         .selectFrom('aiKey')
@@ -82,6 +191,7 @@ export function createGateway(db: DB, options: Installation) {
         keyRevision: key.revision,
       })
       sessions.set(ai, grants.allowModels)
+      if (grants.owner && key.issuerId === null) provisioners.add(ai)
       if (grants.owner) administrators.add(ai)
       const session = { userId: subjectId, ai, scopes: [...grants.scopes] }
       Object.freeze(session.scopes)
@@ -113,16 +223,44 @@ export function createGateway(db: DB, options: Installation) {
       ...delivery(context, installation.webhooks),
     }
   }
+  const provision = bootstrap(db, installation, {
+    subjects: [],
+    owner: true,
+    delegatedBy: [],
+    requirePolicies: [],
+    maxConcurrent: 16,
+    allowModels: null,
+    scopes: [...gatewayScopes],
+  })
   return {
-    bootstrap: bootstrap(db, installation, {
-      subjects: [],
-      owner: true,
-      delegatedBy: [],
-      requirePolicies: [],
-      maxConcurrent: 16,
-      allowModels: null,
-      scopes: [...gatewayScopes],
-    }),
+    bootstrap: async (input: { tenantId: string; subjectId: string }) => {
+      const created = await provision(input)
+      if (!created) deny('version_conflict')
+      return created
+    },
+    /** Local hosts persist one winning secret before the first DB transaction.
+     * The keeper must implement atomic get-or-create. A lost, revoked or
+     * unrelated secret cannot replace the original owner. */
+    async ensureOwner(
+      input: { tenantId: string; subjectId: string },
+      keep: (candidate: string) => Promise<string>
+    ) {
+      const tenantId = identifier.parse(input.tenantId)
+      const subjectId = identifier.parse(input.subjectId)
+      if (subjectId === 'tenant') deny('invalid_request')
+      const saved = await keep(newToken())
+      if (typeof saved !== 'string' || !/^pkai_[a-f0-9]{64}$/.test(saved))
+        deny('unauthorized')
+      await provision({ tenantId, subjectId }, saved)
+      const session = await authenticate(saved)
+      if (
+        !provisioners.has(session.ai) ||
+        session.ai.tenantId !== tenantId ||
+        session.ai.subjectId !== subjectId
+      )
+        deny('unauthorized')
+      return forSession(session)
+    },
     authenticate,
     forSession,
     isMember(session: Partial<GatewaySession> | undefined) {
@@ -130,6 +268,13 @@ export function createGateway(db: DB, options: Installation) {
         !!session?.ai &&
         session.userId === session.ai.subjectId &&
         sessions.has(session.ai)
+      )
+    },
+    isProvisioner(session: Partial<GatewaySession> | undefined) {
+      return (
+        !!session?.ai &&
+        session.userId === session.ai.subjectId &&
+        provisioners.has(session.ai)
       )
     },
     isAdministrator(session: Partial<GatewaySession> | undefined) {

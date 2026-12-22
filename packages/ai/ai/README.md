@@ -109,6 +109,33 @@ const metered = runner.withMetering(
 )
 ```
 
+For automatic bootstrap use `ensureOwner` instead of the two setup calls.
+The trusted vault must atomically keep and return one winning secret per
+installation and tenant, even when replicas start together. Keep the vault
+and database together when restoring a backup.
+
+```ts
+const owner = await aiGateway.ensureOwner(
+  { tenantId: 'example', subjectId: 'operator' },
+  candidate => vault.getOrCreate('primary/example/owner', candidate)
+)
+```
+
+A crash after the vault write is safe to retry. An existing tenant rejects
+a lost, revoked or unrelated credential. Do not mount bootstrap or the
+keeper on a network route. Keep this account private to provisioning code.
+
+Use `await aiGateway.manage(trx, ownerToken)` inside a host database
+transaction to change policies and ownership together. Only the original
+provisioning account can open this handle. It deliberately omits dispatch
+and delivery. Complete the transaction before returning any issued secret.
+
+For permanent account closure, first reconcile all events and save their
+count. Call `manager.retire({ through: count, reason, idempotencyKey })` in
+the closure transaction. Any new event, live or unresolved attempt, or
+unhandled publication blocks retirement. A commit fences every credential
+and preserves the audit trail. A rollback keeps the account active.
+
 `kysely` uses the host's camel-case mapping and an existing SQLite or
 PostgreSQL connection. Use one stable installation ID. Replicas of the active
 deployment share a writer ID. Changing the ID in configuration alone fences
