@@ -3,9 +3,9 @@ import { definePlugin } from '#pikku/addon/screens'
 export default definePlugin({
   title: 'whatsapp__title',
   screens: [],
-  gateways: {
+  messaging: {
     whatsapp: {
-      title: 'whatsapp_gateway__title',
+      title: 'whatsapp_messaging__title',
       setup: [
         { kind: 'keys', secret: 'WHATSAPP_CREDENTIALS', text: 'whatsapp_keys' },
         {

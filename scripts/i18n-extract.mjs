@@ -41,11 +41,11 @@ const readMetaFile = async (dir, baseName) => {
 
 const readEnglishMeta = async (metaDir) => {
   const meta = new LocalMetaService(metaDir)
-  const [fn, trigger, gateway, workflow, secret, variable, credential, scope, role, flag, keypair, addonConsole] =
+  const [fn, trigger, messaging, workflow, secret, variable, credential, scope, role, flag, keypair, addonConsole] =
     await Promise.all([
       meta.getFunctionsMeta(),
       meta.getTriggerMeta(),
-      meta.getGatewayMeta(),
+      meta.getMessagingMeta(),
       meta.getWorkflowMeta(),
       meta.getSecretsMeta(),
       meta.getVariablesMeta(),
@@ -57,7 +57,7 @@ const readEnglishMeta = async (metaDir) => {
       readMetaFile(join(metaDir, 'console'), 'pikku-addon-meta'),
     ])
   return {
-    function: fn, trigger, gateway, workflow, secret, variable, credential,
+    function: fn, trigger, messaging, workflow, secret, variable, credential,
     scope, role, flag, keypair: keypair ?? {}, node: addonConsole?.nodes ?? {},
   }
 }

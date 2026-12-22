@@ -1,11 +1,11 @@
 import { test, describe } from 'node:test'
 import assert from 'node:assert/strict'
-import { BaileysGatewayAdapter } from './baileys-gateway-adapter.js'
+import { BaileysMessagingAdapter } from './baileys-messaging-adapter.js'
 
-describe('BaileysGatewayAdapter', () => {
+describe('BaileysMessagingAdapter', () => {
   describe('parse', () => {
     test('parses a plain text (conversation) message', () => {
-      const adapter = new BaileysGatewayAdapter()
+      const adapter = new BaileysMessagingAdapter()
 
       const result = adapter.parse({
         key: {
@@ -25,7 +25,7 @@ describe('BaileysGatewayAdapter', () => {
     })
 
     test('parses an extendedTextMessage', () => {
-      const adapter = new BaileysGatewayAdapter()
+      const adapter = new BaileysMessagingAdapter()
 
       const result = adapter.parse({
         key: {
@@ -43,7 +43,7 @@ describe('BaileysGatewayAdapter', () => {
     })
 
     test('parses an image message caption', () => {
-      const adapter = new BaileysGatewayAdapter()
+      const adapter = new BaileysMessagingAdapter()
 
       const result = adapter.parse({
         key: {
@@ -61,7 +61,7 @@ describe('BaileysGatewayAdapter', () => {
     })
 
     test('returns type indicator for media without caption', () => {
-      const adapter = new BaileysGatewayAdapter()
+      const adapter = new BaileysMessagingAdapter()
 
       const result = adapter.parse({
         key: {
@@ -79,7 +79,7 @@ describe('BaileysGatewayAdapter', () => {
     })
 
     test('filters out fromMe messages', () => {
-      const adapter = new BaileysGatewayAdapter()
+      const adapter = new BaileysMessagingAdapter()
 
       const result = adapter.parse({
         key: {
@@ -94,7 +94,7 @@ describe('BaileysGatewayAdapter', () => {
     })
 
     test('filters out status broadcast messages', () => {
-      const adapter = new BaileysGatewayAdapter()
+      const adapter = new BaileysMessagingAdapter()
 
       const result = adapter.parse({
         key: {
@@ -109,7 +109,7 @@ describe('BaileysGatewayAdapter', () => {
     })
 
     test('returns null for null/undefined data', () => {
-      const adapter = new BaileysGatewayAdapter()
+      const adapter = new BaileysMessagingAdapter()
 
       assert.equal(adapter.parse(null), null)
       assert.equal(adapter.parse(undefined), null)
@@ -117,7 +117,7 @@ describe('BaileysGatewayAdapter', () => {
     })
 
     test('parses group messages with participant', () => {
-      const adapter = new BaileysGatewayAdapter()
+      const adapter = new BaileysMessagingAdapter()
 
       const result = adapter.parse({
         key: {
@@ -143,7 +143,7 @@ describe('BaileysGatewayAdapter', () => {
 
   describe('send', () => {
     const createConnectedAdapter = () => {
-      const adapter = new BaileysGatewayAdapter()
+      const adapter = new BaileysMessagingAdapter()
       const sentMessages: Array<{
         jid: string
         content: unknown
@@ -188,7 +188,7 @@ describe('BaileysGatewayAdapter', () => {
     })
 
     test('throws when not connected', async () => {
-      const adapter = new BaileysGatewayAdapter()
+      const adapter = new BaileysMessagingAdapter()
 
       await assert.rejects(
         () =>

@@ -1,7 +1,7 @@
 import type { AuthenticationState } from '@whiskeysockets/baileys'
 
 /**
- * Options passed to BaileysGatewayAdapter constructor.
+ * Options passed to BaileysMessagingAdapter constructor.
  */
 export interface BaileysAdapterOptions {
   /** Auth dir path (default '.baileys-auth') or pre-built { state, saveCreds } */

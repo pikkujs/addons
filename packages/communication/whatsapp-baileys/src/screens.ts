@@ -3,9 +3,9 @@ import { definePlugin } from '#pikku/addon/screens'
 export default definePlugin({
   title: 'baileys__title',
   screens: [],
-  gateways: {
+  messaging: {
     baileys: {
-      title: 'baileys_gateway__title',
+      title: 'baileys_messaging__title',
       setup: [
         { kind: 'link', text: 'baileys_link' },
         { kind: 'check', expect: 'message', text: 'baileys_message' },

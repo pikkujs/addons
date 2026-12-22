@@ -10,32 +10,36 @@ WhatsApp messaging via the unofficial [Baileys](https://github.com/WhiskeySocket
 npm install @pikku/addon-whatsapp-baileys @whiskeysockets/baileys qrcode-terminal
 ```
 
-## BaileysGatewayAdapter (listener)
+## Receive messages from a linked device
+
+Register the listener in your app's wiring module. The adapter opens its socket when Pikku starts the listener.
 
 ```typescript
-import { BaileysGatewayAdapter } from '@pikku/addon-whatsapp-baileys'
-import { wireGateway, startListenerGateway } from '@pikku/core/gateway'
-import { useMultiFileAuthState } from '@whiskeysockets/baileys'
+import { BaileysMessagingAdapter } from '@pikku/addon-whatsapp-baileys'
+import { wireMessaging } from '#pikku/messaging'
+import { handler } from './whatsapp.function.js'
 
-const adapter = new BaileysGatewayAdapter()
-wireGateway({ name: 'baileys', type: 'listener', adapter, func: handler })
-
-const handleMessage = await startListenerGateway('baileys', singletonServices)
-const { state, saveCreds } = await useMultiFileAuthState('./auth')
-const disconnect = await adapter.connect(
-  { auth: { state, saveCreds } },
-  handleMessage
-)
+wireMessaging({
+  name: 'baileys',
+  platform: 'baileys',
+  type: 'listener',
+  adapter: new BaileysMessagingAdapter({ auth: '.baileys-auth' }),
+  func: handler,
+})
 ```
 
-By default, the adapter prints the QR code to the terminal via `qrcode-terminal`. To handle the QR yourself, pass an `onQR` callback:
+If you manage the server lifecycle yourself, start the listener service after Pikku initializes the application and stop it during shutdown.
 
 ```typescript
-const disconnect = await adapter.connect(
-  { auth: { state, saveCreds }, onQR: (qr) => { /* custom QR handling */ } },
-  handleMessage
-)
+import { LocalMessagingService } from '@pikku/core/services/local-messaging'
+
+const listeners = new LocalMessagingService()
+await listeners.start()
+// During shutdown
+await listeners.stop()
 ```
+
+The adapter prints the pairing code to the terminal by default. Pass an `onQR` callback in the adapter options to display it elsewhere. Keep the authentication directory private and persist it between restarts.
 
 ## Dependencies
 

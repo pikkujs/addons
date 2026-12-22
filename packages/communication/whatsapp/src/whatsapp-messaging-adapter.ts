@@ -1,23 +1,23 @@
 import type {
-  GatewayAdapter,
-  GatewayInboundMessage,
-  GatewayOutboundMessage,
+  MessagingAdapter,
+  InboundMessage,
+  OutboundMessage,
   WebhookVerificationResult,
-} from '@pikku/core/gateway'
+} from '@pikku/core/messaging'
 import type { PikkuHTTPRequest } from '@pikku/core/http'
 import { UnauthorizedError } from '@pikku/core/errors'
 import type { WhatsappService } from './whatsapp-api.service.js'
 import { verifyWhatsAppSignature } from './whatsapp-signature.js'
 
 /**
- * WhatsApp Cloud API gateway adapter.
+ * WhatsApp Cloud API messaging adapter.
  *
  * Handles:
- * - Parsing Meta webhook payloads into normalized GatewayInboundMessage
+ * - Parsing Meta webhook payloads into normalized inbound messages
  * - Sending messages back via the WhatsApp Cloud API
  * - GET webhook verification challenges
  */
-export class WhatsAppGatewayAdapter implements GatewayAdapter {
+export class WhatsAppMessagingAdapter implements MessagingAdapter {
   readonly name = 'whatsapp'
 
   constructor(
@@ -35,10 +35,10 @@ export class WhatsAppGatewayAdapter implements GatewayAdapter {
   }
 
   /**
-   * Parse a Meta webhook payload into a GatewayInboundMessage.
+   * Parse a Meta webhook payload into an InboundMessage.
    * Returns null for non-message events (delivery receipts, status updates, etc.)
    */
-  parse(data: unknown): GatewayInboundMessage | null {
+  parse(data: unknown): InboundMessage | null {
     const payload = data as Record<string, any>
 
     if (payload?.object !== 'whatsapp_business_account') {
@@ -97,7 +97,7 @@ export class WhatsAppGatewayAdapter implements GatewayAdapter {
   /**
    * Send a message to a WhatsApp user via the Cloud API.
    */
-  async send(senderId: string, message: GatewayOutboundMessage): Promise<void> {
+  async send(senderId: string, message: OutboundMessage): Promise<void> {
     if (message.text) {
       await this.whatsapp.request(
         'POST',
