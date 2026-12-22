@@ -18,7 +18,7 @@ existing path.
 | Cost | Both protocols check totals, cached reads and reasoning. Separate tests check reported cost, calculated cost, retry receipts and missing evidence. Actual provider usage formats require independent verification. |
 | Local CPU | A llama.cpp completion using SmolLM2 135M Instruct Q4_K_M returned Paris. The test adapter wrapped CLI output and timing counters in a Chat response. A local usage event settled at zero cost. |
 | Management | Generated Pikku RPC with five remote read operations. Provisioning, mutations, webhook replay, reconciliation and transfer remain local. |
-| Persistence | SQLite and embedded PostgreSQL (PGlite) passed alias admission and writer transfer tests. PGlite serializes connections. Native PostgreSQL concurrency requires the separate server suite. The compiled executable verified a quiesced SQLite snapshot, restart and two writer changes. |
+| Persistence | SQLite and native PostgreSQL passed concurrent admissions, process recovery and writer transfer tests. Regenerating migrations left all 18 tables unchanged on both databases. The compiled executable verified a quiesced SQLite snapshot, restart and two writer changes. |
 
 The default OpenAI-compatible contract excludes stored conversations,
 background jobs, built-in tools, images, audio, embeddings, subscription
@@ -46,9 +46,12 @@ LLAMA_COMPLETION=/path/to/llama-completion LLAMA_MODEL=/path/to/smol.gguf bun te
 
 The [PR workflow](../../../../.github/workflows/ai-gateway.yml) includes
 native PostgreSQL, loopback and an isolated container startup check.
-Those checks and a multi-host trial still need results. Local verification
-covered the macOS binary and the Docker build's JavaScript input compiled
-from an isolated directory. The Linux image was not run locally.
+All 89 database and integration tests passed locally, including native
+PostgreSQL and webhook delivery. All 34 gateway tests passed, including
+loopback HTTP cancellation and CPU inference. Local verification covered
+the macOS binary and the Docker build's JavaScript input compiled from
+an isolated directory. Linux image validation runs in CI. A separate
+multi-host trial remains open.
 
 ## Performance sample
 
