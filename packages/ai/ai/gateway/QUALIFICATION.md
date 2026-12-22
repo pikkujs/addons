@@ -50,10 +50,16 @@ All 89 database and integration tests passed locally, including native
 PostgreSQL and webhook delivery. All 34 gateway tests passed, including
 loopback HTTP cancellation and CPU inference. Local verification covered
 the macOS binary and the Docker build's JavaScript input compiled from
-an isolated directory. Linux image validation runs in CI. A separate
-multi-host trial remains open.
+an isolated directory. The [Linux run on 8de537ff](https://github.com/pikkujs/addons/actions/runs/51010586612)
+passed the 30 addon tests, 89 integration tests and 33 gateway tests.
+The local llama.cpp test was skipped in CI. The Linux binary passed
+restore and rollback checks. The container built and ran `init` and
+`check` with networking disabled. A multi-host trial remains open.
 
 ## Performance sample
+
+See the [gateway benchmark plan](BENCHMARKS.md) for the Bifrost, LiteLLM
+and Agentgateway methods and the proposed HTTP comparison.
 
 Run with a local build of the Pikku branch that provides
 `VercelAgentRunner.withMetering`. Each process authenticates against the
