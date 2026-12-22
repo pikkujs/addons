@@ -19,6 +19,7 @@ import { management } from './management.js'
 import { recovery } from './recovery.js'
 import { delivery } from './delivery.js'
 import { feed } from './feed.js'
+import { writer } from './writer.js'
 import { accounting } from './accounting.js'
 import {
   bootstrap,
@@ -262,6 +263,7 @@ function openGateway(db: DB, options: Installation) {
       return forSession(session)
     },
     authenticate,
+    ...writer(db, installation, authenticate, provisioners),
     forSession,
     isMember(session: Partial<GatewaySession> | undefined) {
       return (

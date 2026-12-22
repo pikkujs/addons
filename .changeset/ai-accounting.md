@@ -11,3 +11,5 @@ Add bounded virtual keys, issuer checks, policy revisions, usage summaries and c
 Add bounded usage exports, fenced expiry, audited settlement and correction, and signed event delivery through Pikku's webhook service. Verify concurrent workers and recovery on SQLite and PostgreSQL.
 
 Support crash-safe local owner provisioning with a host vault shared across replicas. Let hosts issue keys and update ownership atomically, and retire only fully reconciled tenants.
+
+Pin an inference alias inside admission, return idempotent usage receipts and support fenced writer transfer and rollback on a shared database.

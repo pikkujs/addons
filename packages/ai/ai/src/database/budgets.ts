@@ -201,12 +201,20 @@ async function balance(ctx: Context, rule: BudgetRule) {
 export async function evaluate(
   ctx: Context,
   model: string,
-  request?: ModelRequest,
+  request?: ModelRequest | Omit<ModelRequest, 'provider' | 'upstreamModel'>,
   options: AttemptOptions = {}
 ) {
   const { tenant, actor, trx, now } = ctx
   const { route, revision } = await resolveRoute(ctx, model)
-  const price = await priceFor(ctx, route, request)
+  const price = await priceFor(
+    ctx,
+    route,
+    request && {
+      provider: route.provider,
+      upstreamModel: route.upstreamModel,
+      ...request,
+    }
+  )
   const targetId = await targetIdentity(route)
   const targets = await trx
     .selectFrom('aiRouteTarget')

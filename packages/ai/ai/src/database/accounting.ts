@@ -3,6 +3,7 @@ import { identifier, type PriceLock } from '../catalog.js'
 import { EvidenceSchema, type CostDecision, type Evidence } from '../pricing.js'
 import type { Attempt, AttemptAuthority, BudgetReader } from '../ports.js'
 import { resolveEvidence } from './evidence.js'
+import { historicalModels } from './policies.js'
 import { evaluate } from './budgets.js'
 import { deny, idempotencyKey, positive } from './contracts.js'
 import { publish, type Intent, type Resolution } from './events.js'
@@ -32,6 +33,9 @@ const requestSchema = z.strictObject({
   structuredOutput: z.boolean(),
   endpoint: z.enum(['chat', 'responses']).optional(),
 })
+const modelSchema = requestSchema
+  .omit({ provider: true, upstreamModel: true })
+  .required({ endpoint: true })
 export const BudgetStatusInput = z.strictObject({ model: identifier })
 
 async function ownIntent(ctx: Context, attempt: Attempt): Promise<Intent> {
@@ -119,9 +123,122 @@ export async function record(
   return decision
 }
 
-export function accounting(
-  context: AccountContext
-): AttemptAuthority & BudgetReader {
+type Input = z.output<typeof modelSchema>
+type Options = z.output<typeof optionsSchema>
+
+async function admit(
+  context: AccountContext,
+  request: Input | z.output<typeof requestSchema>,
+  options: Options
+) {
+  if (options.idempotencyKey && !options.fingerprint) deny('invalid_request')
+  const dedupe = await digest(options.idempotencyKey ?? id('once'))
+  const fingerprint = await digest({ request, options })
+  return context.run('gateway:inference:invoke', async (ctx) => {
+    const { tenant, trx, actor, now } = ctx
+    const tenantId = tenant.id,
+      keyId = actor.key.id
+    const previous = await trx
+      .selectFrom('aiAttempt')
+      .select(['fingerprint', 'id', 'requestId', 'state', 'settledMicros'])
+      .where('tenantId', '=', tenantId)
+      .where('keyId', '=', keyId)
+      .where('dedupe', '=', dedupe)
+      .executeTakeFirst()
+    if (previous) {
+      if (previous.fingerprint !== fingerprint) deny('idempotency_conflict')
+      const allowed = await historicalModels(ctx)
+      if (allowed && !allowed.includes(request.model)) deny('forbidden')
+      return {
+        kind: 'receipt' as const,
+        attemptId: previous.id,
+        requestId: previous.requestId,
+        state: previous.state,
+        costMicros:
+          previous.settledMicros === null
+            ? null
+            : checked(previous.settledMicros),
+      }
+    }
+    const {
+      price,
+      targetId,
+      rejection,
+      routeRevision,
+      allocations,
+      heldMicros,
+      ceilingMicros,
+      inputBound,
+      maxOutputTokens,
+    } = await evaluate(ctx, request.model, request, options)
+    if (rejection) deny(rejection)
+    const attemptId = id('att')
+    const requestId = id('req')
+    const fence = 1
+    await trx
+      .insertInto('aiAttempt')
+      .values({
+        tenantId,
+        id: attemptId,
+        keyId,
+        subjectId: actor.key.subjectId,
+        leaseId: actor.session.ai.leaseId,
+        keyRevision: actor.key.revision,
+        requestId,
+        dedupe,
+        fingerprint,
+        agentId: actor.grants.agentId ?? null,
+        runId: actor.grants.runId ?? null,
+        model: request.model,
+        provider: price.route.provider,
+        upstreamModel: price.route.upstreamModel,
+        targetId,
+        priceLock: JSON.stringify(price),
+        routeRevision,
+        policyRevision: tenant.revision,
+        state: 'admitted',
+        admittedAt: now,
+        dispatchedAt: null,
+        leaseUntil: checked(now + price.route.timeoutMs),
+        fence,
+        revision: 0,
+        inputBound,
+        maxOutputTokens,
+        ceilingMicros,
+        heldMicros,
+        settledMicros: null,
+        terminalHash: null,
+        evidence: null,
+        decision: null,
+        inputTokens: null,
+        outputTokens: null,
+        providerRequestId: null,
+      })
+      .execute()
+    if (allocations.length)
+      await trx
+        .insertInto('aiAllocation')
+        .values(
+          allocations.map((allocation) => ({
+            tenantId,
+            attemptId,
+            ...allocation,
+          }))
+        )
+        .execute()
+    return {
+      kind: 'admitted' as const,
+      requestId,
+      attempt: { id: attemptId, price, fence, maxOutputTokens },
+    }
+  })
+}
+
+export function accounting(context: AccountContext): AttemptAuthority &
+  BudgetReader & {
+    /** Trusted transport only. Bind an alias inside the admission transaction. */
+    admitModel(request: Input, options: Options): ReturnType<typeof admit>
+  } {
   return {
     getBudgetStatus(input) {
       const { model } = BudgetStatusInput.parse(input)
@@ -130,97 +247,21 @@ export function accounting(
         async (ctx) => (await evaluate(ctx, model)).status
       )
     },
+    async admitModel(request, options) {
+      return admit(
+        context,
+        modelSchema.parse(request),
+        optionsSchema.parse(options)
+      )
+    },
     async admit(rawRequest, rawOptions) {
-      const request = requestSchema.parse(rawRequest)
-      const options = optionsSchema.parse(rawOptions)
-      if (options.idempotencyKey && !options.fingerprint)
-        deny('invalid_request')
-      const dedupe = await digest(options.idempotencyKey ?? id('once'))
-      const fingerprint = await digest({ request, options })
-      return context.run('gateway:inference:invoke', async (ctx) => {
-        const { tenant, trx, actor, now } = ctx
-        const tenantId = tenant.id,
-          keyId = actor.key.id
-        const previous = await trx
-          .selectFrom('aiAttempt')
-          .select('fingerprint')
-          .where('tenantId', '=', tenantId)
-          .where('keyId', '=', keyId)
-          .where('dedupe', '=', dedupe)
-          .executeTakeFirst()
-        if (previous)
-          deny(
-            previous.fingerprint === fingerprint
-              ? 'attempt_exists'
-              : 'idempotency_conflict'
-          )
-        const {
-          price,
-          targetId,
-          rejection,
-          routeRevision,
-          allocations,
-          heldMicros,
-          ceilingMicros,
-          inputBound,
-          maxOutputTokens,
-        } = await evaluate(ctx, request.model, request, options)
-        if (rejection) deny(rejection)
-        const attemptId = id('att')
-        const fence = 1
-        await trx
-          .insertInto('aiAttempt')
-          .values({
-            tenantId,
-            id: attemptId,
-            keyId,
-            subjectId: actor.key.subjectId,
-            leaseId: actor.session.ai.leaseId,
-            keyRevision: actor.key.revision,
-            requestId: id('req'),
-            dedupe,
-            fingerprint,
-            agentId: actor.grants.agentId ?? null,
-            runId: actor.grants.runId ?? null,
-            model: request.model,
-            provider: request.provider,
-            upstreamModel: request.upstreamModel,
-            targetId,
-            priceLock: JSON.stringify(price),
-            routeRevision,
-            policyRevision: tenant.revision,
-            state: 'admitted',
-            admittedAt: now,
-            dispatchedAt: null,
-            leaseUntil: checked(now + price.route.timeoutMs),
-            fence,
-            revision: 0,
-            inputBound,
-            maxOutputTokens,
-            ceilingMicros,
-            heldMicros,
-            settledMicros: null,
-            terminalHash: null,
-            evidence: null,
-            decision: null,
-            inputTokens: null,
-            outputTokens: null,
-            providerRequestId: null,
-          })
-          .execute()
-        if (allocations.length)
-          await trx
-            .insertInto('aiAllocation')
-            .values(
-              allocations.map((allocation) => ({
-                tenantId,
-                attemptId,
-                ...allocation,
-              }))
-            )
-            .execute()
-        return { id: attemptId, price, fence, maxOutputTokens }
-      })
+      const result = await admit(
+        context,
+        requestSchema.parse(rawRequest),
+        optionsSchema.parse(rawOptions)
+      )
+      if (result.kind === 'receipt') deny('attempt_exists')
+      return result.attempt
     },
     beforeDispatch(attempt, verifiedInputBound) {
       return context.run('gateway:inference:invoke', async (ctx) => {
