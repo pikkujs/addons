@@ -49,21 +49,25 @@ const versionsOnNpm = async (name: string): Promise<string[] | null> => {
   return Object.keys(((await res.json()) as { versions: Record<string, unknown> }).versions)
 }
 
-const waiting: { name: string; isNew: boolean }[] = []
+/** `unknown`: npm does not have it. `isNew`: that, or it has only the empty version made here. */
+const EMPTY = '0.0.0'
+const waiting: { name: string; isNew: boolean; unknown: boolean }[] = []
 const queue = all.filter(({ manifest }) => !only || only.includes(manifest.name))
 await Promise.all(
   Array.from({ length: 12 }, async () => {
     for (let next = queue.shift(); next; next = queue.shift()) {
       const { name, version } = next.manifest
       const versions = await versionsOnNpm(name)
-      if (!versions?.includes(version)) waiting.push({ name, isNew: !versions })
+      if (!versions?.includes(version)) waiting.push({ name, unknown: !versions, isNew: !versions || versions.every((v) => v === EMPTY) })
     }
   })
 )
-waiting.sort((a, b) => a.name.localeCompare(b.name))
-const start = from ? waiting.findIndex((p) => p.name.localeCompare(from) >= 0) : 0
-const todo = start < 0 ? [] : waiting.slice(start)
-const created = todo.filter((p) => p.isNew).map((p) => p.name)
+// The new ones last: npm can take a while to show them, and the others need not wait for that.
+waiting.sort((a, b) => Number(a.isNew) - Number(b.isNew) || a.name.localeCompare(b.name))
+const start = from ? waiting.findIndex((p) => p.name === from) : 0
+if (start < 0) stop(`${from} is on npm at this version already: nothing to do for it`)
+const todo = waiting.slice(start)
+const created = todo.filter((p) => p.unknown).map((p) => p.name)
 
 console.log(`${todo.length} packages the next release publishes, to be trusted from ${REPOSITORY}, ${WORKFLOW}`)
 if (created.length) console.log(`New to npm: ${created.join(', ')}`)
@@ -83,20 +87,34 @@ const npm = (args: string[], cwd = ROOT) => {
 
 if (!npm(['whoami']).ok) stop('Log in first: npm login')
 
-for (const name of created) {
+/** Puts an empty version of a package npm does not have on npm, and waits until npm shows it. */
+const create = async (name: string) => {
   const dir = mkdtempSync(join(tmpdir(), 'npm-new-'))
   try {
-    writeFileSync(join(dir, 'package.json'), JSON.stringify({ name, version: '0.0.0', description: 'Empty: the first release follows', license: 'MIT' }))
+    writeFileSync(join(dir, 'package.json'), JSON.stringify({ name, version: EMPTY, description: 'Empty: the first release follows', license: 'MIT' }))
     writeFileSync(join(dir, 'README.md'), `# ${name}\n\nEmpty. The first release follows from https://github.com/${REPOSITORY}.\n`)
-    if (!npm(['publish', '--access', 'public'], dir).ok) stop(`\nCould not create ${name}. Nothing was trusted yet; run this again.`)
+    const { ok, said } = npm(['publish', '--access', 'public'], dir)
+    // npm got it in an attempt before this one and does not show it yet.
+    if (!ok && !/previously (staged|published) version/.test(said)) return false
   } finally {
     rmSync(dir, { recursive: true, force: true })
   }
+  console.log(`Waiting for npm to show ${name}`)
+  for (let i = 0; i < 24; i++) {
+    if (await versionsOnNpm(name)) return true
+    await new Promise((done) => setTimeout(done, 5000))
+  }
+  return false
 }
 
+const missing: string[] = []
 let already = 0
-for (const [i, { name }] of todo.entries()) {
+for (const [i, { name, unknown }] of todo.entries()) {
   console.log(`\n[${i + 1}/${todo.length}] ${name}`)
+  if (unknown && !(await create(name))) {
+    missing.push(name)
+    continue
+  }
   const { ok, said } = npm(['trust', 'github', name, '--file', WORKFLOW, '--repo', REPOSITORY, '--allow-publish', '--yes'])
   if (!ok) {
     // npm keeps one entry per package and refuses a second.
@@ -105,4 +123,5 @@ for (const [i, { name }] of todo.entries()) {
   }
   await new Promise((done) => setTimeout(done, PAUSE_MS))
 }
-console.log(`\n${todo.length - already} packages trusted${already ? `, ${already} had an entry already` : ''}. Release them within 2 days.`)
+console.log(`\n${todo.length - already - missing.length} packages trusted${already ? `, ${already} had an entry already` : ''}. Release them within 2 days.`)
+if (missing.length) stop(`\nnpm does not show these yet: ${missing.join(', ')}. Do not release before they are done; try again in a while with:\n  bun scripts/npm-trust-publishers.ts --create-new --only=${missing.join(',')}`)
