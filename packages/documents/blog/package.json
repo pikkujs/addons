@@ -1,6 +1,6 @@
 {
   "name": "@pikku/addon-blog",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Blog backend with a Pikku Studio authoring screen: posts with per-language slugs, tags, drafts and scheduling, old-path lookup, an RSS feed and moderated comments. Ships its own tables; the public site is the application's.",
   "license": "MIT",
