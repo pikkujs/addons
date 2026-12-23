@@ -1,6 +1,11 @@
 {
   "name": "@pikku/addon-whatsapp-baileys",
   "version": "0.1.6",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pikkujs/addons.git",
+    "directory": "packages/communication/whatsapp-baileys"
+  },
   "type": "module",
   "imports": {
     "#pikku/*.js": "./dist/.pikku/*.js",

@@ -1,6 +1,11 @@
 {
   "name": "@pikku/addon-plentymarkets",
   "version": "0.4.1",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pikkujs/addons.git",
+    "directory": "packages/ecommerce/plentymarkets"
+  },
   "type": "module",
   "imports": {
     "#pikku/*.js": "./dist/.pikku/*.js",

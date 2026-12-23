@@ -1,6 +1,11 @@
 {
   "name": "@pikku/addon-hackernews",
   "version": "0.1.9",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pikkujs/addons.git",
+    "directory": "packages/data/hackernews"
+  },
   "type": "module",
   "imports": {
     "#pikku/*.js": "./dist/.pikku/*.js",

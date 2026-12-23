@@ -1,6 +1,11 @@
 {
   "name": "@pikku/addon-mailgun",
   "version": "0.2.4",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pikkujs/addons.git",
+    "directory": "packages/email/mailgun"
+  },
   "type": "module",
   "imports": {
     "#pikku/*.js": "./dist/.pikku/*.js",

@@ -113,16 +113,22 @@ jobs:
     name: Release
     runs-on: ubuntu-latest
     needs: [build]
+    # npm trusted publishing: `npm publish` proves with an id-token that it runs
+    # in this file of this repository, so there is no npm token. npm knows this
+    # file by its name: renaming it, or moving this job to another one, stops
+    # every publish until scripts/npm-trust-publishers.ts is run again.
+    # Naming any permission drops the others, so the two changesets/action needs
+    # (it pushes the release branch and opens Version Packages) are named too.
+    permissions:
+      contents: write
+      pull-requests: write
+      id-token: write
     steps:
       - uses: actions/checkout@v7
-      # registry-url makes setup-node write an .npmrc that reads NODE_AUTH_TOKEN.
-      # `changeset publish` shells out to `npm publish` under bun, and
-      # changesets/action@v2 writes no .npmrc of its own, so without this every
-      # publish fails with ENEEDAUTH.
+      # No registry-url: it makes setup-node write an .npmrc that expects a token.
       - uses: actions/setup-node@v7
         with:
           node-version: 26
-          registry-url: https://registry.npmjs.org
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.4.2
@@ -138,7 +144,6 @@ jobs:
           push-git-tags: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           HUSKY: '0'
 
       # notify-registry.sh ingests into every environment listed in
