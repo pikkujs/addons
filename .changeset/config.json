@@ -9,5 +9,9 @@
   "updateInternalDependencies": "patch",
   "ignore": [
     "@pikku/test-*"
-  ]
+  ],
+  "privatePackages": {
+    "version": true,
+    "tag": false
+  }
 }
