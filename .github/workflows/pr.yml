@@ -27,5 +27,6 @@ jobs:
           key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
           restore-keys: bun-${{ runner.os }}-
       - run: node scripts/lint-secret-docs.mjs
+      - run: bun scripts/check-repository-field.ts
       - run: bun install --frozen-lockfile
       - run: bun run build

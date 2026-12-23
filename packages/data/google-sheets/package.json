@@ -1,6 +1,11 @@
 {
   "name": "@pikku/addon-google-sheets",
   "version": "0.0.11",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pikkujs/addons.git",
+    "directory": "packages/data/google-sheets"
+  },
   "type": "module",
   "imports": {
     "#pikku/*.js": "./dist/.pikku/*.js",

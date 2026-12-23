@@ -1,6 +1,11 @@
 {
   "name": "@pikku/addon-google-slides",
   "version": "0.0.11",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pikkujs/addons.git",
+    "directory": "packages/documents/google-slides"
+  },
   "type": "module",
   "imports": {
     "#pikku/*.js": "./dist/.pikku/*.js",

@@ -1,6 +1,11 @@
 {
   "name": "@pikku/addon-microsoft-one-drive",
   "version": "0.1.2",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pikkujs/addons.git",
+    "directory": "packages/cloud/microsoft-one-drive"
+  },
   "type": "module",
   "imports": {
     "#pikku/*.js": "./dist/.pikku/*.js",
