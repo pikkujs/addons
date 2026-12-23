@@ -35,7 +35,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 26
 
       # No `bun install` needed: the reconcile path only reads package.json
       # versions and calls the registry over HTTP.
