@@ -1,6 +1,11 @@
 {
   "name": "@pikku/addon-venafi-tls-protect-cloud",
   "version": "0.0.9",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pikkujs/addons.git",
+    "directory": "packages/infrastructure/venafi-tls-protect-cloud"
+  },
   "type": "module",
   "imports": {
     "#pikku/*.js": "./dist/.pikku/*.js",

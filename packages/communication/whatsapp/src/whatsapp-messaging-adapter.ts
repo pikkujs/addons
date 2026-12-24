@@ -1,23 +1,84 @@
 import type {
-  GatewayAdapter,
-  GatewayInboundMessage,
-  GatewayOutboundMessage,
+  MessagingAdapter,
+  InboundMessage,
+  OutboundMessage,
   WebhookVerificationResult,
-} from '@pikku/core/gateway'
+} from '@pikku/core/messaging'
 import type { PikkuHTTPRequest } from '@pikku/core/http'
 import { UnauthorizedError } from '@pikku/core/errors'
 import type { WhatsappService } from './whatsapp-api.service.js'
 import { verifyWhatsAppSignature } from './whatsapp-signature.js'
+import type { z } from 'zod'
+import type { componentSchema } from './functions/messages/send-template.function.js'
+
+/** Delivery context for an incoming Cloud API message. */
+export interface WhatsAppInboundMessage extends InboundMessage {
+  metadata: {
+    messageId: string
+    messageType: string
+    timestamp?: string
+    contactName?: string
+    phoneNumberId?: string
+  }
+}
+
+type Media = ({ id: string } | { link: string }) & { caption?: string }
+
+type WhatsAppContent =
+  | {
+      type: 'template'
+      template: {
+        name: string
+        language: { code: string }
+        components?: z.infer<typeof componentSchema>[]
+      }
+    }
+  | { type: 'text'; text: { body: string; preview_url?: boolean } }
+  | {
+      type: 'interactive'
+      interactive: {
+        type: string
+        action: Record<string, unknown>
+        body?: { text: string }
+        header?: Record<string, unknown>
+        footer?: { text: string }
+      }
+    }
+  | { type: 'image'; image: Media }
+  | { type: 'document'; document: Media & { filename?: string } }
+  | { type: 'audio'; audio: Media }
+  | { type: 'video'; video: Media }
+  | { type: 'sticker'; sticker: Media }
+  | {
+      type: 'location'
+      location: {
+        latitude: number
+        longitude: number
+        name?: string
+        address?: string
+      }
+    }
+  | { type: 'contacts'; contacts: Record<string, unknown>[] }
+  | { type: 'reaction'; reaction: { message_id: string; emoji: string } }
+
+/** The adapter supplies the recipient and transport fields for a Cloud API reply. */
+export type WhatsAppOutboundMessage = OutboundMessage<WhatsAppContent>
+
+const optionalString = (value: unknown) =>
+  typeof value === 'string' ? value : undefined
 
 /**
- * WhatsApp Cloud API gateway adapter.
+ * WhatsApp Cloud API messaging adapter.
  *
  * Handles:
- * - Parsing Meta webhook payloads into normalized GatewayInboundMessage
+ * - Parsing Meta webhook payloads into normalized inbound messages
  * - Sending messages back via the WhatsApp Cloud API
  * - GET webhook verification challenges
  */
-export class WhatsAppGatewayAdapter implements GatewayAdapter {
+export class WhatsAppMessagingAdapter implements MessagingAdapter<
+  WhatsAppInboundMessage,
+  WhatsAppOutboundMessage
+> {
   readonly name = 'whatsapp'
 
   constructor(
@@ -35,10 +96,10 @@ export class WhatsAppGatewayAdapter implements GatewayAdapter {
   }
 
   /**
-   * Parse a Meta webhook payload into a GatewayInboundMessage.
+   * Parse a Meta webhook payload into an InboundMessage.
    * Returns null for non-message events (delivery receipts, status updates, etc.)
    */
-  parse(data: unknown): GatewayInboundMessage | null {
+  parse(data: unknown): WhatsAppInboundMessage | null {
     const payload = data as Record<string, any>
 
     if (payload?.object !== 'whatsapp_business_account') {
@@ -53,7 +114,13 @@ export class WhatsAppGatewayAdapter implements GatewayAdapter {
 
     const value = change.value
     const message = value?.messages?.[0]
-    if (!message) {
+    if (
+      typeof message?.from !== 'string' ||
+      !message.from ||
+      typeof message.id !== 'string' ||
+      !message.id ||
+      typeof message.type !== 'string'
+    ) {
       return null
     }
 
@@ -82,14 +149,14 @@ export class WhatsAppGatewayAdapter implements GatewayAdapter {
 
     return {
       senderId,
-      text,
+      text: typeof text === 'string' ? text : '',
       raw: payload,
       metadata: {
         messageId: message.id,
-        timestamp: message.timestamp,
+        timestamp: optionalString(message.timestamp),
         messageType: message.type,
-        contactName: contact?.profile?.name,
-        phoneNumberId: value.metadata?.phone_number_id,
+        contactName: optionalString(contact?.profile?.name),
+        phoneNumberId: optionalString(value.metadata?.phone_number_id),
       },
     }
   }
@@ -97,7 +164,10 @@ export class WhatsAppGatewayAdapter implements GatewayAdapter {
   /**
    * Send a message to a WhatsApp user via the Cloud API.
    */
-  async send(senderId: string, message: GatewayOutboundMessage): Promise<void> {
+  async send(
+    senderId: string,
+    message: WhatsAppOutboundMessage
+  ): Promise<void> {
     if (message.text) {
       await this.whatsapp.request(
         'POST',
@@ -120,10 +190,10 @@ export class WhatsAppGatewayAdapter implements GatewayAdapter {
         `${this.whatsapp.phoneNumberId}/messages`,
         {
           body: {
+            ...message.richContent,
             messaging_product: 'whatsapp',
             recipient_type: 'individual',
             to: senderId,
-            ...message.richContent,
           },
         }
       )

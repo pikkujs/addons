@@ -23,3 +23,5 @@ export { userUpdate } from './functions/userUpdate.function.js'
 export { userDelete } from './functions/userDelete.function.js'
 export { userGroupGetAll } from './functions/userGroupGetAll.function.js'
 export { userRoleGetAll } from './functions/userRoleGetAll.function.js'
+
+export * from './incident-sink.js'

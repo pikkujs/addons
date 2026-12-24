@@ -426,6 +426,7 @@ export const rootSpansQuery = (
   q: {
     since: number
     until?: number
+    completed?: { since: number; until: number }
     limit?: number
     functionId?: string
     wireType?: string
@@ -439,6 +440,10 @@ export const rootSpansQuery = (
   const scoped = spanScope(scope, schema)
   if (!scoped) return null
   const upper = q.until === undefined ? '' : ` AND timestamp < ${tsMs(q.until)}`
+  const end = `(${msOf('timestamp')} + CAST(floor(duration_nano / ${NS_PER_MS}.0 + 0.5) AS BIGINT))`
+  const completed = q.completed
+    ? ` AND ${end} >= ${int(q.completed.since)} AND ${end} < ${int(q.completed.until)}`
+    : ''
   const wire =
     q.wireType === undefined
       ? ''
@@ -453,7 +458,7 @@ export const rootSpansQuery = (
     q.minDurationMs === undefined
       ? ''
       : ` AND duration_nano >= ${int(Math.round(q.minDurationMs * 1e6))}`
-  return `SELECT ${spanColumns(schema).join(', ')} FROM ${TRACES_TABLE} WHERE ${scoped} AND ${ROOT} AND timestamp >= ${tsMs(q.since)}${upper}${onlyFunction(schema, q.functionId)}${wire}${status}${slow}${spanTenant(schema, q.tenant)} ORDER BY timestamp DESC, span_id DESC LIMIT ${limit}`
+  return `SELECT ${spanColumns(schema).join(', ')} FROM ${TRACES_TABLE} WHERE ${scoped} AND ${ROOT} AND timestamp >= ${tsMs(q.since)}${upper}${completed}${onlyFunction(schema, q.functionId)}${wire}${status}${slow}${spanTenant(schema, q.tenant)} ORDER BY timestamp DESC, span_id DESC LIMIT ${limit}`
 }
 
 const QUEUE_WIRE = `${'$WIRE'} = 'queue'`

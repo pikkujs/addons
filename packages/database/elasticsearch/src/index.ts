@@ -7,3 +7,5 @@ export { indexGet } from './functions/indexGet.function.js'
 export { indexCreate } from './functions/indexCreate.function.js'
 export { indexDelete } from './functions/indexDelete.function.js'
 export { indexGetAll } from './functions/indexGetAll.function.js'
+
+export * from './incident-sink.js'

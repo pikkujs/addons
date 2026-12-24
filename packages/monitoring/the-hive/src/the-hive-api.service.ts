@@ -2,6 +2,7 @@ import { BadRequestError, ConflictError, ForbiddenError, InternalServerError, Me
 import type { TypedVariablesService } from '#pikku/addon/variables/pikku-variables.gen.js'
 
 const ROUTES: Record<string, { path: string[], query: string[], headers: string[], errors?: Record<number, string> }> = {
+  'POST /v1/alert': { path: [], query: [], headers: [] },
   "POST /alert/count": {
     "path": [],
     "query": [],

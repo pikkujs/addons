@@ -4,16 +4,28 @@ WhatsApp messaging via the official [WhatsApp Business Cloud API](https://develo
 
 > Looking for QR-code pairing with a personal account? That moved to [`@pikku/addon-whatsapp-baileys`](../whatsapp-baileys).
 
-## Gateway Adapter
-
-### WhatsAppGatewayAdapter (webhook)
+## Receive messages by webhook
 
 ```typescript
-import { WhatsAppGatewayAdapter } from '@pikku/addon-whatsapp'
+import { WhatsAppMessagingAdapter } from '@pikku/addon-whatsapp'
+import { wireMessaging } from '#pikku/messaging'
+import { handler } from './whatsapp.function.js'
 
-const adapter = new WhatsAppGatewayAdapter(whatsappService, verifyToken, appSecret)
-wireGateway({ name: 'whatsapp', type: 'webhook', route: '/webhook/whatsapp', adapter, func: handler })
+wireMessaging({
+  name: 'whatsapp',
+  platform: 'whatsapp',
+  type: 'webhook',
+  route: '/webhook/whatsapp',
+  adapter: new WhatsAppMessagingAdapter(whatsappService, verifyToken, appSecret),
+  func: handler,
+})
 ```
+
+Return an outbound message from the handler or call `wire.messaging.reply({ text })` to reply to its sender.
+
+## Handler types
+
+Use `InboundMessage` and `OutboundMessage` from `@pikku/core/messaging` for a shared text handler. For provider-specific behavior, import `WhatsAppInboundMessage` and `WhatsAppOutboundMessage` from this package. The message ID and message type are required. The contact name and phone number ID are optional. The reply type checks Cloud API content such as templates, images and reactions.
 
 ### Webhook signature verification
 
@@ -34,8 +46,8 @@ protection; a captured request stays valid until the app secret is rotated.
 
 ## Functions
 
-- `messageSend` — send a WhatsApp message
-- `messageSendTemplate` — send a template message
+- `messagesSend` — send a WhatsApp message
+- `messagesSendTemplate` — send a template message
 
 ## Secrets
 

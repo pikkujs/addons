@@ -1,6 +1,6 @@
 {
   "whatsapp__title": "WhatsApp",
-  "whatsapp_gateway__title": "WhatsApp Business",
+  "whatsapp_messaging__title": "WhatsApp Business",
   "whatsapp_keys": "Paste the access token, phone number ID, verify token and app secret of your Meta app.",
   "whatsapp_address": "Paste this address into {field}, and enter the same verify token under {verifyField}.",
   "whatsapp_verified": "Waiting for Meta to verify the address.",

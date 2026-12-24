@@ -560,6 +560,18 @@ describe('function, wire type and run views', () => {
     )
   })
 
+  test('filters root completion times before limiting and preserves the start window', () => {
+    const query = { since: 7, until: 101, completed: { since: 90, until: 100 }, limit: 1 }
+    const text = q.rootSpansQuery(scope, query, schema)!
+    const end = '((CAST(timestamp AS BIGINT) / 1000000) + CAST(floor(duration_nano / 1000000.0 + 0.5) AS BIGINT))'
+    assert.ok(text.includes('timestamp >= to_timestamp_millis(7) AND timestamp < to_timestamp_millis(101)'))
+    assert.ok(text.split(' ORDER BY ')[0].includes(`AND ${end} >= 90 AND ${end} < 100`))
+    assert.match(text, /ORDER BY timestamp DESC, span_id DESC LIMIT 1$/)
+    for (const completed of [{ since: 0.1, until: 100 }, { since: 90, until: Infinity }]) {
+      assert.throws(() => q.rootSpansQuery(scope, { ...query, completed }, schema), TypeError)
+    }
+  })
+
   test('root spans list the newest first and narrow by every filter', () => {
     const text = q.rootSpansQuery(
       scope,

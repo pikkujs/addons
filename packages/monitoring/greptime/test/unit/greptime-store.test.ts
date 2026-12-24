@@ -211,3 +211,47 @@ describe('service environment', () => {
     }
   })
 })
+
+test('rootSpans preserves the HTTP outcome, operation and hosted tenant', async () => {
+  const values = {
+    start_ms: 1000,
+    duration_nano: 3000000,
+    trace_id: 'a'.repeat(32),
+    span_id: 'b'.repeat(16),
+    parent_span_id: '',
+    span_kind: 'SPAN_KIND_SERVER',
+    span_name: 'checkout',
+    span_status_code: 'STATUS_CODE_OK',
+    'span_attributes.http.response.status_code': 503,
+    'span_attributes.pikku.outcome.producer': 'boot-a',
+    'span_attributes.pikku.outcome.sequence': 28,
+    'span_attributes.pikku.function.id': 'checkout',
+    'span_attributes.pikku.wire.type': 'http',
+    'span_attributes.pikku.org.id': 'shop',
+  }
+  const schema = [
+    'resource_attributes.pikku.project',
+    'resource_attributes.pikku.stage',
+    ...Object.keys(values),
+  ].map((column_name) => ({ table_name: 'opentelemetry_traces', column_name }))
+  const records = (rows: object[]) => ({
+    schema: { column_schemas: Object.keys(rows[0]!).map((name) => ({ name })) },
+    rows: rows.map((row) => Object.values(row)),
+  })
+  const results = [records(schema), records([values])]
+  const fake = (async () =>
+    Response.json({ output: [{ records: results.shift() }] })) as unknown as typeof fetch
+  const [span] = await store(fake).rootSpans(scope, {
+    since: 999,
+    until: 2000,
+    wireType: 'http',
+  })
+  assert.equal(span?.traceId, values.trace_id)
+  assert.equal(span?.parentSpanId, undefined)
+  assert.equal(span?.endAt, 1003)
+  assert.equal(span?.attributes['http.response.status_code'], 503)
+  assert.equal(span?.attributes['pikku.outcome.producer'], 'boot-a')
+  assert.equal(span?.attributes['pikku.outcome.sequence'], 28)
+  assert.equal(span?.attributes['pikku.org.id'], 'shop')
+  assert.equal(span?.attributes['pikku.function.id'], 'checkout')
+})

@@ -6,7 +6,7 @@ export const createWireServices = pikkuAddonWireServices(
     if (!wire.getCredential) {
       throw new Error('Credential resolution is not available in this runtime')
     }
-    const cred = await wire.getCredential<{ apiKey: string }>('elasticsearch')
+    const cred = await wire.getCredential<{ apiKey: string; scheme?: 'ApiKey' | 'Bearer' }>('elasticsearch')
     if (!cred?.apiKey) {
       throw new Error('Missing elasticsearch credential')
     }
