@@ -37,7 +37,11 @@
     "prepublishOnly": "bun run build",
     "prebuild": "pikku all",
     "build": "tsc && cp -r .pikku types dist/",
-    "pikku": "pikku all"
+    "pikku": "pikku all",
+    "test": "node --import tsx --test src/**/*.test.ts"
+  },
+  "dependencies": {
+    "@slack/web-api": "^8.9.0"
   },
   "peerDependencies": {
     "@pikku/core": "^0.12.175",
@@ -46,7 +50,9 @@
   "devDependencies": {
     "@pikku/cli": "^0.12.233",
     "@pikku/core": "^0.12.175",
+    "@types/node": "^26",
     "@typescript/native": "npm:typescript@^7.1.2",
+    "tsx": "^4",
     "zod": "^4"
   }
 }
