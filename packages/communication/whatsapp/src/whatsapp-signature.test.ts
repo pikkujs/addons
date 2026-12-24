@@ -1,7 +1,7 @@
 import { test, describe } from 'node:test'
 import assert from 'node:assert/strict'
 import { createHmac } from 'node:crypto'
-import { WhatsAppGatewayAdapter } from './whatsapp-gateway-adapter.js'
+import { WhatsAppMessagingAdapter } from './whatsapp-messaging-adapter.js'
 import { verifyWhatsAppSignature } from './whatsapp-signature.js'
 import type { WhatsappService } from './whatsapp-api.service.js'
 import type { PikkuHTTPRequest } from '@pikku/core/http'
@@ -67,9 +67,9 @@ describe('verifyWhatsAppSignature', () => {
   })
 })
 
-describe('WhatsAppGatewayAdapter webhook signature enforcement', () => {
+describe('WhatsAppMessagingAdapter webhook signature enforcement', () => {
   test('a correctly signed message delivery is accepted', async () => {
-    const adapter = new WhatsAppGatewayAdapter(
+    const adapter = new WhatsAppMessagingAdapter(
       mockService(),
       'verify-token',
       APP_SECRET
@@ -85,7 +85,7 @@ describe('WhatsAppGatewayAdapter webhook signature enforcement', () => {
   })
 
   test('an unsigned message delivery is rejected', async () => {
-    const adapter = new WhatsAppGatewayAdapter(
+    const adapter = new WhatsAppMessagingAdapter(
       mockService(),
       'verify-token',
       APP_SECRET
@@ -99,7 +99,7 @@ describe('WhatsAppGatewayAdapter webhook signature enforcement', () => {
   })
 
   test('a forged message delivery is rejected', async () => {
-    const adapter = new WhatsAppGatewayAdapter(
+    const adapter = new WhatsAppMessagingAdapter(
       mockService(),
       'verify-token',
       APP_SECRET
@@ -120,7 +120,7 @@ describe('WhatsAppGatewayAdapter webhook signature enforcement', () => {
   })
 
   test('a delivery with no request access is rejected', async () => {
-    const adapter = new WhatsAppGatewayAdapter(
+    const adapter = new WhatsAppMessagingAdapter(
       mockService(),
       'verify-token',
       APP_SECRET
@@ -133,7 +133,7 @@ describe('WhatsAppGatewayAdapter webhook signature enforcement', () => {
   })
 
   test('the unsigned GET subscription challenge still succeeds', async () => {
-    const adapter = new WhatsAppGatewayAdapter(
+    const adapter = new WhatsAppMessagingAdapter(
       mockService(),
       'my-verify-token',
       APP_SECRET

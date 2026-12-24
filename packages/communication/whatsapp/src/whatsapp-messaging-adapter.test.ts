@@ -1,6 +1,6 @@
 import { test, describe } from 'node:test'
 import assert from 'node:assert/strict'
-import { WhatsAppGatewayAdapter } from './whatsapp-gateway-adapter.js'
+import { WhatsAppMessagingAdapter } from './whatsapp-messaging-adapter.js'
 import type { WhatsappService } from './whatsapp-api.service.js'
 
 // Mock WhatsApp service
@@ -22,11 +22,11 @@ const createMockWhatsappService = () => {
   }
 }
 
-describe('WhatsAppGatewayAdapter', () => {
+describe('WhatsAppMessagingAdapter', () => {
   describe('parse', () => {
     test('parses a text message from WhatsApp webhook', () => {
       const { service } = createMockWhatsappService()
-      const adapter = new WhatsAppGatewayAdapter(
+      const adapter = new WhatsAppMessagingAdapter(
         service,
         'verify-token',
         'app-secret'
@@ -74,7 +74,7 @@ describe('WhatsAppGatewayAdapter', () => {
 
     test('returns null for status updates (non-message events)', () => {
       const { service } = createMockWhatsappService()
-      const adapter = new WhatsAppGatewayAdapter(
+      const adapter = new WhatsAppMessagingAdapter(
         service,
         'verify-token',
         'app-secret'
@@ -106,7 +106,7 @@ describe('WhatsAppGatewayAdapter', () => {
 
     test('returns null for non-whatsapp payloads', () => {
       const { service } = createMockWhatsappService()
-      const adapter = new WhatsAppGatewayAdapter(
+      const adapter = new WhatsAppMessagingAdapter(
         service,
         'verify-token',
         'app-secret'
@@ -119,7 +119,7 @@ describe('WhatsAppGatewayAdapter', () => {
 
     test('parses interactive button reply', () => {
       const { service } = createMockWhatsappService()
-      const adapter = new WhatsAppGatewayAdapter(
+      const adapter = new WhatsAppMessagingAdapter(
         service,
         'verify-token',
         'app-secret'
@@ -162,7 +162,7 @@ describe('WhatsAppGatewayAdapter', () => {
   describe('send', () => {
     test('sends a text message', async () => {
       const { service, sentMessages } = createMockWhatsappService()
-      const adapter = new WhatsAppGatewayAdapter(
+      const adapter = new WhatsAppMessagingAdapter(
         service,
         'verify-token',
         'app-secret'
@@ -180,7 +180,7 @@ describe('WhatsAppGatewayAdapter', () => {
 
     test('sends rich content', async () => {
       const { service, sentMessages } = createMockWhatsappService()
-      const adapter = new WhatsAppGatewayAdapter(
+      const adapter = new WhatsAppMessagingAdapter(
         service,
         'verify-token',
         'app-secret'
@@ -203,7 +203,7 @@ describe('WhatsAppGatewayAdapter', () => {
   describe('verifyWebhook', () => {
     test('verifies with correct token', async () => {
       const { service } = createMockWhatsappService()
-      const adapter = new WhatsAppGatewayAdapter(
+      const adapter = new WhatsAppMessagingAdapter(
         service,
         'my-verify-token',
         'app-secret'
@@ -223,7 +223,7 @@ describe('WhatsAppGatewayAdapter', () => {
 
     test('rejects with wrong token', async () => {
       const { service } = createMockWhatsappService()
-      const adapter = new WhatsAppGatewayAdapter(
+      const adapter = new WhatsAppMessagingAdapter(
         service,
         'my-verify-token',
         'app-secret'
@@ -240,7 +240,7 @@ describe('WhatsAppGatewayAdapter', () => {
 
     test('verifies with dot-nested query shape (pikku query())', async () => {
       const { service } = createMockWhatsappService()
-      const adapter = new WhatsAppGatewayAdapter(
+      const adapter = new WhatsAppMessagingAdapter(
         service,
         'my-verify-token',
         'app-secret'
@@ -262,7 +262,7 @@ describe('WhatsAppGatewayAdapter', () => {
 
     test('rejects a non-subscribe request carrying no signature', async () => {
       const { service } = createMockWhatsappService()
-      const adapter = new WhatsAppGatewayAdapter(
+      const adapter = new WhatsAppMessagingAdapter(
         service,
         'my-verify-token',
         'app-secret'
@@ -279,4 +279,28 @@ describe('WhatsAppGatewayAdapter', () => {
       )
     })
   })
+})
+
+test('ignores a Cloud API message without a sender or message ID', () => {
+  const { service } = createMockWhatsappService()
+  const adapter = new WhatsAppMessagingAdapter(service, 'token', 'secret')
+  const parse = (message: unknown) =>
+    adapter.parse({
+      object: 'whatsapp_business_account',
+      entry: [
+        { changes: [{ field: 'messages', value: { messages: [message] } }] },
+      ],
+    })
+  assert.equal(parse({ type: 'text', from: '123' }), null)
+  assert.equal(parse({ type: 'text', id: 'm1' }), null)
+  const incoming = parse({
+    type: 'text',
+    id: 'm2',
+    from: '123',
+    timestamp: 123,
+  })
+  assert.ok(incoming)
+  const id: string = incoming.metadata.messageId
+  assert.equal(id, 'm2')
+  assert.equal(incoming.metadata.timestamp, undefined)
 })
