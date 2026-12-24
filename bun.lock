@@ -1006,6 +1006,34 @@
         "zod": "^4",
       },
     },
+    "packages/cache/valkey": {
+      "name": "@pikku/addon-valkey",
+      "version": "0.2.0",
+      "dependencies": {
+        "@pikku/redis": "^0.12.32",
+        "ioredis": "^6.2.0",
+      },
+      "devDependencies": {
+        "@pikku/cli": "^0.12.225",
+        "@pikku/core": "^0.12.171",
+        "@types/node": "^26",
+      },
+      "peerDependencies": {
+        "@pikku/core": "^0.12.171",
+      },
+    },
+    "packages/cache/valkey/test": {
+      "name": "@pikku/test-valkey",
+      "dependencies": {
+        "@pikku/addon-valkey": "workspace:*",
+        "@pikku/core": "^0.12.171",
+        "@pikku/redis": "^0.12.32",
+        "ioredis": "^6.2.0",
+      },
+      "devDependencies": {
+        "@types/node": "^26",
+      },
+    },
     "packages/cloud/aws-lambda": {
       "name": "@pikku/addon-aws-lambda",
       "version": "0.0.9",
@@ -3395,7 +3423,7 @@
     },
     "packages/data/scheduler": {
       "name": "@pikku/addon-scheduler",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -4376,7 +4404,7 @@
     },
     "packages/documents/blog": {
       "name": "@pikku/addon-blog",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -6940,6 +6968,8 @@
 
     "@pikku/addon-url-scan-io": ["@pikku/addon-url-scan-io@workspace:packages/monitoring/url-scan-io"],
 
+    "@pikku/addon-valkey": ["@pikku/addon-valkey@workspace:packages/cache/valkey"],
+
     "@pikku/addon-venafi-tls-protect-cloud": ["@pikku/addon-venafi-tls-protect-cloud@workspace:packages/infrastructure/venafi-tls-protect-cloud"],
 
     "@pikku/addon-vero": ["@pikku/addon-vero@workspace:packages/crm/vero"],
@@ -7027,6 +7057,8 @@
     "@pikku/queue-nats": ["@pikku/queue-nats@0.12.10", "", { "dependencies": { "@nats-io/jetstream": "^3.5.0", "@nats-io/nats-core": "^3.5.0", "@nats-io/transport-node": "^3.5.0" }, "peerDependencies": { "@pikku/core": "^0.12.167" } }, "sha512-zGMqxsCcCxUErt0MCV6JoKzYlKj0Bxvt/axS2oWq5qunl7Q/cmv0uVlc6KvqgIAjaIHK127/Box63/XUzV5hcA=="],
 
     "@pikku/react": ["@pikku/react@0.12.24", "", { "dependencies": { "@pikku/fetch": "^0.12.16" }, "peerDependencies": { "react": "^18 || ^19", "react-dom": "^18 || ^19" } }, "sha512-AliLnfddpmsWwYmhsf8dfmqzkWnxV879NX7UJ9LDwDZ+impEVrpdOLsoHuulG1YV9cC/B8Oy6ScvzFTETOrw9g=="],
+
+    "@pikku/redis": ["@pikku/redis@0.12.32", "", { "dependencies": { "ioredis": "^6.2.0" }, "peerDependencies": { "@pikku/core": "^0.12.171" } }, "sha512-c+1hzEeasi0kENPNTSv7jGMBv0i1BlFmpIrhvQkcrb3IfUmECqPBl76JB1ud8JcKRHUXeGBF1owL0RXnzExdZg=="],
 
     "@pikku/schedule": ["@pikku/schedule@0.12.15", "", { "dependencies": { "cron": "^4.4.2", "cron-schedule": "^8.0.1" }, "peerDependencies": { "@pikku/core": "^0.12.170" } }, "sha512-i7OFYGIfNNHbQkXnU86bWcpKYTt8jhG+syN6A+jpm8xwp8+wnG1kcDMrcfeLtfhGUug/g+Vb8To6IanHGuK+RA=="],
 
@@ -7389,6 +7421,8 @@
     "@pikku/test-uproc": ["@pikku/test-uproc@workspace:packages/data/uproc/test"],
 
     "@pikku/test-url-scan-io": ["@pikku/test-url-scan-io@workspace:packages/monitoring/url-scan-io/test"],
+
+    "@pikku/test-valkey": ["@pikku/test-valkey@workspace:packages/cache/valkey/test"],
 
     "@pikku/test-venafi-tls-protect-cloud": ["@pikku/test-venafi-tls-protect-cloud@workspace:packages/infrastructure/venafi-tls-protect-cloud/test"],
 

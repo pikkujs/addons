@@ -1,6 +1,11 @@
 {
   "name": "@pikku/addon-the-hive",
   "version": "0.0.9",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pikkujs/addons.git",
+    "directory": "packages/monitoring/the-hive"
+  },
   "type": "module",
   "imports": {
     "#pikku/*.js": "./dist/.pikku/*.js",
@@ -13,6 +18,10 @@
     ".": {
       "types": "./dist/src/index.d.ts",
       "import": "./dist/src/index.js"
+    },
+    "./incidents": {
+      "types": "./dist/src/incident-sink.d.ts",
+      "import": "./dist/src/incident-sink.js"
     },
     "./.pikku/*": "./dist/.pikku/addon/*",
     "./.pikku/pikku-metadata.gen.json": "./dist/.pikku/addon/pikku-metadata.gen.json",

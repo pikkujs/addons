@@ -1,6 +1,11 @@
 {
   "name": "@pikku/addon-google-cloud-storage",
   "version": "0.1.9",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pikkujs/addons.git",
+    "directory": "packages/cloud/google-cloud-storage"
+  },
   "type": "module",
   "imports": {
     "#pikku/*.js": "./dist/.pikku/*.js",

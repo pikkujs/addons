@@ -1,7 +1,11 @@
 import { z } from 'zod'
 import { defineVariable } from '@pikku/core/variable'
 
-export const elasticsearchBaseUrlSchema = z.enum(["https://localhost:9200"]).default("https://localhost:9200")
+export const elasticsearchBaseUrlSchema = z
+  .string()
+  .url()
+  .regex(/^https:\/\/[a-zA-Z0-9.-]+(?::[0-9]{1,5})?$/)
+  .default('https://localhost:9200')
 
 defineVariable({
   name: 'ELASTICSEARCH_BASE_URL',

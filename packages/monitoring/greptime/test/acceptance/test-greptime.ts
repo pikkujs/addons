@@ -19,12 +19,12 @@ import {
 } from 'node:fs'
 import { createServer } from 'node:net'
 import { tmpdir } from 'node:os'
-import { join, resolve } from 'node:path'
+import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 const HERE = process.cwd()
 const PIKKU_BIN =
-  process.env.PIKKU_BIN ??
-  resolve(HERE, 'node_modules', '@pikku', 'cli', 'dist', 'bin', 'pikku.js')
+  process.env.PIKKU_BIN ?? fileURLToPath(import.meta.resolve('@pikku/cli'))
 const GREPTIME_BIN = process.env.GREPTIME_BIN ?? 'greptime'
 
 let failures = 0

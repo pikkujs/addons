@@ -1,6 +1,11 @@
 {
   "name": "@pikku/addon-email-send",
   "version": "0.1.10",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pikkujs/addons.git",
+    "directory": "packages/email/email-send"
+  },
   "type": "module",
   "imports": {
     "#pikku/*.js": "./dist/.pikku/*.js",

@@ -1,6 +1,11 @@
 {
   "name": "@pikku/addon-rocketchat",
   "version": "0.0.9",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pikkujs/addons.git",
+    "directory": "packages/communication/rocketchat"
+  },
   "type": "module",
   "imports": {
     "#pikku/*.js": "./dist/.pikku/*.js",

@@ -1039,6 +1039,7 @@ export class GreptimeTelemetryStore implements TelemetryStore {
     q: {
       since: number
       until?: number
+      completed?: { since: number; until: number }
       limit?: number
       functionId?: string
       wireType?: string

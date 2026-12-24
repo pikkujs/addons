@@ -1,6 +1,11 @@
 {
   "name": "@pikku/addon-microsoft-teams",
   "version": "0.1.2",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pikkujs/addons.git",
+    "directory": "packages/communication/microsoft-teams"
+  },
   "type": "module",
   "imports": {
     "#pikku/*.js": "./dist/.pikku/*.js",
@@ -10,6 +15,10 @@
     ]
   },
   "exports": {
+    "./messaging": {
+      "types": "./dist/src/messaging.d.ts",
+      "import": "./dist/src/messaging.js"
+    },
     ".": {
       "types": "./dist/src/index.d.ts",
       "import": "./dist/src/index.js"
