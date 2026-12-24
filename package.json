@@ -15,7 +15,11 @@
     "clean": "bun run --filter '*' clean",
     "update-pikku": "node scripts/update-pikku-versions.mjs && bun install",
     "changeset": "npx changeset",
-    "release": "bun run build && npx changeset publish"
+    "check:repository": "bun scripts/check-repository-field.ts",
+    "release": "bun run check:repository && bun run build && npx changeset publish"
+  },
+  "engines": {
+    "node": ">=26"
   },
   "packageManager": "bun@1.4.2",
   "devDependencies": {

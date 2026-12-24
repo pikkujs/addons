@@ -1,6 +1,11 @@
 {
   "name": "@pikku/addon-zendesk",
   "version": "0.1.2",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pikkujs/addons.git",
+    "directory": "packages/communication/zendesk"
+  },
   "type": "module",
   "imports": {
     "#pikku/*.js": "./dist/.pikku/*.js",

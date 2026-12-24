@@ -1,0 +1,17 @@
+{
+  "name": "@pikku/test-valkey",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "bash run-tests.sh"
+  },
+  "dependencies": {
+    "@pikku/addon-valkey": "workspace:*",
+    "@pikku/core": "^0.12.171",
+    "@pikku/redis": "^0.12.32",
+    "ioredis": "^6.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26"
+  }
+}

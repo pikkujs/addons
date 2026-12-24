@@ -1,6 +1,11 @@
 {
   "name": "@pikku/addon-binary",
   "version": "0.2.6",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pikkujs/addons.git",
+    "directory": "packages/data/binary"
+  },
   "type": "module",
   "imports": {
     "#pikku/*.js": "./dist/.pikku/*.js",
