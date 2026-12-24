@@ -33,3 +33,5 @@ export { logCreate } from './functions/logCreate.function.js'
 export { logGetAll } from './functions/logGetAll.function.js'
 export { logGet } from './functions/logGet.function.js'
 export { logExecuteResponder } from './functions/logExecuteResponder.function.js'
+
+export * from './incident-sink.js'

@@ -6,3 +6,5 @@ export { issueDelete } from './functions/issueDelete.function.js'
 export { issueAddLink } from './functions/issueAddLink.function.js'
 export { commentAddComment } from './functions/commentAddComment.function.js'
 export { linearWebhookReceive } from './functions/webhooks/receive.function.js'
+
+export * from './incident-sink.js'

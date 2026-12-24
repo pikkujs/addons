@@ -15,6 +15,10 @@
     ]
   },
   "exports": {
+    "./messaging": {
+      "types": "./dist/src/messaging.d.ts",
+      "import": "./dist/src/messaging.js"
+    },
     ".": {
       "types": "./dist/src/index.d.ts",
       "import": "./dist/src/index.js"

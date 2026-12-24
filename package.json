@@ -9,6 +9,7 @@
     "build": "scripts/foreach-addon.sh --all -- bun run build",
     "lint:secrets": "node scripts/lint-secret-docs.mjs",
     "tsc": "bun run --filter '*' tsc",
+    "test:incidents": "node --test packages/*/*/test/incident-sink.test.mjs",
     "test": "bun run --filter '*' test",
     "ncu": "bun run --filter '*' ncu",
     "clean": "bun run --filter '*' clean",
