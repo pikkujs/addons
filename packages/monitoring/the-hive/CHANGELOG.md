@@ -1,5 +1,11 @@
 # @pikku/addon-the-hive
 
+## 0.0.10
+
+### Patch Changes
+
+- cdaeedd: Add opt-in Sentry issue updates, TheHive alerts and Jira and Linear ticket creation from scoped Pikku events. Return provider references for reconciliation.
+
 ## 0.0.9
 
 ### Patch Changes

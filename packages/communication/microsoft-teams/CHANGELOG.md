@@ -1,5 +1,11 @@
 # @pikku/addon-microsoft-teams
 
+## 0.1.3
+
+### Patch Changes
+
+- cdaeedd: Provide typed text connectors through the messaging subpath using existing authenticated API clients.
+
 ## 0.1.2
 
 ### Patch Changes

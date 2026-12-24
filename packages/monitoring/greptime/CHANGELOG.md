@@ -1,5 +1,11 @@
 # @pikku/addon-greptime
 
+## 0.1.1
+
+### Patch Changes
+
+- cdaeedd: Filter root spans by their completion time before applying the row limit so incident scans can include slow requests.
+
 ## 0.1.0
 
 ### Minor Changes

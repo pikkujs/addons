@@ -1,5 +1,11 @@
 # @pikku/addon-discord
 
+## 0.1.9
+
+### Patch Changes
+
+- cdaeedd: Provide typed text connectors through the messaging subpath using existing authenticated API clients.
+
 ## 0.1.8
 
 ### Patch Changes
