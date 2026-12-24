@@ -1,3 +1,9 @@
+import {
+  GatewayAccessDeniedError,
+  RevisionConflictError,
+  GatewayResourceNotFoundError,
+  InvalidGatewayRequestError,
+} from './errors.js'
 import { z } from 'zod'
 import { sql } from 'kysely'
 import {
@@ -13,7 +19,6 @@ import {
   ByIdSchema,
   PageSchema,
   page,
-  deny,
   revision,
   positive,
   revisionCommand,
@@ -104,15 +109,16 @@ async function routeById({ trx, tenant }: Context, id: string) {
     .where('tenantId', '=', tenant.id)
     .where('id', '=', id)
     .executeTakeFirst()
-  if (!row) deny('not_found')
+  if (!row) throw new GatewayResourceNotFoundError()
   return routeDetail(row)
 }
 async function usage(ctx: Context, input: z.output<typeof UsageFilterSchema>) {
   const { trx, tenant, actor } = ctx
   const { from, until, groupBy } = input
-  if (until <= from || until - from > 366 * 86400000) deny('invalid_request')
+  if (until <= from || until - from > 366 * 86400000)
+    throw new InvalidGatewayRequestError()
   if (!actor.grants.owner && input.keyId && input.keyId !== actor.key.id)
-    deny('forbidden')
+    throw new GatewayAccessDeniedError()
   const keyId = actor.grants.owner ? input.keyId : actor.key.id
   let query = trx
     .selectFrom('aiAttempt')
@@ -148,7 +154,7 @@ async function usage(ctx: Context, input: z.output<typeof UsageFilterSchema>) {
     .orderBy('dimension')
     .limit(101)
     .execute()
-  if (rows.length > 100) deny('invalid_request')
+  if (rows.length > 100) throw new InvalidGatewayRequestError()
   const totals = {
     settled: 0,
     unresolved: 0,
@@ -304,7 +310,7 @@ export function discovery(context: AccountContext) {
             revision: current,
           } = await routeById(ctx, input.id)
           if (current !== input.expectedRevision || !route.enabled)
-            deny('version_conflict')
+            throw new RevisionConflictError()
           const revision = current + 1
           await ctx.trx
             .updateTable('aiRoute')

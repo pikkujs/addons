@@ -1,3 +1,8 @@
+import {
+  RevisionConflictError,
+  GatewayResourceNotFoundError,
+  InvalidGatewayRequestError,
+} from './errors.js'
 import { requireDeliveryAdmin } from './policies.js'
 import { targetIdentity } from './budgets.js'
 import { z } from 'zod'
@@ -11,7 +16,6 @@ import {
 import {
   BudgetRuleSchema,
   PutWebhookSchema,
-  deny,
   idempotencyKey,
   revision,
 } from './contracts.js'
@@ -57,7 +61,8 @@ export function management(context: AccountContext) {
             .where('tenantId', '=', tenant.id)
             .where('id', '=', id)
             .executeTakeFirst()
-          if (previous && previous.digest !== hash) deny('version_conflict')
+          if (previous && previous.digest !== hash)
+            throw new RevisionConflictError()
           if (!previous)
             await trx
               .insertInto('aiPrice')
@@ -84,21 +89,21 @@ export function management(context: AccountContext) {
           ownerOnly(ctx)
           const { trx, tenant, now } = ctx
           if (tenant.activePriceVersion !== input.expectedVersion)
-            deny('version_conflict')
+            throw new RevisionConflictError()
           const row = await trx
             .selectFrom('aiPrice')
             .selectAll()
             .where('tenantId', '=', tenant.id)
             .where('id', '=', input.version)
             .executeTakeFirst()
-          if (!row) deny('not_found')
+          if (!row) throw new GatewayResourceNotFoundError()
           const { snapshot } = new OfflineCatalog(JSON.parse(row.snapshot))
           if (
             snapshot.effectiveAt > now ||
             snapshot.expiresAt <= now ||
             (await digest(snapshot)) !== row.digest
           )
-            deny('invalid_request')
+            throw new InvalidGatewayRequestError()
           await trx
             .updateTable('aiTenant')
             .set({ activePriceVersion: row.id })
@@ -127,7 +132,7 @@ export function management(context: AccountContext) {
             .where('id', '=', id)
             .executeTakeFirst()
           if ((current?.revision ?? 0) !== input.expectedRevision)
-            deny('version_conflict')
+            throw new RevisionConflictError()
           const revision = input.expectedRevision + 1
           const config = JSON.stringify(route)
           if (current)
@@ -174,7 +179,7 @@ export function management(context: AccountContext) {
             .where('tenantId', '=', tenant.id)
             .where('id', '=', id)
             .executeTakeFirst()
-          if (existing) deny('version_conflict')
+          if (existing) throw new RevisionConflictError()
           await trx
             .insertInto('aiBudget')
             .values({
@@ -208,7 +213,7 @@ export function management(context: AccountContext) {
             .where('id', '=', id)
             .executeTakeFirst()
           if ((current?.revision ?? 0) !== input.expectedRevision)
-            deny('version_conflict')
+            throw new RevisionConflictError()
           const revision = input.expectedRevision + 1
           // Keep the first continuously subscribed revision for each event type.
           const previous: Record<string, number> =

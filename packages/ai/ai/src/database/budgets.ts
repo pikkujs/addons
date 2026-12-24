@@ -1,3 +1,11 @@
+import {
+  GatewayAccessDeniedError,
+  GatewayResourceNotFoundError,
+  BudgetExhaustedError,
+  ConcurrencyLimitError,
+  PolicySuspendedError,
+  AccountingUnavailableError,
+} from './errors.js'
 import { requireActivePolicies } from './policies.js'
 import { sql } from 'kysely'
 import {
@@ -10,7 +18,7 @@ import {
 } from '../catalog.js'
 import { priceCeiling } from '../pricing.js'
 import type { AttemptOptions, BudgetStatus, BudgetWindow } from '../ports.js'
-import { BudgetRuleSchema, deny, type BudgetRule } from './contracts.js'
+import { BudgetRuleSchema, type BudgetRule } from './contracts.js'
 import { checked, digest, type Context } from './store.js'
 
 const day = 86400000
@@ -58,18 +66,19 @@ export async function resolveRoute(ctx: Context, model: string) {
   const { trx, tenant, actor } = ctx
   identifier.parse(model)
   const allows = await requireActivePolicies(ctx, actor.grants)
-  if (allows !== null && !allows.includes(model)) deny('forbidden')
+  if (allows !== null && !allows.includes(model))
+    throw new GatewayAccessDeniedError()
   const row = await trx
     .selectFrom('aiRoute')
     .selectAll()
     .where('tenantId', '=', tenant.id)
     .where('id', '=', model)
     .executeTakeFirst()
-  if (!row) deny('not_found')
+  if (!row) throw new GatewayResourceNotFoundError()
   const route = validateRoute(JSON.parse(row.config))
-  if (!route.enabled || route.id !== model) deny('forbidden')
+  if (!route.enabled || route.id !== model) throw new GatewayAccessDeniedError()
   if (ctx.routeAvailable && !ctx.routeAvailable(tenant.id, route))
-    deny('not_found')
+    throw new GatewayResourceNotFoundError()
   return { route, revision: row.revision }
 }
 
@@ -96,7 +105,7 @@ export async function priceFor(
         catalog.snapshot.version !== row.id ||
         (await digest(catalog.snapshot)) !== row.digest
       )
-        deny('unavailable')
+        throw new AccountingUnavailableError()
       transactionCatalogs.set(ctx, catalog)
     }
   }
@@ -225,7 +234,7 @@ export async function evaluate(
     .where('targetId', '=', targetId)
     .execute()
   const aliases = new Set(targets.map((row) => row.model))
-  if (!aliases.has(model)) deny('unavailable')
+  if (!aliases.has(model)) throw new AccountingUnavailableError()
   const inputBound = options.inputTokenBound ?? route.maxInputTokens
   const maxOutputTokens = options.maxOutputTokens ?? route.maxOutputTokens
   const ceilingMicros = priceCeiling(price, {
@@ -240,9 +249,12 @@ export async function evaluate(
     .select((eb) => eb.fn.countAll().as('pending'))
     .executeTakeFirstOrThrow()
   let rejection:
-    'budget_exhausted' | 'policy_suspended' | 'concurrency_exceeded' | undefined
+    | BudgetExhaustedError
+    | PolicySuspendedError
+    | ConcurrencyLimitError
+    | undefined
   if (checked(open.pending) >= actor.grants.maxConcurrent)
-    rejection = 'concurrency_exceeded'
+    rejection = new ConcurrencyLimitError()
   const limits: BudgetStatus['limits'] = []
   const allocations: {
     budgetId: string
@@ -262,10 +274,11 @@ export async function evaluate(
     if (!matches(rule, route, ctx, aliases)) continue
     const { limit, pending } = await balance(ctx, rule)
     const reserve = rule.enforcement === 'reserved' ? ceilingMicros : 0
-    if (row.state !== 'active') rejection = 'policy_suspended'
-    else if (pending >= rule.maxConcurrent) rejection ??= 'concurrency_exceeded'
+    if (row.state !== 'active') rejection = new PolicySuspendedError()
+    else if (pending >= rule.maxConcurrent)
+      rejection ??= new ConcurrencyLimitError()
     else if (!limit.remainingMicros || limit.remainingMicros < reserve)
-      rejection ??= 'budget_exhausted'
+      rejection ??= new BudgetExhaustedError()
     if (actor.grants.owner || rule.keyId === actor.key.id) limits.push(limit)
     heldMicros = Math.max(heldMicros, reserve)
     allocations.push({

@@ -1,5 +1,10 @@
 import { z } from 'zod'
-import { CostError, decimal } from './money.js'
+import {
+  PriceUnavailableError,
+  ModelDeniedError,
+  UnsupportedCapabilityError,
+  decimal,
+} from './money.js'
 import { priceCeiling } from './pricing.js'
 
 export const identifier = z
@@ -138,14 +143,14 @@ export class OfflineCatalog implements PriceCatalog {
   constructor(snapshot: PriceSnapshot) {
     const parsed = PriceSnapshotSchema.safeParse(snapshot)
     if (!parsed.success || parsed.data.effectiveAt >= parsed.data.expiresAt)
-      throw new CostError('price_unavailable', 'Invalid price snapshot')
+      throw new PriceUnavailableError('Invalid price snapshot')
     this.snapshot = immutable(parsed.data)
     const seen = new Set<string>()
     for (const entry of this.snapshot.entries) {
       const id = key(entry)
       const unique = JSON.stringify([id, entry.source, entry.upToInputTokens])
       if (seen.has(unique))
-        throw new CostError('price_unavailable', 'Duplicate price entry')
+        throw new PriceUnavailableError('Duplicate price entry')
       seen.add(unique)
       for (const value of Object.values(entry.rates))
         if (value !== undefined) decimal(value)
@@ -160,12 +165,11 @@ export class OfflineCatalog implements PriceCatalog {
   lookup(route: ModelRoute, asOf: number) {
     const { version, effectiveAt, expiresAt } = this.snapshot
     if (!Number.isSafeInteger(asOf) || asOf < effectiveAt || asOf >= expiresAt)
-      throw new CostError(
-        'price_unavailable',
+      throw new PriceUnavailableError(
         'Price snapshot is outside its effective window'
       )
     const bands = this.models.get(key({ ...route, model: route.upstreamModel }))
-    if (!bands) throw new CostError('price_unavailable', 'Unpriced target')
+    if (!bands) throw new PriceUnavailableError('Unpriced target')
     return {
       priceVersion: version,
       entries: [...bands.values()].sort(
@@ -177,8 +181,7 @@ export class OfflineCatalog implements PriceCatalog {
 
 export function validateRoute(value: ModelRoute): ModelRoute {
   const parsed = ModelRouteSchema.safeParse(value)
-  if (!parsed.success)
-    throw new CostError('model_denied', 'Invalid model route')
+  if (!parsed.success) throw new ModelDeniedError('Invalid model route')
   const route = parsed.data
   if (
     (route.mode === 'metered'
@@ -186,15 +189,12 @@ export function validateRoute(value: ModelRoute): ModelRoute {
       : route.payer !== route.mode) ||
     (route.report && route.report.payer !== route.payer)
   )
-    throw new CostError('model_denied', 'Incompatible payer or reporting basis')
+    throw new ModelDeniedError('Incompatible payer or reporting basis')
   if (
     new Set(route.capabilities).size !== route.capabilities.length ||
     !route.capabilities.some((c) => c === 'chat' || c === 'responses')
   )
-    throw new CostError(
-      'unsupported_capability',
-      'Invalid endpoint capabilities'
-    )
+    throw new UnsupportedCapabilityError('Invalid endpoint capabilities')
   return route
 }
 
@@ -204,7 +204,7 @@ export function lockRoute(
   catalog: PriceCatalog | undefined,
   asOf: number
 ): PriceLock {
-  if (!configured) throw new CostError('model_denied', 'Unknown model')
+  if (!configured) throw new ModelDeniedError('Unknown model')
   const route = validateRoute(configured)
   if (
     !route.enabled ||
@@ -212,10 +212,7 @@ export function lockRoute(
     route.provider !== request.provider ||
     route.upstreamModel !== request.upstreamModel
   )
-    throw new CostError(
-      'model_denied',
-      'Route does not match the requested model'
-    )
+    throw new ModelDeniedError('Route does not match the requested model')
   const supports = (capability: z.infer<typeof CapabilitiesSchema>) =>
     route.capabilities.includes(capability)
   if (
@@ -227,7 +224,7 @@ export function lockRoute(
     (request.tools && !supports('tools')) ||
     (request.structuredOutput && !supports('json_schema'))
   )
-    throw new CostError('unsupported_capability', 'Unsupported model feature')
+    throw new UnsupportedCapabilityError('Unsupported model feature')
   if (route.mode !== 'metered')
     return immutable({ route, priceVersion: null, entries: [] })
   const selection = catalog?.lookup(route, asOf)
@@ -236,12 +233,11 @@ export function lockRoute(
     !identifier.safeParse(selection.priceVersion).success ||
     !Array.isArray(selection.entries)
   )
-    throw new CostError('price_unavailable', 'Active price required')
+    throw new PriceUnavailableError('Active price required')
   const entries: PriceEntry[] = []
   for (const candidate of selection.entries) {
     const checked = PriceEntrySchema.safeParse(candidate)
-    if (!checked.success)
-      throw new CostError('price_unavailable', 'Invalid price entry')
+    if (!checked.success) throw new PriceUnavailableError('Invalid price entry')
     const entry = checked.data
     if (
       entry.provider !== route.provider ||
@@ -250,7 +246,7 @@ export function lockRoute(
       entry.tier !== route.tier ||
       entry.upToInputTokens <= (entries.at(-1)?.upToInputTokens ?? 0)
     )
-      throw new CostError('price_unavailable', 'Ambiguous price selection')
+      throw new PriceUnavailableError('Ambiguous price selection')
     const { read, write, write5m, write1h } = entry.rates
     if (
       (route.cache !== 'none' && read === undefined) ||
@@ -258,12 +254,12 @@ export function lockRoute(
       (route.cache === 'ttl' &&
         (write5m === undefined || write1h === undefined))
     )
-      throw new CostError('price_unavailable', 'Missing cache rate')
+      throw new PriceUnavailableError('Missing cache rate')
     entries.push(entry)
     if (entry.upToInputTokens >= route.maxInputTokens) break
   }
   if ((entries.at(-1)?.upToInputTokens ?? 0) < route.maxInputTokens)
-    throw new CostError('price_unavailable', 'No price for maximum context')
+    throw new PriceUnavailableError('No price for maximum context')
   const locked = immutable({
     route,
     priceVersion: selection.priceVersion,
@@ -275,8 +271,7 @@ export function lockRoute(
       outputTokens: route.maxOutputTokens,
     }) === 0
   )
-    throw new CostError(
-      'price_unavailable',
+    throw new PriceUnavailableError(
       'Free routes require an explicit noncommercial mode'
     )
   return locked

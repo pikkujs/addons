@@ -1,4 +1,5 @@
-import { GrantsSchema, deny, type Grants } from './contracts.js'
+import { InvalidKeyError } from './errors.js'
+import { GrantsSchema, type Grants } from './contracts.js'
 import type { Tx } from './store.js'
 import type { GatewayTables } from '../../db/tables.js'
 
@@ -70,5 +71,5 @@ export async function verifyDelegation(
     ) ||
     (await cappedIssuer(trx, tenantId, ids))
   )
-    deny('unauthorized')
+    throw new InvalidKeyError()
 }

@@ -1,3 +1,4 @@
+import { verifyListeners } from './test/listeners.js'
 import { mkdtemp, cp, rm, writeFile, mkdir } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
@@ -7,7 +8,7 @@ import { route, chat } from './test/data.js'
 import { provider } from './test/provider.js'
 import { fixtureCatalog } from '@pikku/addon-ai'
 import { openStore } from './src/store.js'
-import { inference } from './src/http.js'
+import { createApplication, inference as handle } from './test/application.js'
 const binary = resolve(process.argv[2] ?? 'dist/pikku-gateway')
 const tmp = await mkdtemp(join(tmpdir(), 'gateway-check-'))
 const dir = join(tmp, 'live'),
@@ -42,13 +43,22 @@ async function save(writerId: string) {
 }
 async function run(command: string, input?: unknown, fail = false, root = dir) {
   const args = command.split(' ')
-  const result = Bun.spawnSync([binary, args[0], root, 'a', ...args.slice(1)], {
-    env: { PATH: process.env.PATH, FIXTURE_KEY: 'fixture' },
-    cwd: tmp,
-    stdin: Buffer.from(JSON.stringify(input ?? {})),
-    stdout: 'pipe',
-    stderr: 'pipe',
-  })
+  const result = Bun.spawnSync(
+    [
+      binary,
+      args[0],
+      root,
+      ...(['init', 'check'].includes(args[0]) ? [] : ['a']),
+      ...args.slice(1),
+    ],
+    {
+      env: { PATH: process.env.PATH, FIXTURE_KEY: 'fixture' },
+      cwd: tmp,
+      stdin: Buffer.from(JSON.stringify(input ?? {})),
+      stdout: 'pipe',
+      stderr: 'pipe',
+    }
+  )
   if (fail) {
     assert.notEqual(result.exitCode, 0)
     assert(result.stderr.toString().includes('writer_fenced'))
@@ -80,10 +90,22 @@ try {
     idempotencyKey: 'key',
     subjects: ['user'],
     externalId: 'client',
-    scopes: ['gateway:inference:invoke'],
+    scopes: ['gateway:inference:invoke', 'gateway:models:read'],
     allowModels: null,
   })
   assert(key.secret)
+  if (process.env.PIKKU_AI_TEST_LOOPBACK === '1') {
+    const observer = await run('rpc createKey', {
+      idempotencyKey: 'observer',
+      subjects: ['observer'],
+      externalId: 'observer',
+      authority: 'tenant',
+      scopes: ['gateway:models:read'],
+      allowModels: null,
+    })
+    await verifyListeners(binary, dir, config, key.secret, observer.secret)
+    await save('embedded')
+  }
   const filename = join(dir, 'gateway.db')
   const db = await openStore({
     filename,
@@ -91,7 +113,7 @@ try {
     writerId: 'embedded',
   })
   try {
-    const handle = inference(
+    await createApplication(
       db.gateway,
       () => ({ baseURL: 'https://fixture.invalid/v1' }),
       provider

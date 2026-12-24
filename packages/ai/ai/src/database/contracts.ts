@@ -87,33 +87,6 @@ export type Installation = {
   /** Optional explicit database clock override for deterministic simulations. */
   now?: () => number
 }
-type Failure =
-  | 'unauthorized'
-  | 'forbidden'
-  | 'writer_fenced'
-  | 'schema_incompatible'
-  | 'version_conflict'
-  | 'not_found'
-  | 'idempotency_conflict'
-  | 'attempt_exists'
-  | 'attempt_fenced'
-  | 'budget_exhausted'
-  | 'concurrency_exceeded'
-  | 'policy_suspended'
-  | 'invalid_request'
-  | 'unavailable'
-  | 'cursor_expired'
-
-export class GatewayError extends Error {
-  constructor(public readonly code: Failure) {
-    super(code)
-    this.name = 'GatewayError'
-  }
-}
-export function deny(code: Failure): never {
-  throw new GatewayError(code)
-}
-
 export const PageSchema = z.strictObject({
   after: identifier.optional(),
   limit: positive.max(100).default(50),

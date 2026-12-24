@@ -1,95 +1,54 @@
-import { PikkuFetchHTTPRequest, PikkuFetchHTTPResponse } from '@pikku/core/http'
-import '../.pikku/pikku-bootstrap.gen.js'
-import { rpcService } from '@pikku/core/rpc'
-import { z } from 'zod'
-import {
-  deny,
-  type Gateway,
-  type GatewaySession,
-} from '@pikku/addon-ai/database'
-import type { RPCMap } from '@pikku/addon-ai/.pikku/rpc/pikku-rpc-wirings-map.internal.gen.js'
-import { createConfig, createSingletonServices } from './services.js'
-import { failure, readJSON, token } from './http.js'
-
-const remote = [
-  'getBudgetStatus',
-  'listModels',
-  'getModelCapabilities',
-  'estimateCost',
-  'getUsageSummary',
-] as const satisfies readonly (keyof RPCMap)[]
-const local = z.enum([
-  ...remote,
-  'listKeys',
-  'getKey',
-  'createKey',
-  'rotateKey',
-  'revokeKey',
-  'updateKey',
-  'listBudgets',
-  'getBudget',
-  'createBudget',
-  'updateBudget',
-  'retireBudget',
-  'applyPolicy',
-  'listRoutes',
-  'putRoute',
-  'disableRoute',
-  'getRoute',
-  'getPrice',
-  'listPriceVersions',
-  'importPrices',
-  'activatePrices',
-  'putWebhook',
-  'disableWebhook',
-  'listDeliveries',
-  'replayDelivery',
-  'listUsageEvents',
-  'getUsageEvent',
-  'listUnresolvedAttempts',
-  'reconcileAttempt',
-] as const satisfies readonly (keyof RPCMap)[])
-export async function management(gateway: Gateway, hosts: string[] = []) {
-  const services = await createSingletonServices(
-    { ...(await createConfig()), webhook: { allowedHosts: hosts } },
-    { aiGateway: gateway }
-  )
-  function invoke(session: GatewaySession, name: string, data: unknown) {
-    const operation = local.parse(name)
-    return rpcService
-      .getContextRPCService(services, { session })
-      .invoke('ai:' + operation, data)
-  }
-  async function handle(req: Request) {
-    const headers = new Headers({
-      'cache-control': 'no-store',
-      'x-request-id': crypto.randomUUID(),
-    })
+import { readFile, link, unlink, writeFile, stat } from 'node:fs/promises'
+import { join } from 'node:path'
+import { ForbiddenError } from '#pikku/error'
+import type { Gateway } from '@pikku/addon-ai/database'
+async function keep(path: string, candidate?: string) {
+  if (candidate) {
+    const temp = path + '.' + crypto.randomUUID()
+    await writeFile(temp, candidate, { mode: 0o600, flag: 'wx' })
     try {
-      if (req.method !== 'POST') deny('not_found')
-      const session = await gateway.authenticate(token(req))
-      // Provisioning credentials stay on the operator's machine. A remote
-      // observer needs its own tenant grant and the operation's scope.
-      if (!gateway.isAdministrator(session) || gateway.isProvisioner(session))
-        deny('forbidden')
-      const { pathname } = new URL(req.url)
-      const { rpcName, data } = z
-        .strictObject({ rpcName: z.string(), data: z.unknown() })
-        .parse(await readJSON(req))
-      if (pathname !== '/rpc/' + encodeURIComponent(rpcName)) deny('not_found')
-      const name = rpcName.replace(/@v1$/, '')
-      if (!remote.some((op) => op === name)) deny('forbidden')
-      const request = new PikkuFetchHTTPRequest(
-        new Request(req.url, { headers: { 'x-pikku-remote-contract': '1' } })
-      )
-      const rpc = rpcService.getContextRPCService(services, {
-        session,
-        http: { request, response: new PikkuFetchHTTPResponse() },
-      })
-      return Response.json(await rpc.exposed('ai:' + name, data), { headers })
+      await link(temp, path)
     } catch (e) {
-      return failure(e, headers)
+      if ((e as NodeJS.ErrnoException).code !== 'EEXIST') throw e
+    } finally {
+      await unlink(temp)
     }
   }
-  return { handle, invoke, services }
+  const file = await stat(path)
+  if (!file.isFile() || (file.mode & 0o077) !== 0) throw new ForbiddenError()
+  return (await readFile(path, 'utf8')).trim()
+}
+
+function ownerPath(directory: string, tenant: string) {
+  return join(
+    directory,
+    new Bun.CryptoHasher('sha256').update(tenant).digest('hex') + '.owner'
+  )
+}
+
+export async function provision(
+  gateway: Gateway,
+  directory: string,
+  tenantId: string
+) {
+  const account = await gateway.ensureOwner(
+    { tenantId, subjectId: 'owner' },
+    (candidate) => keep(ownerPath(directory, tenantId), candidate)
+  )
+  return { tenantId, keyId: account.session.ai.keyId }
+}
+
+export async function owner(
+  gateway: Gateway,
+  directory: string,
+  tenantId: string
+) {
+  const secret = await keep(ownerPath(directory, tenantId))
+  const account = await gateway.connect(secret)
+  if (
+    account.session.ai.tenantId !== tenantId ||
+    !gateway.isProvisioner(account.session)
+  )
+    throw new ForbiddenError()
+  return { secret, account }
 }

@@ -1,6 +1,14 @@
 import { z } from 'zod'
 import type { PriceLock, ModelRoute, TokenRates } from './catalog.js'
-import { asInteger, CostError, decimal, toMicros } from './money.js'
+import {
+  asInteger,
+  PriceUnavailableError,
+  InvalidUsageError,
+  InvalidCostRequestError,
+  CostError,
+  decimal,
+  toMicros,
+} from './money.js'
 
 const counter = z.number().int().nonnegative()
 export const UsageSchema = z.strictObject({
@@ -69,7 +77,7 @@ export type CostDecision = EvidenceAmounts &
   )
 
 function invalid(reason: string): never {
-  throw new CostError('invalid_usage', reason)
+  throw new InvalidUsageError(reason)
 }
 
 /** Input totals returned here include cached reads and writes exactly once. */
@@ -127,8 +135,7 @@ export function normalizeUsage(
 
 function charge(tokens: number, rate: string | undefined) {
   if (tokens === 0) return 0n
-  if (rate === undefined)
-    throw new CostError('price_unavailable', 'Missing rate')
+  if (rate === undefined) throw new PriceUnavailableError('Missing rate')
   return BigInt(tokens) * decimal(rate)
 }
 
@@ -145,10 +152,7 @@ export function priceCeiling(
   const input = asInteger(bounds.inputTokens)
   const output = asInteger(bounds.outputTokens)
   if (input > route.maxInputTokens || output > route.maxOutputTokens)
-    throw new CostError(
-      'invalid_request',
-      'Requested tokens exceed route bounds'
-    )
+    throw new InvalidCostRequestError('Requested tokens exceed route bounds')
   if (route.mode !== 'metered') return 0
   let ceiling = 0n
   for (const entry of lock.entries) {
@@ -173,7 +177,7 @@ export function priceCeiling(
     if (amount > ceiling) ceiling = amount
     if (entry.upToInputTokens >= input) return toMicros(ceiling, 'ceil')
   }
-  throw new CostError('price_unavailable', 'No ceiling for this context')
+  throw new PriceUnavailableError('No ceiling for this context')
 }
 
 export function calculateCost(lock: PriceLock, usage: Usage): number {

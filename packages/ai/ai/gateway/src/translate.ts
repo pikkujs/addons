@@ -1,7 +1,7 @@
 import { createOpenAI } from '@ai-sdk/openai'
-import { CostError, type Evidence } from '@pikku/addon-ai'
+import { UnsupportedCapabilityError, type Evidence } from '@pikku/addon-ai'
 import { type Input, check, capture } from './protocol.js'
-import type { Transport, Binding } from './http.js'
+import type { Transport, Binding } from './inference.js'
 
 // This adapter only advertises buffered stateless Responses text. Tool loops,
 // stored state, and streaming require different terminal and usage contracts.
@@ -22,7 +22,7 @@ export function translate(
     body.parallel_tool_calls !== undefined ||
     body.tool_choice !== undefined
   )
-    throw new CostError('unsupported_capability', 'Unsupported conversion')
+    throw new UnsupportedCapabilityError('Unsupported conversion')
   const messages =
     typeof body.input === 'string'
       ? [{ role: 'user' as const, content: body.input }]
@@ -33,7 +33,7 @@ export function translate(
       m.role === 'developer' ||
       typeof m.content !== 'string'
     )
-      throw new CostError('unsupported_capability', 'Text messages required')
+      throw new UnsupportedCapabilityError('Text messages required')
     if (m.role === 'system') return { role: m.role, content: m.content }
     return {
       role: m.role,
@@ -60,15 +60,13 @@ export function translate(
     ),
   })
   return async (evidence: Evidence) => {
-    const response = await client
-      .chat(model)
-      .doGenerate({
-        prompt,
-        abortSignal: signal,
-        maxOutputTokens: limit,
-        temperature: body.temperature,
-        topP: body.top_p,
-      })
+    const response = await client.chat(model).doGenerate({
+      prompt,
+      abortSignal: signal,
+      maxOutputTokens: limit,
+      temperature: body.temperature,
+      topP: body.top_p,
+    })
     const raw = response.response?.body as { usage?: unknown }
     capture(evidence, raw?.usage, 'chat')
     const id = response.response?.headers?.['x-request-id']

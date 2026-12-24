@@ -1,6 +1,9 @@
+import {
+  IdempotencyConflictError,
+  InvalidGatewayRequestError,
+} from './errors.js'
 import type { PriceLock } from '../catalog.js'
 import { priceAttempt, type CostDecision, type Evidence } from '../pricing.js'
-import { deny } from './contracts.js'
 import { digest, type Context } from './store.js'
 import type { Intent, Resolution } from './events.js'
 
@@ -62,7 +65,7 @@ export async function resolveEvidence(
     evidence.providerRequestId &&
     !(await claim(ctx, intent, price, 'request', evidence.providerRequestId))
   ) {
-    if (resolution) deny('idempotency_conflict')
+    if (resolution) throw new IdempotencyConflictError()
     return {
       status: 'unresolved',
       reason: 'provider_request_conflict',
@@ -74,8 +77,8 @@ export async function resolveEvidence(
   }
   if (resolution) {
     if (!(await claim(ctx, intent, price, 'report', resolution.evidenceRef)))
-      deny('idempotency_conflict')
-    if (decision.status !== 'settled') deny('invalid_request')
+      throw new IdempotencyConflictError()
+    if (decision.status !== 'settled') throw new InvalidGatewayRequestError()
     if (price.route.mode === 'metered')
       return { ...decision, costSource: 'reconciled' }
   }

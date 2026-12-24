@@ -1,8 +1,8 @@
 import { z } from 'zod'
 import { Validator, type Schema } from '@cfworker/json-schema'
 import { identifier, type Evidence } from '@pikku/addon-ai'
-import { deny } from '@pikku/addon-ai/database'
-export class UpstreamError extends Error {}
+import { BadGatewayError, BadRequestError } from '#pikku/error'
+export class UpstreamError extends BadGatewayError {}
 export function check(value: unknown): asserts value {
   if (!value) throw new UpstreamError()
 }
@@ -62,7 +62,7 @@ const message = z
       (!m.tool_calls || m.role === 'assistant')
   )
 const choice = z.enum(['auto', 'required', 'none'])
-const chat = z.strictObject({
+export const chat = z.strictObject({
   ...common,
   messages: z.array(message).min(1).max(2048),
   n: z.literal(1).optional(),
@@ -117,7 +117,7 @@ const item = z.union([
     output: z.string(),
   }),
 ])
-const responses = z.strictObject({
+export const responses = z.strictObject({
   ...common,
   instructions: z.string().optional(),
   input: z.union([z.string(), z.array(item).min(1).max(2048)]),
@@ -141,7 +141,7 @@ const responses = z.strictObject({
 // Only accept a bounded schema vocabulary. Untrusted regular expressions,
 // recursive references and combinators must never run on the request thread.
 function validator(input: Record<string, unknown>, depth = 0): Validator {
-  if (depth > 10) deny('invalid_request')
+  if (depth > 10) throw new BadRequestError()
   const s = z
     .strictObject({
       type: z.enum([
@@ -172,20 +172,25 @@ function validator(input: Record<string, unknown>, depth = 0): Validator {
   return new Validator(s as Schema)
 }
 export type Endpoint = 'chat' | 'responses'
-export function parseInput(endpoint: Endpoint, value: unknown) {
-  const c = endpoint === 'chat' ? chat.parse(value) : undefined
-  const r = endpoint === 'responses' ? responses.parse(value) : undefined
-  const body = c ?? r!
+export type InferenceRequest =
+  | { endpoint: 'chat'; body: z.output<typeof chat> }
+  | { endpoint: 'responses'; body: z.output<typeof responses> }
+
+// Pikku has already validated the body against the endpoint's input schema.
+export function parseInput(request: InferenceRequest) {
+  const { endpoint, body } = request
+  const c = endpoint === 'chat' ? body : undefined
+  const r = endpoint === 'responses' ? body : undefined
   delete body.metadata
   if (
     (c?.stream_options && !c.stream) ||
     (c?.max_completion_tokens && c.max_tokens)
   )
-    deny('invalid_request')
+    throw new BadRequestError()
   const tools = new Map<string, Validator>()
   for (const f of c?.tools?.map((t) => t.function) ?? r?.tools ?? []) {
     if (tools.has(f.name) || f.parameters.type !== 'object')
-      deny('invalid_request')
+      throw new BadRequestError()
     tools.set(f.name, validator(f.parameters))
   }
   const selected = body.tool_choice
@@ -196,7 +201,7 @@ export function parseInput(endpoint: Endpoint, value: unknown) {
       )) ||
     (selected === 'required' && !tools.size)
   )
-    deny('invalid_request')
+    throw new BadRequestError()
   const format = c?.response_format ?? r?.text?.format
   const output =
     format?.type === 'json_schema'

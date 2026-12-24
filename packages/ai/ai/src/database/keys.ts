@@ -1,3 +1,9 @@
+import {
+  GatewayAccessDeniedError,
+  RevisionConflictError,
+  GatewayResourceNotFoundError,
+  InvalidGatewayRequestError,
+} from './errors.js'
 import { verifyDelegation, within, subset, cappedIssuer } from './delegation.js'
 import { z } from 'zod'
 import type { GatewayTables } from '../../db/tables.js'
@@ -13,7 +19,6 @@ import {
   parallelism,
   GrantsSchema,
   ScopeSchema,
-  deny,
   type Grants,
   type GatewayScope,
 } from './contracts.js'
@@ -120,14 +125,15 @@ async function validateGrants(
     !subset(grants.requirePolicies, grants.subjects) ||
     (grants.runId && !grants.agentId)
   )
-    deny('invalid_request')
-  if (!subset(grants.scopes, actor.session.scopes)) deny('forbidden')
+    throw new InvalidGatewayRequestError()
+  if (!subset(grants.scopes, actor.session.scopes))
+    throw new GatewayAccessDeniedError()
   if (
     actor.key.issuerId !== null &&
     (!within(actor.key, grants, expiresAt) ||
       (await cappedIssuer(ctx.trx, ctx.tenant.id, [actor.key.id])))
   )
-    deny('forbidden')
+    throw new GatewayAccessDeniedError()
   await verifyDelegation(ctx.trx, ctx.tenant.id, grants, expiresAt, now)
   await requireActivePolicies(ctx, grants)
 }
@@ -140,18 +146,18 @@ async function member(ctx: Context, id: string, expectedRevision?: number) {
     .where('tenantId', '=', tenant.id)
     .where('id', '=', id)
     .executeTakeFirst()
-  if (!key) deny('not_found')
+  if (!key) throw new GatewayResourceNotFoundError()
   const bootstrap = actor.key.issuerId === null
   if (!bootstrap && !actor.grants.owner && key.issuerId !== actor.key.id)
-    deny('forbidden')
+    throw new GatewayAccessDeniedError()
   if (expectedRevision !== undefined) {
     if (
       key.issuerId === null ||
       (!bootstrap && GrantsSchema.parse(JSON.parse(key.grants)).owner)
     )
-      deny('forbidden')
+      throw new GatewayAccessDeniedError()
     if (key.revision !== expectedRevision || key.state === 'revoked')
-      deny('version_conflict')
+      throw new RevisionConflictError()
   }
   return key
 }
@@ -217,7 +223,7 @@ export function keys(context: AccountContext) {
             .where('tenantId', '=', tenantId)
             .where('externalId', '=', input.externalId)
             .executeTakeFirst()
-          if (existing) deny('version_conflict')
+          if (existing) throw new RevisionConflictError()
           const keyId = id('key')
           await trx
             .insertInto('aiSubject')
@@ -269,12 +275,12 @@ export function keys(context: AccountContext) {
           const { trx, tenant, now, actor } = ctx
           const key = await member(ctx, input.id, input.expectedRevision)
           if (actor.key.issuerId !== null && key.issuerId !== actor.key.id)
-            deny('forbidden')
+            throw new GatewayAccessDeniedError()
           if (
             key.state !== 'active' ||
             (key.expiresAt !== null && checked(key.expiresAt) <= now)
           )
-            deny('version_conflict')
+            throw new RevisionConflictError()
           const tenantId = tenant.id
           await validateGrants(
             ctx,

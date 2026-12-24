@@ -1,6 +1,6 @@
 import { test, expect } from 'bun:test'
 import { fixture, chat, completion } from './fixture.js'
-import { inference } from '../src/http.js'
+import { createApplication, inference } from './application.js'
 import { provider } from './provider.js'
 
 // Opt in only on machines that permit local TCP sockets.
@@ -47,12 +47,13 @@ test.skipIf(process.env.PIKKU_AI_TEST_LOOPBACK !== '1')(
         )
       },
     })
+    await createApplication(gateway, () => ({
+      baseURL: upstream.url.origin + '/v1',
+    }))
     const host = Bun.serve({
       hostname,
       port: 0,
-      fetch: inference(gateway, () => ({
-        baseURL: upstream.url.origin + '/v1',
-      })),
+      fetch: inference,
     })
     try {
       const request = (signal: AbortSignal) =>

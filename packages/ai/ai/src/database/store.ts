@@ -1,10 +1,19 @@
+import {
+  InvalidKeyError,
+  GatewayAccessDeniedError,
+  WriterFencedError,
+  IncompatibleSchemaError,
+  RevisionConflictError,
+  IdempotencyConflictError,
+  InvalidGatewayRequestError,
+  AccountingUnavailableError,
+} from './errors.js'
 import { verifyDelegation } from './delegation.js'
 import { sql, type Kysely, type Transaction } from 'kysely'
 import type { GatewayTables } from '../../db/tables.js'
 import { asInteger } from '../money.js'
 import { identifier } from '../catalog.js'
 import {
-  deny,
   GrantsSchema,
   type Grants,
   type GatewayScope,
@@ -59,16 +68,17 @@ export async function digest(data: unknown) {
 }
 
 export function checked(value: unknown) {
-  if (typeof value === 'string' && !/^[0-9]+$/.test(value)) deny('unavailable')
+  if (typeof value === 'string' && !/^[0-9]+$/.test(value))
+    throw new AccountingUnavailableError()
   if (!['number', 'string', 'bigint'].includes(typeof value))
-    deny('unavailable')
+    throw new AccountingUnavailableError()
   return asInteger(Number(value))
 }
 
 export async function timestamp(trx: Tx, installation: Installation) {
   if (installation.now) return checked(installation.now())
   const engine = trx.getExecutor().adapter
-  if (!engine.supportsReturning) deny('unavailable')
+  if (!engine.supportsReturning) throw new AccountingUnavailableError()
   const query = engine.supportsTransactionalDdl
     ? sql<{
         ms: number
@@ -101,8 +111,9 @@ export async function guard(
     tenant.installationId !== installation.installationId ||
     tenant.writerId !== installation.writerId
   )
-    deny('writer_fenced')
-  if (tenant.schemaVersion !== schemaVersion) deny('schema_incompatible')
+    throw new WriterFencedError()
+  if (tenant.schemaVersion !== schemaVersion)
+    throw new IncompatibleSchemaError()
   tenant.position = checked(tenant.position)
   tenant.revision = checked(tenant.revision)
   return { tenant, now: await timestamp(trx, installation) }
@@ -135,7 +146,7 @@ export async function verify(
 ) {
   const { tenantId, keyId, subjectId, leaseId, keyRevision } = session.ai
   if (tenant.id !== tenantId || session.userId !== subjectId)
-    deny('unauthorized')
+    throw new InvalidKeyError()
   const key = await trx
     .selectFrom('aiKey')
     .selectAll()
@@ -143,7 +154,7 @@ export async function verify(
     .where('id', '=', keyId)
     .where('subjectId', '=', subjectId)
     .executeTakeFirst()
-  if (!key) deny('unauthorized')
+  if (!key) throw new InvalidKeyError()
   const grants = GrantsSchema.parse(JSON.parse(key.grants))
   // A previously dispatched call must still settle if access has since been revoked.
   // No other operation can use this path. Settlement also checks the historical lease and fence.
@@ -155,7 +166,7 @@ export async function verify(
       key.revision !== keyRevision ||
       (key.expiresAt !== null && checked(key.expiresAt) <= now)
     )
-      deny('unauthorized')
+      throw new InvalidKeyError()
     await verifyDelegation(
       trx,
       tenantId,
@@ -164,7 +175,7 @@ export async function verify(
       now
     )
     if (!grants.scopes.includes(scope) || !session.scopes.includes(scope))
-      deny('forbidden')
+      throw new GatewayAccessDeniedError()
   }
   return { key, session, grants }
 }
@@ -254,9 +265,9 @@ export function bootstrap(db: DB, installation: Installation, grants: Grants) {
         .executeTakeFirst()
       if (!inserted) {
         if (saved) return
-        deny('version_conflict')
+        throw new RevisionConflictError()
       }
-      if (subjectId === 'tenant') deny('invalid_request')
+      if (subjectId === 'tenant') throw new InvalidGatewayRequestError()
       await trx
         .insertInto('aiSubject')
         .values(
@@ -307,7 +318,7 @@ export function bootstrap(db: DB, installation: Installation, grants: Grants) {
 }
 
 export function ownerOnly({ actor }: Context) {
-  if (!actor.grants.owner) deny('forbidden')
+  if (!actor.grants.owner) throw new GatewayAccessDeniedError()
 }
 
 export function command<T>(
@@ -337,7 +348,7 @@ export function command<T>(
     if (previous) {
       await options.authorizeReplay?.(ctx)
       if (previous.digest !== identity || previous.operation !== operation)
-        deny('idempotency_conflict')
+        throw new IdempotencyConflictError()
       return JSON.parse(previous.result) as T
     }
     const result = await mutate(ctx)

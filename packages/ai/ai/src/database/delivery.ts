@@ -1,3 +1,9 @@
+import {
+  InvalidKeyError,
+  RevisionConflictError,
+  GatewayResourceNotFoundError,
+  AccountingUnavailableError,
+} from './errors.js'
 import { z } from 'zod'
 import type { SingletonServices } from '../../types/application-types.js'
 import type { GatewayTables } from '../../db/tables.js'
@@ -7,7 +13,6 @@ import { requireDeliveryAdmin } from './policies.js'
 import { UsageEventSchema } from './usage-event.js'
 import {
   PageSchema,
-  deny,
   page,
   positive,
   reason,
@@ -53,7 +58,7 @@ export async function verifyUsageWebhook(
     !keys.length ||
     keys.length > 4
   )
-    deny('unauthorized')
+    throw new InvalidKeyError()
   const verified = await Promise.all(
     keys.map(async (key) =>
       key.secret.length >= 32 &&
@@ -62,7 +67,7 @@ export async function verifyUsageWebhook(
         : null
     )
   )
-  if (!verified.some(Boolean)) deny('unauthorized')
+  if (!verified.some(Boolean)) throw new InvalidKeyError()
   const { event, sentAt, subscriptionId, signingKeyId } = UsageEnvelope.parse(
     JSON.parse(rawBody)
   )
@@ -75,7 +80,7 @@ export async function verifyUsageWebhook(
     age > 86400000 ||
     age < -60000
   )
-    deny('unauthorized')
+    throw new InvalidKeyError()
   return event
 }
 
@@ -285,7 +290,7 @@ export function delivery(context: AccountContext, host?: UsageWebhooks) {
   return {
     async drainPublications(data: z.input<typeof DrainSchema>) {
       const { limit } = DrainSchema.parse(data)
-      if (!host) deny('unavailable')
+      if (!host) throw new AccountingUnavailableError()
       const totals = {
         queued: 0,
         deferred: 0,
@@ -328,7 +333,7 @@ export function delivery(context: AccountContext, host?: UsageWebhooks) {
             .where('state', '=', 'active')
             .returning('id')
             .executeTakeFirst()
-          if (!changed) deny('version_conflict')
+          if (!changed) throw new RevisionConflictError()
           await ctx.trx
             .updateTable('aiPublication')
             .set((eb) => ({ state: 'cancelled', fence: eb('fence', '+', 1) }))
@@ -356,13 +361,13 @@ export function delivery(context: AccountContext, host?: UsageWebhooks) {
             .where('tenantId', '=', ctx.tenant.id)
             .where('id', '=', input.id)
             .executeTakeFirst()
-          if (!row) deny('not_found')
+          if (!row) throw new GatewayResourceNotFoundError()
           if (
             !['queued', 'quarantined'].includes(row.state) ||
             row.fence + 1 !== input.expectedRevision ||
             !(await authorized(ctx, row))
           )
-            deny('version_conflict')
+            throw new RevisionConflictError()
           await ctx.trx
             .updateTable('aiPublication')
             .set({
@@ -419,7 +424,7 @@ export function delivery(context: AccountContext, host?: UsageWebhooks) {
           (delivery.organizationId !== organizationId ||
             delivery.deliveryId !== deliveryId)
         )
-          deny('unavailable')
+          throw new AccountingUnavailableError()
         return {
           id,
           eventId,

@@ -1,3 +1,9 @@
+import {
+  GatewayAccessDeniedError,
+  RevisionConflictError,
+  GatewayResourceNotFoundError,
+  InvalidGatewayRequestError,
+} from './errors.js'
 import { z } from 'zod'
 import type { GatewayTables } from '../../db/tables.js'
 import { identifier } from '../catalog.js'
@@ -7,7 +13,6 @@ import {
   PageSchema,
   page,
   idempotencyKey,
-  deny,
   positive,
   reason,
   revision,
@@ -55,7 +60,7 @@ export async function requireActivePolicies(
     .execute()
   const bound = new Set(active.map((row) => row.subjectId))
   if (grants.requirePolicies.some((subject) => !bound.has(subject)))
-    deny('forbidden')
+    throw new GatewayAccessDeniedError()
   const allowLists = active.flatMap((row) =>
     row.allowModels === null
       ? []
@@ -80,7 +85,8 @@ export async function historicalModels(ctx: Context) {
 // Subscriptions cover a full tenant. A bounded export grant must not fan out all models.
 export async function requireDeliveryAdmin(ctx: Context) {
   ownerOnly(ctx)
-  if ((await historicalModels(ctx)) !== null) deny('forbidden')
+  if ((await historicalModels(ctx)) !== null)
+    throw new GatewayAccessDeniedError()
 }
 
 function details(row: GatewayTables['aiBudget']) {
@@ -100,17 +106,17 @@ async function current(ctx: Context, id: string, expectedRevision?: number) {
     .where('tenantId', '=', ctx.tenant.id)
     .where('id', '=', id)
     .executeTakeFirst()
-  if (!budget) deny('not_found')
+  if (!budget) throw new GatewayResourceNotFoundError()
   const rule = BudgetRuleSchema.parse(JSON.parse(budget.rule))
   if (!ctx.actor.grants.owner && rule.keyId !== ctx.actor.key.id)
-    deny('forbidden')
+    throw new GatewayAccessDeniedError()
   if (
     expectedRevision !== undefined &&
     (budget.policyId !== null ||
       budget.state === 'retired' ||
       budget.revision !== expectedRevision)
   )
-    deny('version_conflict')
+    throw new RevisionConflictError()
   return budget
 }
 
@@ -147,7 +153,7 @@ export function policies(context: AccountContext) {
         input,
         async (ctx) => {
           ownerOnly(ctx)
-          if (input.id !== input.rule.id) deny('invalid_request')
+          if (input.id !== input.rule.id) throw new InvalidGatewayRequestError()
           const row = await current(ctx, input.id, input.expectedRevision)
           const revision = row.revision + 1
           await ctx.trx
@@ -206,9 +212,10 @@ export function policies(context: AccountContext) {
             (policy?.revision ?? 0) !== input.expectedRevision ||
             (policy && policy.subjectId !== subjectId)
           )
-            deny('version_conflict')
+            throw new RevisionConflictError()
           const ids = budgets.map((rule) => rule.id)
-          if (new Set(ids).size !== ids.length) deny('invalid_request')
+          if (new Set(ids).size !== ids.length)
+            throw new InvalidGatewayRequestError()
           const revision = input.expectedRevision + 1
           const allowModels =
             input.allowModels === undefined
@@ -251,7 +258,7 @@ export function policies(context: AccountContext) {
           const known = new Map(existing.map((row) => [row.id, row]))
           for (const entry of budgets) {
             const row = known.get(entry.id)
-            if (row && row.policyId !== id) deny('version_conflict')
+            if (row && row.policyId !== id) throw new RevisionConflictError()
             const rule = JSON.stringify({ ...entry, subjectId })
             const next = {
               revision: (row?.revision ?? 0) + 1,

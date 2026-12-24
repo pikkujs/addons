@@ -1,19 +1,21 @@
 import { test, expect } from 'bun:test'
 import { fixture, completion } from './fixture.js'
-import { management } from '../src/admin.js'
+import { management as handle } from './application.js'
+import { rpcService } from '@pikku/core/rpc'
 test('admin RPC only accepts an independent tenant credential and scoped reads', async () => {
-  const { gateway, token, key, account } = await fixture(async () =>
+  const { services, token, key, account } = await fixture(async () =>
     Response.json(completion())
   )
-  const { handle, invoke } = await management(gateway)
-  const observer = (await invoke(account.session, 'createKey', {
-    externalId: 'audit',
-    subjects: ['a'],
-    idempotencyKey: 'auditor',
-    scopes: ['gateway:models:read'],
-    authority: 'tenant',
-    allowModels: null,
-  })) as { secret: string }
+  const observer = (await rpcService
+    .getContextRPCService(services, { session: account.session })
+    .invoke('ai:createKey', {
+      externalId: 'audit',
+      subjects: ['a'],
+      idempotencyKey: 'auditor',
+      scopes: ['gateway:models:read'],
+      authority: 'tenant',
+      allowModels: null,
+    })) as { secret: string }
   const read = (key: string, rpcName = 'listModels@v1') =>
     handle(
       new Request('http://localhost/rpc/' + encodeURIComponent(rpcName), {
@@ -34,16 +36,15 @@ test('admin RPC only accepts an independent tenant credential and scoped reads',
   expect(await r.text()).toContain('demo')
 })
 test('a refused webhook remains eligible for retry in the durable outbox', async () => {
-  const { db, token, post } = await fixture(async () =>
-    Response.json(completion())
-  )
-  const { deliveries } = await import('../src/hooks.js')
-  const { createGateway } = await import('@pikku/addon-ai/database')
   const { chat } = await import('./data.js')
   // Pikku refuses private destinations before making an HTTP request.
   process.env.PIKKU_TEST_SIGNING = 's'.repeat(32)
   try {
-    const hooks = await deliveries(db, [
+    const {
+      webhooks,
+      account: owner,
+      post,
+    } = await fixture(async () => Response.json(completion()), {}, [
       {
         tenantId: 'tenant1',
         id: 'current',
@@ -52,13 +53,6 @@ test('a refused webhook remains eligible for retry in the durable outbox', async
         url: 'https://127.0.0.1/usage',
       },
     ])
-    const gateway = createGateway(db, {
-      installationId: 'test',
-      writerId: 'local',
-      webhooks: hooks,
-    })
-    await management(gateway, ['127.0.0.1'])
-    const owner = await gateway.connect(token)
     await owner.putWebhook({
       events: ['usage.settled'],
       id: 'finance',
@@ -69,8 +63,8 @@ test('a refused webhook remains eligible for retry in the durable outbox', async
     expect((await post(chat)).status).toBe(200)
     expect((await owner.drainPublications({ limit: 1 })).deferred).toBe(1)
     expect((await owner.accountingHealth()).pendingPublications).toBe(1)
-    const service =
-      hooks.service as import('@pikku/kysely').KyselyWebhookService
+    const service = webhooks!
+      .service as import('@pikku/kysely').KyselyWebhookService
     const [attempt] = await service.listDeliveries()
     expect(attempt.status).toBe('failed')
   } finally {

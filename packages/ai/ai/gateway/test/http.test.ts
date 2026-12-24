@@ -131,9 +131,10 @@ test('a text-only Responses alias uses the Vercel Chat adapter once and rejects 
     },
     { capabilities: ['responses'] }
   )
-  const { inference } = await import('../src/http.js')
+  const { createApplication, inference: handle } =
+    await import('./application.js')
   let hits = 0
-  const handle = inference(
+  await createApplication(
     gateway,
     () => ({
       baseURL: 'https://fixture.invalid/v1',

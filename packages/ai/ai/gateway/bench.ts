@@ -11,7 +11,7 @@ import {
 } from '@pikku/addon-ai'
 import { createGateway } from '@pikku/addon-ai/database'
 import { openStore } from './src/store.js'
-import { inference } from './src/http.js'
+import { createApplication, inference as handle } from './test/application.js'
 import { provider } from './test/provider.js'
 import { EventSourceParserStream } from 'eventsource-parser/stream'
 
@@ -109,7 +109,7 @@ async function worker(dir: string, path: string) {
     const agent = new VercelAgentRunner({
       fixture: (id: string) => client.chat(id),
     })
-    const handle = inference(
+    await createApplication(
       gateway,
       () => ({
         baseURL,

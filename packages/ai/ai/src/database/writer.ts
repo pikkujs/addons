@@ -1,7 +1,11 @@
+import {
+  GatewayAccessDeniedError,
+  WriterFencedError,
+  RevisionConflictError,
+} from './errors.js'
 import { z } from 'zod'
 import { identifier } from '../catalog.js'
 import {
-  deny,
   idempotencyKey,
   reason,
   revision,
@@ -44,7 +48,7 @@ export function writer(
 ) {
   async function provisioner(token: string) {
     const session = await authenticate(token)
-    if (!provisioners.has(session.ai)) deny('forbidden')
+    if (!provisioners.has(session.ai)) throw new GatewayAccessDeniedError()
     return scoped(db, installation, session)
   }
   return {
@@ -67,9 +71,10 @@ export function writer(
           const { tenant, trx } = ctx
           const current = checkpoint(ctx)
           for (const key of Object.keys(current) as (keyof typeof current)[]) {
-            if (current[key] !== expected[key]) deny('version_conflict')
+            if (current[key] !== expected[key])
+              throw new RevisionConflictError()
           }
-          if (nextWriterId === current.writerId) deny('writer_fenced')
+          if (nextWriterId === current.writerId) throw new WriterFencedError()
           const history = await trx
             .selectFrom('aiCommand')
             .select('change')
@@ -82,7 +87,7 @@ export function writer(
               Checkpoint.parse(JSON.parse(row.change).expected).writerId ===
                 nextWriterId
             )
-              deny('writer_fenced')
+              throw new WriterFencedError()
           }
           const live = await trx
             .selectFrom('aiAttempt')
@@ -96,7 +101,7 @@ export function writer(
             .where('tenantId', '=', tenant.id)
             .where('state', '=', 'leased')
             .executeTakeFirst()
-          if (live || delivery) deny('version_conflict')
+          if (live || delivery) throw new RevisionConflictError()
           await trx
             .updateTable('aiTenant')
             .set({ writerId: nextWriterId })
@@ -112,7 +117,7 @@ export function writer(
         },
         {
           authorizeReplay: async ({ tenant }) => {
-            if (tenant.writerId !== nextWriterId) deny('writer_fenced')
+            if (tenant.writerId !== nextWriterId) throw new WriterFencedError()
           },
         }
       )

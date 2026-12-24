@@ -1,8 +1,15 @@
+import {
+  GatewayAccessDeniedError,
+  RevisionConflictError,
+  GatewayResourceNotFoundError,
+  AttemptFencedError,
+  InvalidGatewayRequestError,
+  AccountingUnavailableError,
+} from './errors.js'
 import { z } from 'zod'
 import { identifier, type PriceLock } from '../catalog.js'
 import { EvidenceSchema, priceAttempt, type Evidence } from '../pricing.js'
 import {
-  deny,
   PageSchema,
   page,
   positive,
@@ -79,7 +86,7 @@ async function fence(ctx: Context, row: Intent) {
     .where('revision', '=', row.revision)
     .returningAll()
     .executeTakeFirst()
-  if (!next) deny('attempt_fenced')
+  if (!next) throw new AttemptFencedError()
   return next
 }
 export function recovery(context: AccountContext) {
@@ -92,7 +99,7 @@ export function recovery(context: AccountContext) {
           !ctx.actor.session.scopes.includes('gateway:delivery:manage') ||
           !ctx.actor.grants.scopes.includes('gateway:delivery:manage')
         )
-          deny('forbidden')
+          throw new GatewayAccessDeniedError()
         const { trx, tenant, now } = ctx
         const work = await trx
           .selectFrom('aiAttempt')
@@ -233,16 +240,16 @@ export function recovery(context: AccountContext) {
           )
             .where('id', '=', id)
             .executeTakeFirst()
-          if (!current) deny('not_found')
+          if (!current) throw new GatewayResourceNotFoundError()
           if (
             current.revision !== expectedRevision ||
             current.state !== (action === 'adjust' ? 'settled' : 'unresolved')
           )
-            deny('version_conflict')
+            throw new RevisionConflictError()
           const intent = await fence(ctx, current)
           const revision = intent.revision + 1
           if (action === 'write_off') {
-            if (input.evidence) deny('invalid_request')
+            if (input.evidence) throw new InvalidGatewayRequestError()
             const evidence = EvidenceSchema.parse(JSON.parse(current.evidence!))
             await record(ctx, intent, evidence, await digest(input), {
               action,
@@ -257,10 +264,11 @@ export function recovery(context: AccountContext) {
             (current.providerRequestId &&
               evidence.providerRequestId !== current.providerRequestId)
           )
-            deny('invalid_request')
+            throw new InvalidGatewayRequestError()
           const price: PriceLock = JSON.parse(current.priceLock)
           const decision = priceAttempt(price, evidence)
-          if (decision.status !== 'settled') deny('invalid_request')
+          if (decision.status !== 'settled')
+            throw new InvalidGatewayRequestError()
           const { providerCostMicros } = decision
           const resolution = { action, reason, evidenceRef }
           if (action === 'adjust') {
@@ -271,7 +279,7 @@ export function recovery(context: AccountContext) {
               .where('attemptId', '=', id)
               .where('type', '=', 'usage.settled')
               .executeTakeFirst()
-            if (!original) deny('unavailable')
+            if (!original) throw new AccountingUnavailableError()
             const deltaMicros =
               providerCostMicros - checked(current.settledMicros)
             if (
@@ -279,7 +287,7 @@ export function recovery(context: AccountContext) {
               (await digest(evidence)) ===
                 (await digest(JSON.parse(current.evidence!)))
             )
-              deny('invalid_request')
+              throw new InvalidGatewayRequestError()
             await record(ctx, intent, evidence, await digest(input), {
               ...resolution,
               settlementId: original.id,
@@ -297,7 +305,7 @@ export function recovery(context: AccountContext) {
             )
               .where('id', '=', input.id)
               .executeTakeFirst()
-            if (!visible) deny('not_found')
+            if (!visible) throw new GatewayResourceNotFoundError()
           },
         }
       )

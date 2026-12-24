@@ -1,6 +1,12 @@
+import {
+  GatewayAccessDeniedError,
+  GatewayResourceNotFoundError,
+  InvalidGatewayRequestError,
+  CursorExpiredError,
+} from './errors.js'
 import { z } from 'zod'
 import { identifier } from '../catalog.js'
-import { ByIdSchema, PageSchema, deny, revision } from './contracts.js'
+import { ByIdSchema, PageSchema, revision } from './contracts.js'
 import {
   checked,
   digest,
@@ -46,7 +52,7 @@ export function feed(context: AccountContext) {
       return context.run('gateway:usage:export', async (ctx) => {
         const { query } = await visible(ctx)
         const row = await query.where('id', '=', id).executeTakeFirst()
-        if (!row) deny('not_found')
+        if (!row) throw new GatewayResourceNotFoundError()
         return UsageEventSchema.parse(JSON.parse(row.payload))
       })
     },
@@ -56,9 +62,9 @@ export function feed(context: AccountContext) {
         const { trx, tenant, actor, now } = ctx
         const { keyId, subjectId, model, provider, from, until } = filters
         if (!actor.grants.owner && keyId && keyId !== actor.key.id)
-          deny('forbidden')
+          throw new GatewayAccessDeniedError()
         if (from !== undefined && until !== undefined && from >= until)
-          deny('invalid_request')
+          throw new InvalidGatewayRequestError()
         const { query: base, allowed } = await visible(ctx)
         const binding = await digest({
           filters,
@@ -76,7 +82,7 @@ export function feed(context: AccountContext) {
               .where('expiresAt', '>', now)
               .executeTakeFirst()
           : undefined
-        if (after && !last) deny('cursor_expired')
+        if (after && !last) throw new CursorExpiredError()
         const position = checked(last?.position ?? 0)
         // The previous page reached its watermark. The next poll starts a new snapshot.
         const through =

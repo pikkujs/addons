@@ -1,10 +1,15 @@
+import {
+  InvalidKeyError,
+  GatewayAccessDeniedError,
+  RevisionConflictError,
+  InvalidGatewayRequestError,
+} from './errors.js'
 import { z } from 'zod'
 import type { Kysely, Transaction } from 'kysely'
 import type { GatewayTables } from '../../db/tables.js'
 import { verifyDelegation } from './delegation.js'
 import { identifier } from '../catalog.js'
 import {
-  deny,
   reason,
   idempotencyKey,
   gatewayScopes,
@@ -36,6 +41,7 @@ import {
 } from './store.js'
 export type { GatewayTables } from '../../db/tables.js'
 export * from './contracts.js'
+export * from './errors.js'
 export * from './usage-event.js'
 export { verifyUsageWebhook, type UsageWebhooks } from './delivery.js'
 
@@ -50,7 +56,7 @@ export function createGateway<Host extends GatewayTables>(
   db: Kysely<Host>,
   options: Installation
 ) {
-  if (db.isTransaction) deny('invalid_request')
+  if (db.isTransaction) throw new InvalidGatewayRequestError()
   const installation = Object.freeze({ ...options })
   // Kysely 0.29.6 is invariant in its table map. Expose the checked
   // subset only, retaining the host connection, schema and plugins.
@@ -60,10 +66,10 @@ export function createGateway<Host extends GatewayTables>(
     /** Share an ownership transaction with a trusted host. Never expose
      * inference or external delivery before the surrounding commit. */
     async manage<T extends GatewayTables>(trx: Transaction<T>, token: string) {
-      if (!trx.isTransaction) deny('invalid_request')
+      if (!trx.isTransaction) throw new InvalidGatewayRequestError()
       const host = openGateway(trx as unknown as DB, installation)
       const session = await host.authenticate(token)
-      if (!host.isProvisioner(session)) deny('forbidden')
+      if (!host.isProvisioner(session)) throw new GatewayAccessDeniedError()
       const {
         importPrices,
         activatePrices,
@@ -102,7 +108,8 @@ export function createGateway<Host extends GatewayTables>(
             async (ctx) => {
               ownerOnly(ctx)
               const { tenant, trx } = ctx
-              if (tenant.position !== input.through) deny('version_conflict')
+              if (tenant.position !== input.through)
+                throw new RevisionConflictError()
               const open = await trx
                 .selectFrom('aiAttempt')
                 .select('id')
@@ -119,7 +126,7 @@ export function createGateway<Host extends GatewayTables>(
                 .where('tenantId', '=', tenant.id)
                 .where('state', 'not in', ['queued', 'cancelled'])
                 .executeTakeFirst()
-              if (open || pending) deny('version_conflict')
+              if (open || pending) throw new RevisionConflictError()
               await trx
                 .updateTable('aiTenant')
                 .set({ state: 'retired' })
@@ -131,7 +138,8 @@ export function createGateway<Host extends GatewayTables>(
         },
         async identify(credential: string) {
           const { ai } = await host.authenticate(credential)
-          if (ai.tenantId !== session.ai.tenantId) deny('forbidden')
+          if (ai.tenantId !== session.ai.tenantId)
+            throw new GatewayAccessDeniedError()
           return ai
         },
       }
@@ -150,14 +158,14 @@ function openGateway(db: DB, options: Installation) {
   const administrators = new WeakSet<GatewaySession['ai']>()
   async function authenticate(token: string): Promise<GatewaySession> {
     if (typeof token !== 'string' || !/^pkai_[a-f0-9]{64}$/.test(token))
-      deny('unauthorized')
+      throw new InvalidKeyError()
     const verifier = await digest(token)
     const lease = await db
       .selectFrom('aiLease')
       .select(['tenantId', 'keyId', 'id', 'subjectId'])
       .where('verifier', '=', verifier)
       .executeTakeFirst()
-    if (!lease) deny('unauthorized')
+    if (!lease) throw new InvalidKeyError()
     const { tenantId, keyId, subjectId } = lease
     return transaction(db, async (trx) => {
       const { tenant, now } = await guard(trx, installation, tenantId)
@@ -175,7 +183,7 @@ function openGateway(db: DB, options: Installation) {
         !(await activeLease(trx, key, lease.id, now)) ||
         (key.expiresAt !== null && checked(key.expiresAt) <= now)
       )
-        deny('unauthorized')
+        throw new InvalidKeyError()
       const grants = GrantsSchema.parse(JSON.parse(key.grants))
       await verifyDelegation(
         trx,
@@ -206,7 +214,7 @@ function openGateway(db: DB, options: Installation) {
       session.userId !== session.ai.subjectId ||
       !Array.isArray(session.scopes)
     )
-      deny('unauthorized')
+      throw new InvalidKeyError()
     const context = scoped(db, installation, {
       ai: session.ai,
       userId: session.userId,
@@ -236,7 +244,7 @@ function openGateway(db: DB, options: Installation) {
   return {
     bootstrap: async (input: { tenantId: string; subjectId: string }) => {
       const created = await provision(input)
-      if (!created) deny('version_conflict')
+      if (!created) throw new RevisionConflictError()
       return created
     },
     /** Local hosts persist one winning secret before the first DB transaction.
@@ -248,10 +256,10 @@ function openGateway(db: DB, options: Installation) {
     ) {
       const tenantId = identifier.parse(input.tenantId)
       const subjectId = identifier.parse(input.subjectId)
-      if (subjectId === 'tenant') deny('invalid_request')
+      if (subjectId === 'tenant') throw new InvalidGatewayRequestError()
       const saved = await keep(newToken())
       if (typeof saved !== 'string' || !/^pkai_[a-f0-9]{64}$/.test(saved))
-        deny('unauthorized')
+        throw new InvalidKeyError()
       await provision({ tenantId, subjectId }, saved)
       const session = await authenticate(saved)
       if (
@@ -259,7 +267,7 @@ function openGateway(db: DB, options: Installation) {
         session.ai.tenantId !== tenantId ||
         session.ai.subjectId !== subjectId
       )
-        deny('unauthorized')
+        throw new InvalidKeyError()
       return forSession(session)
     },
     authenticate,

@@ -1,3 +1,10 @@
+import {
+  GatewayAccessDeniedError,
+  IdempotencyConflictError,
+  AttemptExistsError,
+  AttemptFencedError,
+  InvalidGatewayRequestError,
+} from './errors.js'
 import { z } from 'zod'
 import { identifier, type PriceLock } from '../catalog.js'
 import { EvidenceSchema, type CostDecision, type Evidence } from '../pricing.js'
@@ -5,7 +12,7 @@ import type { Attempt, AttemptAuthority, BudgetReader } from '../ports.js'
 import { resolveEvidence } from './evidence.js'
 import { historicalModels } from './policies.js'
 import { evaluate } from './budgets.js'
-import { deny, idempotencyKey, positive } from './contracts.js'
+import { idempotencyKey, positive } from './contracts.js'
 import { publish, type Intent, type Resolution } from './events.js'
 import {
   checked,
@@ -49,7 +56,7 @@ async function ownIntent(ctx: Context, attempt: Attempt): Promise<Intent> {
     .where('leaseId', '=', actor.session.ai.leaseId)
     .where('subjectId', '=', actor.session.userId)
     .executeTakeFirst()
-  if (!row || row.fence !== attempt.fence) deny('attempt_fenced')
+  if (!row || row.fence !== attempt.fence) throw new AttemptFencedError()
   return row
 }
 
@@ -131,7 +138,8 @@ async function admit(
   request: Input | z.output<typeof requestSchema>,
   options: Options
 ) {
-  if (options.idempotencyKey && !options.fingerprint) deny('invalid_request')
+  if (options.idempotencyKey && !options.fingerprint)
+    throw new InvalidGatewayRequestError()
   const dedupe = await digest(options.idempotencyKey ?? id('once'))
   const fingerprint = await digest({ request, options })
   return context.run('gateway:inference:invoke', async (ctx) => {
@@ -146,9 +154,11 @@ async function admit(
       .where('dedupe', '=', dedupe)
       .executeTakeFirst()
     if (previous) {
-      if (previous.fingerprint !== fingerprint) deny('idempotency_conflict')
+      if (previous.fingerprint !== fingerprint)
+        throw new IdempotencyConflictError()
       const allowed = await historicalModels(ctx)
-      if (allowed && !allowed.includes(request.model)) deny('forbidden')
+      if (allowed && !allowed.includes(request.model))
+        throw new GatewayAccessDeniedError()
       return {
         kind: 'receipt' as const,
         attemptId: previous.id,
@@ -171,7 +181,7 @@ async function admit(
       inputBound,
       maxOutputTokens,
     } = await evaluate(ctx, request.model, request, options)
-    if (rejection) deny(rejection)
+    if (rejection) throw rejection
     const attemptId = id('att')
     const requestId = id('req')
     const fence = 1
@@ -260,19 +270,19 @@ export function accounting(context: AccountContext): AttemptAuthority &
         requestSchema.parse(rawRequest),
         optionsSchema.parse(rawOptions)
       )
-      if (result.kind === 'receipt') deny('attempt_exists')
+      if (result.kind === 'receipt') throw new AttemptExistsError()
       return result.attempt
     },
     beforeDispatch(attempt, verifiedInputBound) {
       return context.run('gateway:inference:invoke', async (ctx) => {
         const { tenant, trx, now } = ctx
         const row = await ownIntent(ctx, attempt)
-        if (row.state !== 'admitted') deny('attempt_exists')
+        if (row.state !== 'admitted') throw new AttemptExistsError()
         if (
           checked(row.leaseUntil) <= now ||
           checked(row.policyRevision) !== tenant.revision
         )
-          deny('attempt_fenced')
+          throw new AttemptFencedError()
         const price: PriceLock = JSON.parse(row.priceLock)
         if (verifiedInputBound !== undefined) {
           if (
@@ -280,12 +290,12 @@ export function accounting(context: AccountContext): AttemptAuthority &
             verifiedInputBound < 0 ||
             verifiedInputBound > row.inputBound
           )
-            deny('invalid_request')
+            throw new InvalidGatewayRequestError()
         } else if (
           checked(row.heldMicros) > 0 ||
           row.inputBound < price.route.maxInputTokens
         ) {
-          deny('invalid_request')
+          throw new InvalidGatewayRequestError()
         }
         await trx
           .updateTable('aiAttempt')
@@ -304,11 +314,11 @@ export function accounting(context: AccountContext): AttemptAuthority &
         const row = await ownIntent(ctx, attempt)
         if (row.terminalHash) {
           if (row.terminalHash !== hash || !row.decision)
-            deny('idempotency_conflict')
+            throw new IdempotencyConflictError()
           return JSON.parse(row.decision) as CostDecision
         }
         if (parsed.data?.dispatched && row.state !== 'dispatched')
-          deny('attempt_fenced')
+          throw new AttemptFencedError()
         const evidence: Evidence = parsed.success
           ? parsed.data
           : {

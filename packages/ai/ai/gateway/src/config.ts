@@ -1,7 +1,12 @@
+import { mkdir, stat } from 'node:fs/promises'
+import { join, resolve } from 'node:path'
+import { pikkuConfig } from '#pikku/setup'
+import { ForbiddenError } from '#pikku/error'
+
 import { z } from 'zod'
 import { identifier, ModelRouteSchema } from '@pikku/addon-ai'
-import { deny } from '@pikku/addon-ai/database'
-import type { Resolve } from './http.js'
+import { ServiceUnavailableError } from '#pikku/error'
+import type { Resolve } from './inference.js'
 
 const secret = z.string().regex(/^[A-Z][A-Z_0-9]{0,127}$/)
 const url = z.url().refine((value) => {
@@ -65,7 +70,7 @@ export const Config = z
 export type Config = z.output<typeof Config>
 export function required(name: string) {
   const value = process.env[name]
-  if (!value) deny('unavailable')
+  if (!value) throw new ServiceUnavailableError()
   return value
 }
 export function bindings(config: Config): Resolve {
@@ -87,3 +92,22 @@ export function bindings(config: Config): Resolve {
     }
   }
 }
+
+export const createConfig = pikkuConfig(
+  async (_variables, args: { directory: string }, path: string[]) => {
+    const directory = resolve(args.directory)
+    await mkdir(directory, { mode: 0o700, recursive: true })
+    if ((await stat(directory)).mode & 0o077) throw new ForbiddenError()
+    const gateway = Config.parse(
+      await Bun.file(join(directory, 'gateway.json')).json()
+    )
+    return {
+      directory,
+      gateway,
+      initialize: path[0] === 'init',
+      webhook: {
+        allowedHosts: gateway.webhooks.map((h) => new URL(h.url).host),
+      },
+    }
+  }
+)

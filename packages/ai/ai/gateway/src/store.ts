@@ -47,6 +47,7 @@ export async function openStore(
       : options.webhooks
     return {
       db,
+      webhooks,
       gateway: createGateway(db, {
         installationId,
         writerId,

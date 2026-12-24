@@ -1,15 +1,17 @@
 import {
-  ForbiddenError,
-  MissingScopeError,
+  BadGatewayError,
   BadRequestError,
-} from '@pikku/core/errors'
+  GatewayTimeoutError,
+} from '#pikku/error'
 import { translate } from './translate.js'
 import { z } from 'zod'
-import { type Evidence, type ModelRoute, CostError } from '@pikku/addon-ai'
 import {
-  GatewayError,
-  deny,
-  type Gateway,
+  type Evidence,
+  type ModelRoute,
+  ModelDeniedError,
+} from '@pikku/addon-ai'
+import {
+  AccountingUnavailableError,
   type GatewayAccount,
 } from '@pikku/addon-ai/database'
 import {
@@ -18,6 +20,7 @@ import {
   parseInput,
   UpstreamError,
   type Endpoint,
+  type InferenceRequest,
 } from './protocol.js'
 import { stream } from './stream.js'
 
@@ -34,66 +37,12 @@ export type Resolve = (
   endpoint: Endpoint
 ) => Binding | undefined
 
-const codes: Record<string, [number, string]> = {
-  unauthorized: [401, 'invalid_key'],
-  forbidden: [403, 'scope_denied'],
-  not_found: [404, 'resource_not_found'],
-  budget_exhausted: [402, 'budget_exhausted'],
-  policy_suspended: [403, 'model_denied'],
-  model_denied: [403, 'model_denied'],
-  invalid_request: [400, 'invalid_request'],
-  unsupported_capability: [400, 'unsupported_capability'],
-  price_unavailable: [503, 'price_unavailable'],
-  concurrency_exceeded: [429, 'concurrency_limit'],
-  version_conflict: [409, 'revision_conflict'],
-  idempotency_conflict: [409, 'idempotency_conflict'],
-  attempt_fenced: [409, 'attempt_fenced'],
-  upstream_timeout: [504, 'upstream_timeout'],
-  provider_error: [502, 'provider_error'],
-}
-export function failure(e: unknown, headers: Headers) {
-  const key =
-    e instanceof ForbiddenError || e instanceof MissingScopeError
-      ? 'forbidden'
-      : e instanceof BadRequestError ||
-          e instanceof z.ZodError ||
-          e instanceof SyntaxError
-        ? 'invalid_request'
-        : e instanceof GatewayError || e instanceof CostError
-          ? e.code
-          : e instanceof UpstreamError
-            ? 'provider_error'
-            : e instanceof DOMException && e.name === 'TimeoutError'
-              ? 'upstream_timeout'
-              : 'unavailable'
-  const [status, code] = codes[key] ?? [503, 'accounting_unavailable']
-  const message =
-    status === 402
-      ? 'The spending limit for this model has been reached.'
-      : 'Gateway request failed'
-  return Response.json(
-    {
-      error: {
-        code,
-        type: status === 402 ? 'budget_error' : 'gateway_error',
-        message,
-        param: status === 402 ? 'model' : null,
-      },
-    },
-    { status, headers }
-  )
-}
-export function token(req: Request) {
-  const value = req.headers.get('authorization')
-  if (!value?.startsWith('Bearer ')) deny('unauthorized')
-  return value.slice(7)
-}
-export async function readJSON(req: Request | Response, max = 1048576) {
+async function readJSON(req: Response, max: number) {
   if (
     !req.body ||
     req.headers.get('content-type')?.split(';')[0].trim() !== 'application/json'
   )
-    deny('invalid_request')
+    throw new BadGatewayError()
   const reader = req.body.getReader(),
     decoder = new TextDecoder('utf-8', { fatal: true })
   let data = '',
@@ -103,7 +52,7 @@ export async function readJSON(req: Request | Response, max = 1048576) {
       const { done, value } = await reader.read()
       if (done) break
       size += value.length
-      if (size > max) deny('invalid_request')
+      if (size > max) throw new BadGatewayError()
       data += decoder.decode(value, { stream: true })
     }
     return JSON.parse(data + decoder.decode()) as unknown
@@ -123,16 +72,31 @@ async function fingerprint(body: unknown) {
   )
   return new Bun.CryptoHasher('sha256').update(canonical).digest('hex')
 }
-async function invoke(
-  req: Request,
-  headers: Headers,
-  account: GatewayAccount,
-  endpoint: Endpoint,
-  resolve: Resolve,
-  transport: Transport
+export async function invoke(
+  request: InferenceRequest,
+  {
+    signal,
+    idempotencyKey,
+    account,
+    resolveRoute,
+    transport,
+  }: {
+    signal: AbortSignal
+    idempotencyKey?: string
+    account: GatewayAccount
+    resolveRoute: Resolve
+    transport: Transport
+  }
 ) {
-  const input = parseInput(endpoint, await readJSON(req))
-  const idempotencyKey = req.headers.get('idempotency-key') ?? undefined
+  const { endpoint } = request
+  let input
+  try {
+    input = parseInput(request)
+  } catch (error) {
+    if (error instanceof z.ZodError) throw new BadRequestError()
+    throw error
+  }
+  const headers = new Headers()
   const result = await account.admitModel(input.model, {
     maxOutputTokens: input.maxOutputTokens,
     idempotencyKey,
@@ -166,22 +130,22 @@ async function invoke(
   function finish(outcome: Evidence['outcome']) {
     if (!settlement) {
       clearTimeout(timer)
-      req.signal.removeEventListener('abort', cancel)
+      signal.removeEventListener('abort', cancel)
       settlement = account
         .commit(attempt, { ...evidence, outcome })
         .then((decision) => {
           if (outcome === 'completed' && decision.status !== 'settled')
-            deny('unavailable')
+            throw new AccountingUnavailableError()
           return decision.providerCostMicros ?? 0
         })
     }
     return settlement
   }
-  req.signal.addEventListener('abort', cancel, { once: true })
+  signal.addEventListener('abort', cancel, { once: true })
   try {
-    const binding = resolve(account.session.ai.tenantId, route, endpoint)
+    const binding = resolveRoute(account.session.ai.tenantId, route, endpoint)
     if (!binding || route.mode === 'subscription')
-      throw new CostError('model_denied', 'No binding')
+      throw new ModelDeniedError('No binding')
     const convert =
       binding.adapter === 'vercel-chat'
         ? translate(
@@ -210,7 +174,7 @@ async function invoke(
       ),
       signal: abort.signal,
     })
-    req.signal.throwIfAborted()
+    signal.throwIfAborted()
     await account.beforeDispatch(attempt, binding.inputLimit)
     abort.signal.throwIfAborted()
     evidence.dispatched = true
@@ -256,90 +220,9 @@ async function invoke(
     return Response.json(value, { headers })
   } catch (e) {
     await finish(abort.signal.aborted ? 'cancelled' : 'failed')
-    if (abort.signal.aborted) throw abort.signal.reason
-    if (
-      evidence.dispatched &&
-      !(e instanceof GatewayError && e.code === 'unavailable')
-    )
+    if (abort.signal.aborted) throw new GatewayTimeoutError()
+    if (evidence.dispatched && !(e instanceof AccountingUnavailableError))
       throw new UpstreamError()
     throw e
-  }
-}
-export function inference(
-  gateway: Gateway,
-  resolve: Resolve,
-  transport: Transport = (req) => fetch(req)
-) {
-  return async (req: Request) => {
-    const headers = new Headers({
-      'cache-control': 'no-store',
-      'x-request-id': crypto.randomUUID(),
-    })
-    try {
-      const account = await gateway.connect(token(req))
-      if (gateway.isAdministrator(account.session)) deny('forbidden')
-      const { pathname, searchParams } = new URL(req.url)
-      const model = searchParams.get('model') ?? ''
-      if (req.method === 'GET') {
-        if (pathname === '/v1/models') {
-          const page = await account.listModels({
-            limit: 100,
-            after: searchParams.get('after') ?? undefined,
-          })
-          return Response.json(
-            {
-              object: 'list',
-              data: page.items.map(({ id }) => ({
-                id,
-                object: 'model',
-                created: 0,
-                owned_by: 'gateway',
-              })),
-              next: page.next,
-            },
-            { headers }
-          )
-        }
-        if (pathname === '/v1/budget-status')
-          return Response.json(await account.getBudgetStatus({ model }), {
-            headers,
-          })
-        if (pathname.startsWith('/v1/model-capabilities/'))
-          return Response.json(
-            await account.getModelCapabilities({
-              model: decodeURIComponent(pathname.slice(23)),
-            }),
-            { headers }
-          )
-      }
-      if (req.method === 'POST') {
-        if (pathname === '/v1/cost-estimates')
-          return Response.json(
-            await account.estimateCost(
-              (await readJSON(req)) as Parameters<
-                typeof account.estimateCost
-              >[0]
-            ),
-            { headers }
-          )
-        if (
-          pathname === '/v1/chat/completions' ||
-          pathname === '/v1/responses'
-        ) {
-          if (searchParams.size) deny('invalid_request')
-          return await invoke(
-            req,
-            headers,
-            account,
-            pathname.endsWith('responses') ? 'responses' : 'chat',
-            resolve,
-            transport
-          )
-        }
-      }
-      deny('not_found')
-    } catch (e) {
-      return failure(e, headers)
-    }
   }
 }
