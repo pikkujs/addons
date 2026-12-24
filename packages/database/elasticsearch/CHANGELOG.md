@@ -1,5 +1,11 @@
 # @pikku/addon-elasticsearch
 
+## 0.0.10
+
+### Patch Changes
+
+- cdaeedd: Expose opt-in incident sinks for PagerDuty, SIGNL4, ServiceNow, Elasticsearch and Grafana. Correlate deliveries without forwarding private evidence or operator notes.
+
 ## 0.0.9
 
 ### Patch Changes

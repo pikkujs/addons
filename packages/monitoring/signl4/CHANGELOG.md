@@ -1,5 +1,12 @@
 # @pikku/addon-signl4
 
+## 0.0.10
+
+### Patch Changes
+
+- cdaeedd: Expose opt-in incident sinks for PagerDuty, SIGNL4, ServiceNow, Elasticsearch and Grafana. Correlate deliveries without forwarding private evidence or operator notes.
+- cdaeedd: Enable Pikku's stale page checks for PagerDuty and SIGNL4.
+
 ## 0.0.9
 
 ### Patch Changes

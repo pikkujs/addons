@@ -1421,7 +1421,7 @@
     },
     "packages/communication/discord": {
       "name": "@pikku/addon-discord",
-      "version": "0.1.8",
+      "version": "0.1.9",
       "devDependencies": {
         "@pikku/cli": "^0.12.233",
         "@pikku/core": "^0.12.175",
@@ -1603,7 +1603,7 @@
     },
     "packages/communication/microsoft-teams": {
       "name": "@pikku/addon-microsoft-teams",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "devDependencies": {
         "@pikku/cli": "^0.12.233",
         "@pikku/core": "^0.12.175",
@@ -1855,7 +1855,7 @@
     },
     "packages/communication/slack": {
       "name": "@pikku/addon-slack",
-      "version": "0.1.11",
+      "version": "0.1.12",
       "dependencies": {
         "@slack/web-api": "^8.9.0",
       },
@@ -2015,7 +2015,7 @@
     },
     "packages/communication/whatsapp": {
       "name": "@pikku/addon-whatsapp",
-      "version": "0.2.2",
+      "version": "0.2.3",
       "devDependencies": {
         "@pikku/cli": "^0.12.233",
         "@pikku/core": "^0.12.175",
@@ -2031,7 +2031,7 @@
     },
     "packages/communication/whatsapp-baileys": {
       "name": "@pikku/addon-whatsapp-baileys",
-      "version": "0.1.6",
+      "version": "0.1.7",
       "devDependencies": {
         "@pikku/cli": "^0.12.233",
         "@pikku/core": "^0.12.175",
@@ -2598,7 +2598,7 @@
     },
     "packages/crm/servicenow": {
       "name": "@pikku/addon-servicenow",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -3687,7 +3687,7 @@
     },
     "packages/database/elasticsearch": {
       "name": "@pikku/addon-elasticsearch",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -4337,7 +4337,7 @@
     },
     "packages/devops/jira": {
       "name": "@pikku/addon-jira",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -4366,7 +4366,7 @@
     },
     "packages/devops/linear": {
       "name": "@pikku/addon-linear",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -5780,7 +5780,7 @@
     },
     "packages/monitoring/grafana": {
       "name": "@pikku/addon-grafana",
-      "version": "0.1.8",
+      "version": "0.1.9",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -5809,7 +5809,7 @@
     },
     "packages/monitoring/greptime": {
       "name": "@pikku/addon-greptime",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -5838,7 +5838,7 @@
     },
     "packages/monitoring/pagerduty": {
       "name": "@pikku/addon-pagerduty",
-      "version": "0.2.2",
+      "version": "0.2.3",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -5880,7 +5880,7 @@
     },
     "packages/monitoring/sentry": {
       "name": "@pikku/addon-sentry",
-      "version": "0.2.2",
+      "version": "0.2.3",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -5894,7 +5894,7 @@
     },
     "packages/monitoring/signl4": {
       "name": "@pikku/addon-signl4",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -5922,7 +5922,7 @@
     },
     "packages/monitoring/the-hive": {
       "name": "@pikku/addon-the-hive",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
