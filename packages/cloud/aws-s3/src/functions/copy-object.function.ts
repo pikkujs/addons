@@ -21,7 +21,8 @@ export const s3CopyObject = pikkuSessionlessFunc({
   node: { displayName: 'S3 Copy Object', category: 'Cloud', type: 'action' },
   func: async ({ s3Client }, { sourceBucket, sourceKey, destinationBucket, destinationKey }) => {
     const result = await s3Client.send(new CopyObjectCommand({
-      CopySource: `${sourceBucket}/${sourceKey}`,
+      // S3 reads this header URL-encoded.
+      CopySource: `${sourceBucket}/${sourceKey}`.split('/').map(encodeURIComponent).join('/'),
       Bucket: destinationBucket,
       Key: destinationKey,
     }))

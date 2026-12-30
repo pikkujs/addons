@@ -30,7 +30,8 @@ export const s3GetObject = pikkuSessionlessFunc({
     }))
 
     const bodyStream = result.Body as Readable
-    await content.writeFile({ bucket: contentBucket, key: outputContentKey, stream: bodyStream })
+    const saved = await content.writeFile({ bucket: contentBucket, key: outputContentKey, stream: bodyStream })
+    if (!saved) throw new Error(`Could not save the S3 object as '${outputContentKey}'`)
 
     return {
       outputContentKey,

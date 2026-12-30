@@ -1,5 +1,6 @@
 import { after, before, describe, test } from 'node:test'
 import assert from 'node:assert/strict'
+import { generateKeyPairSync } from 'node:crypto'
 import { Readable } from 'node:stream'
 import { CreateBucketCommand, S3Client } from '@aws-sdk/client-s3'
 import { createPlatformServices } from '@pikku/addon-aws-s3/platform-services'
@@ -31,6 +32,32 @@ describe('platform services', () => {
       async () => host({ ...base, S3_FORCE_PATH_STYLE: 'yes' }),
       /true or false/
     )
+    await assert.rejects(
+      async () =>
+        host({
+          ...base,
+          S3_CLOUDFRONT_KEY_PAIR_ID: 'K1',
+          S3_CLOUDFRONT_PRIVATE_KEY: 'very-secret',
+        }),
+      /S3_CLOUDFRONT_BASE_URL/
+    )
+  })
+
+  test('takes a CloudFront key written on one line', async () => {
+    const { privateKey } = generateKeyPairSync('rsa', {
+      modulusLength: 2048,
+      publicKeyEncoding: { type: 'spki', format: 'pem' },
+      privateKeyEncoding: { type: 'pkcs8', format: 'pem' },
+    })
+    const { content } = await host({
+      S3_BUCKET: 'app',
+      S3_REGION: 'us-east-1',
+      S3_CLOUDFRONT_KEY_PAIR_ID: 'K1',
+      S3_CLOUDFRONT_PRIVATE_KEY: privateKey.replaceAll('\n', '\\n'),
+      S3_CLOUDFRONT_BASE_URL: 'https://cdn.test',
+    })
+    const url = await content!.getDownloadURL({ bucket: 'docs', key: 'a' })
+    assert.match(url, /^https:\/\/cdn\.test\/docs\/a\?.*Signature=/)
   })
 })
 

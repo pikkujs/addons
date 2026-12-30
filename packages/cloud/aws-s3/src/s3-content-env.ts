@@ -35,6 +35,9 @@ export const s3ContentConfigFromEnv = (
     'S3_CLOUDFRONT_KEY_PAIR_ID',
     'S3_CLOUDFRONT_PRIVATE_KEY'
   )
+  if (cloudFront && !env.S3_CLOUDFRONT_BASE_URL) {
+    throw new Error('S3_CLOUDFRONT_KEY_PAIR_ID needs S3_CLOUDFRONT_BASE_URL')
+  }
   return {
     bucketName: env.S3_BUCKET,
     region,
@@ -45,8 +48,9 @@ export const s3ContentConfigFromEnv = (
     publicBaseUrl: env.S3_PUBLIC_BASE_URL || undefined,
     cloudFront: cloudFront && {
       keyPairId: cloudFront[0],
-      privateKey: cloudFront[1],
-      baseUrl: env.S3_CLOUDFRONT_BASE_URL || undefined,
+      // Many hosts keep a key on one line, with its line breaks written as \n.
+      privateKey: cloudFront[1].replaceAll('\\n', '\n'),
+      baseUrl: env.S3_CLOUDFRONT_BASE_URL!,
     },
   }
 }

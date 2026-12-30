@@ -49,8 +49,9 @@ export interface S3ContentConfig {
    */
   publicBucketName?: string
   /**
-   * Where public content is served from. Defaults to `https://` and the name of
-   * the bucket that holds it.
+   * Where public content is served from. Defaults to the address of the bucket
+   * that holds it, on AWS or on `endpoint`. Cloudflare R2 serves public files
+   * from another address, so it has to be set there.
    */
   publicBaseUrl?: string
   /**
@@ -60,8 +61,8 @@ export interface S3ContentConfig {
   cloudFront?: {
     keyPairId: string
     privateKey: string
-    /** Defaults to `https://<bucketName>`. */
-    baseUrl?: string
+    /** The distribution's address, such as `https://d111.cloudfront.net`. */
+    baseUrl: string
   }
   /** How long an upload link works. Defaults to an hour. */
   uploadExpiresInSeconds?: number
@@ -111,19 +112,17 @@ export class S3Content implements ContentService {
   }
 
   public async signContentKey(args: SignContentKeyArgs): Promise<string> {
-    const { cloudFront, bucketName } = this.config
+    const { cloudFront, bucketName, publicBaseUrl } = this.config
     if (args.visibility === 'public') {
-      const base =
-        this.config.publicBaseUrl ?? `https://${this.bucketFor('public')}`
-      return this.urlFor(base, args.bucket, args.contentKey)
+      return this.urlFor(
+        publicBaseUrl ?? this.bucketUrl(this.bucketFor('public')),
+        args.bucket,
+        args.contentKey
+      )
     }
     if (cloudFront) {
       return this.signURL({
-        url: this.urlFor(
-          cloudFront.baseUrl ?? `https://${bucketName}`,
-          args.bucket,
-          args.contentKey
-        ),
+        url: this.urlFor(cloudFront.baseUrl, args.bucket, args.contentKey),
         dateLessThan: args.dateLessThan,
         dateGreaterThan: args.dateGreaterThan,
       })
@@ -294,6 +293,18 @@ export class S3Content implements ContentService {
   private urlFor(base: string, bucket: string, key: string): string {
     const path = this.join(bucket, key).split('/').map(encodeURIComponent)
     return `${base.replace(/\/+$/, '')}/${path.join('/')}`
+  }
+
+  /** The plain address of a bucket. */
+  private bucketUrl(name: string): string {
+    const { endpoint, region, forcePathStyle } = this.config
+    const url = new URL(endpoint ?? `https://s3.${region}.amazonaws.com`)
+    // AWS's certificate does not cover a bucket name with a dot in it.
+    if (forcePathStyle ?? (!!endpoint || name.includes('.'))) {
+      return `${url.href.replace(/\/+$/, '')}/${name}`
+    }
+    url.host = `${name}.${url.host}`
+    return url.href
   }
 
   private bucketFor(visibility?: ContentVisibility): string {

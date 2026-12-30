@@ -215,6 +215,34 @@ describe('S3Content against a real server', { timeout: 120_000 }, () => {
   })
 })
 
+describe('public addresses', () => {
+  const link = (config: Partial<S3ContentConfig>) =>
+    make(config).getDownloadURL({
+      bucket: 'docs',
+      key: 'a.png',
+      visibility: 'public',
+    })
+
+  test('without a base URL they point at the bucket itself', async () => {
+    assert.equal(
+      await link({}),
+      'https://private.s3.us-east-1.amazonaws.com/docs/a.png'
+    )
+    assert.equal(
+      await link({ publicBucketName: 'files.example.com' }),
+      'https://s3.us-east-1.amazonaws.com/files.example.com/docs/a.png'
+    )
+    assert.equal(
+      await link({ publicBucketName: 'open', endpoint: 'https://s3.test:9000/' }),
+      'https://s3.test:9000/open/docs/a.png'
+    )
+    assert.equal(
+      await link({ endpoint: 'https://s3.test', forcePathStyle: false }),
+      'https://private.s3.test/docs/a.png'
+    )
+  })
+})
+
 describe('S3Content', () => {
   test('without a public bucket, public files get a public-read ACL', async () => {
     const content = make()
@@ -293,7 +321,11 @@ describe('S3Content', () => {
   test('never hands out an unsigned link when signing fails', async () => {
     const url = 'https://cdn.test/docs/a'
     const broken = make({
-      cloudFront: { keyPairId: 'K1', privateKey: 'not a key' },
+      cloudFront: {
+        keyPairId: 'K1',
+        privateKey: 'not a key',
+        baseUrl: 'https://cdn.test',
+      },
     })
     await assert.rejects(broken.signURL({ url, dateLessThan: soon() }))
     await assert.rejects(broken.getDownloadURL({ bucket: 'docs', key: 'a' }))

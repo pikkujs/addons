@@ -1,6 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { stopSingletonServices } from '@pikku/core/utils'
+import { s3GetObject } from '@pikku/addon-aws-s3'
 import { rpcService } from '@pikku/core/rpc'
 import { LocalSecretService } from '@pikku/core/services'
 import { createSingletonServices } from './services.js'
@@ -95,6 +96,38 @@ test('s3 addon', { timeout: 120_000 }, async (t) => {
         destinationKey: 'copied-file.txt',
       })
       assert.ok(result.etag)
+    })
+
+    await t.test('s3CopyObject copies a key with special characters', async () => {
+      const name = 'folder/ü + 100%.txt'
+      await rpc.invoke('s3:s3CopyObject', {
+        sourceBucket: 'test-bucket',
+        sourceKey: 'test-file.txt',
+        destinationBucket: 'test-bucket',
+        destinationKey: name,
+      })
+      const copy = await rpc.invoke('s3:s3CopyObject', {
+        sourceBucket: 'test-bucket',
+        sourceKey: name,
+        destinationBucket: 'test-bucket',
+        destinationKey: 'copied-file.txt',
+      })
+      assert.ok(copy.etag)
+      await rpc.invoke('s3:s3DeleteObject', { bucket: 'test-bucket', key: name })
+    })
+
+    await t.test('s3GetObject fails when the file cannot be saved', async () => {
+      await assert.rejects(
+        async () =>
+          (s3GetObject as any).func(
+            {
+              s3Client: { send: async () => ({ Body: null }) },
+              content: { writeFile: async () => false },
+            },
+            { bucket: 'b', key: 'k', contentBucket: 'c', outputContentKey: 'out' }
+          ),
+        /Could not save/
+      )
     })
 
     await t.test('s3DeleteObject deletes a file', async () => {
