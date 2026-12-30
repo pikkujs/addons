@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { pikkuSessionlessFunc } from '#pikku/addon/function'
+import { objs_messageSchema } from '../slack.types.js'
 
 export const AdminConversationsSearchInput = z.object({
   team_ids: z.string().optional().describe("Comma separated string of team IDs, signifying the workspaces to search through."),
@@ -33,7 +34,7 @@ export const AdminConversationsSearchOutput = z.object({
     is_shared: z.boolean(),
     is_thread_only: z.boolean().optional(),
     last_read: z.string().regex(new RegExp("^\\d{10}\\.\\d{6}$")).optional(),
-    latest: z.unknown().optional(),
+    latest: objs_messageSchema.nullable().optional(),
     members: z.array(z.string()).min(0),
     name: z.string(),
     name_normalized: z.string(),

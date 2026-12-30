@@ -12,7 +12,7 @@ export const GetDashboardItemPropertyInput = z.object({
 
 export const GetDashboardItemPropertyOutput = z.object({
   key: z.string().optional().describe("The key of the property. Required on create and update."),
-  value: z.unknown().optional().describe("The value of the property. Required on create and update."),
+  value: z.json().optional().describe("The value of the property. Required on create and update."),
 }).describe("An entity property, for more information see [Entity properties](https://developer.atlassian.com/cloud/jira/platform/jira-entity-properties/).")
 
 export const getDashboardItemProperty = pikkuSessionlessFunc({

@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { pikkuSessionlessFunc } from '#pikku/addon/function'
+import { objs_commentSchema, objs_fileSchema, objs_messageSchema } from '../slack.types.js'
 
 export const ReactionsListInput = z.object({
   token: z.string().describe("Authentication token. Requires scope: `reactions:read`"),
@@ -12,7 +13,18 @@ export const ReactionsListInput = z.object({
 })
 
 export const ReactionsListOutput = z.object({
-  items: z.array(z.unknown()),
+  items: z.array(z.union([z.object({
+    channel: z.string().regex(new RegExp("^[CGD][A-Z0-9]{8,}$")),
+    message: objs_messageSchema,
+    type: z.literal("message"),
+  }), z.object({
+    file: objs_fileSchema,
+    type: z.literal("file"),
+  }), z.object({
+    comment: objs_commentSchema,
+    file: objs_fileSchema,
+    type: z.literal("file_comment"),
+  })])),
   ok: z.literal(true),
   paging: z.object({
     count: z.number().int().optional(),
@@ -22,7 +34,16 @@ export const ReactionsListOutput = z.object({
     spill: z.number().int().optional(),
     total: z.number().int(),
   }).optional(),
-  response_metadata: z.unknown().optional(),
+  response_metadata: z.union([z.object({
+    next_cursor: z.string(),
+  }), z.object({
+    messages: z.array(z.string()),
+    warnings: z.array(z.literal("method_deprecated")),
+  }), z.object({
+    messages: z.array(z.string()),
+    next_cursor: z.string(),
+    warnings: z.array(z.literal("method_deprecated")),
+  })]).optional(),
 }).describe("Schema for successful response from reactions.list method")
 
 export const reactionsList = pikkuSessionlessFunc({

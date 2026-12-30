@@ -61,34 +61,34 @@ export const GetWorkflowsPaginatedOutput = z.object({
     statuses: z.array(z.object({
       id: z.string().describe("The ID of the issue status."),
       name: z.string().describe("The name of the status in the workflow."),
-      properties: z.record(z.string(), z.unknown().describe("Additional properties that modify the behavior of issues in this status. Supports the properties <code>jira.issue.editable</code> and <code>issueEditable</code> (deprecated) that indicate whether issues are editable.")).optional().describe("Additional properties that modify the behavior of issues in this status. Supports the properties `jira.issue.editable` and `issueEditable` (deprecated) that indicate whether issues are editable."),
+      properties: z.record(z.string(), z.json().describe("Additional properties that modify the behavior of issues in this status. Supports the properties <code>jira.issue.editable</code> and <code>issueEditable</code> (deprecated) that indicate whether issues are editable.")).optional().describe("Additional properties that modify the behavior of issues in this status. Supports the properties `jira.issue.editable` and `issueEditable` (deprecated) that indicate whether issues are editable."),
     })).optional().describe("The statuses of the workflow."),
     transitions: z.array(z.object({
       description: z.string().describe("The description of the transition."),
       from: z.array(z.string()).describe("The statuses the transition can start from."),
       id: z.string().describe("The ID of the transition."),
       name: z.string().describe("The name of the transition."),
-      properties: z.record(z.string(), z.unknown().describe("The properties of the transition.")).optional().describe("The properties of the transition."),
+      properties: z.record(z.string(), z.json().describe("The properties of the transition.")).optional().describe("The properties of the transition."),
       rules: z.object({
         conditionsTree: z.union([z.object({
-          configuration: z.record(z.string(), z.unknown()).optional().describe("EXPERIMENTAL. The configuration of the transition rule."),
+          configuration: z.record(z.string(), z.json()).optional().describe("EXPERIMENTAL. The configuration of the transition rule."),
           nodeType: z.string(),
           type: z.string().describe("The type of the transition rule."),
         }), z.object({
           conditions: z.array(z.union([z.object({
-            configuration: z.record(z.string(), z.unknown()).optional().describe("EXPERIMENTAL. The configuration of the transition rule."),
+            configuration: z.record(z.string(), z.json()).optional().describe("EXPERIMENTAL. The configuration of the transition rule."),
             nodeType: z.string(),
             type: z.string().describe("The type of the transition rule."),
-          }), z.any()])).describe("The list of workflow conditions."),
+          }), z.json()])).describe("The list of workflow conditions."),
           nodeType: z.string(),
           operator: z.enum(["AND", "OR"]).describe("The compound condition operator."),
         })]).optional().describe("The workflow transition rule conditions tree."),
         postFunctions: z.array(z.object({
-          configuration: z.unknown().optional().describe("EXPERIMENTAL. The configuration of the transition rule."),
+          configuration: z.json().optional().describe("EXPERIMENTAL. The configuration of the transition rule."),
           type: z.string().describe("The type of the transition rule."),
         })).optional().describe("The workflow post functions."),
         validators: z.array(z.object({
-          configuration: z.unknown().optional().describe("EXPERIMENTAL. The configuration of the transition rule."),
+          configuration: z.json().optional().describe("EXPERIMENTAL. The configuration of the transition rule."),
           type: z.string().describe("The type of the transition rule."),
         })).optional().describe("The workflow validators."),
       }).optional().describe("A collection of transition rules."),

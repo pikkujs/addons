@@ -12,17 +12,17 @@ export const GetEditIssueMetaInput = z.object({
 
 export const GetEditIssueMetaOutput = z.object({
   fields: z.record(z.string(), z.object({
-    allowedValues: z.array(z.unknown()).optional().describe("The list of values allowed in the field."),
+    allowedValues: z.array(z.json()).optional().describe("The list of values allowed in the field."),
     autoCompleteUrl: z.string().optional().describe("The URL that can be used to automatically complete the field."),
-    configuration: z.record(z.string(), z.unknown()).optional().describe("The configuration properties."),
-    defaultValue: z.unknown().optional().describe("The default value of the field."),
+    configuration: z.record(z.string(), z.json()).optional().describe("The configuration properties."),
+    defaultValue: z.json().optional().describe("The default value of the field."),
     hasDefaultValue: z.boolean().optional().describe("Whether the field has a default value."),
     key: z.string().describe("The key of the field."),
     name: z.string().describe("The name of the field."),
     operations: z.array(z.string()).describe("The list of operations that can be performed on the field."),
     required: z.boolean().describe("Whether the field is required."),
     schema: z.object({
-      configuration: z.record(z.string(), z.unknown()).optional().describe("If the field is a custom field, the configuration of the field."),
+      configuration: z.record(z.string(), z.json()).optional().describe("If the field is a custom field, the configuration of the field."),
       custom: z.string().optional().describe("If the field is a custom field, the URI of the field."),
       customId: z.number().int().optional().describe("If the field is a custom field, the custom ID of the field."),
       items: z.string().optional().describe("When the data type is an array, the name of the field items within the array."),

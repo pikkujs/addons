@@ -11,7 +11,7 @@ export const ActionsSetCustomOidcSubClaimForRepoInput = z.object({
   use_default: z.boolean().describe("Whether to use the default template or not. If `true`, the `include_claim_keys` field is ignored."),
 })
 
-export const ActionsSetCustomOidcSubClaimForRepoOutput = z.record(z.string(), z.unknown()).describe("An object without any properties.")
+export const ActionsSetCustomOidcSubClaimForRepoOutput = z.object({}).describe("An object without any properties.")
 
 export const actionsSetCustomOidcSubClaimForRepo = pikkuSessionlessFunc({
   description: "Sets the customization template and `opt-in` or `opt-out` flag for an OpenID Connect (OIDC) subject claim for a repository.\nYou must authenticate using an access token with the `repo` scope to use this\nendpoint. GitHub Apps must have the `actions:write` permission to use this endpoint.",

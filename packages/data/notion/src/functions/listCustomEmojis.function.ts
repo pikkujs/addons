@@ -20,7 +20,7 @@ export const ListCustomEmojisOutput = z.object({
     url: z.string().describe("The URL of the custom emoji."),
   })).max(100).describe("The list of custom emojis."),
   has_more: z.boolean().describe("Whether there are more results available."),
-  next_cursor: z.union([z.string().uuid(), z.unknown()]).describe("The cursor to use for the next page of results, or null if there are no more results."),
+  next_cursor: z.string().uuid().nullable().describe("The cursor to use for the next page of results, or null if there are no more results."),
 })
 
 export const listCustomEmojis = pikkuSessionlessFunc({

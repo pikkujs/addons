@@ -88,17 +88,17 @@ export const SearchForIssuesUsingJqlPostOutput = z.object({
     }).optional().describe("Details of changelogs associated with the issue."),
     editmeta: z.object({
       fields: z.record(z.string(), z.object({
-        allowedValues: z.array(z.unknown()).optional().describe("The list of values allowed in the field."),
+        allowedValues: z.array(z.json()).optional().describe("The list of values allowed in the field."),
         autoCompleteUrl: z.string().optional().describe("The URL that can be used to automatically complete the field."),
-        configuration: z.record(z.string(), z.unknown()).optional().describe("The configuration properties."),
-        defaultValue: z.unknown().optional().describe("The default value of the field."),
+        configuration: z.record(z.string(), z.json()).optional().describe("The configuration properties."),
+        defaultValue: z.json().optional().describe("The default value of the field."),
         hasDefaultValue: z.boolean().optional().describe("Whether the field has a default value."),
         key: z.string().describe("The key of the field."),
         name: z.string().describe("The name of the field."),
         operations: z.array(z.string()).describe("The list of operations that can be performed on the field."),
         required: z.boolean().describe("Whether the field is required."),
         schema: z.object({
-          configuration: z.record(z.string(), z.unknown()).optional().describe("If the field is a custom field, the configuration of the field."),
+          configuration: z.record(z.string(), z.json()).optional().describe("If the field is a custom field, the configuration of the field."),
           custom: z.string().optional().describe("If the field is a custom field, the URI of the field."),
           customId: z.number().int().optional().describe("If the field is a custom field, the custom ID of the field."),
           items: z.string().optional().describe("When the data type is an array, the name of the field items within the array."),
@@ -108,7 +108,7 @@ export const SearchForIssuesUsingJqlPostOutput = z.object({
       }).describe("The metadata describing an issue field.")).optional(),
     }).optional().describe("The metadata for the fields on the issue that can be amended."),
     expand: z.string().optional().describe("Expand options that include additional issue details in the response."),
-    fields: z.record(z.string(), z.unknown()).optional(),
+    fields: z.record(z.string(), z.json()).optional(),
     fieldsToInclude: z.object({
       actuallyIncluded: z.array(z.string()).optional(),
       excluded: z.array(z.string()).optional(),
@@ -120,7 +120,7 @@ export const SearchForIssuesUsingJqlPostOutput = z.object({
     operations: z.object({
       linkGroups: z.array(z.object({
         groups: z.array(z.object({
-          groups: z.any().optional(),
+          groups: z.json().optional(),
           header: z.object({
             href: z.string().optional(),
             iconClass: z.string().optional(),
@@ -166,10 +166,10 @@ export const SearchForIssuesUsingJqlPostOutput = z.object({
         weight: z.number().int().optional(),
       })).optional().describe("Details of the link groups defining issue operations."),
     }).optional().describe("The operations that can be performed on the issue."),
-    properties: z.record(z.string(), z.unknown()).optional().describe("Details of the issue properties identified in the request."),
-    renderedFields: z.record(z.string(), z.unknown()).optional().describe("The rendered value of each field present on the issue."),
+    properties: z.record(z.string(), z.json()).optional().describe("Details of the issue properties identified in the request."),
+    renderedFields: z.record(z.string(), z.json()).optional().describe("The rendered value of each field present on the issue."),
     schema: z.record(z.string(), z.object({
-      configuration: z.record(z.string(), z.unknown()).optional().describe("If the field is a custom field, the configuration of the field."),
+      configuration: z.record(z.string(), z.json()).optional().describe("If the field is a custom field, the configuration of the field."),
       custom: z.string().optional().describe("If the field is a custom field, the URI of the field."),
       customId: z.number().int().optional().describe("If the field is a custom field, the custom ID of the field."),
       items: z.string().optional().describe("When the data type is an array, the name of the field items within the array."),
@@ -180,17 +180,17 @@ export const SearchForIssuesUsingJqlPostOutput = z.object({
     transitions: z.array(z.object({
       expand: z.string().optional().describe("Expand options that include additional transition details in the response."),
       fields: z.record(z.string(), z.object({
-        allowedValues: z.array(z.unknown()).optional().describe("The list of values allowed in the field."),
+        allowedValues: z.array(z.json()).optional().describe("The list of values allowed in the field."),
         autoCompleteUrl: z.string().optional().describe("The URL that can be used to automatically complete the field."),
-        configuration: z.record(z.string(), z.unknown()).optional().describe("The configuration properties."),
-        defaultValue: z.unknown().optional().describe("The default value of the field."),
+        configuration: z.record(z.string(), z.json()).optional().describe("The configuration properties."),
+        defaultValue: z.json().optional().describe("The default value of the field."),
         hasDefaultValue: z.boolean().optional().describe("Whether the field has a default value."),
         key: z.string().describe("The key of the field."),
         name: z.string().describe("The name of the field."),
         operations: z.array(z.string()).describe("The list of operations that can be performed on the field."),
         required: z.boolean().describe("Whether the field is required."),
         schema: z.object({
-          configuration: z.record(z.string(), z.unknown()).optional().describe("If the field is a custom field, the configuration of the field."),
+          configuration: z.record(z.string(), z.json()).optional().describe("If the field is a custom field, the configuration of the field."),
           custom: z.string().optional().describe("If the field is a custom field, the URI of the field."),
           customId: z.number().int().optional().describe("If the field is a custom field, the custom ID of the field."),
           items: z.string().optional().describe("When the data type is an array, the name of the field items within the array."),
@@ -221,12 +221,12 @@ export const SearchForIssuesUsingJqlPostOutput = z.object({
         }).optional().describe("The category assigned to the status."),
       }).optional().describe("Details of the issue status after the transition."),
     })).optional().describe("The transitions that can be performed on the issue."),
-    versionedRepresentations: z.record(z.string(), z.record(z.string(), z.unknown())).optional().describe("The versions of each field on the issue."),
+    versionedRepresentations: z.record(z.string(), z.record(z.string(), z.json())).optional().describe("The versions of each field on the issue."),
   })).optional().describe("The list of issues found by the search."),
   maxResults: z.number().int().optional().describe("The maximum number of results that could be on the page."),
   names: z.record(z.string(), z.string()).optional().describe("The ID and name of each field in the search results."),
   schema: z.record(z.string(), z.object({
-    configuration: z.record(z.string(), z.unknown()).optional().describe("If the field is a custom field, the configuration of the field."),
+    configuration: z.record(z.string(), z.json()).optional().describe("If the field is a custom field, the configuration of the field."),
     custom: z.string().optional().describe("If the field is a custom field, the URI of the field."),
     customId: z.number().int().optional().describe("If the field is a custom field, the custom ID of the field."),
     items: z.string().optional().describe("When the data type is an array, the name of the field items within the array."),

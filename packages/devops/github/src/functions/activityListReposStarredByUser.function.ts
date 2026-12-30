@@ -2,6 +2,7 @@
 
 import { z } from 'zod'
 import { pikkuSessionlessFunc } from '#pikku/addon/function'
+import { repositorySchema } from '../github.types.js'
 
 export const ActivityListReposStarredByUserInput = z.object({
   username: z.string().describe("The handle for the GitHub user account."),
@@ -11,7 +12,10 @@ export const ActivityListReposStarredByUserInput = z.object({
   page: z.number().int().optional().default(1).describe("Page number of the results to fetch."),
 })
 
-export const ActivityListReposStarredByUserOutput = z.any()
+export const ActivityListReposStarredByUserOutput = z.union([z.array(z.object({
+  starred_at: z.string().datetime(),
+  repo: repositorySchema.describe("A repository on GitHub."),
+}).describe("Starred Repository")), z.array(repositorySchema)])
 
 export const activityListReposStarredByUser = pikkuSessionlessFunc({
   description: "Lists repositories a user has starred.\n\nYou can also find out _when_ stars were created by passing the following custom [media type](https://docs.github.com/rest/overview/media-types/) via the `Accept` header: `application/vnd.github.star+json`.",

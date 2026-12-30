@@ -2,6 +2,7 @@
 
 import { z } from 'zod'
 import { pikkuSessionlessFunc } from '#pikku/addon/function'
+import { eventSchema } from '../github.types.js'
 
 export const ActivityListOrgEventsForAuthenticatedUserInput = z.object({
   username: z.string().describe("The handle for the GitHub user account."),
@@ -10,7 +11,7 @@ export const ActivityListOrgEventsForAuthenticatedUserInput = z.object({
   page: z.number().int().optional().default(1).describe("Page number of the results to fetch."),
 })
 
-export const ActivityListOrgEventsForAuthenticatedUserOutput = z.any()
+export const ActivityListOrgEventsForAuthenticatedUserOutput = z.array(eventSchema)
 
 export const activityListOrgEventsForAuthenticatedUser = pikkuSessionlessFunc({
   description: "This is the user's organization dashboard. You must be authenticated as the user to view this.",

@@ -3,193 +3,142 @@
 import { z } from 'zod'
 import { pikkuSessionlessFunc } from '#pikku/addon/function'
 import { BadRequestError, UnauthorizedError, ForbiddenError, NotFoundError, ConflictError, TooManyRequestsError, InternalServerError } from '@pikku/core/errors'
+import { dateRequestSchema, equationRichTextItemRequestSchema, fileUploadWithOptionalNameRequestSchema, groupObjectRequestSchema, internalOrExternalFileWithNameRequestSchema, mentionRichTextItemRequestSchema, pageObjectResponseSchema, partialPageObjectResponseSchema, partialUserObjectRequestSchema, richTextItemRequestCommonSchema, textRichTextItemRequestSchema } from '../notion.types.js'
 
 export const PatchPageInput = z.object({
   page_id: z.string(),
   "Notion-Version": z.literal("2026-03-11").describe("The [API version](/reference/versioning) to use for this request. The latest version is `2026-03-11`."),
   properties: z.record(z.string(), z.union([z.object({
-  title: z.array(z.object({
-    annotations: z.object({
-      bold: z.boolean().optional().describe("Whether the text is formatted as bold."),
-      italic: z.boolean().optional().describe("Whether the text is formatted as italic."),
-      strikethrough: z.boolean().optional().describe("Whether the text is formatted with a strikethrough."),
-      underline: z.boolean().optional().describe("Whether the text is formatted with an underline."),
-      code: z.boolean().optional().describe("Whether the text is formatted as code."),
-      color: z.enum(["default", "gray", "brown", "orange", "yellow", "green", "blue", "purple", "pink", "red", "default_background", "gray_background", "brown_background", "orange_background", "yellow_background", "green_background", "blue_background", "purple_background", "pink_background", "red_background"]).optional().describe("The color of the text."),
-    }).optional().describe("All rich text objects contain an annotations object that sets the styling for the rich text."),
-  })).max(100),
-  type: z.string().optional(),
-}), z.object({
-  rich_text: z.array(z.object({
-    annotations: z.object({
-      bold: z.boolean().optional().describe("Whether the text is formatted as bold."),
-      italic: z.boolean().optional().describe("Whether the text is formatted as italic."),
-      strikethrough: z.boolean().optional().describe("Whether the text is formatted with a strikethrough."),
-      underline: z.boolean().optional().describe("Whether the text is formatted with an underline."),
-      code: z.boolean().optional().describe("Whether the text is formatted as code."),
-      color: z.enum(["default", "gray", "brown", "orange", "yellow", "green", "blue", "purple", "pink", "red", "default_background", "gray_background", "brown_background", "orange_background", "yellow_background", "green_background", "blue_background", "purple_background", "pink_background", "red_background"]).optional().describe("The color of the text."),
-    }).optional().describe("All rich text objects contain an annotations object that sets the styling for the rich text."),
-  })).max(100),
-  type: z.string().optional(),
-}), z.object({
-  number: z.unknown(),
-  type: z.string().optional(),
-}), z.object({
-  url: z.union([z.string(), z.unknown()]),
-  type: z.string().optional(),
-}), z.object({
-  select: z.union([z.object({
-    id: z.string().min(1).max(100),
-    name: z.string().min(1).max(2000).optional(),
-    color: z.enum(["default", "gray", "brown", "orange", "yellow", "green", "blue", "purple", "pink", "red"]).optional().describe("One of: `default`, `gray`, `brown`, `orange`, `yellow`, `green`, `blue`, `purple`, `pink`, `red`"),
-    description: z.union([z.string(), z.unknown()]).optional(),
+    title: z.array(z.union([richTextItemRequestCommonSchema.merge(textRichTextItemRequestSchema), richTextItemRequestCommonSchema.merge(mentionRichTextItemRequestSchema), richTextItemRequestCommonSchema.merge(equationRichTextItemRequestSchema)])).max(100),
+    type: z.literal("title").optional(),
   }), z.object({
-    name: z.string().min(1).max(2000),
-    id: z.string().min(1).max(100).optional(),
-    color: z.enum(["default", "gray", "brown", "orange", "yellow", "green", "blue", "purple", "pink", "red"]).optional().describe("One of: `default`, `gray`, `brown`, `orange`, `yellow`, `green`, `blue`, `purple`, `pink`, `red`"),
-    description: z.union([z.string(), z.unknown()]).optional(),
-  }), z.unknown()]),
-  type: z.string().optional(),
-}), z.object({
-  multi_select: z.array(z.union([z.object({
-    id: z.string().min(1).max(100),
-    name: z.string().min(1).max(2000).optional(),
-    color: z.enum(["default", "gray", "brown", "orange", "yellow", "green", "blue", "purple", "pink", "red"]).optional().describe("One of: `default`, `gray`, `brown`, `orange`, `yellow`, `green`, `blue`, `purple`, `pink`, `red`"),
-    description: z.union([z.string(), z.unknown()]).optional(),
+    rich_text: z.array(z.union([richTextItemRequestCommonSchema.merge(textRichTextItemRequestSchema), richTextItemRequestCommonSchema.merge(mentionRichTextItemRequestSchema), richTextItemRequestCommonSchema.merge(equationRichTextItemRequestSchema)])).max(100),
+    type: z.literal("rich_text").optional(),
   }), z.object({
-    name: z.string().min(1).max(2000),
-    id: z.string().min(1).max(100).optional(),
-    color: z.enum(["default", "gray", "brown", "orange", "yellow", "green", "blue", "purple", "pink", "red"]).optional().describe("One of: `default`, `gray`, `brown`, `orange`, `yellow`, `green`, `blue`, `purple`, `pink`, `red`"),
-    description: z.union([z.string(), z.unknown()]).optional(),
-  })])).max(100),
-  type: z.string().optional(),
-}), z.object({
-  people: z.array(z.union([z.object({
-    id: z.string().describe("The ID of the user."),
-    object: z.string().optional().describe("The user object type name."),
+    number: z.number().nullable(),
+    type: z.literal("number").optional(),
   }), z.object({
-    id: z.string(),
-    name: z.unknown().optional(),
-    object: z.string().optional(),
-  })])).max(100),
-  type: z.string().optional(),
-}), z.object({
-  email: z.union([z.string(), z.unknown()]),
-  type: z.string().optional(),
-}), z.object({
-  phone_number: z.union([z.string(), z.unknown()]),
-  type: z.string().optional(),
-}), z.object({
-  date: z.union([z.object({
-    start: z.string().date().describe("The start date of the date object."),
-    end: z.union([z.string().date(), z.unknown()]).optional().describe("The end date of the date object, if any."),
-    time_zone: z.union([z.string(), z.unknown()]).optional().describe("The time zone of the date object, if any. E.g. America/Los_Angeles, Europe/London, etc."),
-  }), z.unknown()]),
-  type: z.string().optional(),
-}), z.object({
-  checkbox: z.boolean(),
-  type: z.string().optional(),
-}), z.object({
-  relation: z.array(z.object({
-    id: z.string(),
-  })).max(100),
-  type: z.string().optional(),
-}), z.object({
-  files: z.array(z.union([z.union([z.object({
-    file: z.object({
-      url: z.string(),
-      expiry_time: z.string().datetime().optional(),
-    }),
-    name: z.string().min(1).max(100),
-    type: z.string().optional(),
+    url: z.string().min(1).max(2000).nullable(),
+    type: z.literal("url").optional(),
   }), z.object({
-    external: z.object({
-      url: z.string().min(1).max(2000),
-    }),
-    name: z.string().min(1).max(100),
-    type: z.string().optional(),
-  })]), z.object({
-    file_upload: z.object({
+    select: z.union([z.object({
+      id: z.string().min(1).max(100),
+      name: z.string().min(1).max(2000).optional(),
+      color: z.enum(["default", "gray", "brown", "orange", "yellow", "green", "blue", "purple", "pink", "red"]).describe("One of: `default`, `gray`, `brown`, `orange`, `yellow`, `green`, `blue`, `purple`, `pink`, `red`").optional().describe("One of: `default`, `gray`, `brown`, `orange`, `yellow`, `green`, `blue`, `purple`, `pink`, `red`"),
+      description: z.string().min(1).max(2000).nullable().optional(),
+    }), z.object({
+      name: z.string().min(1).max(2000),
+      id: z.string().min(1).max(100).optional(),
+      color: z.enum(["default", "gray", "brown", "orange", "yellow", "green", "blue", "purple", "pink", "red"]).describe("One of: `default`, `gray`, `brown`, `orange`, `yellow`, `green`, `blue`, `purple`, `pink`, `red`").optional().describe("One of: `default`, `gray`, `brown`, `orange`, `yellow`, `green`, `blue`, `purple`, `pink`, `red`"),
+      description: z.string().min(1).max(2000).nullable().optional(),
+    })]).nullable(),
+    type: z.literal("select").optional(),
+  }), z.object({
+    multi_select: z.array(z.union([z.object({
+      id: z.string().min(1).max(100),
+      name: z.string().min(1).max(2000).optional(),
+      color: z.enum(["default", "gray", "brown", "orange", "yellow", "green", "blue", "purple", "pink", "red"]).describe("One of: `default`, `gray`, `brown`, `orange`, `yellow`, `green`, `blue`, `purple`, `pink`, `red`").optional().describe("One of: `default`, `gray`, `brown`, `orange`, `yellow`, `green`, `blue`, `purple`, `pink`, `red`"),
+      description: z.string().min(1).max(2000).nullable().optional(),
+    }), z.object({
+      name: z.string().min(1).max(2000),
+      id: z.string().min(1).max(100).optional(),
+      color: z.enum(["default", "gray", "brown", "orange", "yellow", "green", "blue", "purple", "pink", "red"]).describe("One of: `default`, `gray`, `brown`, `orange`, `yellow`, `green`, `blue`, `purple`, `pink`, `red`").optional().describe("One of: `default`, `gray`, `brown`, `orange`, `yellow`, `green`, `blue`, `purple`, `pink`, `red`"),
+      description: z.string().min(1).max(2000).nullable().optional(),
+    })])).max(100),
+    type: z.literal("multi_select").optional(),
+  }), z.object({
+    people: z.array(z.union([partialUserObjectRequestSchema, groupObjectRequestSchema])).max(1000),
+    type: z.literal("people").optional(),
+  }), z.object({
+    email: z.string().min(1).max(100).nullable(),
+    type: z.literal("email").optional(),
+  }), z.object({
+    phone_number: z.string().min(1).max(100).nullable(),
+    type: z.literal("phone_number").optional(),
+  }), z.object({
+    date: dateRequestSchema.nullable(),
+    type: z.literal("date").optional(),
+  }), z.object({
+    checkbox: z.boolean(),
+    type: z.literal("checkbox").optional(),
+  }), z.object({
+    relation: z.array(z.object({
       id: z.string(),
+    })).max(100),
+    type: z.literal("relation").optional(),
+  }), z.object({
+    files: z.array(z.union([internalOrExternalFileWithNameRequestSchema, fileUploadWithOptionalNameRequestSchema])).max(100),
+    type: z.literal("files").optional(),
+  }), z.object({
+    status: z.union([z.object({
+      id: z.string().min(1).max(100),
+      name: z.string().min(1).max(2000).optional(),
+      color: z.enum(["default", "gray", "brown", "orange", "yellow", "green", "blue", "purple", "pink", "red"]).describe("One of: `default`, `gray`, `brown`, `orange`, `yellow`, `green`, `blue`, `purple`, `pink`, `red`").optional().describe("One of: `default`, `gray`, `brown`, `orange`, `yellow`, `green`, `blue`, `purple`, `pink`, `red`"),
+      description: z.string().min(1).max(2000).nullable().optional(),
+    }), z.object({
+      name: z.string().min(1).max(2000),
+      id: z.string().min(1).max(100).optional(),
+      color: z.enum(["default", "gray", "brown", "orange", "yellow", "green", "blue", "purple", "pink", "red"]).describe("One of: `default`, `gray`, `brown`, `orange`, `yellow`, `green`, `blue`, `purple`, `pink`, `red`").optional().describe("One of: `default`, `gray`, `brown`, `orange`, `yellow`, `green`, `blue`, `purple`, `pink`, `red`"),
+      description: z.string().min(1).max(2000).nullable().optional(),
+    })]).nullable(),
+    type: z.literal("status").optional(),
+  }), z.object({
+    place: z.object({
+      lat: z.number(),
+      lon: z.number(),
+      name: z.string().nullable().optional(),
+      address: z.string().nullable().optional(),
+      aws_place_id: z.string().nullable().optional(),
+      google_place_id: z.string().nullable().optional(),
+    }).nullable(),
+    type: z.literal("place").optional(),
+  }), z.object({
+    verification: z.union([z.object({
+      state: z.literal("verified"),
+      date: dateRequestSchema.optional(),
+    }), z.object({
+      state: z.literal("unverified"),
+    })]),
+    type: z.literal("verification").optional(),
+  })])).optional(),
+  icon: z.union([z.object({
+    type: z.literal("file_upload").optional().describe("Always `file_upload`"),
+    file_upload: z.object({
+      id: z.string().describe("ID of a FileUpload object that has the status `uploaded`."),
     }),
-    type: z.string().optional(),
-    name: z.string().min(1).max(100).optional(),
-  })])).max(100),
-  type: z.string().optional(),
-}), z.object({
-  status: z.union([z.object({
-    id: z.string().min(1).max(100),
-    name: z.string().min(1).max(2000).optional(),
-    color: z.enum(["default", "gray", "brown", "orange", "yellow", "green", "blue", "purple", "pink", "red"]).optional().describe("One of: `default`, `gray`, `brown`, `orange`, `yellow`, `green`, `blue`, `purple`, `pink`, `red`"),
-    description: z.union([z.string(), z.unknown()]).optional(),
   }), z.object({
-    name: z.string().min(1).max(2000),
-    id: z.string().min(1).max(100).optional(),
-    color: z.enum(["default", "gray", "brown", "orange", "yellow", "green", "blue", "purple", "pink", "red"]).optional().describe("One of: `default`, `gray`, `brown`, `orange`, `yellow`, `green`, `blue`, `purple`, `pink`, `red`"),
-    description: z.union([z.string(), z.unknown()]).optional(),
-  }), z.unknown()]),
-  type: z.string().optional(),
-}), z.object({
-  place: z.object({
-    lat: z.number(),
-    lon: z.number(),
-    name: z.unknown().optional(),
-    address: z.unknown().optional(),
-    aws_place_id: z.unknown().optional(),
-    google_place_id: z.unknown().optional(),
-  }),
-  type: z.string().optional(),
-}), z.object({
-  verification: z.union([z.object({
-    state: z.string(),
-    date: z.object({
-      start: z.string().date().describe("The start date of the date object."),
-      end: z.union([z.string().date(), z.unknown()]).optional().describe("The end date of the date object, if any."),
-      time_zone: z.union([z.string(), z.unknown()]).optional().describe("The time zone of the date object, if any. E.g. America/Los_Angeles, Europe/London, etc."),
-    }).optional(),
+    type: z.literal("emoji").optional().describe("Always `emoji`"),
+    emoji: z.string().describe("An emoji character."),
   }), z.object({
-    state: z.string(),
-  })]),
-  type: z.string().optional(),
-})])).optional(),
-  icon: z.union([z.union([z.object({
-  type: z.string().optional().describe("Always `file_upload`"),
-  file_upload: z.object({
-    id: z.string().describe("ID of a FileUpload object that has the status `uploaded`."),
-  }),
-}), z.object({
-  type: z.string().optional().describe("Always `emoji`"),
-  emoji: z.string().describe("An emoji character."),
-}), z.object({
-  type: z.string().optional().describe("Always `external`"),
-  external: z.object({
-    url: z.string().describe("The URL of the external file."),
-  }),
-}), z.object({
-  type: z.string().optional().describe("Always `custom_emoji`"),
-  custom_emoji: z.object({
-    id: z.string().describe("The ID of the custom emoji."),
-    name: z.string().optional().describe("The name of the custom emoji."),
-    url: z.string().optional().describe("The URL of the custom emoji."),
-  }),
-}), z.object({
-  type: z.string().optional().describe("Always `icon`"),
-  icon: z.object({
-    name: z.string().describe("The name of the Notion icon (e.g. pizza, meeting, home). See the Notion icon picker for valid names."),
-    color: z.enum(["gray", "lightgray", "brown", "yellow", "orange", "green", "blue", "purple", "pink", "red"]).optional().describe("The color variant of the icon. Defaults to gray if not specified. Valid values: gray, lightgray, brown, yellow, orange, green, blue, purple, pink, red."),
-  }).describe("A Notion native icon, specified by name and optional color."),
-})]), z.unknown()]).optional(),
-  cover: z.union([z.union([z.object({
-  type: z.string().optional().describe("Always `file_upload`"),
-  file_upload: z.object({
-    id: z.string().describe("ID of a FileUpload object that has the status `uploaded`."),
-  }).describe("The file upload for the cover."),
-}), z.object({
-  type: z.string().optional().describe("Always `external`"),
-  external: z.object({
-    url: z.string().describe("The URL of the external file."),
-  }).describe("External URL for the cover."),
-})]), z.unknown()]).optional(),
+    type: z.literal("external").optional().describe("Always `external`"),
+    external: z.object({
+      url: z.string().describe("The URL of the external file."),
+    }),
+  }), z.object({
+    type: z.literal("custom_emoji").optional().describe("Always `custom_emoji`"),
+    custom_emoji: z.object({
+      id: z.string().describe("The ID of the custom emoji."),
+      name: z.string().optional().describe("The name of the custom emoji."),
+      url: z.string().optional().describe("The URL of the custom emoji."),
+    }),
+  }), z.object({
+    type: z.literal("icon").optional().describe("Always `icon`"),
+    icon: z.object({
+      name: z.string().describe("The name of the Notion icon (e.g. pizza, meeting, home). See the Notion icon picker for valid names."),
+      color: z.enum(["gray", "lightgray", "brown", "yellow", "orange", "green", "blue", "purple", "pink", "red"]).optional().describe("The color variant of the icon. Defaults to gray if not specified. Valid values: gray, lightgray, brown, yellow, orange, green, blue, purple, pink, red."),
+    }).describe("A Notion native icon, specified by name and optional color."),
+  })]).nullable().optional(),
+  cover: z.union([z.object({
+    type: z.literal("file_upload").optional().describe("Always `file_upload`"),
+    file_upload: z.object({
+      id: z.string().describe("ID of a FileUpload object that has the status `uploaded`."),
+    }).describe("The file upload for the cover."),
+  }), z.object({
+    type: z.literal("external").optional().describe("Always `external`"),
+    external: z.object({
+      url: z.string().describe("The URL of the external file."),
+    }).describe("External URL for the cover."),
+  })]).nullable().optional(),
   is_locked: z.boolean().optional().describe("Whether the page should be locked from editing in the Notion app UI. If not provided, the locked state will not be updated."),
   template: z.union([z.object({
   type: z.string(),
@@ -204,91 +153,7 @@ export const PatchPageInput = z.object({
   is_archived: z.boolean().optional(),
 })
 
-export const PatchPageOutput = z.union([z.object({
-  object: z.string().describe("The page object type name."),
-  id: z.string().uuid().describe("The ID of the page."),
-  created_time: z.string().datetime().describe("Date and time when this page was created."),
-  last_edited_time: z.string().datetime().describe("Date and time when this page was last edited."),
-  in_trash: z.boolean().describe("Whether the page is in trash."),
-  is_archived: z.boolean().describe("Whether the page has been archived."),
-  is_locked: z.boolean().describe("Whether the page is locked from editing in the Notion app UI."),
-  url: z.string().describe("The URL of the Notion page."),
-  public_url: z.union([z.string(), z.unknown()]).describe("The public URL of the Notion page, if it has been published to the web."),
-  parent: z.union([z.object({
-    type: z.string().describe("The parent type."),
-    database_id: z.string().uuid().describe("The ID of the parent database."),
-  }), z.object({
-    type: z.string().describe("The parent type."),
-    data_source_id: z.string().uuid().describe("The ID of the parent data source."),
-    database_id: z.string().uuid().describe("The ID of the data source's parent database."),
-  }), z.object({
-    type: z.string().describe("The parent type."),
-    page_id: z.string().uuid().describe("The ID of the parent page."),
-  }), z.object({
-    type: z.string().describe("The parent type."),
-    block_id: z.string().uuid().describe("The ID of the parent block."),
-  }), z.object({
-    type: z.string().describe("The parent type."),
-    agent_id: z.string().uuid().describe("The ID of the parent agent."),
-  }), z.object({
-    type: z.string().describe("The parent type."),
-    workspace: z.boolean().describe("Always true for workspace parent."),
-  })]).describe("Information about the page's parent."),
-  properties: z.record(z.string(), z.object({
-    id: z.string(),
-  })).describe("Property values of this page."),
-  icon: z.union([z.union([z.object({
-    type: z.string().describe("Type of icon. In this case, an emoji."),
-    emoji: z.string().describe("The emoji character used as the icon."),
-  }), z.object({
-    type: z.string().describe("Type of icon. In this case, a file."),
-    file: z.object({
-      url: z.string().describe("The URL of the file."),
-      expiry_time: z.string().datetime().describe("The time when the URL will expire."),
-    }).describe("The file URL for the icon."),
-  }), z.object({
-    type: z.string().describe("Type of icon. In this case, an external URL."),
-    external: z.object({
-      url: z.string().describe("The URL of the external file or resource."),
-    }).describe("The external URL for the icon."),
-  }), z.object({
-    type: z.string().describe("Type of icon. In this case, a custom emoji."),
-    custom_emoji: z.object({
-      id: z.string().uuid().describe("The ID of the custom emoji."),
-      name: z.string().describe("The name of the custom emoji."),
-      url: z.string().describe("The URL of the custom emoji."),
-    }).describe("The custom emoji details for the icon."),
-  }), z.object({
-    type: z.string().describe("Type of icon. In this case, a Notion native icon."),
-    icon: z.object({
-      name: z.string().describe("The name of the Notion icon (e.g. pizza, meeting, home). See the Notion icon picker for valid names."),
-      color: z.enum(["gray", "lightgray", "brown", "yellow", "orange", "green", "blue", "purple", "pink", "red"]).describe("The color variant of the icon. Valid values: gray, lightgray, brown, yellow, orange, green, blue, purple, pink, red."),
-    }).describe("The Notion native icon, specified by name and color."),
-  })]), z.unknown()]).describe("Page icon."),
-  cover: z.union([z.union([z.object({
-    type: z.string().describe("Type of cover. In this case, a file."),
-    file: z.object({
-      url: z.string().describe("The URL of the file."),
-      expiry_time: z.string().datetime().describe("The time when the URL will expire."),
-    }).describe("The file URL for the cover."),
-  }), z.object({
-    type: z.string().describe("Type of cover. In this case, an external URL."),
-    external: z.object({
-      url: z.string().describe("The URL of the external file or resource."),
-    }).describe("The external URL for the cover."),
-  })]), z.unknown()]).describe("Page cover image."),
-  created_by: z.object({
-    id: z.string().uuid(),
-    object: z.string().describe("Always `user`"),
-  }).describe("User who created the page."),
-  last_edited_by: z.object({
-    id: z.string().uuid(),
-    object: z.string().describe("Always `user`"),
-  }).describe("User who last edited the page."),
-}), z.object({
-  object: z.string().describe("The page object type name."),
-  id: z.string().uuid().describe("The ID of the page."),
-})])
+export const PatchPageOutput = z.union([pageObjectResponseSchema, partialPageObjectResponseSchema])
 
 export const patchPage = pikkuSessionlessFunc({
   description: "Update page",

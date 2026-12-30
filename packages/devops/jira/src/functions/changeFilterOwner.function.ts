@@ -9,7 +9,7 @@ export const ChangeFilterOwnerInput = z.object({
   accountId: z.string().describe("The account ID of the new owner."),
 })
 
-export const ChangeFilterOwnerOutput = z.unknown()
+export const ChangeFilterOwnerOutput = z.json()
 
 export const changeFilterOwner = pikkuSessionlessFunc({
   description: "Changes the owner of the filter.\n\n**[Permissions](#permissions) required:** Permission to access Jira. However, the user must own the filter or have the *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",

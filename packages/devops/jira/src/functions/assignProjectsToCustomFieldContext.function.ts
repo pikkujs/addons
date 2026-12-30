@@ -10,7 +10,7 @@ export const AssignProjectsToCustomFieldContextInput = z.object({
   projectIds: z.array(z.string()).describe("The IDs of projects."),
 })
 
-export const AssignProjectsToCustomFieldContextOutput = z.unknown()
+export const AssignProjectsToCustomFieldContextOutput = z.json()
 
 export const assignProjectsToCustomFieldContext = pikkuSessionlessFunc({
   description: "Assigns a custom field context to projects.\n\nIf any project in the request is assigned to any context of the custom field, the operation fails.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",

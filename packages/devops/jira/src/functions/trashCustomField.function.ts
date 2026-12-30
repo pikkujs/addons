@@ -8,7 +8,7 @@ export const TrashCustomFieldInput = z.object({
   id: z.string().describe("The ID of a custom field."),
 })
 
-export const TrashCustomFieldOutput = z.unknown()
+export const TrashCustomFieldOutput = z.json()
 
 export const trashCustomField = pikkuSessionlessFunc({
   description: "Moves a custom field to trash. See [Edit or delete a custom field](https://confluence.atlassian.com/x/Z44fOw) for more information on trashing and deleting custom fields.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",

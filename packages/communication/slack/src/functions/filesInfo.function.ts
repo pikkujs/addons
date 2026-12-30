@@ -11,8 +11,8 @@ export const FilesInfoInput = z.object({
 })
 
 export const FilesInfoOutput = z.object({
-  comments: z.array(z.unknown()),
-  content_html: z.unknown().nullable().optional(),
+  comments: z.array(z.json()),
+  content_html: z.null().nullable().optional(),
   editor: z.string().regex(new RegExp("^[UW][A-Z0-9]{2,}$")).optional(),
   file: z.object({
     channels: z.array(z.string()).optional(),
@@ -45,7 +45,7 @@ export const FilesInfoOutput = z.object({
     original_w: z.number().int().optional(),
     permalink: z.string().url().optional(),
     permalink_public: z.string().url().optional(),
-    pinned_info: z.record(z.string(), z.unknown()).optional(),
+    pinned_info: z.object({}).optional(),
     pinned_to: z.array(z.string()).optional(),
     pretty_type: z.string().optional(),
     preview: z.string().optional(),
@@ -56,8 +56,8 @@ export const FilesInfoOutput = z.object({
       users: z.array(z.string()),
     })).optional(),
     shares: z.object({
-      private: z.unknown().optional(),
-      public: z.unknown().optional(),
+      private: z.json().optional(),
+      public: z.json().optional(),
     }).optional(),
     size: z.number().int().optional(),
     source_team: z.string().regex(new RegExp("^[T][A-Z0-9]{2,}$")).optional(),
@@ -102,7 +102,16 @@ export const FilesInfoOutput = z.object({
     spill: z.number().int().optional(),
     total: z.number().int(),
   }).optional(),
-  response_metadata: z.unknown().optional(),
+  response_metadata: z.union([z.object({
+    next_cursor: z.string(),
+  }), z.object({
+    messages: z.array(z.string()),
+    warnings: z.array(z.literal("method_deprecated")),
+  }), z.object({
+    messages: z.array(z.string()),
+    next_cursor: z.string(),
+    warnings: z.array(z.literal("method_deprecated")),
+  })]).optional(),
 }).describe("Schema for successful response from files.info method")
 
 export const filesInfo = pikkuSessionlessFunc({

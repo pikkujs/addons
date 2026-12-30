@@ -13,7 +13,7 @@ export const UpdateStatusesInput = z.object({
 })).optional().describe("The list of statuses that will be updated."),
 })
 
-export const UpdateStatusesOutput = z.unknown()
+export const UpdateStatusesOutput = z.json()
 
 export const updateStatuses = pikkuSessionlessFunc({
   description: "Updates statuses by ID.\n\n**[Permissions](#permissions) required:**\n\n *  *Administer projects* [project permission.](https://confluence.atlassian.com/x/yodKLg)\n *  *Administer Jira* [project permission.](https://confluence.atlassian.com/x/yodKLg)",

@@ -10,7 +10,7 @@ export const StoreAvatarInput = z.object({
   x: z.number().int().optional().default(0).describe("The X coordinate of the top-left corner of the crop region."),
   y: z.number().int().optional().default(0).describe("The Y coordinate of the top-left corner of the crop region."),
   size: z.number().int().describe("The length of each side of the crop region."),
-  body: z.unknown(),
+  body: z.json(),
 })
 
 export const StoreAvatarOutput = z.object({

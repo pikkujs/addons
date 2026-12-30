@@ -3,6 +3,7 @@
 import { z } from 'zod'
 import { pikkuSessionlessFunc } from '#pikku/addon/function'
 import { BadRequestError, ForbiddenError, NotFoundError, UnprocessableContentError } from '@pikku/core/errors'
+import { fullrepositorySchema } from '../github.types.js'
 
 export const ReposCreateForkInput = z.object({
   owner: z.string().describe("The account owner of the repository. The name is not case sensitive."),
@@ -12,7 +13,7 @@ export const ReposCreateForkInput = z.object({
   organization: z.string().optional().describe("Optional parameter to specify the organization name if forking into an organization."),
 })
 
-export const ReposCreateForkOutput = z.any()
+export const ReposCreateForkOutput = fullrepositorySchema
 
 export const reposCreateFork = pikkuSessionlessFunc({
   description: "Create a fork for the authenticated user.\n\n**Note**: Forking a Repository happens asynchronously. You may have to wait a short period of time before you can access the git objects. If this takes longer than 5 minutes, be sure to contact [GitHub Support](https://support.github.com/contact?tags=dotcom-rest-api).",

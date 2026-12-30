@@ -3,94 +3,59 @@
 import { z } from 'zod'
 import { pikkuSessionlessFunc } from '#pikku/addon/function'
 import { BadRequestError, UnauthorizedError, ForbiddenError, NotFoundError, ConflictError, TooManyRequestsError, InternalServerError } from '@pikku/core/errors'
+import { blockObjectRequestSchema, customBlockConfigurationRequestSchema, customEmojiPageIconRequestSchema, emojiPageIconRequestSchema, externalPageCoverRequestSchema, externalPageIconRequestSchema, fileUploadPageCoverRequestSchema, fileUploadPageIconRequestSchema, iconPageIconRequestSchema, pageObjectResponseSchema, pagePropertiesRequestSchema, partialPageObjectResponseSchema } from '../notion.types.js'
 
-export const PostPageInput = z.any()
-
-export const PostPageOutput = z.union([z.object({
-  object: z.string().describe("The page object type name."),
-  id: z.string().uuid().describe("The ID of the page."),
-  created_time: z.string().datetime().describe("Date and time when this page was created."),
-  last_edited_time: z.string().datetime().describe("Date and time when this page was last edited."),
-  in_trash: z.boolean().describe("Whether the page is in trash."),
-  is_archived: z.boolean().describe("Whether the page has been archived."),
-  is_locked: z.boolean().describe("Whether the page is locked from editing in the Notion app UI."),
-  url: z.string().describe("The URL of the Notion page."),
-  public_url: z.union([z.string(), z.unknown()]).describe("The public URL of the Notion page, if it has been published to the web."),
+export const PostPageInput = z.object({
+  filter_properties: z.array(z.string()).optional().describe("Property names or IDs to include in each page's `properties` object. Other properties are left out. Repeat the parameter to pass more than one value, for example `filter_properties=title&filter_properties=Status`. Pages that aren't in a data source always return only `title`."),
+  "Notion-Version": z.enum(["2026-03-11", "2026-12-01"]).optional().describe("The [API version](/reference/versioning) to use for this request. The latest version is `2026-12-01`."),
   parent: z.union([z.object({
-    type: z.string().describe("The parent type."),
-    database_id: z.string().uuid().describe("The ID of the parent database."),
+    page_id: z.string(),
+    type: z.literal("page_id").optional(),
   }), z.object({
-    type: z.string().describe("The parent type."),
-    data_source_id: z.string().uuid().describe("The ID of the parent data source."),
-    database_id: z.string().uuid().describe("The ID of the data source's parent database."),
+    database_id: z.string(),
+    type: z.literal("database_id").optional(),
   }), z.object({
-    type: z.string().describe("The parent type."),
-    page_id: z.string().uuid().describe("The ID of the parent page."),
+    data_source_id: z.string(),
+    type: z.literal("data_source_id").optional(),
   }), z.object({
-    type: z.string().describe("The parent type."),
-    block_id: z.string().uuid().describe("The ID of the parent block."),
+    workspace: z.literal(true),
+    type: z.literal("workspace").optional(),
+  })]).optional(),
+  custom_page: customBlockConfigurationRequestSchema.optional(),
+  properties: pagePropertiesRequestSchema.optional(),
+  icon: z.union([fileUploadPageIconRequestSchema, emojiPageIconRequestSchema, externalPageIconRequestSchema, customEmojiPageIconRequestSchema, iconPageIconRequestSchema]).nullable().optional(),
+  cover: z.union([fileUploadPageCoverRequestSchema, externalPageCoverRequestSchema]).nullable().optional(),
+  content: z.array(blockObjectRequestSchema).max(100).optional(),
+  children: z.array(blockObjectRequestSchema).max(100).optional(),
+  markdown: z.string().optional().describe("Page content as Markdown, in the syntax set by `markdown_version`: Notion-flavored Markdown (`v2`, recommended) or enhanced markdown (`v1`, deprecated, the default on `2026-03-11` and older). Mutually exclusive with content/children."),
+  allow_async: z.boolean().optional().describe("Set to true to receive an async_task response for markdown page creation. Only supported when markdown is provided."),
+  markdown_version: z.enum(["v1", "v2"]).optional().describe("The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on `2026-03-11` and older. On `2026-12-01`, `v2` is the default and `v1` returns a `400` `validation_error`."),
+  template: z.union([z.object({
+    type: z.literal("none"),
   }), z.object({
-    type: z.string().describe("The parent type."),
-    agent_id: z.string().uuid().describe("The ID of the parent agent."),
+    type: z.literal("default"),
+    timezone: z.string().describe("IANA timezone to use when resolving template variables like @now and @today (e.g. 'America/New_York'). Defaults to the authorizing user's timezone for public integrations, or UTC for internal integrations.").optional().describe("IANA timezone to use when resolving template variables like @now and @today (e.g. 'America/New_York'). Defaults to the authorizing user's timezone for public integrations, or UTC for internal integrations."),
   }), z.object({
-    type: z.string().describe("The parent type."),
-    workspace: z.boolean().describe("Always true for workspace parent."),
-  })]).describe("Information about the page's parent."),
-  properties: z.record(z.string(), z.object({
-    id: z.string(),
-  })).describe("Property values of this page."),
-  icon: z.union([z.union([z.object({
-    type: z.string().describe("Type of icon. In this case, an emoji."),
-    emoji: z.string().describe("The emoji character used as the icon."),
+    type: z.literal("template_id"),
+    template_id: z.string(),
+    timezone: z.string().describe("IANA timezone to use when resolving template variables like @now and @today (e.g. 'America/New_York'). Defaults to the authorizing user's timezone for public integrations, or UTC for internal integrations.").optional().describe("IANA timezone to use when resolving template variables like @now and @today (e.g. 'America/New_York'). Defaults to the authorizing user's timezone for public integrations, or UTC for internal integrations."),
+  })]).optional(),
+  position: z.union([z.object({
+    type: z.literal("after_block"),
+    after_block: z.object({
+      id: z.string(),
+    }),
   }), z.object({
-    type: z.string().describe("Type of icon. In this case, a file."),
-    file: z.object({
-      url: z.string().describe("The URL of the file."),
-      expiry_time: z.string().datetime().describe("The time when the URL will expire."),
-    }).describe("The file URL for the icon."),
+    type: z.literal("page_start"),
   }), z.object({
-    type: z.string().describe("Type of icon. In this case, an external URL."),
-    external: z.object({
-      url: z.string().describe("The URL of the external file or resource."),
-    }).describe("The external URL for the icon."),
-  }), z.object({
-    type: z.string().describe("Type of icon. In this case, a custom emoji."),
-    custom_emoji: z.object({
-      id: z.string().uuid().describe("The ID of the custom emoji."),
-      name: z.string().describe("The name of the custom emoji."),
-      url: z.string().describe("The URL of the custom emoji."),
-    }).describe("The custom emoji details for the icon."),
-  }), z.object({
-    type: z.string().describe("Type of icon. In this case, a Notion native icon."),
-    icon: z.object({
-      name: z.string().describe("The name of the Notion icon (e.g. pizza, meeting, home). See the Notion icon picker for valid names."),
-      color: z.enum(["gray", "lightgray", "brown", "yellow", "orange", "green", "blue", "purple", "pink", "red"]).describe("The color variant of the icon. Valid values: gray, lightgray, brown, yellow, orange, green, blue, purple, pink, red."),
-    }).describe("The Notion native icon, specified by name and color."),
-  })]), z.unknown()]).describe("Page icon."),
-  cover: z.union([z.union([z.object({
-    type: z.string().describe("Type of cover. In this case, a file."),
-    file: z.object({
-      url: z.string().describe("The URL of the file."),
-      expiry_time: z.string().datetime().describe("The time when the URL will expire."),
-    }).describe("The file URL for the cover."),
-  }), z.object({
-    type: z.string().describe("Type of cover. In this case, an external URL."),
-    external: z.object({
-      url: z.string().describe("The URL of the external file or resource."),
-    }).describe("The external URL for the cover."),
-  })]), z.unknown()]).describe("Page cover image."),
-  created_by: z.object({
-    id: z.string().uuid(),
-    object: z.string().describe("Always `user`"),
-  }).describe("User who created the page."),
-  last_edited_by: z.object({
-    id: z.string().uuid(),
-    object: z.string().describe("Always `user`"),
-  }).describe("User who last edited the page."),
-}), z.object({
-  object: z.string().describe("The page object type name."),
-  id: z.string().uuid().describe("The ID of the page."),
-})])
+    type: z.literal("page_end"),
+  })]).optional(),
+  notifications: z.object({
+    mode: z.enum(["default", "silent"]),
+  }).describe("Controls the notifications Notion sends people about this change. Set mode to \"silent\" to skip page update notifications, @mention notifications, and notifications to people added to a Person property, or \"default\" to use the standard behavior. Database automations, reminders, and connection webhooks still work as usual. Page history, page activity, and workspace audit logs still record the change.").optional().describe("Controls the notifications Notion sends people about this change. Set mode to \"silent\" to skip page update notifications, @mention notifications, and notifications to people added to a Person property, or \"default\" to use the standard behavior. Database automations, reminders, and connection webhooks still work as usual. Page history, page activity, and workspace audit logs still record the change."),
+})
+
+export const PostPageOutput = z.union([pageObjectResponseSchema, partialPageObjectResponseSchema])
 
 export const postPage = pikkuSessionlessFunc({
   description: "Create a page",

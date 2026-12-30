@@ -9,7 +9,7 @@ export const ReposEnableLfsForRepoInput = z.object({
   repo: z.string().describe("The name of the repository. The name is not case sensitive."),
 })
 
-export const ReposEnableLfsForRepoOutput = z.record(z.string(), z.unknown())
+export const ReposEnableLfsForRepoOutput = z.record(z.string(), z.json())
 
 export const reposEnableLfsForRepo = pikkuSessionlessFunc({
   description: "Enables Git LFS for a repository. Access tokens must have the `admin:enterprise` scope.",

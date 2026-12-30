@@ -10,7 +10,7 @@ export const ActionsReRunWorkflowFailedJobsInput = z.object({
   enable_debug_logging: z.boolean().optional().default(false).describe("Whether to enable debug logging for the re-run."),
 })
 
-export const ActionsReRunWorkflowFailedJobsOutput = z.record(z.string(), z.unknown()).describe("An object without any properties.")
+export const ActionsReRunWorkflowFailedJobsOutput = z.object({}).describe("An object without any properties.")
 
 export const actionsReRunWorkflowFailedJobs = pikkuSessionlessFunc({
   description: "Re-run all of the failed jobs and their dependent jobs in a workflow run using the `id` of the workflow run. You must authenticate using an access token with the `repo` scope to use this endpoint.",

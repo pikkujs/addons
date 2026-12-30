@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { pikkuSessionlessFunc } from '#pikku/addon/function'
+import { objs_user_profile_shortSchema } from '../slack.types.js'
 
 export const ConversationsRepliesInput = z.object({
   token: z.string().optional().describe("Authentication token. Requires scope: `conversations:history`"),
@@ -14,7 +15,36 @@ export const ConversationsRepliesInput = z.object({
 
 export const ConversationsRepliesOutput = z.object({
   has_more: z.boolean().optional(),
-  messages: z.array(z.unknown()),
+  messages: z.array(z.union([z.object({
+    last_read: z.string().regex(new RegExp("^\\d{10}\\.\\d{6}$")).optional(),
+    latest_reply: z.string().regex(new RegExp("^\\d{10}\\.\\d{6}$")).optional(),
+    reply_count: z.number().int(),
+    reply_users: z.array(z.string().regex(new RegExp("^[UW][A-Z0-9]{2,}$"))).optional(),
+    reply_users_count: z.number().int().optional(),
+    source_team: z.string().regex(new RegExp("^[T][A-Z0-9]{2,}$")).optional(),
+    subscribed: z.boolean(),
+    team: z.string().regex(new RegExp("^[T][A-Z0-9]{2,}$")).optional(),
+    text: z.string(),
+    thread_ts: z.string().regex(new RegExp("^\\d{10}\\.\\d{6}$")),
+    ts: z.string().regex(new RegExp("^\\d{10}\\.\\d{6}$")),
+    type: z.string(),
+    unread_count: z.number().int().optional(),
+    user: z.string().regex(new RegExp("^[UW][A-Z0-9]{2,}$")),
+    user_profile: objs_user_profile_shortSchema.optional(),
+    user_team: z.string().regex(new RegExp("^[T][A-Z0-9]{2,}$")).optional(),
+  }), z.object({
+    is_starred: z.boolean().optional(),
+    parent_user_id: z.string().regex(new RegExp("^[UW][A-Z0-9]{2,}$")),
+    source_team: z.string().regex(new RegExp("^[T][A-Z0-9]{2,}$")).optional(),
+    team: z.string().regex(new RegExp("^[T][A-Z0-9]{2,}$")).optional(),
+    text: z.string(),
+    thread_ts: z.string().regex(new RegExp("^\\d{10}\\.\\d{6}$")),
+    ts: z.string().regex(new RegExp("^\\d{10}\\.\\d{6}$")),
+    type: z.string(),
+    user: z.string().regex(new RegExp("^[UW][A-Z0-9]{2,}$")),
+    user_profile: objs_user_profile_shortSchema.optional(),
+    user_team: z.string().regex(new RegExp("^[T][A-Z0-9]{2,}$")).optional(),
+  })])),
   ok: z.literal(true),
 }).describe("Schema for successful response from conversations.replies method")
 

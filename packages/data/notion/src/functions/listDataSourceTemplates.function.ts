@@ -19,7 +19,7 @@ export const ListDataSourceTemplatesOutput = z.object({
     is_default: z.boolean().describe("Whether this template is the default template for the data source."),
   })).max(100).describe("Array of templates available in this data source."),
   has_more: z.boolean().describe("Whether there are more templates available beyond this page."),
-  next_cursor: z.union([z.string().uuid(), z.unknown()]).describe("Cursor to use for the next page of results. Null if there are no more results."),
+  next_cursor: z.string().uuid().nullable().describe("Cursor to use for the next page of results. Null if there are no more results."),
 })
 
 export const listDataSourceTemplates = pikkuSessionlessFunc({

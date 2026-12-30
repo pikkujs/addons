@@ -7,10 +7,10 @@ import { BadRequestError, UnauthorizedError, ForbiddenError, NotFoundError } fro
 export const SetIssuePropertyInput = z.object({
   issueIdOrKey: z.string().describe("The ID or key of the issue."),
   propertyKey: z.string().describe("The key of the issue property. The maximum length is 255 characters."),
-  body: z.unknown(),
+  body: z.json(),
 })
 
-export const SetIssuePropertyOutput = z.unknown()
+export const SetIssuePropertyOutput = z.json()
 
 export const setIssueProperty = pikkuSessionlessFunc({
   description: "Sets the value of an issue's property. Use this resource to store custom data against an issue.\n\nThe value of the request body must be a [valid](http://tools.ietf.org/html/rfc4627), non-empty JSON blob. The maximum length is 32768 characters.\n\nThis operation can be accessed anonymously.\n\n**[Permissions](#permissions) required:**\n\n *  *Browse projects* and *Edit issues* [project permissions](https://confluence.atlassian.com/x/yodKLg) for the project containing the issue.\n *  If [issue-level security](https://confluence.atlassian.com/x/J4lKLg) is configured, issue-level security permission to view the issue.",

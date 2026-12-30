@@ -2,6 +2,7 @@
 
 import { z } from 'zod'
 import { pikkuSessionlessFunc } from '#pikku/addon/function'
+import { eventSchema } from '../github.types.js'
 
 export const ActivityListRepoEventsInput = z.object({
   owner: z.string().describe("The account owner of the repository. The name is not case sensitive."),
@@ -10,7 +11,7 @@ export const ActivityListRepoEventsInput = z.object({
   page: z.number().int().optional().default(1).describe("Page number of the results to fetch."),
 })
 
-export const ActivityListRepoEventsOutput = z.any()
+export const ActivityListRepoEventsOutput = z.array(eventSchema)
 
 export const activityListRepoEvents = pikkuSessionlessFunc({
   input: ActivityListRepoEventsInput,

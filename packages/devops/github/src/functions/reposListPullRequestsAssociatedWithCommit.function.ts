@@ -2,6 +2,7 @@
 
 import { z } from 'zod'
 import { pikkuSessionlessFunc } from '#pikku/addon/function'
+import { pullrequestsimpleSchema } from '../github.types.js'
 
 export const ReposListPullRequestsAssociatedWithCommitInput = z.object({
   owner: z.string().describe("The account owner of the repository. The name is not case sensitive."),
@@ -11,7 +12,7 @@ export const ReposListPullRequestsAssociatedWithCommitInput = z.object({
   page: z.number().int().optional().default(1).describe("Page number of the results to fetch."),
 })
 
-export const ReposListPullRequestsAssociatedWithCommitOutput = z.any()
+export const ReposListPullRequestsAssociatedWithCommitOutput = z.array(pullrequestsimpleSchema)
 
 export const reposListPullRequestsAssociatedWithCommit = pikkuSessionlessFunc({
   description: "Lists the merged pull request that introduced the commit to the repository. If the commit is not present in the default branch, will only return open pull requests associated with the commit.",

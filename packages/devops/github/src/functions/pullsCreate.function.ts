@@ -3,6 +3,7 @@
 import { z } from 'zod'
 import { pikkuSessionlessFunc } from '#pikku/addon/function'
 import { ForbiddenError, UnprocessableContentError } from '@pikku/core/errors'
+import { pullrequestSchema } from '../github.types.js'
 
 export const PullsCreateInput = z.object({
   owner: z.string().describe("The account owner of the repository. The name is not case sensitive."),
@@ -17,7 +18,7 @@ export const PullsCreateInput = z.object({
   title: z.string().optional().describe("The title of the new pull request. Required unless `issue` is specified."),
 })
 
-export const PullsCreateOutput = z.any()
+export const PullsCreateOutput = pullrequestSchema
 
 export const pullsCreate = pikkuSessionlessFunc({
   description: "Draft pull requests are available in public repositories with GitHub Free and GitHub Free for organizations, GitHub Pro, and legacy per-repository billing plans, and in public and private repositories with GitHub Team and GitHub Enterprise Cloud. For more information, see [GitHub's products](https://docs.github.com/github/getting-started-with-github/githubs-products) in the GitHub Help documentation.\n\nTo open or update a pull request in a public repository, you must have write access to the head or the source branch. For organization-owned repositories, you must be a member of the organization that owns the repository to open or update a pull request.\n\nThis endpoint triggers [notifications](https://docs.github.com/github/managing-subscriptions-and-notifications-on-github/about-notifications). Creating content too quickly using this endpoint may result in secondary rate limiting. See \"[Secondary rate limits](https://docs.github.com/rest/overview/resources-in-the-rest-api#secondary-rate-limits)\" and \"[Dealing with secondary rate limits](https://docs.github.com/rest/guides/best-practices-for-integrators#dealing-with-rate-limits)\" for details.",

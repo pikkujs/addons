@@ -17,7 +17,7 @@ export const EvaluateJiraExpressionInput = z.object({
     type: z.string().describe("Type of custom context variable."),
   }), z.object({
     type: z.string().describe("Type of custom context variable."),
-    value: z.record(z.string(), z.unknown()).optional().describe("A JSON object containing custom content."),
+    value: z.record(z.string(), z.json()).optional().describe("A JSON object containing custom content."),
   })])).optional().describe("Custom context variables and their types. These variable types are available for use in a custom context:\n\n *  `user`: A [user](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#user) specified as an Atlassian account ID.\n *  `issue`: An [issue](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#issue) specified by ID or key. All the fields of the issue object are available in the Jira expression.\n *  `json`: A JSON object containing custom content.\n *  `list`: A JSON list of `user`, `issue`, or `json` variable types."),
   customerRequest: z.number().int().optional().describe("The ID of the customer request that is available under the `customerRequest` variable when evaluating the expression. This is the same as the ID of the underlying Jira issue, but the customer request context variable will have a different type."),
   issue: z.object({
@@ -72,7 +72,7 @@ export const EvaluateJiraExpressionOutput = z.object({
       }).optional().describe("The description of the page of issues loaded by the provided JQL query."),
     }).optional().describe("Contains information about the `issues` variable in the context. For example, is the issues were loaded with JQL, information about the page will be included here."),
   }).optional().describe("Contains various characteristics of the performed expression evaluation."),
-  value: z.unknown().describe("The value of the evaluated expression. It may be a primitive JSON value or a Jira REST API object. (Some expressions do not produce any meaningful results—for example, an expression that returns a lambda function—if that's the case a simple string representation is returned. These string representations should not be relied upon and may change without notice.)"),
+  value: z.json().describe("The value of the evaluated expression. It may be a primitive JSON value or a Jira REST API object. (Some expressions do not produce any meaningful results—for example, an expression that returns a lambda function—if that's the case a simple string representation is returned. These string representations should not be relied upon and may change without notice.)"),
 }).describe("The result of evaluating a Jira expression.")
 
 export const evaluateJiraExpression = pikkuSessionlessFunc({

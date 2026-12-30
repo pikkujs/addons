@@ -13,7 +13,7 @@ export const GetFieldsOutput = z.array(z.object({
   navigable: z.boolean().optional().describe("Whether the field can be used as a column on the issue navigator."),
   orderable: z.boolean().optional().describe("Whether the content of the field can be used to order lists."),
   schema: z.object({
-    configuration: z.record(z.string(), z.unknown()).optional().describe("If the field is a custom field, the configuration of the field."),
+    configuration: z.record(z.string(), z.json()).optional().describe("If the field is a custom field, the configuration of the field."),
     custom: z.string().optional().describe("If the field is a custom field, the URI of the field."),
     customId: z.number().int().optional().describe("If the field is a custom field, the custom ID of the field."),
     items: z.string().optional().describe("When the data type is an array, the name of the field items within the array."),

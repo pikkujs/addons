@@ -3,6 +3,7 @@
 import { z } from 'zod'
 import { pikkuSessionlessFunc } from '#pikku/addon/function'
 import { UnprocessableContentError } from '@pikku/core/errors'
+import { pullrequestsimpleSchema } from '../github.types.js'
 
 export const PullsRemoveRequestedReviewersInput = z.object({
   owner: z.string().describe("The account owner of the repository. The name is not case sensitive."),
@@ -12,7 +13,7 @@ export const PullsRemoveRequestedReviewersInput = z.object({
   team_reviewers: z.array(z.string()).optional().describe("An array of team `slug`s that will be removed."),
 })
 
-export const PullsRemoveRequestedReviewersOutput = z.any()
+export const PullsRemoveRequestedReviewersOutput = pullrequestsimpleSchema
 
 export const pullsRemoveRequestedReviewers = pikkuSessionlessFunc({
   input: PullsRemoveRequestedReviewersInput,

@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { pikkuSessionlessFunc } from '#pikku/addon/function'
+import { objs_userSchema } from '../slack.types.js'
 
 export const UsersLookupByEmailInput = z.object({
   token: z.string().describe("Authentication token. Requires scope: `users:read.email`"),
@@ -8,7 +9,7 @@ export const UsersLookupByEmailInput = z.object({
 
 export const UsersLookupByEmailOutput = z.object({
   ok: z.literal(true),
-  user: z.unknown(),
+  user: objs_userSchema,
 }).describe("Schema for successful response from users.lookupByEmail method")
 
 export const usersLookupByEmail = pikkuSessionlessFunc({

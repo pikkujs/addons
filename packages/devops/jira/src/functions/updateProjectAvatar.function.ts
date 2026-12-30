@@ -9,7 +9,7 @@ export const UpdateProjectAvatarInput = z.object({
   id: z.string().describe("The ID of the avatar."),
 })
 
-export const UpdateProjectAvatarOutput = z.unknown()
+export const UpdateProjectAvatarOutput = z.json()
 
 export const updateProjectAvatar = pikkuSessionlessFunc({
   description: "Sets the avatar displayed for a project.\n\nUse [Load project avatar](#api-rest-api-3-project-projectIdOrKey-avatar2-post) to store avatars against the project, before using this operation to set the displayed avatar.\n\n**[Permissions](#permissions) required:** *Administer projects* [project permission](https://confluence.atlassian.com/x/yodKLg).",

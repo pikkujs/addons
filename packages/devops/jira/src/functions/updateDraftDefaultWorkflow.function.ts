@@ -56,7 +56,7 @@ export const UpdateDraftDefaultWorkflowOutput = z.object({
     accountType: z.enum(["atlassian", "app", "customer", "unknown"]).optional().describe("The user account type. Can take the following values:\n\n *  `atlassian` regular Atlassian user account\n *  `app` system account used for Connect applications and OAuth to represent external systems\n *  `customer` Jira Service Desk account representing an external service desk"),
     active: z.boolean().optional().describe("Whether the user is active."),
     applicationRoles: z.object({
-      callback: z.record(z.string(), z.unknown()).optional(),
+      callback: z.object({}).optional(),
       items: z.array(z.object({
         defaultGroups: z.array(z.string()).optional().describe("The groups that are granted default access for this application role. As a group's name can change, use of `defaultGroupsDetails` is recommended to identify a groups."),
         defaultGroupsDetails: z.array(z.object({
@@ -82,7 +82,7 @@ export const UpdateDraftDefaultWorkflowOutput = z.object({
         userCountDescription: z.string().optional().describe("The [type of users](https://confluence.atlassian.com/x/lRW3Ng) being counted against your license."),
       })).optional(),
       "max-results": z.number().int().optional(),
-      pagingCallback: z.record(z.string(), z.unknown()).optional(),
+      pagingCallback: z.object({}).optional(),
       size: z.number().int().optional(),
     }).optional().describe("The application roles the user is assigned to."),
     avatarUrls: z.object({
@@ -95,14 +95,14 @@ export const UpdateDraftDefaultWorkflowOutput = z.object({
     emailAddress: z.string().optional().describe("The email address of the user. Depending on the user’s privacy setting, this may be returned as null."),
     expand: z.string().optional().describe("Expand options that include additional user details in the response."),
     groups: z.object({
-      callback: z.record(z.string(), z.unknown()).optional(),
+      callback: z.object({}).optional(),
       items: z.array(z.object({
         groupId: z.string().nullable().optional().describe("The ID of the group, which uniquely identifies the group across all Atlassian products. For example, *952d12c3-5b5b-4d04-bb32-44d383afc4b2*."),
         name: z.string().optional().describe("The name of group."),
         self: z.string().url().optional().describe("The URL for these group details."),
       })).optional(),
       "max-results": z.number().int().optional(),
-      pagingCallback: z.record(z.string(), z.unknown()).optional(),
+      pagingCallback: z.object({}).optional(),
       size: z.number().int().optional(),
     }).optional().describe("The groups that the user belongs to."),
     key: z.string().optional().describe("This property is no longer available and will be removed from the documentation soon. See the [deprecation notice](https://developer.atlassian.com/cloud/jira/platform/deprecation-notice-user-privacy-api-migration-guide/) for details."),

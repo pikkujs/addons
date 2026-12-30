@@ -12,7 +12,7 @@ export const MoveScreenTabFieldInput = z.object({
   position: z.enum(["Earlier", "Later", "First", "Last"]).optional().describe("The named position to which the screen tab field should be moved. Required if `after` isn't provided."),
 })
 
-export const MoveScreenTabFieldOutput = z.unknown()
+export const MoveScreenTabFieldOutput = z.json()
 
 export const moveScreenTabField = pikkuSessionlessFunc({
   description: "Moves a screen tab field.\n\nIf `after` and `position` are provided in the request, `position` is ignored.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",

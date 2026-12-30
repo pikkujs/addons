@@ -34,7 +34,7 @@ export const GetNotificationSchemesOutput = z.object({
           description: z.string().optional().describe("The description of the event."),
           id: z.number().int().optional().describe("The ID of the event. The event can be a [Jira system event](https://confluence.atlassian.com/x/8YdKLg#Creatinganotificationscheme-eventsEvents) or a [custom event](https://confluence.atlassian.com/x/AIlKLg)."),
           name: z.string().optional().describe("The name of the event."),
-          templateEvent: z.any().optional().describe("The template of the event. Only custom events configured by Jira administrators have template."),
+          templateEvent: z.json().optional().describe("The template of the event. Only custom events configured by Jira administrators have template."),
         }).optional().describe("The template of the event. Only custom events configured by Jira administrators have template."),
       }).optional().describe("Details about a notification event."),
       notifications: z.array(z.object({
@@ -49,7 +49,7 @@ export const GetNotificationSchemesOutput = z.object({
           navigable: z.boolean().optional().describe("Whether the field can be used as a column on the issue navigator."),
           orderable: z.boolean().optional().describe("Whether the content of the field can be used to order lists."),
           schema: z.object({
-            configuration: z.record(z.string(), z.unknown()).optional().describe("If the field is a custom field, the configuration of the field."),
+            configuration: z.record(z.string(), z.json()).optional().describe("If the field is a custom field, the configuration of the field."),
             custom: z.string().optional().describe("If the field is a custom field, the URI of the field."),
             customId: z.number().int().optional().describe("If the field is a custom field, the custom ID of the field."),
             items: z.string().optional().describe("When the data type is an array, the name of the field items within the array."),
@@ -59,19 +59,19 @@ export const GetNotificationSchemesOutput = z.object({
           scope: z.object({
             project: z.object({
               avatarUrls: z.object({
-                "16x16": z.any().optional().describe("The URL of the item's 16x16 pixel avatar."),
-                "24x24": z.any().optional().describe("The URL of the item's 24x24 pixel avatar."),
-                "32x32": z.any().optional().describe("The URL of the item's 32x32 pixel avatar."),
-                "48x48": z.any().optional().describe("The URL of the item's 48x48 pixel avatar."),
+                "16x16": z.string().url().optional().describe("The URL of the item's 16x16 pixel avatar."),
+                "24x24": z.string().url().optional().describe("The URL of the item's 24x24 pixel avatar."),
+                "32x32": z.string().url().optional().describe("The URL of the item's 32x32 pixel avatar."),
+                "48x48": z.string().url().optional().describe("The URL of the item's 48x48 pixel avatar."),
               }).optional().describe("The URLs of the project's avatars."),
               id: z.string().optional().describe("The ID of the project."),
               key: z.string().optional().describe("The key of the project."),
               name: z.string().optional().describe("The name of the project."),
               projectCategory: z.object({
-                description: z.any().optional().describe("The name of the project category."),
-                id: z.any().optional().describe("The ID of the project category."),
-                name: z.any().optional().describe("The description of the project category."),
-                self: z.any().optional().describe("The URL of the project category."),
+                description: z.string().optional().describe("The name of the project category."),
+                id: z.string().optional().describe("The ID of the project category."),
+                name: z.string().optional().describe("The description of the project category."),
+                self: z.string().optional().describe("The URL of the project category."),
               }).optional().describe("The category the project belongs to."),
               projectTypeKey: z.enum(["software", "service_desk", "business"]).optional().describe("The [project type](https://confluence.atlassian.com/x/GwiiLQ#Jiraapplicationsoverview-Productfeaturesandprojecttypes) of the project."),
               self: z.string().optional().describe("The URL of the project details."),
@@ -92,12 +92,12 @@ export const GetNotificationSchemesOutput = z.object({
         projectRole: z.object({
           actors: z.array(z.object({
             actorGroup: z.object({
-              displayName: z.any().optional().describe("The display name of the group."),
-              groupId: z.any().optional().describe("The ID of the group."),
-              name: z.any().optional().describe("The name of the group. As a group's name can change, use of `groupId` is recommended to identify the group."),
+              displayName: z.string().optional().describe("The display name of the group."),
+              groupId: z.string().optional().describe("The ID of the group."),
+              name: z.string().optional().describe("The name of the group. As a group's name can change, use of `groupId` is recommended to identify the group."),
             }).optional(),
             actorUser: z.object({
-              accountId: z.any().optional().describe("The account ID of the user, which uniquely identifies the user across all Atlassian products. For example, *5b10ac8d82e05b22cc7d4ef5*. Returns *unknown* if the record is deleted and corrupted, for example, as the result of a server import."),
+              accountId: z.string().max(128).optional().describe("The account ID of the user, which uniquely identifies the user across all Atlassian products. For example, *5b10ac8d82e05b22cc7d4ef5*. Returns *unknown* if the record is deleted and corrupted, for example, as the result of a server import."),
             }).optional(),
             avatarUrl: z.string().url().optional().describe("The avatar of the role actor."),
             displayName: z.string().optional().describe("The display name of the role actor. For users, depending on the user’s privacy setting, this may return an alternative value for the user's name."),
@@ -115,19 +115,19 @@ export const GetNotificationSchemesOutput = z.object({
           scope: z.object({
             project: z.object({
               avatarUrls: z.object({
-                "16x16": z.any().optional().describe("The URL of the item's 16x16 pixel avatar."),
-                "24x24": z.any().optional().describe("The URL of the item's 24x24 pixel avatar."),
-                "32x32": z.any().optional().describe("The URL of the item's 32x32 pixel avatar."),
-                "48x48": z.any().optional().describe("The URL of the item's 48x48 pixel avatar."),
+                "16x16": z.string().url().optional().describe("The URL of the item's 16x16 pixel avatar."),
+                "24x24": z.string().url().optional().describe("The URL of the item's 24x24 pixel avatar."),
+                "32x32": z.string().url().optional().describe("The URL of the item's 32x32 pixel avatar."),
+                "48x48": z.string().url().optional().describe("The URL of the item's 48x48 pixel avatar."),
               }).optional().describe("The URLs of the project's avatars."),
               id: z.string().optional().describe("The ID of the project."),
               key: z.string().optional().describe("The key of the project."),
               name: z.string().optional().describe("The name of the project."),
               projectCategory: z.object({
-                description: z.any().optional().describe("The name of the project category."),
-                id: z.any().optional().describe("The ID of the project category."),
-                name: z.any().optional().describe("The description of the project category."),
-                self: z.any().optional().describe("The URL of the project category."),
+                description: z.string().optional().describe("The name of the project category."),
+                id: z.string().optional().describe("The ID of the project category."),
+                name: z.string().optional().describe("The description of the project category."),
+                self: z.string().optional().describe("The URL of the project category."),
               }).optional().describe("The category the project belongs to."),
               projectTypeKey: z.enum(["software", "service_desk", "business"]).optional().describe("The [project type](https://confluence.atlassian.com/x/GwiiLQ#Jiraapplicationsoverview-Productfeaturesandprojecttypes) of the project."),
               self: z.string().optional().describe("The URL of the project details."),

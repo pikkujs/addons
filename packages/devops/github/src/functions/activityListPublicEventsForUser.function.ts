@@ -2,6 +2,7 @@
 
 import { z } from 'zod'
 import { pikkuSessionlessFunc } from '#pikku/addon/function'
+import { eventSchema } from '../github.types.js'
 
 export const ActivityListPublicEventsForUserInput = z.object({
   username: z.string().describe("The handle for the GitHub user account."),
@@ -9,7 +10,7 @@ export const ActivityListPublicEventsForUserInput = z.object({
   page: z.number().int().optional().default(1).describe("Page number of the results to fetch."),
 })
 
-export const ActivityListPublicEventsForUserOutput = z.any()
+export const ActivityListPublicEventsForUserOutput = z.array(eventSchema)
 
 export const activityListPublicEventsForUser = pikkuSessionlessFunc({
   input: ActivityListPublicEventsForUserInput,

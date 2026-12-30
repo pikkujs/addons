@@ -3,6 +3,7 @@
 import { z } from 'zod'
 import { pikkuSessionlessFunc } from '#pikku/addon/function'
 import { BadRequestError, UnauthorizedError, NotFoundError } from '@pikku/core/errors'
+import { SharePermissionSchema } from '../jira.types.js'
 
 export const AddSharePermissionInput = z.object({
   id: z.number().int().describe("The ID of the filter."),
@@ -15,7 +16,7 @@ export const AddSharePermissionInput = z.object({
   type: z.enum(["user", "project", "group", "projectRole", "global", "authenticated"]).describe("The type of the share permission.Specify the type as follows:\n\n *  `user` Share with a user.\n *  `group` Share with a group. Specify `groupname` as well.\n *  `project` Share with a project. Specify `projectId` as well.\n *  `projectRole` Share with a project role in a project. Specify `projectId` and `projectRoleId` as well.\n *  `global` Share globally, including anonymous users. If set, this type overrides all existing share permissions and must be deleted before any non-global share permissions is set.\n *  `authenticated` Share with all logged-in users. This shows as `loggedin` in the response. If set, this type overrides all existing share permissions and must be deleted before any non-global share permissions is set."),
 })
 
-export const AddSharePermissionOutput = z.any()
+export const AddSharePermissionOutput = z.array(SharePermissionSchema)
 
 export const addSharePermission = pikkuSessionlessFunc({
   description: "Add a share permissions to a filter. If you add a global share permission (one for all logged-in users or the public) it will overwrite all share permissions for the filter.\n\nBe aware that this operation uses different objects for updating share permissions compared to [Update filter](#api-rest-api-3-filter-id-put).\n\n**[Permissions](#permissions) required:** *Share dashboards and filters* [global permission](https://confluence.atlassian.com/x/x4dKLg) and the user must own the filter.",

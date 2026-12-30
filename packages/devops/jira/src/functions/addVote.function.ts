@@ -8,7 +8,7 @@ export const AddVoteInput = z.object({
   issueIdOrKey: z.string().describe("The ID or key of the issue."),
 })
 
-export const AddVoteOutput = z.unknown()
+export const AddVoteOutput = z.json()
 
 export const addVote = pikkuSessionlessFunc({
   description: "Adds the user's vote to an issue. This is the equivalent of the user clicking *Vote* on an issue in Jira.\n\nThis operation requires the **Allow users to vote on issues** option to be *ON*. This option is set in General configuration for Jira. See [Configuring Jira application options](https://confluence.atlassian.com/x/uYXKM) for details.\n\n**[Permissions](#permissions) required:**\n\n *  *Browse projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project that the issue is in.\n *  If [issue-level security](https://confluence.atlassian.com/x/J4lKLg) is configured, issue-level security permission to view the issue.",

@@ -3,6 +3,7 @@
 import { z } from 'zod'
 import { pikkuSessionlessFunc } from '#pikku/addon/function'
 import { BadRequestError, UnauthorizedError, ForbiddenError, NotFoundError, ConflictError, TooManyRequestsError, InternalServerError } from '@pikku/core/errors'
+import { dataSourceObjectResponseSchema, partialDataSourceObjectResponseSchema } from '../notion.types.js'
 
 export const UpdateADataSourceInput = z.object({
   data_source_id: z.string().describe("ID of a Notion data source."),
@@ -17,39 +18,217 @@ export const UpdateADataSourceInput = z.object({
     color: z.enum(["default", "gray", "brown", "orange", "yellow", "green", "blue", "purple", "pink", "red", "default_background", "gray_background", "brown_background", "orange_background", "yellow_background", "green_background", "blue_background", "purple_background", "pink_background", "red_background"]).optional().describe("The color of the text."),
   }).optional().describe("All rich text objects contain an annotations object that sets the styling for the rich text."),
 })).max(100).optional().describe("Title of data source as it appears in Notion."),
-  icon: z.union([z.union([z.object({
-  type: z.string().optional().describe("Always `file_upload`"),
-  file_upload: z.object({
-    id: z.string().describe("ID of a FileUpload object that has the status `uploaded`."),
-  }),
-}), z.object({
-  type: z.string().optional().describe("Always `emoji`"),
-  emoji: z.string().describe("An emoji character."),
-}), z.object({
-  type: z.string().optional().describe("Always `external`"),
-  external: z.object({
-    url: z.string().describe("The URL of the external file."),
-  }),
-}), z.object({
-  type: z.string().optional().describe("Always `custom_emoji`"),
-  custom_emoji: z.object({
-    id: z.string().describe("The ID of the custom emoji."),
-    name: z.string().optional().describe("The name of the custom emoji."),
-    url: z.string().optional().describe("The URL of the custom emoji."),
-  }),
-}), z.object({
-  type: z.string().optional().describe("Always `icon`"),
-  icon: z.object({
-    name: z.string().describe("The name of the Notion icon (e.g. pizza, meeting, home). See the Notion icon picker for valid names."),
-    color: z.enum(["gray", "lightgray", "brown", "yellow", "orange", "green", "blue", "purple", "pink", "red"]).optional().describe("The color variant of the icon. Defaults to gray if not specified. Valid values: gray, lightgray, brown, yellow, orange, green, blue, purple, pink, red."),
-  }).describe("A Notion native icon, specified by name and optional color."),
-})]), z.unknown()]).optional().describe("Page icon."),
-  properties: z.record(z.string(), z.union([z.object({
-  name: z.string().optional().describe("The name of the property."),
-  description: z.union([z.string(), z.unknown()]).optional().describe("The description of the property."),
-}), z.object({
-  name: z.string().describe("The new name of the property."),
-}), z.unknown()])).optional().describe("The property schema of the data source. The keys are property names or IDs, and the values are property configuration objects. Properties set to null will be removed."),
+  icon: z.union([z.object({
+    type: z.literal("file_upload").optional().describe("Always `file_upload`"),
+    file_upload: z.object({
+      id: z.string().describe("ID of a FileUpload object that has the status `uploaded`."),
+    }),
+  }), z.object({
+    type: z.literal("emoji").optional().describe("Always `emoji`"),
+    emoji: z.string().describe("An emoji character."),
+  }), z.object({
+    type: z.literal("external").optional().describe("Always `external`"),
+    external: z.object({
+      url: z.string().describe("The URL of the external file."),
+    }),
+  }), z.object({
+    type: z.literal("custom_emoji").optional().describe("Always `custom_emoji`"),
+    custom_emoji: z.object({
+      id: z.string().describe("The ID of the custom emoji."),
+      name: z.string().optional().describe("The name of the custom emoji."),
+      url: z.string().optional().describe("The URL of the custom emoji."),
+    }),
+  }), z.object({
+    type: z.literal("icon").optional().describe("Always `icon`"),
+    icon: z.object({
+      name: z.string().describe("The name of the Notion icon (e.g. pizza, meeting, home). See the Notion icon picker for valid names."),
+      color: z.enum(["gray", "lightgray", "brown", "yellow", "orange", "green", "blue", "purple", "pink", "red"]).optional().describe("The color variant of the icon. Defaults to gray if not specified. Valid values: gray, lightgray, brown, yellow, orange, green, blue, purple, pink, red."),
+    }).describe("A Notion native icon, specified by name and optional color."),
+  })]).nullable().optional().describe("Page icon."),
+  properties: z.record(z.string(), z.union([z.union([z.object({
+    name: z.string().optional().describe("The name of the property."),
+    description: z.string().min(1).max(280).nullable().optional().describe("The description of the property."),
+    type: z.literal("number").optional().describe("Always `number`"),
+    number: z.object({
+      format: z.string().optional(),
+    }),
+  }), z.object({
+    name: z.string().optional().describe("The name of the property."),
+    description: z.string().min(1).max(280).nullable().optional().describe("The description of the property."),
+    type: z.literal("formula").optional().describe("Always `formula`"),
+    formula: z.object({
+      expression: z.string().optional(),
+    }),
+  }), z.object({
+    name: z.string().optional().describe("The name of the property."),
+    description: z.string().min(1).max(280).nullable().optional().describe("The description of the property."),
+    type: z.literal("select").optional().describe("Always `select`"),
+    select: z.object({
+      options: z.array(z.union([z.object({
+        color: z.enum(["default", "gray", "brown", "orange", "yellow", "green", "blue", "purple", "pink", "red"]).describe("One of: `default`, `gray`, `brown`, `orange`, `yellow`, `green`, `blue`, `purple`, `pink`, `red`").optional().describe("One of: `default`, `gray`, `brown`, `orange`, `yellow`, `green`, `blue`, `purple`, `pink`, `red`"),
+        description: z.string().nullable().optional(),
+        name: z.string(),
+        id: z.string().optional(),
+      }), z.object({
+        color: z.enum(["default", "gray", "brown", "orange", "yellow", "green", "blue", "purple", "pink", "red"]).describe("One of: `default`, `gray`, `brown`, `orange`, `yellow`, `green`, `blue`, `purple`, `pink`, `red`").optional().describe("One of: `default`, `gray`, `brown`, `orange`, `yellow`, `green`, `blue`, `purple`, `pink`, `red`"),
+        description: z.string().nullable().optional(),
+        id: z.string(),
+        name: z.string().optional(),
+      })])).max(1000).optional(),
+    }),
+  }), z.object({
+    name: z.string().optional().describe("The name of the property."),
+    description: z.string().min(1).max(280).nullable().optional().describe("The description of the property."),
+    type: z.literal("multi_select").optional().describe("Always `multi_select`"),
+    multi_select: z.object({
+      options: z.array(z.union([z.object({
+        color: z.enum(["default", "gray", "brown", "orange", "yellow", "green", "blue", "purple", "pink", "red"]).describe("One of: `default`, `gray`, `brown`, `orange`, `yellow`, `green`, `blue`, `purple`, `pink`, `red`").optional().describe("One of: `default`, `gray`, `brown`, `orange`, `yellow`, `green`, `blue`, `purple`, `pink`, `red`"),
+        description: z.string().nullable().optional(),
+        name: z.string(),
+        id: z.string().optional(),
+      }), z.object({
+        color: z.enum(["default", "gray", "brown", "orange", "yellow", "green", "blue", "purple", "pink", "red"]).describe("One of: `default`, `gray`, `brown`, `orange`, `yellow`, `green`, `blue`, `purple`, `pink`, `red`").optional().describe("One of: `default`, `gray`, `brown`, `orange`, `yellow`, `green`, `blue`, `purple`, `pink`, `red`"),
+        description: z.string().nullable().optional(),
+        id: z.string(),
+        name: z.string().optional(),
+      })])).max(1000).optional(),
+    }),
+  }), z.object({
+    name: z.string().optional().describe("The name of the property."),
+    description: z.string().min(1).max(280).nullable().optional().describe("The description of the property."),
+    type: z.literal("status").optional().describe("Always `status`"),
+    status: z.object({
+      options: z.array(z.union([z.object({
+        color: z.enum(["default", "gray", "brown", "orange", "yellow", "green", "blue", "purple", "pink", "red"]).describe("One of: `default`, `gray`, `brown`, `orange`, `yellow`, `green`, `blue`, `purple`, `pink`, `red`").optional().describe("One of: `default`, `gray`, `brown`, `orange`, `yellow`, `green`, `blue`, `purple`, `pink`, `red`"),
+        description: z.string().nullable().optional(),
+        group: z.enum(["To-do", "In progress", "Complete"]).describe("One of: `To-do`, `In progress`, `Complete`").optional().describe("One of: `To-do`, `In progress`, `Complete`"),
+        name: z.string(),
+        id: z.string().optional(),
+      }), z.object({
+        color: z.enum(["default", "gray", "brown", "orange", "yellow", "green", "blue", "purple", "pink", "red"]).describe("One of: `default`, `gray`, `brown`, `orange`, `yellow`, `green`, `blue`, `purple`, `pink`, `red`").optional().describe("One of: `default`, `gray`, `brown`, `orange`, `yellow`, `green`, `blue`, `purple`, `pink`, `red`"),
+        description: z.string().nullable().optional(),
+        group: z.enum(["To-do", "In progress", "Complete"]).describe("One of: `To-do`, `In progress`, `Complete`").optional().describe("One of: `To-do`, `In progress`, `Complete`"),
+        id: z.string(),
+        name: z.string().optional(),
+      })])).max(1000).optional().describe("Status options to add or update. Use group to assign an option to To-do, In progress, or Complete. Existing options keep their current group when group is omitted; new options use To-do when present, or the first existing group otherwise."),
+    }),
+  }), z.object({
+    name: z.string().optional().describe("The name of the property."),
+    description: z.string().min(1).max(280).nullable().optional().describe("The description of the property."),
+    type: z.literal("relation").optional().describe("Always `relation`"),
+    relation: z.union([z.object({
+      data_source_id: z.string(),
+      type: z.literal("single_property").optional().describe("Always `single_property`"),
+      single_property: z.object({}),
+    }), z.object({
+      data_source_id: z.string(),
+      type: z.literal("dual_property").optional().describe("Always `dual_property`"),
+      dual_property: z.object({
+        synced_property_id: z.string().optional(),
+        synced_property_name: z.string().optional(),
+      }),
+    })]),
+  }), z.object({
+    name: z.string().optional().describe("The name of the property."),
+    description: z.string().min(1).max(280).nullable().optional().describe("The description of the property."),
+    type: z.literal("rollup").optional().describe("Always `rollup`"),
+    rollup: z.union([z.object({
+      function: z.enum(["count", "count_values", "empty", "not_empty", "unique", "show_unique", "percent_empty", "percent_not_empty", "sum", "average", "median", "min", "max", "range", "earliest_date", "latest_date", "date_range", "checked", "unchecked", "percent_checked", "percent_unchecked", "count_per_group", "percent_per_group", "show_original"]).describe("The function to use for the rollup, e.g. count, count_values, percent_not_empty, max."),
+      relation_property_name: z.string(),
+      rollup_property_name: z.string(),
+    }), z.object({
+      function: z.enum(["count", "count_values", "empty", "not_empty", "unique", "show_unique", "percent_empty", "percent_not_empty", "sum", "average", "median", "min", "max", "range", "earliest_date", "latest_date", "date_range", "checked", "unchecked", "percent_checked", "percent_unchecked", "count_per_group", "percent_per_group", "show_original"]).describe("The function to use for the rollup, e.g. count, count_values, percent_not_empty, max."),
+      relation_property_id: z.string(),
+      rollup_property_name: z.string(),
+    }), z.object({
+      function: z.enum(["count", "count_values", "empty", "not_empty", "unique", "show_unique", "percent_empty", "percent_not_empty", "sum", "average", "median", "min", "max", "range", "earliest_date", "latest_date", "date_range", "checked", "unchecked", "percent_checked", "percent_unchecked", "count_per_group", "percent_per_group", "show_original"]).describe("The function to use for the rollup, e.g. count, count_values, percent_not_empty, max."),
+      relation_property_name: z.string(),
+      rollup_property_id: z.string(),
+    }), z.object({
+      function: z.enum(["count", "count_values", "empty", "not_empty", "unique", "show_unique", "percent_empty", "percent_not_empty", "sum", "average", "median", "min", "max", "range", "earliest_date", "latest_date", "date_range", "checked", "unchecked", "percent_checked", "percent_unchecked", "count_per_group", "percent_per_group", "show_original"]).describe("The function to use for the rollup, e.g. count, count_values, percent_not_empty, max."),
+      relation_property_id: z.string(),
+      rollup_property_id: z.string(),
+    })]),
+  }), z.object({
+    name: z.string().optional().describe("The name of the property."),
+    description: z.string().min(1).max(280).nullable().optional().describe("The description of the property."),
+    type: z.literal("unique_id").optional().describe("Always `unique_id`"),
+    unique_id: z.object({
+      prefix: z.string().nullable().optional(),
+    }),
+  }), z.object({
+    name: z.string().optional().describe("The name of the property."),
+    description: z.string().min(1).max(280).nullable().optional().describe("The description of the property."),
+    type: z.literal("title").optional().describe("Always `title`"),
+    title: z.object({}),
+  }), z.object({
+    name: z.string().optional().describe("The name of the property."),
+    description: z.string().min(1).max(280).nullable().optional().describe("The description of the property."),
+    type: z.literal("rich_text").optional().describe("Always `rich_text`"),
+    rich_text: z.object({}),
+  }), z.object({
+    name: z.string().optional().describe("The name of the property."),
+    description: z.string().min(1).max(280).nullable().optional().describe("The description of the property."),
+    type: z.literal("url").optional().describe("Always `url`"),
+    url: z.object({}),
+  }), z.object({
+    name: z.string().optional().describe("The name of the property."),
+    description: z.string().min(1).max(280).nullable().optional().describe("The description of the property."),
+    type: z.literal("people").optional().describe("Always `people`"),
+    people: z.object({}),
+  }), z.object({
+    name: z.string().optional().describe("The name of the property."),
+    description: z.string().min(1).max(280).nullable().optional().describe("The description of the property."),
+    type: z.literal("files").optional().describe("Always `files`"),
+    files: z.object({}),
+  }), z.object({
+    name: z.string().optional().describe("The name of the property."),
+    description: z.string().min(1).max(280).nullable().optional().describe("The description of the property."),
+    type: z.literal("email").optional().describe("Always `email`"),
+    email: z.object({}),
+  }), z.object({
+    name: z.string().optional().describe("The name of the property."),
+    description: z.string().min(1).max(280).nullable().optional().describe("The description of the property."),
+    type: z.literal("phone_number").optional().describe("Always `phone_number`"),
+    phone_number: z.object({}),
+  }), z.object({
+    name: z.string().optional().describe("The name of the property."),
+    description: z.string().min(1).max(280).nullable().optional().describe("The description of the property."),
+    type: z.literal("date").optional().describe("Always `date`"),
+    date: z.object({}),
+  }), z.object({
+    name: z.string().optional().describe("The name of the property."),
+    description: z.string().min(1).max(280).nullable().optional().describe("The description of the property."),
+    type: z.literal("checkbox").optional().describe("Always `checkbox`"),
+    checkbox: z.object({}),
+  }), z.object({
+    name: z.string().optional().describe("The name of the property."),
+    description: z.string().min(1).max(280).nullable().optional().describe("The description of the property."),
+    type: z.literal("created_by").optional().describe("Always `created_by`"),
+    created_by: z.object({}),
+  }), z.object({
+    name: z.string().optional().describe("The name of the property."),
+    description: z.string().min(1).max(280).nullable().optional().describe("The description of the property."),
+    type: z.literal("created_time").optional().describe("Always `created_time`"),
+    created_time: z.object({}),
+  }), z.object({
+    name: z.string().optional().describe("The name of the property."),
+    description: z.string().min(1).max(280).nullable().optional().describe("The description of the property."),
+    type: z.literal("last_edited_by").optional().describe("Always `last_edited_by`"),
+    last_edited_by: z.object({}),
+  }), z.object({
+    name: z.string().optional().describe("The name of the property."),
+    description: z.string().min(1).max(280).nullable().optional().describe("The description of the property."),
+    type: z.literal("last_edited_time").optional().describe("Always `last_edited_time`"),
+    last_edited_time: z.object({}),
+  }), z.object({
+    name: z.string().optional().describe("The name of the property."),
+    description: z.string().min(1).max(280).nullable().optional().describe("The description of the property."),
+    type: z.literal("place").optional().describe("Always `place`"),
+    place: z.object({}),
+  })]), z.object({
+    name: z.string().describe("The new name of the property."),
+  })]).nullable()).optional().describe("The property schema of the data source. The keys are property names or IDs, and the values are property configuration objects. Properties set to null will be removed."),
   in_trash: z.boolean().optional().describe("Whether the database should be moved to or from the trash. If not provided, the trash status will not be updated."),
   parent: z.object({
   type: z.string().optional().describe("Always `database_id`"),
@@ -57,122 +236,7 @@ export const UpdateADataSourceInput = z.object({
 }).optional().describe("The parent of the data source, when moving it to a different database. If not provided, the parent will not be updated."),
 })
 
-export const UpdateADataSourceOutput = z.union([z.object({
-  object: z.string().describe("The data source object type name."),
-  id: z.string().uuid().describe("The ID of the data source."),
-  properties: z.record(z.string(), z.object({
-    id: z.string().describe("The ID of the property."),
-    name: z.string().describe("The name of the property."),
-    description: z.union([z.string(), z.unknown()]).describe("The description of the property."),
-  })).describe("The properties schema of the data source."),
-}), z.object({
-  object: z.string().describe("The data source object type name."),
-  id: z.string().uuid().describe("The ID of the data source."),
-  title: z.array(z.object({
-    plain_text: z.string().describe("The plain text content of the rich text object, without any styling."),
-    href: z.union([z.string(), z.unknown()]).describe("A URL that the rich text object links to or mentions."),
-    annotations: z.object({
-      bold: z.boolean(),
-      italic: z.boolean(),
-      strikethrough: z.boolean(),
-      underline: z.boolean(),
-      code: z.boolean(),
-      color: z.enum(["default", "gray", "brown", "orange", "yellow", "green", "blue", "purple", "pink", "red", "default_background", "gray_background", "brown_background", "orange_background", "yellow_background", "green_background", "blue_background", "purple_background", "pink_background", "red_background"]).describe("One of: `default`, `gray`, `brown`, `orange`, `yellow`, `green`, `blue`, `purple`, `pink`, `red`, `default_background`, `gray_background`, `brown_background`, `orange_background`, `yellow_background`, `green_background`, `blue_background`, `purple_background`, `pink_background`, `red_background`"),
-    }).describe("All rich text objects contain an annotations object that sets the styling for the rich text."),
-  })).max(100).describe("The title of the data source."),
-  description: z.array(z.object({
-    plain_text: z.string().describe("The plain text content of the rich text object, without any styling."),
-    href: z.union([z.string(), z.unknown()]).describe("A URL that the rich text object links to or mentions."),
-    annotations: z.object({
-      bold: z.boolean(),
-      italic: z.boolean(),
-      strikethrough: z.boolean(),
-      underline: z.boolean(),
-      code: z.boolean(),
-      color: z.enum(["default", "gray", "brown", "orange", "yellow", "green", "blue", "purple", "pink", "red", "default_background", "gray_background", "brown_background", "orange_background", "yellow_background", "green_background", "blue_background", "purple_background", "pink_background", "red_background"]).describe("One of: `default`, `gray`, `brown`, `orange`, `yellow`, `green`, `blue`, `purple`, `pink`, `red`, `default_background`, `gray_background`, `brown_background`, `orange_background`, `yellow_background`, `green_background`, `blue_background`, `purple_background`, `pink_background`, `red_background`"),
-    }).describe("All rich text objects contain an annotations object that sets the styling for the rich text."),
-  })).max(100).describe("The description of the data source."),
-  parent: z.union([z.object({
-    type: z.string().describe("The parent type."),
-    database_id: z.string().uuid().describe("The ID of the parent database."),
-  }), z.object({
-    type: z.string().describe("The parent type."),
-    data_source_id: z.string().uuid().describe("The ID of the parent data source."),
-    database_id: z.string().uuid().describe("The ID of the data source's parent database."),
-  })]).describe("The parent of the data source."),
-  database_parent: z.union([z.object({
-    type: z.string().describe("The parent type."),
-    page_id: z.string().uuid().describe("The ID of the parent page."),
-  }), z.object({
-    type: z.string().describe("The parent type."),
-    workspace: z.boolean().describe("Always true for workspace parent."),
-  }), z.object({
-    type: z.string().describe("The parent type."),
-    database_id: z.string().uuid().describe("The ID of the parent database."),
-  }), z.object({
-    type: z.string().describe("The parent type."),
-    block_id: z.string().uuid().describe("The ID of the parent block."),
-  })]).describe("The parent of the data source's containing database. This is typically a page, block, or workspace, but can be another database in the case of wikis."),
-  is_inline: z.boolean().describe("Whether the data source is inline."),
-  in_trash: z.boolean().describe("Whether the data source is in the trash."),
-  created_time: z.string().datetime().describe("The time when the data source was created."),
-  last_edited_time: z.string().datetime().describe("The time when the data source was last edited."),
-  created_by: z.object({
-    id: z.string().uuid(),
-    object: z.string().describe("Always `user`"),
-  }).describe("The user who created the data source."),
-  last_edited_by: z.object({
-    id: z.string().uuid(),
-    object: z.string().describe("Always `user`"),
-  }).describe("The user who last edited the data source."),
-  properties: z.record(z.string(), z.object({
-    id: z.string().describe("The ID of the property."),
-    name: z.string().describe("The name of the property."),
-    description: z.union([z.string(), z.unknown()]).describe("The description of the property."),
-  })).describe("The properties schema of the data source."),
-  icon: z.union([z.union([z.object({
-    type: z.string().describe("Type of icon. In this case, an emoji."),
-    emoji: z.string().describe("The emoji character used as the icon."),
-  }), z.object({
-    type: z.string().describe("Type of icon. In this case, a file."),
-    file: z.object({
-      url: z.string().describe("The URL of the file."),
-      expiry_time: z.string().datetime().describe("The time when the URL will expire."),
-    }).describe("The file URL for the icon."),
-  }), z.object({
-    type: z.string().describe("Type of icon. In this case, an external URL."),
-    external: z.object({
-      url: z.string().describe("The URL of the external file or resource."),
-    }).describe("The external URL for the icon."),
-  }), z.object({
-    type: z.string().describe("Type of icon. In this case, a custom emoji."),
-    custom_emoji: z.object({
-      id: z.string().uuid().describe("The ID of the custom emoji."),
-      name: z.string().describe("The name of the custom emoji."),
-      url: z.string().describe("The URL of the custom emoji."),
-    }).describe("The custom emoji details for the icon."),
-  }), z.object({
-    type: z.string().describe("Type of icon. In this case, a Notion native icon."),
-    icon: z.object({
-      name: z.string().describe("The name of the Notion icon (e.g. pizza, meeting, home). See the Notion icon picker for valid names."),
-      color: z.enum(["gray", "lightgray", "brown", "yellow", "orange", "green", "blue", "purple", "pink", "red"]).describe("The color variant of the icon. Valid values: gray, lightgray, brown, yellow, orange, green, blue, purple, pink, red."),
-    }).describe("The Notion native icon, specified by name and color."),
-  })]), z.unknown()]).describe("The icon of the data source."),
-  cover: z.union([z.union([z.object({
-    type: z.string().describe("Type of cover. In this case, a file."),
-    file: z.object({
-      url: z.string().describe("The URL of the file."),
-      expiry_time: z.string().datetime().describe("The time when the URL will expire."),
-    }).describe("The file URL for the cover."),
-  }), z.object({
-    type: z.string().describe("Type of cover. In this case, an external URL."),
-    external: z.object({
-      url: z.string().describe("The URL of the external file or resource."),
-    }).describe("The external URL for the cover."),
-  })]), z.unknown()]).describe("The cover of the data source."),
-  url: z.string().describe("The URL of the data source."),
-  public_url: z.union([z.string(), z.unknown()]).describe("The public URL of the data source if it is publicly accessible."),
-})])
+export const UpdateADataSourceOutput = z.union([partialDataSourceObjectResponseSchema, dataSourceObjectResponseSchema])
 
 export const updateADataSource = pikkuSessionlessFunc({
   description: "Update a data source",

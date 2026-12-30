@@ -10,7 +10,7 @@ export const CodespacesDeleteFromOrganizationInput = z.object({
   codespace_name: z.string().describe("The name of the codespace."),
 })
 
-export const CodespacesDeleteFromOrganizationOutput = z.record(z.string(), z.unknown())
+export const CodespacesDeleteFromOrganizationOutput = z.record(z.string(), z.json())
 
 export const codespacesDeleteFromOrganization = pikkuSessionlessFunc({
   description: "Deletes a user's codespace.\n\nYou must authenticate using an access token with the `admin:org` scope to use this endpoint.",

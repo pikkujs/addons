@@ -10,7 +10,7 @@ export const UpdateNotificationSchemeInput = z.object({
   name: z.string().max(255).optional().describe("The name of the notification scheme. Must be unique."),
 })
 
-export const UpdateNotificationSchemeOutput = z.unknown()
+export const UpdateNotificationSchemeOutput = z.json()
 
 export const updateNotificationScheme = pikkuSessionlessFunc({
   description: "Updates a notification scheme.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",

@@ -11,7 +11,7 @@ export const UpdateIssueTypeSchemeInput = z.object({
   name: z.string().optional().describe("The name of the issue type scheme. The name must be unique. The maximum length is 255 characters."),
 })
 
-export const UpdateIssueTypeSchemeOutput = z.unknown()
+export const UpdateIssueTypeSchemeOutput = z.json()
 
 export const updateIssueTypeScheme = pikkuSessionlessFunc({
   description: "Updates an issue type scheme.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",

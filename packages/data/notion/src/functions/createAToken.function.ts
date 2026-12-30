@@ -23,32 +23,32 @@ export const CreateATokenInput = z.object({
 export const CreateATokenOutput = z.object({
   access_token: z.string(),
   token_type: z.string(),
-  refresh_token: z.unknown(),
+  refresh_token: z.string().nullable(),
   bot_id: z.string().uuid(),
-  workspace_icon: z.unknown(),
-  workspace_name: z.unknown(),
+  workspace_icon: z.string().nullable(),
+  workspace_name: z.string().nullable(),
   workspace_id: z.string().uuid(),
   owner: z.union([z.object({
-    type: z.string(),
+    type: z.literal("user"),
     user: z.union([z.object({
-      type: z.string(),
+      type: z.literal("person"),
       person: z.object({
         email: z.string(),
         email_verified: z.boolean().optional(),
       }),
-      name: z.unknown(),
-      avatar_url: z.unknown(),
+      name: z.string().nullable(),
+      avatar_url: z.string().nullable(),
       id: z.string(),
-      object: z.string(),
+      object: z.literal("user"),
     }), z.object({
       id: z.string().uuid(),
-      object: z.string().describe("Always `user`"),
+      object: z.literal("user").describe("Always `user`"),
     })]),
   }), z.object({
-    type: z.string(),
-    workspace: z.boolean(),
+    type: z.literal("workspace"),
+    workspace: z.literal(true),
   })]),
-  duplicated_template_id: z.unknown(),
+  duplicated_template_id: z.string().uuid().nullable(),
   request_id: z.string().uuid().optional(),
 })
 

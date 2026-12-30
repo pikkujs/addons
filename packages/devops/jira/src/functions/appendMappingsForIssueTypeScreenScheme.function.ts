@@ -12,7 +12,7 @@ export const AppendMappingsForIssueTypeScreenSchemeInput = z.object({
 })).describe("The list of issue type to screen scheme mappings. A *default* entry cannot be specified because a default entry is added when an issue type screen scheme is created."),
 })
 
-export const AppendMappingsForIssueTypeScreenSchemeOutput = z.unknown()
+export const AppendMappingsForIssueTypeScreenSchemeOutput = z.json()
 
 export const appendMappingsForIssueTypeScreenScheme = pikkuSessionlessFunc({
   description: "Appends issue type to screen scheme mappings to an issue type screen scheme.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",

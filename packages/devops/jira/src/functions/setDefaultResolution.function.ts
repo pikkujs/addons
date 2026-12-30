@@ -8,7 +8,7 @@ export const SetDefaultResolutionInput = z.object({
   id: z.string().describe("The ID of the new default issue resolution. Must be an existing ID or null. Setting this to null erases the default resolution setting."),
 })
 
-export const SetDefaultResolutionOutput = z.unknown()
+export const SetDefaultResolutionOutput = z.json()
 
 export const setDefaultResolution = pikkuSessionlessFunc({
   description: "Sets default issue resolution.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",

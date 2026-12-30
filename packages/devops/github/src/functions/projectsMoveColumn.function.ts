@@ -9,7 +9,7 @@ export const ProjectsMoveColumnInput = z.object({
   position: z.string().regex(new RegExp("^(?:first|last|after:\\d+)$")).describe("The position of the column in a project. Can be one of: `first`, `last`, or `after:<column_id>` to place after the specified column."),
 })
 
-export const ProjectsMoveColumnOutput = z.record(z.string(), z.unknown())
+export const ProjectsMoveColumnOutput = z.record(z.string(), z.json())
 
 export const projectsMoveColumn = pikkuSessionlessFunc({
   input: ProjectsMoveColumnInput,

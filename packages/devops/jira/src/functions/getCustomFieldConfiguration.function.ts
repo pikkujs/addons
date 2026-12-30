@@ -23,10 +23,10 @@ export const GetCustomFieldConfigurationOutput = z.object({
   startAt: z.number().int().optional().describe("The index of the first item returned."),
   total: z.number().int().optional().describe("The number of items returned."),
   values: z.array(z.object({
-    configuration: z.unknown().optional().describe("The field configuration."),
+    configuration: z.json().optional().describe("The field configuration."),
     fieldContextId: z.string().describe("The ID of the field context the configuration is associated with."),
     id: z.string().describe("The ID of the configuration."),
-    schema: z.unknown().optional().describe("The field value schema."),
+    schema: z.json().optional().describe("The field value schema."),
   })).optional().describe("The list of items."),
 }).describe("A page of items.")
 

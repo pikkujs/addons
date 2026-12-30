@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { pikkuSessionlessFunc } from '#pikku/addon/function'
+import { objs_conversationSchema, objs_messageSchema } from '../slack.types.js'
 
 export const ConversationsOpenInput = z.object({
   token: z.string().optional().describe("Authentication token. Requires scope: `conversations:write`"),
@@ -10,7 +11,17 @@ export const ConversationsOpenInput = z.object({
 
 export const ConversationsOpenOutput = z.object({
   already_open: z.boolean().optional(),
-  channel: z.unknown(),
+  channel: z.union([objs_conversationSchema, z.object({
+    created: z.string().optional(),
+    id: z.string().regex(new RegExp("^[D][A-Z0-9]{8,}$")),
+    is_im: z.boolean().optional(),
+    is_open: z.boolean().optional(),
+    last_read: z.string().regex(new RegExp("^\\d{10}\\.\\d{6}$")).optional(),
+    latest: objs_messageSchema.optional(),
+    unread_count: z.number().optional(),
+    unread_count_display: z.number().optional(),
+    user: z.string().regex(new RegExp("^[UW][A-Z0-9]{2,}$")).optional(),
+  })]),
   no_op: z.boolean().optional(),
   ok: z.literal(true),
 }).describe("Schema for successful response from conversations.open method when opening channels, ims, mpims")

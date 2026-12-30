@@ -11,7 +11,7 @@ export const UpdateCustomFieldContextInput = z.object({
   name: z.string().optional().describe("The name of the custom field context. The name must be unique. The maximum length is 255 characters."),
 })
 
-export const UpdateCustomFieldContextOutput = z.unknown()
+export const UpdateCustomFieldContextOutput = z.json()
 
 export const updateCustomFieldContext = pikkuSessionlessFunc({
   description: "Updates a [ custom field context](https://confluence.atlassian.com/adminjiracloud/what-are-custom-field-contexts-991923859.html).\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",

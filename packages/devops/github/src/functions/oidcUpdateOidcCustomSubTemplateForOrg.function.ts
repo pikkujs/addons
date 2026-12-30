@@ -9,7 +9,7 @@ export const OidcUpdateOidcCustomSubTemplateForOrgInput = z.object({
   include_claim_keys: z.array(z.string()).describe("Array of unique strings. Each claim key can only contain alphanumeric characters and underscores."),
 })
 
-export const OidcUpdateOidcCustomSubTemplateForOrgOutput = z.record(z.string(), z.unknown()).describe("An object without any properties.")
+export const OidcUpdateOidcCustomSubTemplateForOrgOutput = z.object({}).describe("An object without any properties.")
 
 export const oidcUpdateOidcCustomSubTemplateForOrg = pikkuSessionlessFunc({
   description: "Creates or updates the customization template for an OpenID Connect (OIDC) subject claim.\nYou must authenticate using an access token with the `write:org` scope to use this endpoint.\nGitHub Apps must have the `admin:org` permission to use this endpoint.",

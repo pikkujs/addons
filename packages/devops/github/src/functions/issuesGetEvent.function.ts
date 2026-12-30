@@ -3,6 +3,7 @@
 import { z } from 'zod'
 import { pikkuSessionlessFunc } from '#pikku/addon/function'
 import { ForbiddenError, NotFoundError } from '@pikku/core/errors'
+import { issueeventSchema } from '../github.types.js'
 
 export const IssuesGetEventInput = z.object({
   owner: z.string().describe("The account owner of the repository. The name is not case sensitive."),
@@ -10,7 +11,7 @@ export const IssuesGetEventInput = z.object({
   event_id: z.number().int(),
 })
 
-export const IssuesGetEventOutput = z.any()
+export const IssuesGetEventOutput = issueeventSchema
 
 export const issuesGetEvent = pikkuSessionlessFunc({
   input: IssuesGetEventInput,

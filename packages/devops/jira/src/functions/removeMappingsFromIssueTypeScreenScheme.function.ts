@@ -9,7 +9,7 @@ export const RemoveMappingsFromIssueTypeScreenSchemeInput = z.object({
   issueTypeIds: z.array(z.string()).describe("The list of issue type IDs."),
 })
 
-export const RemoveMappingsFromIssueTypeScreenSchemeOutput = z.unknown()
+export const RemoveMappingsFromIssueTypeScreenSchemeOutput = z.json()
 
 export const removeMappingsFromIssueTypeScreenScheme = pikkuSessionlessFunc({
   description: "Removes issue type to screen scheme mappings from an issue type screen scheme.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",

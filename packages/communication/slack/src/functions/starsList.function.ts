@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { pikkuSessionlessFunc } from '#pikku/addon/function'
+import { objs_commentSchema, objs_fileSchema, objs_messageSchema } from '../slack.types.js'
 
 export const StarsListInput = z.object({
   token: z.string().optional().describe("Authentication token. Requires scope: `stars:read`"),
@@ -10,7 +11,33 @@ export const StarsListInput = z.object({
 })
 
 export const StarsListOutput = z.object({
-  items: z.array(z.unknown()),
+  items: z.array(z.union([z.object({
+    channel: z.string().regex(new RegExp("^[CGD][A-Z0-9]{8,}$")),
+    date_create: z.number().int(),
+    message: objs_messageSchema,
+    type: z.literal("message"),
+  }), z.object({
+    date_create: z.number().int(),
+    file: objs_fileSchema,
+    type: z.literal("file"),
+  }), z.object({
+    comment: objs_commentSchema,
+    date_create: z.number().int(),
+    file: objs_fileSchema,
+    type: z.literal("file_comment"),
+  }), z.object({
+    channel: z.string().regex(new RegExp("^[CGD][A-Z0-9]{8,}$")),
+    date_create: z.number().int(),
+    type: z.literal("channel"),
+  }), z.object({
+    channel: z.string().regex(new RegExp("^[D][A-Z0-9]{8,}$")),
+    date_create: z.number().int(),
+    type: z.literal("im"),
+  }), z.object({
+    channel: z.string().regex(new RegExp("^[G][A-Z0-9]{8,}$")),
+    date_create: z.number().int(),
+    type: z.literal("group"),
+  })])),
   ok: z.literal(true),
   paging: z.object({
     count: z.number().int().optional(),

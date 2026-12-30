@@ -18,7 +18,7 @@ export const GetIdsOfWorklogsModifiedSinceOutput = z.object({
   values: z.array(z.object({
     properties: z.array(z.object({
       key: z.string().optional().describe("The key of the property. Required on create and update."),
-      value: z.unknown().optional().describe("The value of the property. Required on create and update."),
+      value: z.json().optional().describe("The value of the property. Required on create and update."),
     })).optional().describe("Details of properties associated with the change."),
     updatedTime: z.number().int().optional().describe("The datetime of the change."),
     worklogId: z.number().int().optional().describe("The ID of the worklog."),

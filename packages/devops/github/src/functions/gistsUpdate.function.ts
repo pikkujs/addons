@@ -7,7 +7,10 @@ import { NotFoundError, UnprocessableContentError } from '@pikku/core/errors'
 export const GistsUpdateInput = z.object({
   gist_id: z.string().describe("The unique identifier of the gist."),
   description: z.string().optional().describe("The description of the gist."),
-  files: z.record(z.string(), z.union([z.unknown(), z.unknown(), z.record(z.string(), z.unknown())]).nullable()).optional().describe("The gist files to be updated, renamed, or deleted. Each `key` must match the current filename\n(including extension) of the targeted gist file. For example: `hello.py`.\n\nTo delete a file, set the whole file to null. For example: `hello.py : null`."),
+  files: z.record(z.string(), z.object({
+    content: z.string().optional().describe("The new content of the file."),
+    filename: z.string().nullable().optional().describe("The new filename for the file."),
+  }).nullable()).optional().describe("The gist files to be updated, renamed, or deleted. Each `key` must match the current filename\n(including extension) of the targeted gist file. For example: `hello.py`.\n\nTo delete a file, set the whole file to null. For example: `hello.py : null`."),
 })
 
 export const GistsUpdateOutput = z.object({
@@ -38,11 +41,11 @@ export const GistsUpdateOutput = z.object({
       size: z.number().int().optional(),
       type: z.string().optional(),
     })),
-    forks: z.array(z.unknown()).optional(),
+    forks: z.array(z.json()).optional(),
     forks_url: z.string().url(),
     git_pull_url: z.string().url(),
     git_push_url: z.string().url(),
-    history: z.array(z.unknown()).optional(),
+    history: z.array(z.json()).optional(),
     html_url: z.string().url(),
     id: z.string(),
     node_id: z.string(),

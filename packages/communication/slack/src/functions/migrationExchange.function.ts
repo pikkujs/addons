@@ -13,7 +13,7 @@ export const MigrationExchangeOutput = z.object({
   invalid_user_ids: z.array(z.string()).optional(),
   ok: z.literal(true),
   team_id: z.string().regex(new RegExp("^[T][A-Z0-9]{2,}$")),
-  user_id_map: z.record(z.string(), z.unknown()).optional(),
+  user_id_map: z.record(z.string(), z.json()).optional(),
 }).describe("Schema for successful response from migration.exchange method")
 
 export const migrationExchange = pikkuSessionlessFunc({

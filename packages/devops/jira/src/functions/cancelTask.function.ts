@@ -8,7 +8,7 @@ export const CancelTaskInput = z.object({
   taskId: z.string().describe("The ID of the task."),
 })
 
-export const CancelTaskOutput = z.unknown()
+export const CancelTaskOutput = z.json()
 
 export const cancelTask = pikkuSessionlessFunc({
   description: "Cancels a task.\n\n**[Permissions](#permissions) required:** either of:\n\n *  *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).\n *  Creator of the task.",

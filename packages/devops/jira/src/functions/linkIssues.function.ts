@@ -23,14 +23,14 @@ export const LinkIssuesInput = z.object({
     self: z.string().optional().describe("The URL of the user."),
     timeZone: z.string().optional().describe("The time zone specified in the user's profile. Depending on the user’s privacy settings, this may be returned as null."),
   }).optional().describe("The ID of the user who created the comment."),
-  body: z.unknown().optional().describe("The comment text in [Atlassian Document Format](https://developer.atlassian.com/cloud/jira/platform/apis/document/structure/)."),
+  body: z.json().optional().describe("The comment text in [Atlassian Document Format](https://developer.atlassian.com/cloud/jira/platform/apis/document/structure/)."),
   created: z.string().datetime().optional().describe("The date and time at which the comment was created."),
   id: z.string().optional().describe("The ID of the comment."),
   jsdAuthorCanSeeRequest: z.boolean().optional().describe("Whether the comment was added from an email sent by a person who is not part of the issue. See [Allow external emails to be added as comments on issues](https://support.atlassian.com/jira-service-management-cloud/docs/allow-external-emails-to-be-added-as-comments-on-issues/)for information on setting up this feature."),
   jsdPublic: z.boolean().optional().describe("Whether the comment is visible in Jira Service Desk. Defaults to true when comments are created in the Jira Cloud Platform. This includes when the site doesn't use Jira Service Desk or the project isn't a Jira Service Desk project and, therefore, there is no Jira Service Desk for the issue to be visible on. To create a comment with its visibility in Jira Service Desk set to false, use the Jira Service Desk REST API [Create request comment](https://developer.atlassian.com/cloud/jira/service-desk/rest/#api-rest-servicedeskapi-request-issueIdOrKey-comment-post) operation."),
   properties: z.array(z.object({
     key: z.string().optional().describe("The key of the property. Required on create and update."),
-    value: z.unknown().optional().describe("The value of the property. Required on create and update."),
+    value: z.json().optional().describe("The value of the property. Required on create and update."),
   })).optional().describe("A list of comment properties. Optional on create and update."),
   renderedBody: z.string().optional().describe("The rendered version of the comment."),
   self: z.string().optional().describe("The URL of the comment."),
@@ -315,7 +315,7 @@ export const LinkIssuesInput = z.object({
 }).describe("This object is used as follows:\n\n *  In the [ issueLink](#api-rest-api-3-issueLink-post) resource it defines and reports on the type of link between the issues. Find a list of issue link types with [Get issue link types](#api-rest-api-3-issueLinkType-get).\n *  In the [ issueLinkType](#api-rest-api-3-issueLinkType-post) resource it defines and reports on issue link types."),
 })
 
-export const LinkIssuesOutput = z.unknown()
+export const LinkIssuesOutput = z.json()
 
 export const linkIssues = pikkuSessionlessFunc({
   description: "Creates a link between two issues. Use this operation to indicate a relationship between two issues and optionally add a comment to the from (outward) issue. To use this resource the site must have [Issue Linking](https://confluence.atlassian.com/x/yoXKM) enabled.\n\nThis resource returns nothing on the creation of an issue link. To obtain the ID of the issue link, use `https://your-domain.atlassian.net/rest/api/3/issue/[linked issue key]?fields=issuelinks`.\n\nIf the link request duplicates a link, the response indicates that the issue link was created. If the request included a comment, the comment is added.\n\nThis operation can be accessed anonymously.\n\n**[Permissions](#permissions) required:**\n\n *  *Browse project* [project permission](https://confluence.atlassian.com/x/yodKLg) for all the projects containing the issues to be linked,\n *  *Link issues* [project permission](https://confluence.atlassian.com/x/yodKLg) on the project containing the from (outward) issue,\n *  If [issue-level security](https://confluence.atlassian.com/x/J4lKLg) is configured, issue-level security permission to view the issue.\n *  If the comment has visibility restrictions, belongs to the group or has the role visibility is restricted to.",

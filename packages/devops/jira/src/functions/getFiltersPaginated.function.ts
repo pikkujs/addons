@@ -3,6 +3,7 @@
 import { z } from 'zod'
 import { pikkuSessionlessFunc } from '#pikku/addon/function'
 import { BadRequestError, UnauthorizedError } from '@pikku/core/errors'
+import { FilterSubscriptionSchema, SharePermissionSchema, UserSchema } from '../jira.types.js'
 
 export const GetFiltersPaginatedInput = z.object({
   filterName: z.string().optional().describe("String used to perform a case-insensitive partial match with `name`."),
@@ -19,7 +20,31 @@ export const GetFiltersPaginatedInput = z.object({
   overrideSharePermissions: z.boolean().optional().default(false).describe("EXPERIMENTAL: Whether share permissions are overridden to enable filters with any share permissions to be returned. Available to users with *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg)."),
 })
 
-export const GetFiltersPaginatedOutput = z.any()
+export const GetFiltersPaginatedOutput = z.object({
+  isLast: z.boolean().optional().describe("Whether this is the last page."),
+  maxResults: z.number().int().optional().describe("The maximum number of items that could be returned."),
+  nextPage: z.string().url().optional().describe("If there is another page of results, the URL of the next page."),
+  self: z.string().url().optional().describe("The URL of the page."),
+  startAt: z.number().int().optional().describe("The index of the first item returned."),
+  total: z.number().int().optional().describe("The number of items returned."),
+  values: z.array(z.object({
+    approximateLastUsed: z.string().datetime().optional().describe("\\[Experimental\\] Approximate last used time. Returns the date and time when the filter was last used. Returns `null` if the filter hasn't been used after tracking was enabled. For performance reasons, timestamps aren't updated in real time and therefore may not be exactly accurate."),
+    description: z.string().optional().describe("The description of the filter."),
+    editPermissions: z.array(SharePermissionSchema).optional().describe("The groups and projects that can edit the filter. This can be specified when updating a filter, but not when creating a filter."),
+    expand: z.string().optional().describe("Expand options that include additional filter details in the response."),
+    favourite: z.boolean().optional().describe("Whether the filter is selected as a favorite by any users, not including the filter owner."),
+    favouritedCount: z.number().int().optional().describe("The count of how many users have selected this filter as a favorite, including the filter owner."),
+    id: z.string().optional().describe("The unique identifier for the filter."),
+    jql: z.string().optional().describe("The JQL query for the filter. For example, *project = SSP AND issuetype = Bug*."),
+    name: z.string().describe("The name of the filter."),
+    owner: UserSchema.optional().describe("The user who owns the filter. Defaults to the creator of the filter, however, Jira administrators can change the owner of a shared filter in the admin settings."),
+    searchUrl: z.string().url().optional().describe("A URL to view the filter results in Jira, using the [Search for issues using JQL](#api-rest-api-3-filter-search-get) operation with the filter's JQL string to return the filter results. For example, *https://your-domain.atlassian.net/rest/api/3/search?jql=project+%3D+SSP+AND+issuetype+%3D+Bug*."),
+    self: z.string().url().optional().describe("The URL of the filter."),
+    sharePermissions: z.array(SharePermissionSchema).optional().describe("The groups and projects that the filter is shared with. This can be specified when updating a filter, but not when creating a filter."),
+    subscriptions: z.array(FilterSubscriptionSchema).optional().describe("The users that are subscribed to the filter."),
+    viewUrl: z.string().url().optional().describe("A URL to view the filter results in Jira, using the ID of the filter. For example, *https://your-domain.atlassian.net/issues/?filter=10100*."),
+  }).describe("Details of a filter.")).optional().describe("The list of items."),
+})
 
 export const getFiltersPaginated = pikkuSessionlessFunc({
   description: "Returns a [paginated](#pagination) list of filters. Use this operation to get:\n\n *  specific filters, by defining `id` only.\n *  filters that match all of the specified attributes. For example, all filters for a user with a particular word in their name. When multiple attributes are specified only filters matching all attributes are returned.\n\nThis operation can be accessed anonymously.\n\n**[Permissions](#permissions) required:** None, however, only the following filters that match the query parameters are returned:\n\n *  filters owned by the user.\n *  filters shared with a group that the user is a member of.\n *  filters shared with a private project that the user has *Browse projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for.\n *  filters shared with a public project.\n *  filters shared with the public.",

@@ -33,7 +33,10 @@ export const UsersListGpgKeysForAuthenticatedUserOutput = z.array(z.object({
     can_encrypt_storage: z.boolean().optional(),
     can_sign: z.boolean().optional(),
     created_at: z.string().optional(),
-    emails: z.array(z.unknown()).optional(),
+    emails: z.array(z.object({
+      email: z.string().optional(),
+      verified: z.boolean().optional(),
+    })).optional(),
     expires_at: z.string().nullable().optional(),
     id: z.number().int().optional(),
     key_id: z.string().optional(),
@@ -41,7 +44,7 @@ export const UsersListGpgKeysForAuthenticatedUserOutput = z.array(z.object({
     public_key: z.string().optional(),
     raw_key: z.string().nullable().optional(),
     revoked: z.boolean().optional(),
-    subkeys: z.array(z.unknown()).optional(),
+    subkeys: z.array(z.json()).optional(),
   })),
 }))
 

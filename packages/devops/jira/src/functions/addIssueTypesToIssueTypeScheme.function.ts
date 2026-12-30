@@ -9,7 +9,7 @@ export const AddIssueTypesToIssueTypeSchemeInput = z.object({
   issueTypeIds: z.array(z.string()).describe("The list of issue type IDs."),
 })
 
-export const AddIssueTypesToIssueTypeSchemeOutput = z.unknown()
+export const AddIssueTypesToIssueTypeSchemeOutput = z.json()
 
 export const addIssueTypesToIssueTypeScheme = pikkuSessionlessFunc({
   description: "Adds issue types to an issue type scheme.\n\nThe added issue types are appended to the issue types list.\n\nIf any of the issue types exist in the issue type scheme, the operation fails and no issue types are added.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",

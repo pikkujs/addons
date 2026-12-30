@@ -87,7 +87,7 @@ export const SetDefaultValuesInput = z.object({
   type: z.string(),
   values: z.array(z.string()).optional().describe("List of string values. The maximum length for a value is 254 characters."),
 }), z.object({
-  object: z.record(z.string(), z.unknown()).optional().describe("The default JSON object."),
+  object: z.record(z.string(), z.json()).optional().describe("The default JSON object."),
   type: z.string(),
 }), z.object({
   contextId: z.string().describe("The ID of the context."),

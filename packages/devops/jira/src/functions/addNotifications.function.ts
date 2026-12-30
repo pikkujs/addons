@@ -17,7 +17,7 @@ export const AddNotificationsInput = z.object({
 })).describe("The list of notifications which should be added to the notification scheme."),
 })
 
-export const AddNotificationsOutput = z.unknown()
+export const AddNotificationsOutput = z.json()
 
 export const addNotifications = pikkuSessionlessFunc({
   description: "Adds notifications to a notification scheme. You can add up to 1000 notifications per request.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",

@@ -9,7 +9,7 @@ export const DeleteIssueFieldOptionInput = z.object({
   optionId: z.number().int().describe("The ID of the option to be deleted."),
 })
 
-export const DeleteIssueFieldOptionOutput = z.unknown()
+export const DeleteIssueFieldOptionOutput = z.json()
 
 export const deleteIssueFieldOption = pikkuSessionlessFunc({
   description: "Deletes an option from a select list issue field.\n\nNote that this operation **only works for issue field select list options added by Connect apps**, it cannot be used with issue field select list options created in Jira or using operations from the [Issue custom field options](#api-group-Issue-custom-field-options) resource.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg). Jira permissions are not required for the app providing the field.",

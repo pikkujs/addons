@@ -13,7 +13,7 @@ export const MigrationsGetStatusForOrgInput = z.object({
 export const MigrationsGetStatusForOrgOutput = z.object({
   archive_url: z.string().url().optional(),
   created_at: z.string().datetime(),
-  exclude: z.array(z.unknown()).optional(),
+  exclude: z.array(z.string()).optional(),
   exclude_attachments: z.boolean(),
   exclude_git_data: z.boolean(),
   exclude_metadata: z.boolean(),

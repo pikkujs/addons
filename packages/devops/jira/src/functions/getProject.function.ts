@@ -3,6 +3,7 @@
 import { z } from 'zod'
 import { pikkuSessionlessFunc } from '#pikku/addon/function'
 import { UnauthorizedError, NotFoundError } from '@pikku/core/errors'
+import { ProjectSchema } from '../jira.types.js'
 
 export const GetProjectInput = z.object({
   projectIdOrKey: z.string().describe("The project ID or project key (case sensitive)."),
@@ -10,7 +11,7 @@ export const GetProjectInput = z.object({
   properties: z.array(z.string()).optional().describe("A list of project properties to return for the project. This parameter accepts a comma-separated list."),
 })
 
-export const GetProjectOutput = z.any()
+export const GetProjectOutput = ProjectSchema
 
 export const getProject = pikkuSessionlessFunc({
   description: "Returns the [project details](https://confluence.atlassian.com/x/ahLpNw) for a project.\n\nThis operation can be accessed anonymously.\n\n**[Permissions](#permissions) required:** *Browse projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project.",

@@ -9,7 +9,7 @@ export const ActionsCreateRegistrationTokenForOrgInput = z.object({
 
 export const ActionsCreateRegistrationTokenForOrgOutput = z.object({
   expires_at: z.string().datetime().describe("The time this token expires"),
-  permissions: z.record(z.string(), z.unknown()).optional(),
+  permissions: z.record(z.string(), z.json()).optional(),
   repositories: z.array(z.object({
     allow_auto_merge: z.boolean().optional().default(false).describe("Whether to allow Auto-merge to be used on pull requests."),
     allow_forking: z.boolean().optional().describe("Whether to allow forking this repo"),

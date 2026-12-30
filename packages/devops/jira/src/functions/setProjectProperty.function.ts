@@ -7,10 +7,10 @@ import { BadRequestError, UnauthorizedError, ForbiddenError, NotFoundError } fro
 export const SetProjectPropertyInput = z.object({
   projectIdOrKey: z.string().describe("The project ID or project key (case sensitive)."),
   propertyKey: z.string().describe("The key of the project property. The maximum length is 255 characters."),
-  body: z.unknown(),
+  body: z.json(),
 })
 
-export const SetProjectPropertyOutput = z.unknown()
+export const SetProjectPropertyOutput = z.json()
 
 export const setProjectProperty = pikkuSessionlessFunc({
   description: "Sets the value of the [project property](https://developer.atlassian.com/cloud/jira/platform/storing-data-without-a-database/#a-id-jira-entity-properties-a-jira-entity-properties). You can use project properties to store custom data against the project.\n\nThe value of the request body must be a [valid](http://tools.ietf.org/html/rfc4627), non-empty JSON blob. The maximum length is 32768 characters.\n\nThis operation can be accessed anonymously.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg) or *Administer Projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project in which the property is created.",

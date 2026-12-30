@@ -10,7 +10,7 @@ export const ProjectsMoveCardInput = z.object({
   position: z.string().regex(new RegExp("^(?:top|bottom|after:\\d+)$")).describe("The position of the card in a column. Can be one of: `top`, `bottom`, or `after:<card_id>` to place after the specified card."),
 })
 
-export const ProjectsMoveCardOutput = z.record(z.string(), z.unknown())
+export const ProjectsMoveCardOutput = z.record(z.string(), z.json())
 
 export const projectsMoveCard = pikkuSessionlessFunc({
   input: ProjectsMoveCardInput,

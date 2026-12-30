@@ -3,6 +3,7 @@
 import { z } from 'zod'
 import { pikkuSessionlessFunc } from '#pikku/addon/function'
 import { UnprocessableContentError } from '@pikku/core/errors'
+import { pullrequestsimpleSchema } from '../github.types.js'
 
 export const PullsListInput = z.object({
   owner: z.string().describe("The account owner of the repository. The name is not case sensitive."),
@@ -16,7 +17,7 @@ export const PullsListInput = z.object({
   page: z.number().int().optional().default(1).describe("Page number of the results to fetch."),
 })
 
-export const PullsListOutput = z.any()
+export const PullsListOutput = z.array(pullrequestsimpleSchema)
 
 export const pullsList = pikkuSessionlessFunc({
   description: "Draft pull requests are available in public repositories with GitHub Free and GitHub Free for organizations, GitHub Pro, and legacy per-repository billing plans, and in public and private repositories with GitHub Team and GitHub Enterprise Cloud. For more information, see [GitHub's products](https://docs.github.com/github/getting-started-with-github/githubs-products) in the GitHub Help documentation.",

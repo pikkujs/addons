@@ -3,6 +3,7 @@
 import { z } from 'zod'
 import { pikkuSessionlessFunc } from '#pikku/addon/function'
 import { BadRequestError, UnauthorizedError } from '@pikku/core/errors'
+import { FilterSchema } from '../jira.types.js'
 
 export const GetFilterInput = z.object({
   id: z.number().int().describe("The ID of the filter to return."),
@@ -10,7 +11,7 @@ export const GetFilterInput = z.object({
   overrideSharePermissions: z.boolean().optional().default(false).describe("EXPERIMENTAL: Whether share permissions are overridden to enable filters with any share permissions to be returned. Available to users with *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg)."),
 })
 
-export const GetFilterOutput = z.any()
+export const GetFilterOutput = FilterSchema
 
 export const getFilter = pikkuSessionlessFunc({
   description: "Returns a filter.\n\nThis operation can be accessed anonymously.\n\n**[Permissions](#permissions) required:** None, however, the filter is only returned where it is:\n\n *  owned by the user.\n *  shared with a group that the user is a member of.\n *  shared with a private project that the user has *Browse projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for.\n *  shared with a public project.\n *  shared with the public.",

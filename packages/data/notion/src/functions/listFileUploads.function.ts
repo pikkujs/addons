@@ -13,7 +13,7 @@ export const ListFileUploadsInput = z.object({
 
 export const ListFileUploadsOutput = z.object({
   object: z.string().describe("Always `list`"),
-  next_cursor: z.union([z.string().uuid(), z.unknown()]),
+  next_cursor: z.string().uuid().nullable(),
   has_more: z.boolean(),
   results: z.array(z.object({
     object: z.string().describe("Always `file_upload`"),
@@ -25,11 +25,11 @@ export const ListFileUploadsOutput = z.object({
     }),
     last_edited_time: z.string().datetime(),
     in_trash: z.boolean(),
-    expiry_time: z.union([z.string().datetime(), z.unknown()]),
+    expiry_time: z.string().datetime().nullable(),
     status: z.enum(["pending", "uploaded", "expired", "failed"]).describe("One of: `pending`, `uploaded`, `expired`, `failed`"),
-    filename: z.union([z.string(), z.unknown()]),
-    content_type: z.union([z.string(), z.unknown()]),
-    content_length: z.union([z.number().int(), z.unknown()]),
+    filename: z.string().nullable(),
+    content_type: z.string().nullable(),
+    content_length: z.number().int().nullable(),
     upload_url: z.string().optional(),
     complete_url: z.string().optional(),
     file_import_result: z.object({
@@ -41,7 +41,7 @@ export const ListFileUploadsOutput = z.object({
     }).optional(),
   })),
   type: z.string().describe("Always `file_upload`"),
-  file_upload: z.record(z.string(), z.unknown()),
+  file_upload: z.object({}),
   request_status: z.object({
     type: z.enum(["complete", "incomplete"]).describe("Whether the result set is complete or incomplete. `incomplete` means the response does not include all rows that match the query parameters (e.g. due to a server-side pagination depth limit)."),
     incomplete_reason: z.string().optional().describe("Why the result set is incomplete. Only present when `type` is `incomplete`."),

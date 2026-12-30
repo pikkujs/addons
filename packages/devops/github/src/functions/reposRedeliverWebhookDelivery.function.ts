@@ -11,7 +11,7 @@ export const ReposRedeliverWebhookDeliveryInput = z.object({
   delivery_id: z.number().int(),
 })
 
-export const ReposRedeliverWebhookDeliveryOutput = z.record(z.string(), z.unknown())
+export const ReposRedeliverWebhookDeliveryOutput = z.record(z.string(), z.json())
 
 export const reposRedeliverWebhookDelivery = pikkuSessionlessFunc({
   description: "Redeliver a webhook delivery for a webhook configured in a repository.",

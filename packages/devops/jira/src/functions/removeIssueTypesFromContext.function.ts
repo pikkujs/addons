@@ -10,7 +10,7 @@ export const RemoveIssueTypesFromContextInput = z.object({
   issueTypeIds: z.array(z.string()).describe("The list of issue type IDs."),
 })
 
-export const RemoveIssueTypesFromContextOutput = z.unknown()
+export const RemoveIssueTypesFromContextOutput = z.json()
 
 export const removeIssueTypesFromContext = pikkuSessionlessFunc({
   description: "Removes issue types from a custom field context.\n\nA custom field context without any issue types applies to all issue types.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",

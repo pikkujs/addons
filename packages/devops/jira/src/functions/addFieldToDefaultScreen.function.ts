@@ -8,7 +8,7 @@ export const AddFieldToDefaultScreenInput = z.object({
   fieldId: z.string().describe("The ID of the field."),
 })
 
-export const AddFieldToDefaultScreenOutput = z.unknown()
+export const AddFieldToDefaultScreenOutput = z.json()
 
 export const addFieldToDefaultScreen = pikkuSessionlessFunc({
   description: "Adds a field to the default tab of the default screen.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",
