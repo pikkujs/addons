@@ -1,0 +1,17 @@
+{
+  "$schema": "https://raw.githubusercontent.com/pikkujs/pikku/refs/heads/main/packages/cli/cli.schema.json",
+  "tsconfig": "./tsconfig.json",
+  "srcDirectories": [
+    "src",
+    "types"
+  ],
+  "addon": {
+    "displayName": "DeepInfra",
+    "description": "DeepInfra transcription and speech models for Pikku's voice agents",
+    "categories": [
+      "AI",
+      "Audio"
+    ],
+    "icon": "./deepinfra.svg"
+  }
+}

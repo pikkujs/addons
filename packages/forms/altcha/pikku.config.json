@@ -1,0 +1,17 @@
+{
+  "$schema": "https://raw.githubusercontent.com/pikkujs/pikku/refs/heads/main/packages/cli/cli.schema.json",
+  "tsconfig": "./tsconfig.json",
+  "packageMappings": {
+    "core/dist/types/core.types.d.ts": "@pikku/core"
+  },
+  "addon": {
+    "extension": true,
+    "displayName": "ALTCHA",
+    "description": "Self-hosted proof-of-work captcha for public forms",
+    "categories": [
+      "Forms",
+      "Captcha"
+    ],
+    "icon": "./altcha.svg"
+  }
+}

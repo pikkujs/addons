@@ -15,6 +15,14 @@
     ]
   },
   "exports": {
+    "./content": {
+      "types": "./dist/src/services/s3-content.service.d.ts",
+      "default": "./dist/src/services/s3-content.service.js"
+    },
+    "./platform-services": {
+      "types": "./dist/src/platform-services.d.ts",
+      "default": "./dist/src/platform-services.js"
+    },
     ".": {
       "types": "./dist/src/index.d.ts",
       "import": "./dist/src/index.js"
@@ -33,7 +41,14 @@
     "prepublishOnly": "bun run build",
     "prebuild": "pikku all",
     "build": "tsc && cp -r .pikku types dist/",
-    "pikku": "pikku all"
+    "pikku": "pikku all",
+    "test": "cd test && bun run test"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1198.0",
+    "@aws-sdk/cloudfront-signer": "^3.1198.0",
+    "@aws-sdk/lib-storage": "^3.1198.0",
+    "@aws-sdk/s3-request-presigner": "^3.1198.0"
   },
   "peerDependencies": {
     "@pikku/core": "^0.12.171",
@@ -42,6 +57,7 @@
   "devDependencies": {
     "@pikku/cli": "^0.12.225",
     "@pikku/core": "^0.12.171",
+    "@types/node": "^26",
     "@typescript/native": "npm:typescript@^7.1.2",
     "zod": "^4"
   }

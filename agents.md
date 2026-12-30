@@ -95,6 +95,20 @@ pikku new addon my-util --category Utility --test false
 
 The shell scripts `scripts/create-package.sh` and `scripts/create-test-harness.sh` are older alternatives. Prefer `pikku new addon` for new packages.
 
+## Implementing a Pikku Service
+
+**The rule: what connects Pikku to one product is an addon here.** Pikku keeps the interfaces (`ContentService`, `CacheService`, `EmailService`, `AnalyticsService`, …), the local defaults, the queues, and its own storage on Postgres, SQLite and Redis, which changes together with core. Storage on any other database is an addon too (`packages/database/mongodb`), and has to pass the shared tests in `@pikku/test`. An addon that wraps a product also ships its implementation of the matching interface, so there is one client, one set of docs and one place for fixes.
+
+- Write it as a class in `src/services/<name>.service.ts` that `implements` the interface from `@pikku/core`.
+- When it fills a `CoreSingletonServices` key (`content`, `cache`, `secrets`, `messaging`, …), export `./platform-services`: a module with `createPlatformServices`, built with `pikkuPlatformServices` from `@pikku/core/lifecycle`. An app then uses it with `--platform-services @pikku/addon-<name>/platform-services` and no code.
+- That module reads only the `env` it is given. Without its main variable it returns `{}`, so the app keeps the service it has. Half a configuration throws, and no error contains a secret.
+- A key that holds several things keeps the others: `{ messaging: { ...services.messaging, email } }`, because modules replace a key whole.
+- If it opens a connection, export a `serverLifecycle` that closes it in `afterStop`.
+- Export the class too (`./content`, `./messaging`), for apps with their own platform services module.
+- Run the shared tests for the interface from `@pikku/test` when it has them. When it does not, test against a real server.
+
+`packages/cache/valkey`, `packages/cloud/aws-s3` and `packages/database/mongodb` are the examples. Older addons that implement a core key without `./platform-services` get one when they are next changed.
+
 ## Webhook Sources
 
 An addon that receives a provider's webhooks wires `wireTriggerWebhookSource` in `src/<name>.webhook-source.ts`:

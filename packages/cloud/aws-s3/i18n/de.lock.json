@@ -1,66 +1,138 @@
 {
-  "function.bucketCreate.description": {
-    "en": "8b3cc131440b",
+  "function.s3CopyObject.description": {
+    "en": "9bf592716621",
     "by": "machine"
   },
-  "function.bucketDelete.description": {
-    "en": "12daf415196d",
+  "function.s3CreateBucket.description": {
+    "en": "79895469f023",
     "by": "machine"
   },
-  "function.bucketGetAll.description": {
-    "en": "c2b064fab16a",
+  "function.s3DeleteBucket.description": {
+    "en": "82bd1c2ad0b6",
     "by": "machine"
   },
-  "function.bucketSearch.description": {
-    "en": "06e504de86f4",
+  "function.s3DeleteObject.description": {
+    "en": "226d7667fbe3",
     "by": "machine"
   },
-  "function.fileCopy.description": {
-    "en": "3a3a52d22bc4",
+  "function.s3GetObject.description": {
+    "en": "b7fc268e3284",
     "by": "machine"
   },
-  "function.fileDelete.description": {
-    "en": "53d0a1b27aa9",
+  "function.s3ListBuckets.description": {
+    "en": "493c4e570e1b",
     "by": "machine"
   },
-  "function.fileDownload.description": {
-    "en": "fd0202f39afc",
+  "function.s3ListObjects.description": {
+    "en": "fffc80b7a25a",
     "by": "machine"
   },
-  "function.fileGetAll.description": {
-    "en": "72486bfc28b8",
+  "function.s3PutObject.description": {
+    "en": "203afd9ea658",
     "by": "machine"
   },
-  "function.fileUpload.description": {
-    "en": "e44f3a85acf5",
+  "node.s3CopyObject.displayName": {
+    "en": "62e25093f9c8",
     "by": "machine"
   },
-  "function.folderCreate.description": {
-    "en": "1eb7094d7b31",
+  "node.s3CopyObject.category": {
+    "en": "b977b950c1ae",
     "by": "machine"
   },
-  "function.folderDelete.description": {
-    "en": "23ea98e3d449",
+  "node.s3CopyObject.description": {
+    "en": "9bf592716621",
     "by": "machine"
   },
-  "function.folderGetAll.description": {
-    "en": "54abf8b6b938",
+  "node.s3CreateBucket.displayName": {
+    "en": "346886bf6c24",
     "by": "machine"
   },
-  "variable.AWS_S3_BASE_URL.displayName": {
-    "en": "2d151816d020",
+  "node.s3CreateBucket.category": {
+    "en": "b977b950c1ae",
     "by": "machine"
   },
-  "variable.AWS_S3_BASE_URL.description": {
-    "en": "02b92b105d8e",
+  "node.s3CreateBucket.description": {
+    "en": "79895469f023",
     "by": "machine"
   },
-  "credential.awsS3.displayName": {
-    "en": "84d31b115118",
+  "node.s3DeleteBucket.displayName": {
+    "en": "921258437e35",
     "by": "machine"
   },
-  "credential.awsS3.description": {
-    "en": "9a4d83dc0703",
+  "node.s3DeleteBucket.category": {
+    "en": "b977b950c1ae",
+    "by": "machine"
+  },
+  "node.s3DeleteBucket.description": {
+    "en": "82bd1c2ad0b6",
+    "by": "machine"
+  },
+  "node.s3DeleteObject.displayName": {
+    "en": "814c6c0dfce6",
+    "by": "machine"
+  },
+  "node.s3DeleteObject.category": {
+    "en": "b977b950c1ae",
+    "by": "machine"
+  },
+  "node.s3DeleteObject.description": {
+    "en": "226d7667fbe3",
+    "by": "machine"
+  },
+  "node.s3GetObject.displayName": {
+    "en": "1ebc51b851bb",
+    "by": "machine"
+  },
+  "node.s3GetObject.category": {
+    "en": "b977b950c1ae",
+    "by": "machine"
+  },
+  "node.s3GetObject.description": {
+    "en": "b7fc268e3284",
+    "by": "machine"
+  },
+  "node.s3ListBuckets.displayName": {
+    "en": "fa9d0bc3164b",
+    "by": "machine"
+  },
+  "node.s3ListBuckets.category": {
+    "en": "b977b950c1ae",
+    "by": "machine"
+  },
+  "node.s3ListBuckets.description": {
+    "en": "493c4e570e1b",
+    "by": "machine"
+  },
+  "node.s3ListObjects.displayName": {
+    "en": "821376b73a6e",
+    "by": "machine"
+  },
+  "node.s3ListObjects.category": {
+    "en": "b977b950c1ae",
+    "by": "machine"
+  },
+  "node.s3ListObjects.description": {
+    "en": "fffc80b7a25a",
+    "by": "machine"
+  },
+  "node.s3PutObject.displayName": {
+    "en": "e3f9636ca51c",
+    "by": "machine"
+  },
+  "node.s3PutObject.category": {
+    "en": "b977b950c1ae",
+    "by": "machine"
+  },
+  "node.s3PutObject.description": {
+    "en": "203afd9ea658",
+    "by": "machine"
+  },
+  "secret.secrets.displayName": {
+    "en": "dcd846737147",
+    "by": "machine"
+  },
+  "secret.secrets.description": {
+    "en": "f91fa34a170b",
     "by": "machine"
   }
 }

@@ -1,17 +1,25 @@
-import { AwsS3Service } from './aws-s3-api.service.js'
-import { pikkuAddonWireServices } from '#pikku/addon/setup'
+import { S3Client } from '@aws-sdk/client-s3'
+import type { S3Secrets } from './aws-s3.secret.js'
+import { pikkuAddonServices } from '#pikku/addon/setup'
 
-export const createWireServices = pikkuAddonWireServices(
-  async ({ variables }, wire) => {
-    if (!wire.getCredential) {
-      throw new Error('Credential resolution is not available in this runtime')
-    }
-    const cred = await wire.getCredential<{ apiKey: string }>('awsS3')
-    if (!cred?.apiKey) {
-      throw new Error('Missing awsS3 credential')
-    }
-    const awsS3 = new AwsS3Service(cred, variables)
+export const createSingletonServices = pikkuAddonServices(async (_config, { secrets, content }) => {
+  const creds = (await secrets.getSecret('S3_CREDENTIALS')).reveal()
 
-    return { awsS3 }
+  const s3Client = new S3Client({
+    region: creds.region ?? 'us-east-1',
+    credentials: {
+      accessKeyId: creds.accessKeyId,
+      secretAccessKey: creds.secretAccessKey,
+    },
+    endpoint: creds.endpoint,
+    forcePathStyle: creds.forcePathStyle ?? !!creds.endpoint,
+  })
+
+  return {
+    s3Client,
+    content,
+    stop: async () => {
+      s3Client.destroy()
+    },
   }
-)
+})

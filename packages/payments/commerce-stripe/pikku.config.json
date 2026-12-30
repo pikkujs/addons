@@ -6,6 +6,7 @@
     "types"
   ],
   "addon": {
+    "extension": true,
     "displayName": "Stripe Commerce",
     "description": "A ready-made Stripe storefront: catalogue, cart, checkout, orders, fulfilment and refunds, shipping its own tables. Talks the Stripe HTTP API directly, with no SDK dependency.",
     "categories": [
