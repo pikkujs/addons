@@ -6,6 +6,7 @@
     "types"
   ],
   "addon": {
+    "extension": true,
     "displayName": "Blog",
     "description": "A blog backend with its own tables: posts with per-language slugs, tags, drafts and scheduling, old-path lookup, an RSS feed and moderated comments, with a Pikku Studio screen for authoring and moderation.",
     "categories": [

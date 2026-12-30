@@ -1,0 +1,14 @@
+{
+  "name": "@pikku/test-deepinfra",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "bun test --timeout 60000 unit"
+  },
+  "dependencies": {
+    "@pikku/addon-deepinfra": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^26"
+  }
+}

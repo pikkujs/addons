@@ -1,12 +1,13 @@
 import type { CoreConfig, CoreServices, CoreSingletonServices, CoreUserSession } from '@pikku/core/types'
-import type { AwsS3Service } from '../src/aws-s3-api.service.js'
+import type { S3Client } from '@aws-sdk/client-s3'
+import type { ContentService } from '@pikku/core/services'
 
 export interface Config extends CoreConfig {}
-
 export interface UserSession extends CoreUserSession {}
 
 export interface SingletonServices extends CoreSingletonServices<Config> {
-  awsS3: AwsS3Service
+  s3Client: S3Client
+  content: ContentService
 }
 
 export interface Services extends CoreServices<SingletonServices> {}

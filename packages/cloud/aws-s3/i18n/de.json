@@ -1,52 +1,76 @@
 {
   "function": {
-    "bucketCreate": {
-      "description": "Bucket erstellen"
+    "s3CopyObject": {
+      "description": "Kopiert ein Objekt innerhalb von S3-Buckets oder zwischen ihnen"
     },
-    "bucketDelete": {
-      "description": "Bucket löschen"
+    "s3CreateBucket": {
+      "description": "Erstellt einen S3-Bucket"
     },
-    "bucketGetAll": {
-      "description": "Alle Buckets auflisten"
+    "s3DeleteBucket": {
+      "description": "Löscht einen S3-Bucket"
     },
-    "bucketSearch": {
-      "description": "In einem Bucket suchen"
+    "s3DeleteObject": {
+      "description": "Löscht ein Objekt aus S3"
     },
-    "fileCopy": {
-      "description": "Datei kopieren"
+    "s3GetObject": {
+      "description": "Lädt ein Objekt aus S3 herunter"
     },
-    "fileDelete": {
-      "description": "Datei löschen"
+    "s3ListBuckets": {
+      "description": "Listet alle S3-Buckets auf"
     },
-    "fileDownload": {
-      "description": "Datei herunterladen"
+    "s3ListObjects": {
+      "description": "Listet die Objekte in einem S3-Bucket auf"
     },
-    "fileGetAll": {
-      "description": "Dateien in einem Bucket auflisten"
-    },
-    "fileUpload": {
-      "description": "Datei hochladen"
-    },
-    "folderCreate": {
-      "description": "Ordner erstellen"
-    },
-    "folderDelete": {
-      "description": "Ordner löschen"
-    },
-    "folderGetAll": {
-      "description": "Ordner in einem Bucket auflisten"
+    "s3PutObject": {
+      "description": "Lädt ein Objekt nach S3 hoch"
     }
   },
-  "variable": {
-    "AWS_S3_BASE_URL": {
-      "displayName": "AWS-S3-Basis-URL",
-      "description": "Die Basis-URL der AWS-S3-API."
+  "node": {
+    "s3CopyObject": {
+      "displayName": "S3: Objekt kopieren",
+      "category": "Cloud",
+      "description": "Kopiert ein Objekt innerhalb von S3-Buckets oder zwischen ihnen"
+    },
+    "s3CreateBucket": {
+      "displayName": "S3: Bucket erstellen",
+      "category": "Cloud",
+      "description": "Erstellt einen S3-Bucket"
+    },
+    "s3DeleteBucket": {
+      "displayName": "S3: Bucket löschen",
+      "category": "Cloud",
+      "description": "Löscht einen S3-Bucket"
+    },
+    "s3DeleteObject": {
+      "displayName": "S3: Objekt löschen",
+      "category": "Cloud",
+      "description": "Löscht ein Objekt aus S3"
+    },
+    "s3GetObject": {
+      "displayName": "S3: Objekt abrufen",
+      "category": "Cloud",
+      "description": "Lädt ein Objekt aus S3 herunter"
+    },
+    "s3ListBuckets": {
+      "displayName": "S3: Buckets auflisten",
+      "category": "Cloud",
+      "description": "Listet alle S3-Buckets auf"
+    },
+    "s3ListObjects": {
+      "displayName": "S3: Objekte auflisten",
+      "category": "Cloud",
+      "description": "Listet die Objekte in einem S3-Bucket auf"
+    },
+    "s3PutObject": {
+      "displayName": "S3: Objekt ablegen",
+      "category": "Cloud",
+      "description": "Lädt ein Objekt nach S3 hoch"
     }
   },
-  "credential": {
-    "awsS3": {
-      "displayName": "AWS S3",
-      "description": "Objekte in AWS S3 speichern und abrufen"
+  "secret": {
+    "secrets": {
+      "displayName": "S3-Zugangsdaten",
+      "description": "Zugriffsschlüssel und geheimer Schlüssel für AWS S3 oder für einen anderen Speicher, der die S3-API spricht"
     }
   }
 }

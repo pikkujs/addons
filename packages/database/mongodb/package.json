@@ -19,6 +19,14 @@
       "types": "./dist/src/index.d.ts",
       "import": "./dist/src/index.js"
     },
+    "./services": {
+      "types": "./dist/src/services/index.d.ts",
+      "default": "./dist/src/services/index.js"
+    },
+    "./platform-services": {
+      "types": "./dist/src/platform-services.d.ts",
+      "default": "./dist/src/platform-services.js"
+    },
     "./.pikku/*": "./dist/.pikku/addon/*",
     "./.pikku/pikku-metadata.gen.json": "./dist/.pikku/addon/pikku-metadata.gen.json",
     "./.pikku/rpc/pikku-rpc-wirings-map.internal.gen.js": {
@@ -36,15 +44,15 @@
     "test": "cd test && bun run test"
   },
   "dependencies": {
-    "mongodb": "^7"
+    "mongodb": "^7.10.1"
   },
   "peerDependencies": {
-    "@pikku/core": "^0.12.171",
+    "@pikku/core": "^0.12.176",
     "zod": "^4"
   },
   "devDependencies": {
-    "@pikku/cli": "^0.12.225",
-    "@pikku/core": "^0.12.171",
+    "@pikku/cli": "^0.12.234",
+    "@pikku/core": "^0.12.176",
     "@types/node": "^26",
     "@typescript/native": "npm:typescript@^7.1.2",
     "zod": "^4"
