@@ -1,12 +1,29 @@
 # @pikku/addon-msg91
 
-MSG91 addon
+MSG91 addon.
 
-## Setup
+## Use it
 
-1. Add icon SVG at `msg91.svg`
-2. Update secret schema with required fields
-3. Implement API service methods
-4. Create function files for each operation
-5. Export functions in `src/index.ts`
-6. Build: `bun install && bun run pikku && bun run build`
+```bash
+bun add @pikku/addon-msg91
+```
+
+```ts
+import { wireAddon } from '#pikku/addon'
+
+wireAddon({ name: 'msg91', package: '@pikku/addon-msg91' })
+```
+
+## Variables
+
+- `MSG91_BASE_URL` — The base URL for the MSG91 API.
+
+## Credentials
+
+Each user connects their own.
+
+- `msg91` — MSG91 addon.
+
+## Functions
+
+- `smsSend` — Sms send.

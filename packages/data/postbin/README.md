@@ -1,12 +1,34 @@
 # @pikku/addon-postbin
 
-Consume the PostBin API
+Consume the PostBin API.
 
-## Setup
+## Use it
 
-1. Add icon SVG at `postbin.svg`
-2. Update secret schema with required fields
-3. Implement API service methods
-4. Create function files for each operation
-5. Export functions in `src/index.ts`
-6. Build: `bun install && bun run pikku && bun run build`
+```bash
+bun add @pikku/addon-postbin
+```
+
+```ts
+import { wireAddon } from '#pikku/addon'
+
+wireAddon({ name: 'postbin', package: '@pikku/addon-postbin' })
+```
+
+## Variables
+
+- `POSTBIN_BASE_URL` — The base URL for the PostBin API.
+
+## Credentials
+
+Each user connects their own.
+
+- `postbin` — Consume the PostBin API.
+
+## Functions
+
+- `binCreate` — Create a bin.
+- `binDelete` — Delete a bin.
+- `binGet` — Get a bin.
+- `requestGet` — Get a request.
+- `requestSend` — Send a test request to the bin.
+- `requestShift` — Remove the first request from a bin.

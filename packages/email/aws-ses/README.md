@@ -1,12 +1,41 @@
 # @pikku/addon-aws-ses
 
-Send emails and manage templates via AWS SES
+Send emails and manage templates via AWS SES.
 
-## Setup
+## Use it
 
-1. Add icon SVG at `aws-ses.svg`
-2. Update secret schema with required fields
-3. Implement API service methods
-4. Create function files for each operation
-5. Export functions in `src/index.ts`
-6. Build: `bun install && bun run pikku && bun run build`
+```bash
+bun add @pikku/addon-aws-ses
+```
+
+```ts
+import { wireAddon } from '#pikku/addon'
+
+wireAddon({ name: 'aws-ses', package: '@pikku/addon-aws-ses' })
+```
+
+## Variables
+
+- `AWS_SES_BASE_URL` — The base URL for the AWS SES API.
+
+## Credentials
+
+Each user connects their own.
+
+- `awsSes` — Send emails and manage templates via AWS SES.
+
+## Functions
+
+- `customVerificationEmailCreate` — Create a custom verification email template.
+- `customVerificationEmailDelete` — Delete a custom verification email template.
+- `customVerificationEmailGetAll` — Get many custom verification email templates.
+- `customVerificationEmailGet` — Get a custom verification email template.
+- `customVerificationEmailSend` — Send a custom verification email.
+- `customVerificationEmailUpdate` — Update a custom verification email template.
+- `emailSendTemplate` — Send an email based on a template.
+- `emailSend` — Send an email.
+- `templateCreate` — Create a template.
+- `templateDelete` — Delete a template.
+- `templateGetAll` — Get many templates.
+- `templateGet` — Get a template.
+- `templateUpdate` — Update a template.

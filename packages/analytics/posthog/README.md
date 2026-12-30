@@ -7,6 +7,23 @@ PostHog product analytics.
 - `eventsCapture` — capture analytics events
 - `personsList` — list tracked persons
 
+## Use its flags without changing the app
+
+`featureFlags` reads from PostHog:
+
+```bash
+pikku dev --platform-services @pikku/addon-posthog/platform-services
+pikku deploy plan --platformServices @pikku/addon-posthog/platform-services
+```
+
+| Variable | What it is |
+| --- | --- |
+| `POSTHOG_PERSONAL_API_KEY` | A personal API key with `feature_flag:read` |
+| `POSTHOG_PROJECT_API_KEY` | The project API key. Required |
+| `POSTHOG_HOST` | Your PostHog address, when it is not `https://app.posthog.com` |
+
+Without `POSTHOG_PERSONAL_API_KEY` the app keeps the flags it has. Analytics need the app's own list of events, so they are set up in code.
+
 ## Feature flags
 
 ```ts

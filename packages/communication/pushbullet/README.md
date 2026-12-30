@@ -1,12 +1,32 @@
 # @pikku/addon-pushbullet
 
-Pushbullet addon
+Pushbullet addon.
 
-## Setup
+## Use it
 
-1. Add icon SVG at `pushbullet.svg`
-2. Update secret schema with required fields
-3. Implement API service methods
-4. Create function files for each operation
-5. Export functions in `src/index.ts`
-6. Build: `bun install && bun run pikku && bun run build`
+```bash
+bun add @pikku/addon-pushbullet
+```
+
+```ts
+import { wireAddon } from '#pikku/addon'
+
+wireAddon({ name: 'pushbullet', package: '@pikku/addon-pushbullet' })
+```
+
+## Variables
+
+- `PUSHBULLET_BASE_URL` — The base URL for the Pushbullet API.
+
+## Credentials
+
+Each user connects their own.
+
+- `pushbullet` — Pushbullet addon.
+
+## Functions
+
+- `pushCreate` — Push create.
+- `pushDelete` — Push delete.
+- `pushGetAll` — Push get all.
+- `pushUpdate` — Push update.

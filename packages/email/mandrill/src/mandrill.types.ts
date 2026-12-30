@@ -35,6 +35,12 @@ export const MandrillSendResultSchema = z.object({
 
 export type MandrillSendResult = z.infer<typeof MandrillSendResultSchema>
 
+const MandrillFileSchema = z.object({
+  type: z.string().describe('MIME type'),
+  name: z.string().describe('File name, or the content id of an inline image'),
+  content: z.string().describe('The file, base64-encoded'),
+})
+
 // Message schema (for API requests)
 export const MandrillMessageSchema = z.object({
   html: z.string().optional(),
@@ -65,6 +71,8 @@ export const MandrillMessageSchema = z.object({
   google_analytics_domains: z.array(z.string()).optional(),
   google_analytics_campaign: z.string().optional(),
   metadata: z.record(z.string(), z.string()).optional(),
+  attachments: z.array(MandrillFileSchema).optional().describe('Attached files'),
+  images: z.array(MandrillFileSchema).optional().describe('Images the HTML shows with cid:<name>'),
 })
 
 export type MandrillMessage = z.infer<typeof MandrillMessageSchema>

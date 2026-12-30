@@ -1,12 +1,31 @@
 # @pikku/addon-humantic-ai
 
-Consume the Humantic AI personality API
+Consume the Humantic AI personality API.
 
-## Setup
+## Use it
 
-1. Add icon SVG at `humantic-ai.svg`
-2. Update secret schema with required fields
-3. Implement API service methods
-4. Create function files for each operation
-5. Export functions in `src/index.ts`
-6. Build: `bun install && bun run pikku && bun run build`
+```bash
+bun add @pikku/addon-humantic-ai
+```
+
+```ts
+import { wireAddon } from '#pikku/addon'
+
+wireAddon({ name: 'humantic-ai', package: '@pikku/addon-humantic-ai' })
+```
+
+## Variables
+
+- `HUMANTIC_AI_BASE_URL` — The base URL for the Humantic AI API.
+
+## Credentials
+
+Each user connects their own.
+
+- `humanticAi` — Consume the Humantic AI personality API.
+
+## Functions
+
+- `profileCreate` — Create a profile.
+- `profileGet` — Retrieve a profile.
+- `profileUpdate` — Update a profile.

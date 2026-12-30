@@ -1,12 +1,33 @@
 # @pikku/addon-ftp
 
-Transfer files via FTP or SFTP
+Transfer files via FTP or SFTP.
 
-## Setup
+## Use it
 
-1. Add icon SVG at `ftp.svg`
-2. Update secret schema with required fields
-3. Implement API service methods
-4. Create function files for each operation
-5. Export functions in `src/index.ts`
-6. Build: `bun install && bun run pikku && bun run build`
+```bash
+bun add @pikku/addon-ftp
+```
+
+```ts
+import { wireAddon } from '#pikku/addon'
+
+wireAddon({ name: 'ftp', package: '@pikku/addon-ftp' })
+```
+
+## Variables
+
+- `FTP_BASE_URL` — The base URL for the FTP API.
+
+## Credentials
+
+Each user connects their own.
+
+- `ftp` — Transfer files via FTP or SFTP.
+
+## Functions
+
+- `fileDelete` — Delete a file or folder.
+- `fileDownload` — Download a file.
+- `fileList` — List folder content.
+- `fileRename` — Rename or move a file or folder.
+- `fileUpload` — Upload a file.

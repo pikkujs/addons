@@ -1,12 +1,30 @@
 # @pikku/addon-signl4
 
-Send and resolve SIGNL4 alerts
+Send and resolve SIGNL4 alerts.
 
-## Setup
+## Use it
 
-1. Add icon SVG at `signl4.svg`
-2. Update secret schema with required fields
-3. Implement API service methods
-4. Create function files for each operation
-5. Export functions in `src/index.ts`
-6. Build: `bun install && bun run pikku && bun run build`
+```bash
+bun add @pikku/addon-signl4
+```
+
+```ts
+import { wireAddon } from '#pikku/addon'
+
+wireAddon({ name: 'signl4', package: '@pikku/addon-signl4' })
+```
+
+## Variables
+
+- `SIGNL4_BASE_URL` — The base URL for the SIGNL4 API.
+
+## Credentials
+
+Each user connects their own.
+
+- `signl4` — Send and resolve SIGNL4 alerts.
+
+## Functions
+
+- `alertResolve` — Resolve an alert.
+- `alertSend` — Send an alert.

@@ -1,12 +1,29 @@
 # @pikku/addon-pushover
 
-Send push notifications via Pushover
+Send push notifications via Pushover.
 
-## Setup
+## Use it
 
-1. Add icon SVG at `pushover.svg`
-2. Update secret schema with required fields
-3. Implement API service methods
-4. Create function files for each operation
-5. Export functions in `src/index.ts`
-6. Build: `bun install && bun run pikku && bun run build`
+```bash
+bun add @pikku/addon-pushover
+```
+
+```ts
+import { wireAddon } from '#pikku/addon'
+
+wireAddon({ name: 'pushover', package: '@pikku/addon-pushover' })
+```
+
+## Variables
+
+- `PUSHOVER_BASE_URL` — The base URL for the Pushover API.
+
+## Credentials
+
+Each user connects their own.
+
+- `pushover` — Send push notifications via Pushover.
+
+## Functions
+
+- `messagePush` — Push a notification message.

@@ -11,8 +11,19 @@ export interface RequestOptions {
 const toList = (value?: string | string[]): string[] =>
   value === undefined ? [] : Array.isArray(value) ? value : [value]
 
+/** SendGrid wants `Name <address>` in two parts. */
+const parseAddress = (address: string): { email: string; name?: string } => {
+  const match = address.match(/^\s*"?(.*?)"?\s*<([^>]+)>\s*$/)
+  if (!match) return { email: address.trim() }
+  return { email: match[2].trim(), ...(match[1] ? { name: match[1] } : {}) }
+}
+
 const toRecipients = (value?: string | string[]) =>
-  toList(value).map((email) => ({ email }))
+  toList(value).map(parseAddress)
+
+/** Pikku gives an attachment as bytes, or as a string that is base64 already. */
+const toBase64 = (content: Uint8Array | string): string =>
+  typeof content === 'string' ? content : Buffer.from(content).toString('base64')
 
 export class SendgridService implements EmailService {
   constructor(
@@ -77,14 +88,22 @@ export class SendgridService implements EmailService {
 
     const body: Record<string, unknown> = {
       personalizations: [personalization],
-      from: { email: from },
+      from: parseAddress(from),
     }
     if (input.subject) body.subject = input.subject
     if (input.replyTo) {
-      const [replyTo] = toList(input.replyTo)
-      if (replyTo) body.reply_to = { email: replyTo }
+      body.reply_to_list = toRecipients(input.replyTo)
     }
     if (input.headers) body.headers = input.headers
+    if (input.attachments?.length) {
+      body.attachments = input.attachments.map((a) => ({
+        content: toBase64(a.content),
+        filename: a.filename,
+        type: a.contentType,
+        disposition: a.disposition ?? (a.contentId ? 'inline' : 'attachment'),
+        content_id: a.contentId,
+      }))
+    }
 
     if ('template' in input && input.template) {
       body.template_id = input.template.name

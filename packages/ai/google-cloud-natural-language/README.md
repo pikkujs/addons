@@ -1,12 +1,33 @@
 # @pikku/addon-google-cloud-natural-language
 
-Consume the Google Cloud Natural Language API
+Consume the Google Cloud Natural Language API.
 
-## Setup
+## Use it
 
-1. Add icon SVG at `google-cloud-natural-language.svg`
-2. Update secret schema with required fields
-3. Implement API service methods
-4. Create function files for each operation
-5. Export functions in `src/index.ts`
-6. Build: `bun install && bun run pikku && bun run build`
+```bash
+bun add @pikku/addon-google-cloud-natural-language
+```
+
+```ts
+import { wireAddon } from '#pikku/addon'
+
+wireAddon({ name: 'google-cloud-natural-language', package: '@pikku/addon-google-cloud-natural-language' })
+```
+
+## Secrets
+
+- `GOOGLE_CLOUD_NATURAL_LANGUAGE_OAUTH_APP` — OAuth2 app client id and secret for Google Cloud Natural Language. [Where to get it](https://console.cloud.google.com/apis/credentials).
+
+## Variables
+
+- `GOOGLE_CLOUD_NATURAL_LANGUAGE_BASE_URL` — The base URL for the Google Cloud Natural Language API.
+
+## Credentials
+
+Each user connects their own.
+
+- `googleCloudNaturalLanguage` — Connects a Google account so this app can use Google Cloud Natural Language. Needs an OAuth client ID and secret from a Google Cloud project. [Where to get it](https://console.cloud.google.com/apis/credentials).
+
+## Functions
+
+- `analyzeSentiment` — Analyze the sentiment of a document.

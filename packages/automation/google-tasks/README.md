@@ -1,12 +1,37 @@
 # @pikku/addon-google-tasks
 
-Consume the Google Tasks API
+Consume the Google Tasks API.
 
-## Setup
+## Use it
 
-1. Add icon SVG at `google-tasks.svg`
-2. Update secret schema with required fields
-3. Implement API service methods
-4. Create function files for each operation
-5. Export functions in `src/index.ts`
-6. Build: `bun install && bun run pikku && bun run build`
+```bash
+bun add @pikku/addon-google-tasks
+```
+
+```ts
+import { wireAddon } from '#pikku/addon'
+
+wireAddon({ name: 'google-tasks', package: '@pikku/addon-google-tasks' })
+```
+
+## Secrets
+
+- `GOOGLE_TASKS_OAUTH_APP` — OAuth2 app client id and secret for Google Tasks. [Where to get it](https://console.cloud.google.com/apis/credentials).
+
+## Variables
+
+- `GOOGLE_TASKS_BASE_URL` — The base URL for the Google Tasks API.
+
+## Credentials
+
+Each user connects their own.
+
+- `googleTasks` — Connects a Google account so this app can use Google Tasks. Needs an OAuth client ID and secret from a Google Cloud project. [Where to get it](https://console.cloud.google.com/apis/credentials).
+
+## Functions
+
+- `taskCreate` — Create a task in a task list.
+- `taskDelete` — Delete a task.
+- `taskGetAll` — List all tasks in a task list.
+- `taskGet` — Get a task by ID.
+- `taskUpdate` — Update a task.

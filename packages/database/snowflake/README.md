@@ -1,12 +1,31 @@
 # @pikku/addon-snowflake
 
-Run SQL queries, insert and update rows in Snowflake
+Run SQL queries, insert and update rows in Snowflake.
 
-## Setup
+## Use it
 
-1. Add icon SVG at `snowflake.svg`
-2. Update secret schema with required fields
-3. Implement API service methods
-4. Create function files for each operation
-5. Export functions in `src/index.ts`
-6. Build: `bun install && bun run pikku && bun run build`
+```bash
+bun add @pikku/addon-snowflake
+```
+
+```ts
+import { wireAddon } from '#pikku/addon'
+
+wireAddon({ name: 'snowflake', package: '@pikku/addon-snowflake' })
+```
+
+## Variables
+
+- `SNOWFLAKE_BASE_URL` — The base URL for the Snowflake API.
+
+## Credentials
+
+Each user connects their own.
+
+- `snowflake` — Run SQL queries, insert and update rows in Snowflake.
+
+## Functions
+
+- `executeQuery` — Execute an SQL query.
+- `insert` — Insert rows into a table.
+- `update` — Update rows in a table.

@@ -18,11 +18,22 @@ export interface ResendSendEmail {
   bcc?: string | string[]
   reply_to?: string | string[]
   headers?: Record<string, string>
+  attachments?: {
+    filename: string
+    /** Base64. */
+    content: string
+    content_type?: string
+    content_id?: string
+  }[]
 }
 
 export interface ResendSendResult {
   id: string
 }
+
+/** Pikku gives an attachment as bytes, or as a string that is base64 already. */
+const toBase64 = (content: Uint8Array | string): string =>
+  typeof content === 'string' ? content : Buffer.from(content).toString('base64')
 
 export class ResendService implements EmailService {
   constructor(
@@ -101,6 +112,12 @@ export class ResendService implements EmailService {
       text,
       html,
       headers: input.headers,
+      attachments: input.attachments?.map((a) => ({
+        filename: a.filename,
+        content: toBase64(a.content),
+        content_type: a.contentType,
+        content_id: a.contentId,
+      })),
     })
 
     return { messageId: result.id }

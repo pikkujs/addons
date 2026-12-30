@@ -1,12 +1,43 @@
 # @pikku/addon-baserow
 
-Consume the Baserow API
+Consume the Baserow API.
 
-## Setup
+## Use it
 
-1. Add icon SVG at `baserow.svg`
-2. Update secret schema with required fields
-3. Implement API service methods
-4. Create function files for each operation
-5. Export functions in `src/index.ts`
-6. Build: `bun install && bun run pikku && bun run build`
+```bash
+bun add @pikku/addon-baserow
+```
+
+```ts
+import { wireAddon } from '#pikku/addon'
+
+wireAddon({ name: 'baserow', package: '@pikku/addon-baserow' })
+```
+
+## Variables
+
+- `BASEROW_BASE_URL` — The base URL for the Baserow API.
+
+## Credentials
+
+Each user connects their own.
+
+- `baserow` — Consume the Baserow API.
+
+## Shared credentials
+
+Connected once for the whole app.
+
+- `baserowWebhookSecret` — The value of a header added to the Baserow webhook as X-Webhook-Token.
+
+## Functions
+
+- `baserowWebhookReceive` — Read a Baserow webhook into trigger events.
+- `rowBatchCreate` — Create up to 200 rows in one request.
+- `rowBatchDelete` — Delete up to 200 rows in one request.
+- `rowBatchUpdate` — Update up to 200 rows in one request.
+- `rowCreate` — Create a row.
+- `rowDelete` — Delete a row.
+- `rowGetAll` — List rows in a table.
+- `rowGet` — Retrieve a row.
+- `rowUpdate` — Update a row.

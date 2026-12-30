@@ -90,6 +90,7 @@ pikku new addon my-util --category Utility --test false
 4. Export functions in `src/index.ts`
 5. Build: `bun install && bun run pikku && bun run build`
 6. Write tests in `test/src/<name>-tests.function.ts`
+7. Write the README: `bun scripts/write-readmes.ts` replaces the scaffold's with one made from the built addon
 
 ### Legacy scripts (still available)
 
@@ -107,7 +108,7 @@ The shell scripts `scripts/create-package.sh` and `scripts/create-test-harness.s
 - Export the class too (`./content`, `./messaging`), for apps with their own platform services module.
 - Run the shared tests for the interface from `@pikku/test` when it has them. When it does not, test against a real server.
 
-`packages/cache/valkey`, `packages/cloud/aws-s3` and `packages/database/mongodb` are the examples. Older addons that implement a core key without `./platform-services` get one when they are next changed.
+`packages/cache/valkey`, `packages/cloud/aws-s3`, `packages/database/mongodb` and `packages/email/resend` are the examples. Two kinds have no `./platform-services`, because the environment cannot hold what they need: analytics sinks take the app's own list of events, and Gmail sends as a person who signed in.
 
 ## Webhook Sources
 

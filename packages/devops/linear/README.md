@@ -1,12 +1,42 @@
 # @pikku/addon-linear
 
-Consume the Linear issue tracking GraphQL API
+Consume the Linear issue tracking GraphQL API.
 
-## Setup
+## Use it
 
-1. Add icon SVG at `linear.svg`
-2. Update secret schema with required fields
-3. Implement API service methods
-4. Create function files for each operation
-5. Export functions in `src/index.ts`
-6. Build: `bun install && bun run pikku && bun run build`
+```bash
+bun add @pikku/addon-linear
+```
+
+```ts
+import { wireAddon } from '#pikku/addon'
+
+wireAddon({ name: 'linear', package: '@pikku/addon-linear' })
+```
+
+## Variables
+
+- `LINEAR_BASE_URL` — The base URL for the Linear API.
+
+## Credentials
+
+Each user connects their own.
+
+- `linear` — Consume the Linear issue tracking GraphQL API.
+
+## Shared credentials
+
+Connected once for the whole app.
+
+- `linearWebhookSecret` — The Linear webhook's signing secret.
+
+## Functions
+
+- `commentAddComment` — Add a comment to an issue.
+- `issueAddLink` — Add a link to an issue.
+- `issueCreate` — Create an issue.
+- `issueDelete` — Delete an issue.
+- `issueGetAll` — Get many issues.
+- `issueGet` — Get an issue.
+- `issueUpdate` — Update an issue.
+- `linearWebhookReceive` — Read a Linear webhook into trigger events.

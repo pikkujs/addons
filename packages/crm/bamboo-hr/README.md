@@ -1,12 +1,43 @@
 # @pikku/addon-bamboo-hr
 
-Consume the BambooHR HR API
+Consume the BambooHR HR API.
 
-## Setup
+## Use it
 
-1. Add icon SVG at `bamboo-hr.svg`
-2. Update secret schema with required fields
-3. Implement API service methods
-4. Create function files for each operation
-5. Export functions in `src/index.ts`
-6. Build: `bun install && bun run pikku && bun run build`
+```bash
+bun add @pikku/addon-bamboo-hr
+```
+
+```ts
+import { wireAddon } from '#pikku/addon'
+
+wireAddon({ name: 'bamboo-hr', package: '@pikku/addon-bamboo-hr' })
+```
+
+## Variables
+
+- `BAMBOO_HR_BASE_URL` — The base URL for the BambooHR API.
+
+## Credentials
+
+Each user connects their own.
+
+- `bambooHr` — Consume the BambooHR HR API.
+
+## Functions
+
+- `companyReportGet` — Get a company report.
+- `employeeCreate` — Create an employee.
+- `employeeDocumentDelete` — Delete an employee document.
+- `employeeDocumentDownload` — Download an employee document.
+- `employeeDocumentGetAll` — Get many employee documents.
+- `employeeDocumentUpdate` — Update an employee document.
+- `employeeDocumentUpload` — Upload an employee document.
+- `employeeGetAll` — Get many employees.
+- `employeeGet` — Get an employee.
+- `employeeUpdate` — Update an employee.
+- `fileDelete` — Delete a company file.
+- `fileDownload` — Download a company file.
+- `fileGetAll` — Get many company files.
+- `fileUpdate` — Update a company file.
+- `fileUpload` — Upload a company file.

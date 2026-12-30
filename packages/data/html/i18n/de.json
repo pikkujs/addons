@@ -26,11 +26,5 @@
       "category": "Daten",
       "description": "Konvertiert HTML in reinen Text"
     }
-  },
-  "variable": {
-    "html_variable": {
-      "displayName": "HTML-Variable",
-      "description": "TODO: Diese Variable beschreiben"
-    }
   }
 }

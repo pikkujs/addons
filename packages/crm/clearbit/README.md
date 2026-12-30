@@ -1,12 +1,31 @@
 # @pikku/addon-clearbit
 
-Consume the Clearbit API for company and person enrichment
+Consume the Clearbit API for company and person enrichment.
 
-## Setup
+## Use it
 
-1. Add icon SVG at `clearbit.svg`
-2. Update secret schema with required fields
-3. Implement API service methods
-4. Create function files for each operation
-5. Export functions in `src/index.ts`
-6. Build: `bun install && bun run pikku && bun run build`
+```bash
+bun add @pikku/addon-clearbit
+```
+
+```ts
+import { wireAddon } from '#pikku/addon'
+
+wireAddon({ name: 'clearbit', package: '@pikku/addon-clearbit' })
+```
+
+## Variables
+
+- `CLEARBIT_BASE_URL` — The base URL for the Clearbit API.
+
+## Credentials
+
+Each user connects their own.
+
+- `clearbit` — Consume the Clearbit API for company and person enrichment.
+
+## Functions
+
+- `companyAutocomplete` — Autocomplete a company.
+- `companyEnrich` — Enrich a company.
+- `personEnrich` — Enrich a person.

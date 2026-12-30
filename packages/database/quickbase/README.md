@@ -1,12 +1,38 @@
 # @pikku/addon-quickbase
 
-Integrate with the Quick Base RESTful API
+Integrate with the Quick Base RESTful API.
 
-## Setup
+## Use it
 
-1. Add icon SVG at `quickbase.svg`
-2. Update secret schema with required fields
-3. Implement API service methods
-4. Create function files for each operation
-5. Export functions in `src/index.ts`
-6. Build: `bun install && bun run pikku && bun run build`
+```bash
+bun add @pikku/addon-quickbase
+```
+
+```ts
+import { wireAddon } from '#pikku/addon'
+
+wireAddon({ name: 'quickbase', package: '@pikku/addon-quickbase' })
+```
+
+## Variables
+
+- `QUICKBASE_BASE_URL` — The base URL for the Quick Base API.
+
+## Credentials
+
+Each user connects their own.
+
+- `quickbase` — Integrate with the Quick Base RESTful API.
+
+## Functions
+
+- `fieldGetAll` — Get all fields for a table.
+- `fileDelete` — Delete a file.
+- `fileDownload` — Download a file.
+- `recordCreate` — Create records.
+- `recordDelete` — Delete records.
+- `recordGetAll` — Query records.
+- `recordUpdate` — Update records.
+- `recordUpsert` — Upsert records.
+- `reportGet` — Get a report.
+- `reportRun` — Run a report.

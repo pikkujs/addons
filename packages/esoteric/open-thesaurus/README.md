@@ -1,12 +1,29 @@
 # @pikku/addon-open-thesaurus
 
-openthesaurus addon
+openthesaurus addon.
 
-## Setup
+## Use it
 
-1. Add icon SVG at `open-thesaurus.svg`
-2. Update secret schema with required fields
-3. Implement API service methods
-4. Create function files for each operation
-5. Export functions in `src/index.ts`
-6. Build: `bun install && bun run pikku && bun run build`
+```bash
+bun add @pikku/addon-open-thesaurus
+```
+
+```ts
+import { wireAddon } from '#pikku/addon'
+
+wireAddon({ name: 'open-thesaurus', package: '@pikku/addon-open-thesaurus' })
+```
+
+## Variables
+
+- `OPEN_THESAURUS_BASE_URL` — The base URL for the openthesaurus API.
+
+## Credentials
+
+Each user connects their own.
+
+- `openThesaurus` — openthesaurus addon.
+
+## Functions
+
+- `getSynonyms` — Get synonyms.

@@ -1,12 +1,37 @@
 # @pikku/addon-google-contacts
 
-Consume the Google Contacts (People) API
+Consume the Google Contacts (People) API.
 
-## Setup
+## Use it
 
-1. Add icon SVG at `google-contacts.svg`
-2. Update secret schema with required fields
-3. Implement API service methods
-4. Create function files for each operation
-5. Export functions in `src/index.ts`
-6. Build: `bun install && bun run pikku && bun run build`
+```bash
+bun add @pikku/addon-google-contacts
+```
+
+```ts
+import { wireAddon } from '#pikku/addon'
+
+wireAddon({ name: 'google-contacts', package: '@pikku/addon-google-contacts' })
+```
+
+## Secrets
+
+- `GOOGLE_CONTACTS_OAUTH_APP` — OAuth2 app client id and secret for Google Contacts. [Where to get it](https://console.cloud.google.com/apis/credentials).
+
+## Variables
+
+- `GOOGLE_CONTACTS_BASE_URL` — The base URL for the Google Contacts API.
+
+## Credentials
+
+Each user connects their own.
+
+- `googleContacts` — Connects a Google account so this app can use Google Contacts. Needs an OAuth client ID and secret from a Google Cloud project. [Where to get it](https://console.cloud.google.com/apis/credentials).
+
+## Functions
+
+- `contactCreate` — Create a contact.
+- `contactDelete` — Delete a contact.
+- `contactGetAll` — Get many contacts.
+- `contactGet` — Get a contact.
+- `contactUpdate` — Update a contact.

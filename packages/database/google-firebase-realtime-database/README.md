@@ -1,12 +1,33 @@
 # @pikku/addon-google-firebase-realtime-database
 
-firebase addon
+firebase addon.
 
-## Setup
+## Use it
 
-1. Add icon SVG at `google-firebase-realtime-database.svg`
-2. Update secret schema with required fields
-3. Implement API service methods
-4. Create function files for each operation
-5. Export functions in `src/index.ts`
-6. Build: `bun install && bun run pikku && bun run build`
+```bash
+bun add @pikku/addon-google-firebase-realtime-database
+```
+
+```ts
+import { wireAddon } from '#pikku/addon'
+
+wireAddon({ name: 'google-firebase-realtime-database', package: '@pikku/addon-google-firebase-realtime-database' })
+```
+
+## Variables
+
+- `GOOGLE_FIREBASE_REALTIME_DATABASE_BASE_URL` — The base URL for the Firebase Realtime DB API.
+
+## Credentials
+
+Each user connects their own.
+
+- `googleFirebaseRealtimeDatabase` — firebase addon.
+
+## Functions
+
+- `create` — Create.
+- `deleteRecord` — Delete record.
+- `get` — Get.
+- `push` — Push.
+- `update` — Update.

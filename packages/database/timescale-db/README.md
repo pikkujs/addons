@@ -1,12 +1,31 @@
 # @pikku/addon-timescale-db
 
-timescaledb addon
+timescaledb addon.
 
-## Setup
+## Use it
 
-1. Add icon SVG at `timescale-db.svg`
-2. Update secret schema with required fields
-3. Implement API service methods
-4. Create function files for each operation
-5. Export functions in `src/index.ts`
-6. Build: `bun install && bun run pikku && bun run build`
+```bash
+bun add @pikku/addon-timescale-db
+```
+
+```ts
+import { wireAddon } from '#pikku/addon'
+
+wireAddon({ name: 'timescale-db', package: '@pikku/addon-timescale-db' })
+```
+
+## Variables
+
+- `TIMESCALE_DB_BASE_URL` — The base URL for the timescaledb API.
+
+## Credentials
+
+Each user connects their own.
+
+- `timescaleDb` — timescaledb addon.
+
+## Functions
+
+- `executeQuery` — Execute query.
+- `insert` — Insert.
+- `update` — Update.

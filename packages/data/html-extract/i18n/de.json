@@ -10,11 +10,5 @@
       "category": "Daten",
       "description": "Extrahiert Daten aus HTML mit CSS-Selektoren"
     }
-  },
-  "variable": {
-    "htmlExtract_variable": {
-      "displayName": "HTML-Extraktionsvariable",
-      "description": "TODO: Diese Variable beschreiben"
-    }
   }
 }

@@ -1,12 +1,32 @@
 # @pikku/addon-aws-transcribe
 
-Sends data to AWS Transcribe
+Sends data to AWS Transcribe.
 
-## Setup
+## Use it
 
-1. Add icon SVG at `aws-transcribe.svg`
-2. Update secret schema with required fields
-3. Implement API service methods
-4. Create function files for each operation
-5. Export functions in `src/index.ts`
-6. Build: `bun install && bun run pikku && bun run build`
+```bash
+bun add @pikku/addon-aws-transcribe
+```
+
+```ts
+import { wireAddon } from '#pikku/addon'
+
+wireAddon({ name: 'aws-transcribe', package: '@pikku/addon-aws-transcribe' })
+```
+
+## Variables
+
+- `AWS_TRANSCRIBE_BASE_URL` — The base URL for the AWS Transcribe API.
+
+## Credentials
+
+Each user connects their own.
+
+- `awsTranscribe` — Sends data to AWS Transcribe.
+
+## Functions
+
+- `transcriptionJobCreate` — Create a transcription job.
+- `transcriptionJobDelete` — Delete a transcription job.
+- `transcriptionJobGetAll` — Get many transcription jobs.
+- `transcriptionJobGet` — Get a transcription job.

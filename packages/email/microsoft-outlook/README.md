@@ -1,12 +1,634 @@
 # @pikku/addon-microsoft-outlook
 
-Microsoft Outlook integration for Pikku
+Microsoft Outlook integration for Pikku.
 
-## Setup
+## Use it
 
-1. Add icon SVG at `microsoft-outlook.svg`
-2. Update secret schema with required fields
-3. Implement API service methods
-4. Create function files for each operation
-5. Export functions in `src/index.ts`
-6. Build: `bun install && bun run pikku && bun run build`
+```bash
+bun add @pikku/addon-microsoft-outlook
+```
+
+```ts
+import { wireAddon } from '#pikku/addon'
+
+wireAddon({ name: 'microsoft-outlook', package: '@pikku/addon-microsoft-outlook' })
+```
+
+## Secrets
+
+- `MICROSOFT_OUTLOOK_OAUTH_APP` — OAuth2 app client id and secret for Microsoft Outlook.
+
+## Variables
+
+- `MICROSOFT_OUTLOOK_BASE_URL` — The base URL for the Microsoft Outlook API.
+
+## Credentials
+
+Each user connects their own.
+
+- `microsoftOutlook` — Microsoft Outlook integration for Pikku.
+
+## Shared credentials
+
+Connected once for the whole app.
+
+- `microsoftOutlookWebhookSecret` — The clientState given when the Graph subscription was created.
+
+## Functions
+
+<details>
+<summary>All 591 functions</summary>
+
+- `groupCalendarAllowedCalendarSharingRole`
+- `groupCalendarCalendarPermissionGetCount`
+- `groupCalendarCalendarViewDelta` — Get a set of event resources that have been added, deleted, or updated in a calendarView (a range of events defined by start and end dates) of the user's primary calendar. Typically, synchronizing events in a calendarView in a local store entails a round of multiple delta function calls. The initial call is a full synchronization, and every subsequent delta call in the same round gets the incremental changes (additions, deletions, or updates). This allows you to maintain and synchronize a local store of events in the specified calendarView, without having to fetch all the events of that calendar from the server every time.
+- `groupCalendarCreateCalendarPermission`
+- `groupCalendarCreateEvent`
+- `groupCalendarDeleteCalendarPermission`
+- `groupCalendarDeleteEvent`
+- `groupCalendarEventAccept` — Accept the specified event in a user calendar.
+- `groupCalendarEventAttachmentCreateUploadSession` — Create an upload session that allows an app to iteratively upload ranges of a file, so as to attach the file to the specified Outlook item. The item can be a message or event. Use this approach to attach a file if the file size is between 3 MB and 150 MB. To attach a file that's smaller than 3 MB, do a POST operation on the attachments navigation property of the Outlook item; see how to do this for a message or for an event. As part of the response, this action returns an upload URL that you can use in subsequent sequential PUT queries. Request headers for each PUT operation let you specify the exact range of bytes to be uploaded. This allows transfer to be resumed, in case the network connection is dropped during upload. The following are the steps to attach a file to an Outlook item using an upload session: See attach large files to Outlook messages or events for an example.
+- `groupCalendarEventAttachmentGetCount`
+- `groupCalendarEventCancel` — This action allows the organizer of a meeting to send a cancellation message and cancel the event. The action moves the event to the Deleted Items folder. The organizer can also cancel an occurrence of a recurring meeting by providing the occurrence event ID. An attendee calling this action gets an error (HTTP 400 Bad Request), with the following error message: 'Your request can't be completed. You need to be an organizer to cancel a meeting.' This action differs from Delete in that Cancel is available to only the organizer, and lets the organizer send a custom message to the attendees about the cancellation.
+- `groupCalendarEventCreateAttachment`
+- `groupCalendarEventCreateExtension`
+- `groupCalendarEventDecline` — Decline invitation to the specified event in a user calendar. If the event allows proposals for new times, on declining the event, an invitee can choose to suggest an alternative time by including the proposedNewTime parameter. For more information on how to propose a time, and how to receive and accept a new time proposal, see Propose new meeting times.
+- `groupCalendarEventDeleteAttachment`
+- `groupCalendarEventDeleteExtension`
+- `groupCalendarEventDelta` — Get a set of event resources that have been added, deleted, or updated in a calendarView (a range of events defined by start and end dates) of the user's primary calendar. Typically, synchronizing events in a calendarView in a local store entails a round of multiple delta function calls. The initial call is a full synchronization, and every subsequent delta call in the same round gets the incremental changes (additions, deletions, or updates). This allows you to maintain and synchronize a local store of events in the specified calendarView, without having to fetch all the events of that calendar from the server every time.
+- `groupCalendarEventDismissReminder` — Dismiss a reminder that has been triggered for an event in a user calendar.
+- `groupCalendarEventExtensionGetCount`
+- `groupCalendarEventForward` — This action allows the organizer or attendee of a meeting event to forward the meeting request to a new recipient. If the meeting event is forwarded from an attendee's Microsoft 365 mailbox to another recipient, this action also sends a message to notify the organizer of the forwarding, and adds the recipient to the organizer's copy of the meeting event. This convenience is not available when forwarding from an Outlook.com account.
+- `groupCalendarEventGetAttachment` — The collection of FileAttachment, ItemAttachment, and referenceAttachment attachments for the event. Navigation property. Read-only. Nullable.
+- `groupCalendarEventGetCalendar` — The calendar that contains the event. Navigation property. Read-only.
+- `groupCalendarEventGetCount`
+- `groupCalendarEventGetExtension` — The collection of open extensions defined for the event. Nullable.
+- `groupCalendarEventInstanceDelta` — Get a set of event resources that have been added, deleted, or updated in a calendarView (a range of events defined by start and end dates) of the user's primary calendar. Typically, synchronizing events in a calendarView in a local store entails a round of multiple delta function calls. The initial call is a full synchronization, and every subsequent delta call in the same round gets the incremental changes (additions, deletions, or updates). This allows you to maintain and synchronize a local store of events in the specified calendarView, without having to fetch all the events of that calendar from the server every time.
+- `groupCalendarEventListAttachment` — The collection of FileAttachment, ItemAttachment, and referenceAttachment attachments for the event. Navigation property. Read-only. Nullable.
+- `groupCalendarEventListExtension` — The collection of open extensions defined for the event. Nullable.
+- `groupCalendarEventListInstance` — The occurrences of a recurring series, if the event is a series master. This property includes occurrences that are part of the recurrence pattern, and exceptions modified, but doesn't include occurrences canceled from the series. Navigation property. Read-only. Nullable.
+- `groupCalendarEventPermanentDelete`
+- `groupCalendarEventSnoozeReminder` — Postpone a reminder for an event in a user calendar until a new time.
+- `groupCalendarEventTentativelyAccept` — Tentatively accept the specified event in a user calendar. If the event allows proposals for new times, on responding tentative to the event, an invitee can choose to suggest an alternative time by including the proposedNewTime parameter. For more information on how to propose a time, and how to receive and accept a new time proposal, see Propose new meeting times.
+- `groupCalendarEventUpdateExtension`
+- `groupCalendarGetCalendarPermission` — The permissions of the users with whom the calendar is shared.
+- `groupCalendarGetEvent` — The events in the calendar. Navigation property. Read-only.
+- `groupCalendarGetSchedule` — Get the free/busy availability information for a collection of users, distributions lists, or resources (rooms or equipment) for a specified time period.
+- `groupCalendarListCalendarPermission` — The permissions of the users with whom the calendar is shared.
+- `groupCalendarListCalendarView` — The calendar view for the calendar. Navigation property. Read-only.
+- `groupCalendarListEvent` — The events in the calendar. Navigation property. Read-only.
+- `groupCalendarPermanentDelete`
+- `groupCalendarUpdateCalendarPermission`
+- `groupCalendarUpdateEvent` — Update an event object.
+- `groupCalendarViewDelta` — Get a set of event resources that have been added, deleted, or updated in a calendarView (a range of events defined by start and end dates) of the user's primary calendar. Typically, synchronizing events in a calendarView in a local store entails a round of multiple delta function calls. The initial call is a full synchronization, and every subsequent delta call in the same round gets the incremental changes (additions, deletions, or updates). This allows you to maintain and synchronize a local store of events in the specified calendarView, without having to fetch all the events of that calendar from the server every time.
+- `groupCreateEvent` — Use this API to create a new event.
+- `groupDeleteEvent` — Delete an event object.
+- `groupEventAccept` — Accept the specified event in a user calendar.
+- `groupEventAttachmentCreateUploadSession` — Create an upload session that allows an app to iteratively upload ranges of a file, so as to attach the file to the specified Outlook item. The item can be a message or event. Use this approach to attach a file if the file size is between 3 MB and 150 MB. To attach a file that's smaller than 3 MB, do a POST operation on the attachments navigation property of the Outlook item; see how to do this for a message or for an event. As part of the response, this action returns an upload URL that you can use in subsequent sequential PUT queries. Request headers for each PUT operation let you specify the exact range of bytes to be uploaded. This allows transfer to be resumed, in case the network connection is dropped during upload. The following are the steps to attach a file to an Outlook item using an upload session: See attach large files to Outlook messages or events for an example.
+- `groupEventAttachmentGetCount`
+- `groupEventCancel` — This action allows the organizer of a meeting to send a cancellation message and cancel the event. The action moves the event to the Deleted Items folder. The organizer can also cancel an occurrence of a recurring meeting by providing the occurrence event ID. An attendee calling this action gets an error (HTTP 400 Bad Request), with the following error message: 'Your request can't be completed. You need to be an organizer to cancel a meeting.' This action differs from Delete in that Cancel is available to only the organizer, and lets the organizer send a custom message to the attendees about the cancellation.
+- `groupEventCreateAttachment`
+- `groupEventCreateExtension` — Create an open extension (openTypeExtension object) and add custom properties in a new or existing instance of a resource. You can create an open extension in a resource instance and store custom data to it all in the same operation, except for specific resources. The table in the Permissions section lists the resources that support open extensions.
+- `groupEventDecline` — Decline invitation to the specified event in a user calendar. If the event allows proposals for new times, on declining the event, an invitee can choose to suggest an alternative time by including the proposedNewTime parameter. For more information on how to propose a time, and how to receive and accept a new time proposal, see Propose new meeting times.
+- `groupEventDeleteAttachment`
+- `groupEventDeleteExtension`
+- `groupEventDelta` — Get a set of event resources that have been added, deleted, or updated in a calendarView (a range of events defined by start and end dates) of the user's primary calendar. Typically, synchronizing events in a calendarView in a local store entails a round of multiple delta function calls. The initial call is a full synchronization, and every subsequent delta call in the same round gets the incremental changes (additions, deletions, or updates). This allows you to maintain and synchronize a local store of events in the specified calendarView, without having to fetch all the events of that calendar from the server every time.
+- `groupEventDismissReminder` — Dismiss a reminder that has been triggered for an event in a user calendar.
+- `groupEventExtensionGetCount`
+- `groupEventForward` — This action allows the organizer or attendee of a meeting event to forward the meeting request to a new recipient. If the meeting event is forwarded from an attendee's Microsoft 365 mailbox to another recipient, this action also sends a message to notify the organizer of the forwarding, and adds the recipient to the organizer's copy of the meeting event. This convenience is not available when forwarding from an Outlook.com account.
+- `groupEventGetAttachment` — The collection of FileAttachment, ItemAttachment, and referenceAttachment attachments for the event. Navigation property. Read-only. Nullable.
+- `groupEventGetCalendar` — The calendar that contains the event. Navigation property. Read-only.
+- `groupEventGetCount`
+- `groupEventGetExtension` — Get an open extension (openTypeExtension object) identified by name or fully qualified name. The table in the Permissions section lists the resources that support open extensions. The following table lists the three scenarios where you can get an open extension from a supported resource instance.
+- `groupEventInstanceDelta` — Get a set of event resources that have been added, deleted, or updated in a calendarView (a range of events defined by start and end dates) of the user's primary calendar. Typically, synchronizing events in a calendarView in a local store entails a round of multiple delta function calls. The initial call is a full synchronization, and every subsequent delta call in the same round gets the incremental changes (additions, deletions, or updates). This allows you to maintain and synchronize a local store of events in the specified calendarView, without having to fetch all the events of that calendar from the server every time.
+- `groupEventListAttachment` — The collection of FileAttachment, ItemAttachment, and referenceAttachment attachments for the event. Navigation property. Read-only. Nullable.
+- `groupEventListExtension` — Get an open extension (openTypeExtension object) identified by name or fully qualified name. The table in the Permissions section lists the resources that support open extensions. The following table lists the three scenarios where you can get an open extension from a supported resource instance.
+- `groupEventListInstance` — The occurrences of a recurring series, if the event is a series master. This property includes occurrences that are part of the recurrence pattern, and exceptions modified, but doesn't include occurrences canceled from the series. Navigation property. Read-only. Nullable.
+- `groupEventPermanentDelete`
+- `groupEventSnoozeReminder` — Postpone a reminder for an event in a user calendar until a new time.
+- `groupEventTentativelyAccept` — Tentatively accept the specified event in a user calendar. If the event allows proposals for new times, on responding tentative to the event, an invitee can choose to suggest an alternative time by including the proposedNewTime parameter. For more information on how to propose a time, and how to receive and accept a new time proposal, see Propose new meeting times.
+- `groupEventUpdateExtension`
+- `groupGetCalendar` — The group's calendar. Read-only.
+- `groupGetEvent` — Get an event object.
+- `groupListCalendarView` — Get the occurrences, exceptions, and single instances of events in a calendar view defined by a time range, from the default calendar of a group.
+- `groupListEvent` — Retrieve a list of event objects.
+- `groupUpdateEvent`
+- `microsoftOutlookWebhookReceive` — Read a Microsoft Outlook webhook into trigger events.
+- `placeAsBuildingCheckInGetCount`
+- `placeAsBuildingCreateCheckIn`
+- `placeAsBuildingDeleteCheckIn`
+- `placeAsBuildingDeleteMap` — Delete the map of a specific building.
+- `placeAsBuildingGetCheckIn` — A subresource of a place object that indicates the check-in status of an Outlook calendar event booked at the place.
+- `placeAsBuildingGetMap` — Get the map of a building in IMDF format.
+- `placeAsBuildingListCheckIn` — A subresource of a place object that indicates the check-in status of an Outlook calendar event booked at the place.
+- `placeAsBuildingMapCreateFootprint`
+- `placeAsBuildingMapCreateLevel`
+- `placeAsBuildingMapDeleteFootprint`
+- `placeAsBuildingMapDeleteLevel`
+- `placeAsBuildingMapFootprintGetCount`
+- `placeAsBuildingMapGetFootprint` — Represents the approximate physical extent of a referenced building. It corresponds to footprint.geojson in IMDF format.
+- `placeAsBuildingMapGetLevel` — Represents a physical floor structure within a building. It corresponds to level.geojson in IMDF format.
+- `placeAsBuildingMapLevelCreateFixture`
+- `placeAsBuildingMapLevelCreateSection`
+- `placeAsBuildingMapLevelCreateUnit`
+- `placeAsBuildingMapLevelDeleteFixture` — Delete a fixture on a specified floor.
+- `placeAsBuildingMapLevelDeleteSection`
+- `placeAsBuildingMapLevelDeleteUnit` — Delete a unitMap object.
+- `placeAsBuildingMapLevelFixtureGetCount`
+- `placeAsBuildingMapLevelGetCount`
+- `placeAsBuildingMapLevelGetFixture` — Collection of fixtures (such as furniture or equipment) on this level. Supports upsert.
+- `placeAsBuildingMapLevelGetSection` — Collection of sections (such as zones or partitions) on this level. Supports upsert.
+- `placeAsBuildingMapLevelGetUnit` — Collection of units (such as rooms or offices) on this level. Supports upsert.
+- `placeAsBuildingMapLevelListFixture` — Get a list of the fixtureMap objects and their properties.
+- `placeAsBuildingMapLevelListSection` — Get a list of the sectionMap objects and their properties.
+- `placeAsBuildingMapLevelListUnit` — Get a list of the unitMap objects and their properties.
+- `placeAsBuildingMapLevelSectionGetCount`
+- `placeAsBuildingMapLevelUnitGetCount`
+- `placeAsBuildingMapLevelUpdateFixture` — Update the properties of an existing fixtureMap object in IMDF format on a specified floor, or create one if it doesn't exist.
+- `placeAsBuildingMapLevelUpdateSection`
+- `placeAsBuildingMapLevelUpdateUnit` — Update the properties of an existing unitMap object in IMDF format on a specified floor, or create one if it doesn't exist.
+- `placeAsBuildingMapListFootprint` — Get a list of footprintMap objects for building footprints and their properties.
+- `placeAsBuildingMapListLevel` — Get a list of the levelMap objects and their properties.
+- `placeAsBuildingMapUpdateFootprint`
+- `placeAsBuildingMapUpdateLevel`
+- `placeAsBuildingUpdateCheckIn`
+- `placeAsBuildingUpdateMap`
+- `placeAsDeskCheckInGetCount`
+- `placeAsDeskCreateCheckIn`
+- `placeAsDeskDeleteCheckIn`
+- `placeAsDeskGetCheckIn` — A subresource of a place object that indicates the check-in status of an Outlook calendar event booked at the place.
+- `placeAsDeskListCheckIn` — A subresource of a place object that indicates the check-in status of an Outlook calendar event booked at the place.
+- `placeAsDeskUpdateCheckIn`
+- `placeAsFloorCheckInGetCount`
+- `placeAsFloorCreateCheckIn`
+- `placeAsFloorDeleteCheckIn`
+- `placeAsFloorGetCheckIn` — A subresource of a place object that indicates the check-in status of an Outlook calendar event booked at the place.
+- `placeAsFloorListCheckIn` — A subresource of a place object that indicates the check-in status of an Outlook calendar event booked at the place.
+- `placeAsFloorUpdateCheckIn`
+- `placeAsRoomCheckInGetCount`
+- `placeAsRoomCreateCheckIn`
+- `placeAsRoomDeleteCheckIn`
+- `placeAsRoomGetCheckIn` — A subresource of a place object that indicates the check-in status of an Outlook calendar event booked at the place.
+- `placeAsRoomListCheckInGetCount`
+- `placeAsRoomListCheckIn` — A subresource of a place object that indicates the check-in status of an Outlook calendar event booked at the place.
+- `placeAsRoomListCreateCheckIn`
+- `placeAsRoomListCreateRoom`
+- `placeAsRoomListCreateWorkspace`
+- `placeAsRoomListDeleteCheckIn`
+- `placeAsRoomListDeleteRoom`
+- `placeAsRoomListDeleteWorkspace`
+- `placeAsRoomListGetCheckIn` — A subresource of a place object that indicates the check-in status of an Outlook calendar event booked at the place.
+- `placeAsRoomListGetRoom`
+- `placeAsRoomListGetWorkspace`
+- `placeAsRoomListListCheckIn` — A subresource of a place object that indicates the check-in status of an Outlook calendar event booked at the place.
+- `placeAsRoomListListRoom`
+- `placeAsRoomListListWorkspace`
+- `placeAsRoomListRoomCheckInGetCount`
+- `placeAsRoomListRoomCreateCheckIn`
+- `placeAsRoomListRoomDeleteCheckIn`
+- `placeAsRoomListRoomGetCheckIn` — A subresource of a place object that indicates the check-in status of an Outlook calendar event booked at the place.
+- `placeAsRoomListRoomGetCount`
+- `placeAsRoomListRoomListCheckIn` — A subresource of a place object that indicates the check-in status of an Outlook calendar event booked at the place.
+- `placeAsRoomListRoomUpdateCheckIn`
+- `placeAsRoomListUpdateCheckIn`
+- `placeAsRoomListUpdateRoom`
+- `placeAsRoomListUpdateWorkspace`
+- `placeAsRoomListWorkspaceCheckInGetCount`
+- `placeAsRoomListWorkspaceCreateCheckIn`
+- `placeAsRoomListWorkspaceDeleteCheckIn`
+- `placeAsRoomListWorkspaceGetCheckIn` — A subresource of a place object that indicates the check-in status of an Outlook calendar event booked at the place.
+- `placeAsRoomListWorkspaceGetCount`
+- `placeAsRoomListWorkspaceListCheckIn` — A subresource of a place object that indicates the check-in status of an Outlook calendar event booked at the place.
+- `placeAsRoomListWorkspaceUpdateCheckIn`
+- `placeAsRoomUpdateCheckIn`
+- `placeAsSectionCheckInGetCount`
+- `placeAsSectionCreateCheckIn`
+- `placeAsSectionDeleteCheckIn`
+- `placeAsSectionGetCheckIn` — A subresource of a place object that indicates the check-in status of an Outlook calendar event booked at the place.
+- `placeAsSectionListCheckIn` — A subresource of a place object that indicates the check-in status of an Outlook calendar event booked at the place.
+- `placeAsSectionUpdateCheckIn`
+- `placeAsWorkspaceCheckInGetCount`
+- `placeAsWorkspaceCreateCheckIn`
+- `placeAsWorkspaceDeleteCheckIn`
+- `placeAsWorkspaceGetCheckIn` — A subresource of a place object that indicates the check-in status of an Outlook calendar event booked at the place.
+- `placeAsWorkspaceListCheckIn` — A subresource of a place object that indicates the check-in status of an Outlook calendar event booked at the place.
+- `placeAsWorkspaceUpdateCheckIn`
+- `placeCheckInGetCount`
+- `placeCreateCheckIn` — Create a new checkInClaim object to record the check-in status for a specific place, such as a desk or a room, associated with a specific calendar reservation. This check-in confirms that the reserved space is in use and prevents automatic release if auto-release policies are configured for that place.
+- `placeCreatePlace` — Create a new place object. You can also use this method to create the following child object types: building, floor, section, room, workspace, or desk.
+- `placeDeleteCheckIn`
+- `placeDeletePlace` — Delete a place object. You can also use this method to delete the following child object types: building, floor, section, or desk.
+- `placeDescendant`
+- `placeGetCheckIn` — Read the properties and relationships of a checkInClaim object. This API provides the check-in status for a specific place, such as a desk, room, or workspace, associated with a particular reservation.
+- `placeGetCountAsBuilding`
+- `placeGetCountAsDesk`
+- `placeGetCountAsFloor`
+- `placeGetCountAsRoomList`
+- `placeGetCountAsRoom`
+- `placeGetCountAsSection`
+- `placeGetCountAsWorkspace`
+- `placeGetCount`
+- `placeGetPlaceAsBuilding` — Get a collection of the specified type of place objects defined in a tenant. You can do the following for a given tenant: - List all buildings. - List all floors. - List all sections. - List all desks. - List all rooms. - List all workspaces. - List all room lists. - List rooms in a specific room list. - List workspaces in a specific room list.
+- `placeGetPlaceAsDesk` — Get a collection of the specified type of place objects defined in a tenant. You can do the following for a given tenant: - List all buildings. - List all floors. - List all sections. - List all desks. - List all rooms. - List all workspaces. - List all room lists. - List rooms in a specific room list. - List workspaces in a specific room list.
+- `placeGetPlaceAsFloor` — Get a collection of the specified type of place objects defined in a tenant. You can do the following for a given tenant: - List all buildings. - List all floors. - List all sections. - List all desks. - List all rooms. - List all workspaces. - List all room lists. - List rooms in a specific room list. - List workspaces in a specific room list.
+- `placeGetPlaceAsRoomList` — Read the properties of a place object specified by its ID. The place object can be one of the following types: The listed resources are derived from the place object.
+- `placeGetPlaceAsRoom` — Get a collection of the specified type of place objects defined in a tenant. You can do the following for a given tenant: - List all buildings. - List all floors. - List all sections. - List all desks. - List all rooms. - List all workspaces. - List all room lists. - List rooms in a specific room list. - List workspaces in a specific room list.
+- `placeGetPlaceAsSection` — Get a collection of the specified type of place objects defined in a tenant. You can do the following for a given tenant: - List all buildings. - List all floors. - List all sections. - List all desks. - List all rooms. - List all workspaces. - List all room lists. - List rooms in a specific room list. - List workspaces in a specific room list.
+- `placeGetPlaceAsWorkspace` — Get a collection of the specified type of place objects defined in a tenant. You can do the following for a given tenant: - List all buildings. - List all floors. - List all sections. - List all desks. - List all rooms. - List all workspaces. - List all room lists. - List rooms in a specific room list. - List workspaces in a specific room list.
+- `placeListCheckIn` — Read the properties and relationships of a checkInClaim object. This API provides the check-in status for a specific place, such as a desk, room, or workspace, associated with a particular reservation.
+- `placeListPlaceAsBuilding` — Get a collection of the specified type of place objects defined in a tenant. You can do the following for a given tenant: - List all buildings. - List all floors. - List all sections. - List all desks. - List all rooms. - List all workspaces. - List all room lists. - List rooms in a specific room list. - List workspaces in a specific room list.
+- `placeListPlaceAsDesk` — Get a collection of the specified type of place objects defined in a tenant. You can do the following for a given tenant: - List all buildings. - List all floors. - List all sections. - List all desks. - List all rooms. - List all workspaces. - List all room lists. - List rooms in a specific room list. - List workspaces in a specific room list.
+- `placeListPlaceAsFloor` — Get a collection of the specified type of place objects defined in a tenant. You can do the following for a given tenant: - List all buildings. - List all floors. - List all sections. - List all desks. - List all rooms. - List all workspaces. - List all room lists. - List rooms in a specific room list. - List workspaces in a specific room list.
+- `placeListPlaceAsRoomList` — Read the properties of a place object specified by its ID. The place object can be one of the following types: The listed resources are derived from the place object.
+- `placeListPlaceAsRoom` — Get a collection of the specified type of place objects defined in a tenant. You can do the following for a given tenant: - List all buildings. - List all floors. - List all sections. - List all desks. - List all rooms. - List all workspaces. - List all room lists. - List rooms in a specific room list. - List workspaces in a specific room list.
+- `placeListPlaceAsSection` — Get a collection of the specified type of place objects defined in a tenant. You can do the following for a given tenant: - List all buildings. - List all floors. - List all sections. - List all desks. - List all rooms. - List all workspaces. - List all room lists. - List rooms in a specific room list. - List workspaces in a specific room list.
+- `placeListPlaceAsWorkspace` — Get a collection of the specified type of place objects defined in a tenant. You can do the following for a given tenant: - List all buildings. - List all floors. - List all sections. - List all desks. - List all rooms. - List all workspaces. - List all room lists. - List rooms in a specific room list. - List workspaces in a specific room list.
+- `placeUpdateCheckIn`
+- `placeUpdatePlace` — Update the properties of place object that can be a building, floor, section, desk, room, workspace, or roomList. You can identify the place by specifying the id property.
+- `userCalendarAllowedCalendarSharingRole2`
+- `userCalendarAllowedCalendarSharingRole`
+- `userCalendarCalendarPermissionGetCount2`
+- `userCalendarCalendarPermissionGetCount`
+- `userCalendarCalendarViewDelta2` — Get a set of event resources that have been added, deleted, or updated in a calendarView (a range of events defined by start and end dates) of the user's primary calendar. Typically, synchronizing events in a calendarView in a local store entails a round of multiple delta function calls. The initial call is a full synchronization, and every subsequent delta call in the same round gets the incremental changes (additions, deletions, or updates). This allows you to maintain and synchronize a local store of events in the specified calendarView, without having to fetch all the events of that calendar from the server every time.
+- `userCalendarCalendarViewDelta` — Get a set of event resources that have been added, deleted, or updated in a calendarView (a range of events defined by start and end dates) of the user's primary calendar. Typically, synchronizing events in a calendarView in a local store entails a round of multiple delta function calls. The initial call is a full synchronization, and every subsequent delta call in the same round gets the incremental changes (additions, deletions, or updates). This allows you to maintain and synchronize a local store of events in the specified calendarView, without having to fetch all the events of that calendar from the server every time.
+- `userCalendarCreateCalendarPermission2`
+- `userCalendarCreateCalendarPermission`
+- `userCalendarCreateEvent2`
+- `userCalendarCreateEvent`
+- `userCalendarDeleteCalendarPermission2`
+- `userCalendarDeleteCalendarPermission` — Delete calendarPermission.
+- `userCalendarDeleteEvent2`
+- `userCalendarDeleteEvent`
+- `userCalendarEventAccept2` — Accept the specified event in a user calendar.
+- `userCalendarEventAccept` — Accept the specified event in a user calendar.
+- `userCalendarEventAttachmentCreateUploadSession2` — Create an upload session that allows an app to iteratively upload ranges of a file, so as to attach the file to the specified Outlook item. The item can be a message or event. Use this approach to attach a file if the file size is between 3 MB and 150 MB. To attach a file that's smaller than 3 MB, do a POST operation on the attachments navigation property of the Outlook item; see how to do this for a message or for an event. As part of the response, this action returns an upload URL that you can use in subsequent sequential PUT queries. Request headers for each PUT operation let you specify the exact range of bytes to be uploaded. This allows transfer to be resumed, in case the network connection is dropped during upload. The following are the steps to attach a file to an Outlook item using an upload session: See attach large files to Outlook messages or events for an example.
+- `userCalendarEventAttachmentCreateUploadSession` — Create an upload session that allows an app to iteratively upload ranges of a file, so as to attach the file to the specified Outlook item. The item can be a message or event. Use this approach to attach a file if the file size is between 3 MB and 150 MB. To attach a file that's smaller than 3 MB, do a POST operation on the attachments navigation property of the Outlook item; see how to do this for a message or for an event. As part of the response, this action returns an upload URL that you can use in subsequent sequential PUT queries. Request headers for each PUT operation let you specify the exact range of bytes to be uploaded. This allows transfer to be resumed, in case the network connection is dropped during upload. The following are the steps to attach a file to an Outlook item using an upload session: See attach large files to Outlook messages or events for an example.
+- `userCalendarEventAttachmentGetCount2`
+- `userCalendarEventAttachmentGetCount`
+- `userCalendarEventCancel2` — This action allows the organizer of a meeting to send a cancellation message and cancel the event. The action moves the event to the Deleted Items folder. The organizer can also cancel an occurrence of a recurring meeting by providing the occurrence event ID. An attendee calling this action gets an error (HTTP 400 Bad Request), with the following error message: 'Your request can't be completed. You need to be an organizer to cancel a meeting.' This action differs from Delete in that Cancel is available to only the organizer, and lets the organizer send a custom message to the attendees about the cancellation.
+- `userCalendarEventCancel` — This action allows the organizer of a meeting to send a cancellation message and cancel the event. The action moves the event to the Deleted Items folder. The organizer can also cancel an occurrence of a recurring meeting by providing the occurrence event ID. An attendee calling this action gets an error (HTTP 400 Bad Request), with the following error message: 'Your request can't be completed. You need to be an organizer to cancel a meeting.' This action differs from Delete in that Cancel is available to only the organizer, and lets the organizer send a custom message to the attendees about the cancellation.
+- `userCalendarEventCreateAttachment2`
+- `userCalendarEventCreateAttachment`
+- `userCalendarEventCreateExtension2`
+- `userCalendarEventCreateExtension`
+- `userCalendarEventDecline2` — Decline invitation to the specified event in a user calendar. If the event allows proposals for new times, on declining the event, an invitee can choose to suggest an alternative time by including the proposedNewTime parameter. For more information on how to propose a time, and how to receive and accept a new time proposal, see Propose new meeting times.
+- `userCalendarEventDecline` — Decline invitation to the specified event in a user calendar. If the event allows proposals for new times, on declining the event, an invitee can choose to suggest an alternative time by including the proposedNewTime parameter. For more information on how to propose a time, and how to receive and accept a new time proposal, see Propose new meeting times.
+- `userCalendarEventDeleteAttachment2`
+- `userCalendarEventDeleteAttachment`
+- `userCalendarEventDeleteExtension2`
+- `userCalendarEventDeleteExtension`
+- `userCalendarEventDelta2` — Get a set of event resources that have been added, deleted, or updated in a calendarView (a range of events defined by start and end dates) of the user's primary calendar. Typically, synchronizing events in a calendarView in a local store entails a round of multiple delta function calls. The initial call is a full synchronization, and every subsequent delta call in the same round gets the incremental changes (additions, deletions, or updates). This allows you to maintain and synchronize a local store of events in the specified calendarView, without having to fetch all the events of that calendar from the server every time.
+- `userCalendarEventDelta` — Get a set of event resources that have been added, deleted, or updated in a calendarView (a range of events defined by start and end dates) of the user's primary calendar. Typically, synchronizing events in a calendarView in a local store entails a round of multiple delta function calls. The initial call is a full synchronization, and every subsequent delta call in the same round gets the incremental changes (additions, deletions, or updates). This allows you to maintain and synchronize a local store of events in the specified calendarView, without having to fetch all the events of that calendar from the server every time.
+- `userCalendarEventDismissReminder2` — Dismiss a reminder that has been triggered for an event in a user calendar.
+- `userCalendarEventDismissReminder` — Dismiss a reminder that has been triggered for an event in a user calendar.
+- `userCalendarEventExtensionGetCount2`
+- `userCalendarEventExtensionGetCount`
+- `userCalendarEventForward2` — This action allows the organizer or attendee of a meeting event to forward the meeting request to a new recipient. If the meeting event is forwarded from an attendee's Microsoft 365 mailbox to another recipient, this action also sends a message to notify the organizer of the forwarding, and adds the recipient to the organizer's copy of the meeting event. This convenience is not available when forwarding from an Outlook.com account.
+- `userCalendarEventForward` — This action allows the organizer or attendee of a meeting event to forward the meeting request to a new recipient. If the meeting event is forwarded from an attendee's Microsoft 365 mailbox to another recipient, this action also sends a message to notify the organizer of the forwarding, and adds the recipient to the organizer's copy of the meeting event. This convenience is not available when forwarding from an Outlook.com account.
+- `userCalendarEventGetAttachment2` — The collection of FileAttachment, ItemAttachment, and referenceAttachment attachments for the event. Navigation property. Read-only. Nullable.
+- `userCalendarEventGetAttachment` — The collection of FileAttachment, ItemAttachment, and referenceAttachment attachments for the event. Navigation property. Read-only. Nullable.
+- `userCalendarEventGetCalendar2` — The calendar that contains the event. Navigation property. Read-only.
+- `userCalendarEventGetCalendar` — The calendar that contains the event. Navigation property. Read-only.
+- `userCalendarEventGetCount2`
+- `userCalendarEventGetCount`
+- `userCalendarEventGetExtension2` — The collection of open extensions defined for the event. Nullable.
+- `userCalendarEventGetExtension` — The collection of open extensions defined for the event. Nullable.
+- `userCalendarEventInstanceDelta2` — Get a set of event resources that have been added, deleted, or updated in a calendarView (a range of events defined by start and end dates) of the user's primary calendar. Typically, synchronizing events in a calendarView in a local store entails a round of multiple delta function calls. The initial call is a full synchronization, and every subsequent delta call in the same round gets the incremental changes (additions, deletions, or updates). This allows you to maintain and synchronize a local store of events in the specified calendarView, without having to fetch all the events of that calendar from the server every time.
+- `userCalendarEventInstanceDelta` — Get a set of event resources that have been added, deleted, or updated in a calendarView (a range of events defined by start and end dates) of the user's primary calendar. Typically, synchronizing events in a calendarView in a local store entails a round of multiple delta function calls. The initial call is a full synchronization, and every subsequent delta call in the same round gets the incremental changes (additions, deletions, or updates). This allows you to maintain and synchronize a local store of events in the specified calendarView, without having to fetch all the events of that calendar from the server every time.
+- `userCalendarEventListAttachment2` — The collection of FileAttachment, ItemAttachment, and referenceAttachment attachments for the event. Navigation property. Read-only. Nullable.
+- `userCalendarEventListAttachment` — The collection of FileAttachment, ItemAttachment, and referenceAttachment attachments for the event. Navigation property. Read-only. Nullable.
+- `userCalendarEventListExtension2` — The collection of open extensions defined for the event. Nullable.
+- `userCalendarEventListExtension` — The collection of open extensions defined for the event. Nullable.
+- `userCalendarEventListInstance2` — The occurrences of a recurring series, if the event is a series master. This property includes occurrences that are part of the recurrence pattern, and exceptions modified, but doesn't include occurrences canceled from the series. Navigation property. Read-only. Nullable.
+- `userCalendarEventListInstance` — The occurrences of a recurring series, if the event is a series master. This property includes occurrences that are part of the recurrence pattern, and exceptions modified, but doesn't include occurrences canceled from the series. Navigation property. Read-only. Nullable.
+- `userCalendarEventPermanentDelete2`
+- `userCalendarEventPermanentDelete`
+- `userCalendarEventSnoozeReminder2` — Postpone a reminder for an event in a user calendar until a new time.
+- `userCalendarEventSnoozeReminder` — Postpone a reminder for an event in a user calendar until a new time.
+- `userCalendarEventTentativelyAccept2` — Tentatively accept the specified event in a user calendar. If the event allows proposals for new times, on responding tentative to the event, an invitee can choose to suggest an alternative time by including the proposedNewTime parameter. For more information on how to propose a time, and how to receive and accept a new time proposal, see Propose new meeting times.
+- `userCalendarEventTentativelyAccept` — Tentatively accept the specified event in a user calendar. If the event allows proposals for new times, on responding tentative to the event, an invitee can choose to suggest an alternative time by including the proposedNewTime parameter. For more information on how to propose a time, and how to receive and accept a new time proposal, see Propose new meeting times.
+- `userCalendarEventUpdateExtension2`
+- `userCalendarEventUpdateExtension`
+- `userCalendarGetCalendarPermission2` — The permissions of the users with whom the calendar is shared.
+- `userCalendarGetCalendarPermission` — Get the specified permissions object of a user or group calendar that has been shared.
+- `userCalendarGetCount`
+- `userCalendarGetEvent2` — The events in the calendar. Navigation property. Read-only.
+- `userCalendarGetEvent` — The events in the calendar. Navigation property. Read-only.
+- `userCalendarGetSchedule2` — Get the free/busy availability information for a collection of users, distributions lists, or resources (rooms or equipment) for a specified time period.
+- `userCalendarGetSchedule` — Get the free/busy availability information for a collection of users, distributions lists, or resources (rooms or equipment) for a specified time period.
+- `userCalendarGroupCalendarAllowedCalendarSharingRole`
+- `userCalendarGroupCalendarCalendarPermissionGetCount`
+- `userCalendarGroupCalendarCalendarViewDelta` — Get a set of event resources that have been added, deleted, or updated in a calendarView (a range of events defined by start and end dates) of the user's primary calendar. Typically, synchronizing events in a calendarView in a local store entails a round of multiple delta function calls. The initial call is a full synchronization, and every subsequent delta call in the same round gets the incremental changes (additions, deletions, or updates). This allows you to maintain and synchronize a local store of events in the specified calendarView, without having to fetch all the events of that calendar from the server every time.
+- `userCalendarGroupCalendarCreateCalendarPermission`
+- `userCalendarGroupCalendarCreateEvent`
+- `userCalendarGroupCalendarDeleteCalendarPermission`
+- `userCalendarGroupCalendarDeleteEvent`
+- `userCalendarGroupCalendarEventAccept` — Accept the specified event in a user calendar.
+- `userCalendarGroupCalendarEventAttachmentCreateUploadSession` — Create an upload session that allows an app to iteratively upload ranges of a file, so as to attach the file to the specified Outlook item. The item can be a message or event. Use this approach to attach a file if the file size is between 3 MB and 150 MB. To attach a file that's smaller than 3 MB, do a POST operation on the attachments navigation property of the Outlook item; see how to do this for a message or for an event. As part of the response, this action returns an upload URL that you can use in subsequent sequential PUT queries. Request headers for each PUT operation let you specify the exact range of bytes to be uploaded. This allows transfer to be resumed, in case the network connection is dropped during upload. The following are the steps to attach a file to an Outlook item using an upload session: See attach large files to Outlook messages or events for an example.
+- `userCalendarGroupCalendarEventAttachmentGetCount`
+- `userCalendarGroupCalendarEventCancel` — This action allows the organizer of a meeting to send a cancellation message and cancel the event. The action moves the event to the Deleted Items folder. The organizer can also cancel an occurrence of a recurring meeting by providing the occurrence event ID. An attendee calling this action gets an error (HTTP 400 Bad Request), with the following error message: 'Your request can't be completed. You need to be an organizer to cancel a meeting.' This action differs from Delete in that Cancel is available to only the organizer, and lets the organizer send a custom message to the attendees about the cancellation.
+- `userCalendarGroupCalendarEventCreateAttachment`
+- `userCalendarGroupCalendarEventCreateExtension`
+- `userCalendarGroupCalendarEventDecline` — Decline invitation to the specified event in a user calendar. If the event allows proposals for new times, on declining the event, an invitee can choose to suggest an alternative time by including the proposedNewTime parameter. For more information on how to propose a time, and how to receive and accept a new time proposal, see Propose new meeting times.
+- `userCalendarGroupCalendarEventDeleteAttachment`
+- `userCalendarGroupCalendarEventDeleteExtension`
+- `userCalendarGroupCalendarEventDelta` — Get a set of event resources that have been added, deleted, or updated in a calendarView (a range of events defined by start and end dates) of the user's primary calendar. Typically, synchronizing events in a calendarView in a local store entails a round of multiple delta function calls. The initial call is a full synchronization, and every subsequent delta call in the same round gets the incremental changes (additions, deletions, or updates). This allows you to maintain and synchronize a local store of events in the specified calendarView, without having to fetch all the events of that calendar from the server every time.
+- `userCalendarGroupCalendarEventDismissReminder` — Dismiss a reminder that has been triggered for an event in a user calendar.
+- `userCalendarGroupCalendarEventExtensionGetCount`
+- `userCalendarGroupCalendarEventForward` — This action allows the organizer or attendee of a meeting event to forward the meeting request to a new recipient. If the meeting event is forwarded from an attendee's Microsoft 365 mailbox to another recipient, this action also sends a message to notify the organizer of the forwarding, and adds the recipient to the organizer's copy of the meeting event. This convenience is not available when forwarding from an Outlook.com account.
+- `userCalendarGroupCalendarEventGetAttachment` — The collection of FileAttachment, ItemAttachment, and referenceAttachment attachments for the event. Navigation property. Read-only. Nullable.
+- `userCalendarGroupCalendarEventGetCalendar` — The calendar that contains the event. Navigation property. Read-only.
+- `userCalendarGroupCalendarEventGetCount`
+- `userCalendarGroupCalendarEventGetExtension` — The collection of open extensions defined for the event. Nullable.
+- `userCalendarGroupCalendarEventInstanceDelta` — Get a set of event resources that have been added, deleted, or updated in a calendarView (a range of events defined by start and end dates) of the user's primary calendar. Typically, synchronizing events in a calendarView in a local store entails a round of multiple delta function calls. The initial call is a full synchronization, and every subsequent delta call in the same round gets the incremental changes (additions, deletions, or updates). This allows you to maintain and synchronize a local store of events in the specified calendarView, without having to fetch all the events of that calendar from the server every time.
+- `userCalendarGroupCalendarEventListAttachment` — The collection of FileAttachment, ItemAttachment, and referenceAttachment attachments for the event. Navigation property. Read-only. Nullable.
+- `userCalendarGroupCalendarEventListExtension` — The collection of open extensions defined for the event. Nullable.
+- `userCalendarGroupCalendarEventListInstance` — The occurrences of a recurring series, if the event is a series master. This property includes occurrences that are part of the recurrence pattern, and exceptions modified, but doesn't include occurrences canceled from the series. Navigation property. Read-only. Nullable.
+- `userCalendarGroupCalendarEventPermanentDelete`
+- `userCalendarGroupCalendarEventSnoozeReminder` — Postpone a reminder for an event in a user calendar until a new time.
+- `userCalendarGroupCalendarEventTentativelyAccept` — Tentatively accept the specified event in a user calendar. If the event allows proposals for new times, on responding tentative to the event, an invitee can choose to suggest an alternative time by including the proposedNewTime parameter. For more information on how to propose a time, and how to receive and accept a new time proposal, see Propose new meeting times.
+- `userCalendarGroupCalendarEventUpdateExtension`
+- `userCalendarGroupCalendarGetCalendarPermission` — The permissions of the users with whom the calendar is shared.
+- `userCalendarGroupCalendarGetCount`
+- `userCalendarGroupCalendarGetEvent` — The events in the calendar. Navigation property. Read-only.
+- `userCalendarGroupCalendarGetSchedule` — Get the free/busy availability information for a collection of users, distributions lists, or resources (rooms or equipment) for a specified time period.
+- `userCalendarGroupCalendarListCalendarPermission` — The permissions of the users with whom the calendar is shared.
+- `userCalendarGroupCalendarListCalendarView` — The calendar view for the calendar. Navigation property. Read-only.
+- `userCalendarGroupCalendarListEvent` — The events in the calendar. Navigation property. Read-only.
+- `userCalendarGroupCalendarPermanentDelete`
+- `userCalendarGroupCalendarUpdateCalendarPermission`
+- `userCalendarGroupCalendarUpdateEvent`
+- `userCalendarGroupCreateCalendar`
+- `userCalendarGroupDeleteCalendar`
+- `userCalendarGroupGetCalendar` — The calendars in the calendar group. Navigation property. Read-only. Nullable.
+- `userCalendarGroupGetCount`
+- `userCalendarGroupListCalendar` — The calendars in the calendar group. Navigation property. Read-only. Nullable.
+- `userCalendarGroupUpdateCalendar`
+- `userCalendarListCalendarPermission2` — The permissions of the users with whom the calendar is shared.
+- `userCalendarListCalendarPermission` — Get a collection of calendarPermission resources that describe the identity and roles of users with whom the specified calendar has been shared or delegated. Here, the calendar can be a user calendar or group calendar.
+- `userCalendarListCalendarView2` — The calendar view for the calendar. Navigation property. Read-only.
+- `userCalendarListCalendarView` — The calendar view for the calendar. Navigation property. Read-only.
+- `userCalendarListEvent2` — The events in the calendar. Navigation property. Read-only.
+- `userCalendarListEvent` — The events in the calendar. Navigation property. Read-only.
+- `userCalendarPermanentDelete2` — Permanently delete a calendar folder and the events that it contains and remove them from the mailbox. For more information about item retention, see Configure deleted item retention and recoverable items quotas.
+- `userCalendarPermanentDelete`
+- `userCalendarUpdateCalendarPermission2`
+- `userCalendarUpdateCalendarPermission` — Update the permissions assigned to an existing share recipient or delegate, through the corresponding <b>calendarPermission</b> object for a calendar.
+- `userCalendarUpdateEvent2`
+- `userCalendarUpdateEvent`
+- `userCalendarViewDelta` — Get a set of event resources that have been added, deleted, or updated in a calendarView (a range of events defined by start and end dates) of the user's primary calendar. Typically, synchronizing events in a calendarView in a local store entails a round of multiple delta function calls. The initial call is a full synchronization, and every subsequent delta call in the same round gets the incremental changes (additions, deletions, or updates). This allows you to maintain and synchronize a local store of events in the specified calendarView, without having to fetch all the events of that calendar from the server every time.
+- `userContactCreateExtension`
+- `userContactDeleteExtension`
+- `userContactDeletePhotoContent` — Optional contact picture. You can get or set a photo for a contact.
+- `userContactDelta` — Get a set of contacts that have been added, deleted, or updated in a specified folder. A delta function call for contacts in a folder is similar to a GET request, except that by appropriately applying state tokens in one or more of these calls, you can query for incremental changes in the contacts in that folder. This allows you to maintain and synchronize a local store of a user's contacts without having to fetch the entire set of contacts from the server every time.
+- `userContactExtensionGetCount`
+- `userContactFolderChildFolderContactCreateExtension`
+- `userContactFolderChildFolderContactDeleteExtension`
+- `userContactFolderChildFolderContactDeletePhotoContent` — Optional contact picture. You can get or set a photo for a contact.
+- `userContactFolderChildFolderContactDelta` — Get a set of contacts that have been added, deleted, or updated in a specified folder. A delta function call for contacts in a folder is similar to a GET request, except that by appropriately applying state tokens in one or more of these calls, you can query for incremental changes in the contacts in that folder. This allows you to maintain and synchronize a local store of a user's contacts without having to fetch the entire set of contacts from the server every time.
+- `userContactFolderChildFolderContactExtensionGetCount`
+- `userContactFolderChildFolderContactGetCount`
+- `userContactFolderChildFolderContactGetExtension` — The collection of open extensions defined for the contact. Read-only. Nullable.
+- `userContactFolderChildFolderContactGetPhotoContent` — Optional contact picture. You can get or set a photo for a contact.
+- `userContactFolderChildFolderContactGetPhoto` — Optional contact picture. You can get or set a photo for a contact.
+- `userContactFolderChildFolderContactListExtension` — The collection of open extensions defined for the contact. Read-only. Nullable.
+- `userContactFolderChildFolderContactPermanentDelete`
+- `userContactFolderChildFolderContactSetPhotoContent` — Optional contact picture. You can get or set a photo for a contact.
+- `userContactFolderChildFolderContactUpdateExtension`
+- `userContactFolderChildFolderContactUpdatePhoto`
+- `userContactFolderChildFolderCreateContact`
+- `userContactFolderChildFolderDeleteContact`
+- `userContactFolderChildFolderDelta` — Get a set of contact folders that have been added, deleted, or removed from the user's mailbox. A delta function call for contact folders in a mailbox is similar to a GET request, except that by appropriately applying state tokens in one or more of these calls, you can query for incremental changes in the contact folders. This allows you to maintain and synchronize a local store of a user's contact folders without having to fetch all the contact folders of that mailbox from the server every time.
+- `userContactFolderChildFolderGetContact` — The contacts in the folder. Navigation property. Read-only. Nullable.
+- `userContactFolderChildFolderGetCount`
+- `userContactFolderChildFolderListContact` — The contacts in the folder. Navigation property. Read-only. Nullable.
+- `userContactFolderChildFolderPermanentDelete`
+- `userContactFolderChildFolderUpdateContact`
+- `userContactFolderContactCreateExtension`
+- `userContactFolderContactDeleteExtension`
+- `userContactFolderContactDeletePhotoContent` — Optional contact picture. You can get or set a photo for a contact.
+- `userContactFolderContactDelta` — Get a set of contacts that have been added, deleted, or updated in a specified folder. A delta function call for contacts in a folder is similar to a GET request, except that by appropriately applying state tokens in one or more of these calls, you can query for incremental changes in the contacts in that folder. This allows you to maintain and synchronize a local store of a user's contacts without having to fetch the entire set of contacts from the server every time.
+- `userContactFolderContactExtensionGetCount`
+- `userContactFolderContactGetCount`
+- `userContactFolderContactGetExtension` — The collection of open extensions defined for the contact. Read-only. Nullable.
+- `userContactFolderContactGetPhotoContent` — Optional contact picture. You can get or set a photo for a contact.
+- `userContactFolderContactGetPhoto` — Optional contact picture. You can get or set a photo for a contact.
+- `userContactFolderContactListExtension` — The collection of open extensions defined for the contact. Read-only. Nullable.
+- `userContactFolderContactPermanentDelete`
+- `userContactFolderContactSetPhotoContent` — Optional contact picture. You can get or set a photo for a contact.
+- `userContactFolderContactUpdateExtension`
+- `userContactFolderContactUpdatePhoto`
+- `userContactFolderCreateChildFolder`
+- `userContactFolderCreateContact`
+- `userContactFolderDeleteChildFolder`
+- `userContactFolderDeleteContact`
+- `userContactFolderDelta` — Get a set of contact folders that have been added, deleted, or removed from the user's mailbox. A delta function call for contact folders in a mailbox is similar to a GET request, except that by appropriately applying state tokens in one or more of these calls, you can query for incremental changes in the contact folders. This allows you to maintain and synchronize a local store of a user's contact folders without having to fetch all the contact folders of that mailbox from the server every time.
+- `userContactFolderGetChildFolder` — The collection of child folders in the folder. Navigation property. Read-only. Nullable.
+- `userContactFolderGetContact` — The contacts in the folder. Navigation property. Read-only. Nullable.
+- `userContactFolderGetCount`
+- `userContactFolderListChildFolder` — The collection of child folders in the folder. Navigation property. Read-only. Nullable.
+- `userContactFolderListContact` — The contacts in the folder. Navigation property. Read-only. Nullable.
+- `userContactFolderPermanentDelete`
+- `userContactFolderUpdateChildFolder`
+- `userContactFolderUpdateContact`
+- `userContactGetCount`
+- `userContactGetExtension` — The collection of open extensions defined for the contact. Read-only. Nullable.
+- `userContactGetPhotoContent` — Optional contact picture. You can get or set a photo for a contact.
+- `userContactGetPhoto` — Optional contact picture. You can get or set a photo for a contact.
+- `userContactListExtension` — The collection of open extensions defined for the contact. Read-only. Nullable.
+- `userContactPermanentDelete`
+- `userContactSetPhotoContent` — Optional contact picture. You can get or set a photo for a contact.
+- `userContactUpdateExtension`
+- `userContactUpdatePhoto`
+- `userCreateCalendarGroup`
+- `userCreateCalendar`
+- `userCreateContactFolder`
+- `userCreateContact`
+- `userCreateEvent`
+- `userCreateMailFolder`
+- `userCreateMessage`
+- `userDeleteCalendarGroup`
+- `userDeleteCalendar`
+- `userDeleteContactFolder`
+- `userDeleteContact`
+- `userDeleteEvent`
+- `userDeleteMailFolder`
+- `userDeleteMessage`
+- `userDeleteMessagesContent` — The unique identifier for an entity. Read-only.
+- `userEventAccept` — Accept the specified event in a user calendar.
+- `userEventAttachmentCreateUploadSession` — Create an upload session that allows an app to iteratively upload ranges of a file, so as to attach the file to the specified Outlook item. The item can be a message or event. Use this approach to attach a file if the file size is between 3 MB and 150 MB. To attach a file that's smaller than 3 MB, do a POST operation on the attachments navigation property of the Outlook item; see how to do this for a message or for an event. As part of the response, this action returns an upload URL that you can use in subsequent sequential PUT queries. Request headers for each PUT operation let you specify the exact range of bytes to be uploaded. This allows transfer to be resumed, in case the network connection is dropped during upload. The following are the steps to attach a file to an Outlook item using an upload session: See attach large files to Outlook messages or events for an example.
+- `userEventAttachmentGetCount`
+- `userEventCancel` — This action allows the organizer of a meeting to send a cancellation message and cancel the event. The action moves the event to the Deleted Items folder. The organizer can also cancel an occurrence of a recurring meeting by providing the occurrence event ID. An attendee calling this action gets an error (HTTP 400 Bad Request), with the following error message: 'Your request can't be completed. You need to be an organizer to cancel a meeting.' This action differs from Delete in that Cancel is available to only the organizer, and lets the organizer send a custom message to the attendees about the cancellation.
+- `userEventCreateAttachment`
+- `userEventCreateExtension`
+- `userEventDecline` — Decline invitation to the specified event in a user calendar. If the event allows proposals for new times, on declining the event, an invitee can choose to suggest an alternative time by including the proposedNewTime parameter. For more information on how to propose a time, and how to receive and accept a new time proposal, see Propose new meeting times.
+- `userEventDeleteAttachment`
+- `userEventDeleteExtension`
+- `userEventDelta` — Get a set of event resources that have been added, deleted, or updated in a calendarView (a range of events defined by start and end dates) of the user's primary calendar. Typically, synchronizing events in a calendarView in a local store entails a round of multiple delta function calls. The initial call is a full synchronization, and every subsequent delta call in the same round gets the incremental changes (additions, deletions, or updates). This allows you to maintain and synchronize a local store of events in the specified calendarView, without having to fetch all the events of that calendar from the server every time.
+- `userEventDismissReminder` — Dismiss a reminder that has been triggered for an event in a user calendar.
+- `userEventExtensionGetCount`
+- `userEventForward` — This action allows the organizer or attendee of a meeting event to forward the meeting request to a new recipient. If the meeting event is forwarded from an attendee's Microsoft 365 mailbox to another recipient, this action also sends a message to notify the organizer of the forwarding, and adds the recipient to the organizer's copy of the meeting event. This convenience is not available when forwarding from an Outlook.com account.
+- `userEventGetAttachment` — The collection of FileAttachment, ItemAttachment, and referenceAttachment attachments for the event. Navigation property. Read-only. Nullable.
+- `userEventGetCalendar` — The calendar that contains the event. Navigation property. Read-only.
+- `userEventGetCount`
+- `userEventGetExtension` — The collection of open extensions defined for the event. Nullable.
+- `userEventInstanceDelta` — Get a set of event resources that have been added, deleted, or updated in a calendarView (a range of events defined by start and end dates) of the user's primary calendar. Typically, synchronizing events in a calendarView in a local store entails a round of multiple delta function calls. The initial call is a full synchronization, and every subsequent delta call in the same round gets the incremental changes (additions, deletions, or updates). This allows you to maintain and synchronize a local store of events in the specified calendarView, without having to fetch all the events of that calendar from the server every time.
+- `userEventListAttachment` — The collection of FileAttachment, ItemAttachment, and referenceAttachment attachments for the event. Navigation property. Read-only. Nullable.
+- `userEventListExtension` — The collection of open extensions defined for the event. Nullable.
+- `userEventListInstance` — The occurrences of a recurring series, if the event is a series master. This property includes occurrences that are part of the recurrence pattern, and exceptions modified, but doesn't include occurrences canceled from the series. Navigation property. Read-only. Nullable.
+- `userEventPermanentDelete`
+- `userEventSnoozeReminder` — Postpone a reminder for an event in a user calendar until a new time.
+- `userEventTentativelyAccept` — Tentatively accept the specified event in a user calendar. If the event allows proposals for new times, on responding tentative to the event, an invitee can choose to suggest an alternative time by including the proposedNewTime parameter. For more information on how to propose a time, and how to receive and accept a new time proposal, see Propose new meeting times.
+- `userEventUpdateExtension`
+- `userGetCalendar2` — The user's calendars. Read-only. Nullable.
+- `userGetCalendarGroup` — The user's calendar groups. Read-only. Nullable.
+- `userGetCalendar` — The user's primary calendar. Read-only.
+- `userGetContactFolder` — The user's contacts folders. Read-only. Nullable.
+- `userGetContact` — The user's contacts. Read-only. Nullable.
+- `userGetEvent` — The user's events. Default is to show Events under the Default Calendar. Read-only. Nullable.
+- `userGetInferenceClassification` — Relevance classification of the user's messages based on explicit designations that override inferred relevance or importance.
+- `userGetMailFolder` — The user's mail folders. Read-only. Nullable.
+- `userGetMessage` — The messages in a mailbox or folder. Read-only. Nullable.
+- `userGetMessagesContent` — The unique identifier for an entity. Read-only.
+- `userInferenceClassificationCreateOverride`
+- `userInferenceClassificationDeleteOverride`
+- `userInferenceClassificationGetOverride` — A set of overrides for a user to always classify messages from specific senders in certain ways: focused, or other. Read-only. Nullable.
+- `userInferenceClassificationListOverride` — A set of overrides for a user to always classify messages from specific senders in certain ways: focused, or other. Read-only. Nullable.
+- `userInferenceClassificationOverrideGetCount`
+- `userInferenceClassificationUpdateOverride`
+- `userListCalendarGroup` — The user's calendar groups. Read-only. Nullable.
+- `userListCalendarView` — The calendar view for the calendar. Read-only. Nullable.
+- `userListCalendar` — The user's calendars. Read-only. Nullable.
+- `userListContactFolder` — The user's contacts folders. Read-only. Nullable.
+- `userListContact` — The user's contacts. Read-only. Nullable.
+- `userListEvent` — The user's events. Default is to show Events under the Default Calendar. Read-only. Nullable.
+- `userListMailFolder` — The user's mail folders. Read-only. Nullable.
+- `userListMessage` — The messages in a mailbox or folder. Read-only. Nullable.
+- `userMailFolderChildFolderCopy` — Copy a mailfolder and its contents to another mailfolder.
+- `userMailFolderChildFolderCreateMessageRule`
+- `userMailFolderChildFolderCreateMessage`
+- `userMailFolderChildFolderDeleteMessageRule`
+- `userMailFolderChildFolderDeleteMessage`
+- `userMailFolderChildFolderDeleteMessagesContent` — The unique identifier for an entity. Read-only.
+- `userMailFolderChildFolderDelta` — Get a set of mail folders that have been added, deleted, or removed from the user's mailbox. A delta function call for mail folders in a mailbox is similar to a GET request, except that by appropriately applying state tokens in one or more of these calls, you can query for incremental changes in the mail folders. This allows you to maintain and synchronize a local store of a user's mail folders without having to fetch all the mail folders of that mailbox from the server every time.
+- `userMailFolderChildFolderGetCount`
+- `userMailFolderChildFolderGetMessageRule` — The collection of rules that apply to the user's Inbox folder.
+- `userMailFolderChildFolderGetMessage` — The collection of messages in the mailFolder.
+- `userMailFolderChildFolderGetMessagesContent` — The unique identifier for an entity. Read-only.
+- `userMailFolderChildFolderListMessageRule` — The collection of rules that apply to the user's Inbox folder.
+- `userMailFolderChildFolderListMessage` — The collection of messages in the mailFolder.
+- `userMailFolderChildFolderMessageAttachmentCreateUploadSession` — Create an upload session that allows an app to iteratively upload ranges of a file, so as to attach the file to the specified Outlook item. The item can be a message or event. Use this approach to attach a file if the file size is between 3 MB and 150 MB. To attach a file that's smaller than 3 MB, do a POST operation on the attachments navigation property of the Outlook item; see how to do this for a message or for an event. As part of the response, this action returns an upload URL that you can use in subsequent sequential PUT queries. Request headers for each PUT operation let you specify the exact range of bytes to be uploaded. This allows transfer to be resumed, in case the network connection is dropped during upload. The following are the steps to attach a file to an Outlook item using an upload session: See attach large files to Outlook messages or events for an example.
+- `userMailFolderChildFolderMessageAttachmentGetCount`
+- `userMailFolderChildFolderMessageCopy` — Copy a message to a folder within the user's mailbox.
+- `userMailFolderChildFolderMessageCreateAttachment`
+- `userMailFolderChildFolderMessageCreateExtension`
+- `userMailFolderChildFolderMessageCreateForward`
+- `userMailFolderChildFolderMessageCreateReplyAll` — Create a draft to reply to the sender and all recipients of a message in either JSON or MIME format. When using JSON format: - Specify either a comment or the body property of the message parameter. Specifying both will return an HTTP 400 Bad Request error. - If the original message specifies a recipient in the replyTo property, per Internet Message Format (RFC 2822), you should send the reply to the recipients in the replyTo and toRecipients properties, and not the recipients in the from and toRecipients properties. - You can update the draft later to add reply content to the body or change other message properties. When using MIME format: - Provide the applicable Internet message headers and the MIME content, all encoded in base64 format in the request body. - Add any attachments and S/MIME properties to the MIME content. Send the draft message in a subsequent operation. Alternatively, reply-all to a message in a single action.
+- `userMailFolderChildFolderMessageCreateReply` — Create a draft to reply to the sender of a message in either JSON or MIME format. When using JSON format: - Specify either a comment or the body property of the message parameter. Specifying both will return an HTTP 400 Bad Request error. - If replyTo is specified in the original message, per Internet Message Format (RFC 2822), you should send the reply to the recipients in replyTo, and not the recipients in from. - You can update the draft later to add reply content to the body or change other message properties. When using MIME format: - Provide the applicable Internet message headers and the MIME content, all encoded in base64 format in the request body. - Add any attachments and S/MIME properties to the MIME content. Send the draft message in a subsequent operation. Alternatively, reply to a message in a single operation.
+- `userMailFolderChildFolderMessageDeleteAttachment`
+- `userMailFolderChildFolderMessageDeleteExtension`
+- `userMailFolderChildFolderMessageDelta` — Get a set of messages added, deleted, or updated in a specified folder. A delta function call for messages in a folder is similar to a GET request, except that by appropriately applying state tokens in one or more of these calls, you can [query for incremental changes in the messages in that folder](/graph/delta-query-messages). It allows you to maintain and synchronize a local store of a user's messages without having to fetch the entire set of messages from the server every time.
+- `userMailFolderChildFolderMessageExtensionGetCount`
+- `userMailFolderChildFolderMessageForward` — Forward a message using either JSON or MIME format. When using JSON format, you can: - Specify either a comment or the body property of the message parameter. Specifying both will return an HTTP 400 Bad Request error. - Specify either the toRecipients parameter or the toRecipients property of the message parameter. Specifying both or specifying neither will return an HTTP 400 Bad Request error. When using MIME format: - Provide the applicable Internet message headers and the MIME content, all encoded in base64 format in the request body. - Add any attachments and S/MIME properties to the MIME content. This method saves the message in the Sent Items folder. Alternatively, create a draft to forward a message, and send it later.
+- `userMailFolderChildFolderMessageGetAttachment` — The fileAttachment and itemAttachment attachments for the message.
+- `userMailFolderChildFolderMessageGetCount`
+- `userMailFolderChildFolderMessageGetExtension` — The collection of open extensions defined for the message. Nullable.
+- `userMailFolderChildFolderMessageListAttachment` — The fileAttachment and itemAttachment attachments for the message.
+- `userMailFolderChildFolderMessageListExtension` — The collection of open extensions defined for the message. Nullable.
+- `userMailFolderChildFolderMessageMove` — Move a message to another folder within the specified user's mailbox. This creates a new copy of the message in the destination folder and removes the original message.
+- `userMailFolderChildFolderMessagePermanentDelete`
+- `userMailFolderChildFolderMessageReplyAll` — Reply to all recipients of a message using either JSON or MIME format. When using JSON format: - Specify either a comment or the body property of the message parameter. Specifying both will return an HTTP 400 Bad Request error. - If the original message specifies a recipient in the replyTo property, per Internet Message Format (RFC 2822), send the reply to the recipients in replyTo and not the recipient in the from property. When using MIME format: - Provide the applicable Internet message headers and the MIME content, all encoded in base64 format in the request body. - Add any attachments and S/MIME properties to the MIME content. This method saves the message in the Sent Items folder. Alternatively, create a draft to reply-all to a message and send it later.
+- `userMailFolderChildFolderMessageReply` — Reply to the sender of a message using either JSON or MIME format. When using JSON format: * Specify either a comment or the body property of the message parameter. Specifying both will return an HTTP 400 Bad Request error. * If the original message specifies a recipient in the replyTo property, per Internet Message Format (RFC 2822), send the reply to the recipients in replyTo and not the recipient in the from property. When using MIME format: - Provide the applicable Internet message headers and the MIME content, all encoded in base64 format in the request body. - Add any attachments and S/MIME properties to the MIME content. This method saves the message in the Sent Items folder. Alternatively, create a draft to reply to an existing message and send it later.
+- `userMailFolderChildFolderMessageRuleGetCount`
+- `userMailFolderChildFolderMessageSend` — Send an existing draft message. The draft message can be a new message draft, reply draft, reply-all draft, or a forward draft. This method saves the message in the Sent Items folder. Alternatively, send a new message in a single operation.
+- `userMailFolderChildFolderMessageUpdateExtension`
+- `userMailFolderChildFolderMove` — Move a mailfolder and its contents to another mailfolder.
+- `userMailFolderChildFolderPermanentDelete`
+- `userMailFolderChildFolderSetMessagesContent` — The unique identifier for an entity. Read-only.
+- `userMailFolderChildFolderUpdateMessageRule`
+- `userMailFolderChildFolderUpdateMessage`
+- `userMailFolderCopy` — Copy a mailfolder and its contents to another mailfolder.
+- `userMailFolderCreateChildFolder`
+- `userMailFolderCreateMessageRule`
+- `userMailFolderCreateMessage`
+- `userMailFolderDeleteChildFolder`
+- `userMailFolderDeleteMessageRule`
+- `userMailFolderDeleteMessage`
+- `userMailFolderDeleteMessagesContent` — The unique identifier for an entity. Read-only.
+- `userMailFolderDelta` — Get a set of mail folders that have been added, deleted, or removed from the user's mailbox. A delta function call for mail folders in a mailbox is similar to a GET request, except that by appropriately applying state tokens in one or more of these calls, you can query for incremental changes in the mail folders. This allows you to maintain and synchronize a local store of a user's mail folders without having to fetch all the mail folders of that mailbox from the server every time.
+- `userMailFolderGetChildFolder` — The collection of child folders in the mailFolder.
+- `userMailFolderGetCount`
+- `userMailFolderGetMessageRule` — The collection of rules that apply to the user's Inbox folder.
+- `userMailFolderGetMessage` — The collection of messages in the mailFolder.
+- `userMailFolderGetMessagesContent` — The unique identifier for an entity. Read-only.
+- `userMailFolderListChildFolder` — The collection of child folders in the mailFolder.
+- `userMailFolderListMessageRule` — The collection of rules that apply to the user's Inbox folder.
+- `userMailFolderListMessage` — The collection of messages in the mailFolder.
+- `userMailFolderMessageAttachmentCreateUploadSession` — Create an upload session that allows an app to iteratively upload ranges of a file, so as to attach the file to the specified Outlook item. The item can be a message or event. Use this approach to attach a file if the file size is between 3 MB and 150 MB. To attach a file that's smaller than 3 MB, do a POST operation on the attachments navigation property of the Outlook item; see how to do this for a message or for an event. As part of the response, this action returns an upload URL that you can use in subsequent sequential PUT queries. Request headers for each PUT operation let you specify the exact range of bytes to be uploaded. This allows transfer to be resumed, in case the network connection is dropped during upload. The following are the steps to attach a file to an Outlook item using an upload session: See attach large files to Outlook messages or events for an example.
+- `userMailFolderMessageAttachmentGetCount`
+- `userMailFolderMessageCopy` — Copy a message to a folder within the user's mailbox.
+- `userMailFolderMessageCreateAttachment`
+- `userMailFolderMessageCreateExtension`
+- `userMailFolderMessageCreateForward`
+- `userMailFolderMessageCreateReplyAll` — Create a draft to reply to the sender and all recipients of a message in either JSON or MIME format. When using JSON format: - Specify either a comment or the body property of the message parameter. Specifying both will return an HTTP 400 Bad Request error. - If the original message specifies a recipient in the replyTo property, per Internet Message Format (RFC 2822), you should send the reply to the recipients in the replyTo and toRecipients properties, and not the recipients in the from and toRecipients properties. - You can update the draft later to add reply content to the body or change other message properties. When using MIME format: - Provide the applicable Internet message headers and the MIME content, all encoded in base64 format in the request body. - Add any attachments and S/MIME properties to the MIME content. Send the draft message in a subsequent operation. Alternatively, reply-all to a message in a single action.
+- `userMailFolderMessageCreateReply` — Create a draft to reply to the sender of a message in either JSON or MIME format. When using JSON format: - Specify either a comment or the body property of the message parameter. Specifying both will return an HTTP 400 Bad Request error. - If replyTo is specified in the original message, per Internet Message Format (RFC 2822), you should send the reply to the recipients in replyTo, and not the recipients in from. - You can update the draft later to add reply content to the body or change other message properties. When using MIME format: - Provide the applicable Internet message headers and the MIME content, all encoded in base64 format in the request body. - Add any attachments and S/MIME properties to the MIME content. Send the draft message in a subsequent operation. Alternatively, reply to a message in a single operation.
+- `userMailFolderMessageDeleteAttachment`
+- `userMailFolderMessageDeleteExtension`
+- `userMailFolderMessageDelta` — Get a set of messages added, deleted, or updated in a specified folder. A delta function call for messages in a folder is similar to a GET request, except that by appropriately applying state tokens in one or more of these calls, you can [query for incremental changes in the messages in that folder](/graph/delta-query-messages). It allows you to maintain and synchronize a local store of a user's messages without having to fetch the entire set of messages from the server every time.
+- `userMailFolderMessageExtensionGetCount`
+- `userMailFolderMessageForward` — Forward a message using either JSON or MIME format. When using JSON format, you can: - Specify either a comment or the body property of the message parameter. Specifying both will return an HTTP 400 Bad Request error. - Specify either the toRecipients parameter or the toRecipients property of the message parameter. Specifying both or specifying neither will return an HTTP 400 Bad Request error. When using MIME format: - Provide the applicable Internet message headers and the MIME content, all encoded in base64 format in the request body. - Add any attachments and S/MIME properties to the MIME content. This method saves the message in the Sent Items folder. Alternatively, create a draft to forward a message, and send it later.
+- `userMailFolderMessageGetAttachment` — The fileAttachment and itemAttachment attachments for the message.
+- `userMailFolderMessageGetCount`
+- `userMailFolderMessageGetExtension` — The collection of open extensions defined for the message. Nullable.
+- `userMailFolderMessageListAttachment` — The fileAttachment and itemAttachment attachments for the message.
+- `userMailFolderMessageListExtension` — The collection of open extensions defined for the message. Nullable.
+- `userMailFolderMessageMove` — Move a message to another folder within the specified user's mailbox. This creates a new copy of the message in the destination folder and removes the original message.
+- `userMailFolderMessagePermanentDelete`
+- `userMailFolderMessageReplyAll` — Reply to all recipients of a message using either JSON or MIME format. When using JSON format: - Specify either a comment or the body property of the message parameter. Specifying both will return an HTTP 400 Bad Request error. - If the original message specifies a recipient in the replyTo property, per Internet Message Format (RFC 2822), send the reply to the recipients in replyTo and not the recipient in the from property. When using MIME format: - Provide the applicable Internet message headers and the MIME content, all encoded in base64 format in the request body. - Add any attachments and S/MIME properties to the MIME content. This method saves the message in the Sent Items folder. Alternatively, create a draft to reply-all to a message and send it later.
+- `userMailFolderMessageReply` — Reply to the sender of a message using either JSON or MIME format. When using JSON format: * Specify either a comment or the body property of the message parameter. Specifying both will return an HTTP 400 Bad Request error. * If the original message specifies a recipient in the replyTo property, per Internet Message Format (RFC 2822), send the reply to the recipients in replyTo and not the recipient in the from property. When using MIME format: - Provide the applicable Internet message headers and the MIME content, all encoded in base64 format in the request body. - Add any attachments and S/MIME properties to the MIME content. This method saves the message in the Sent Items folder. Alternatively, create a draft to reply to an existing message and send it later.
+- `userMailFolderMessageRuleGetCount`
+- `userMailFolderMessageSend` — Send an existing draft message. The draft message can be a new message draft, reply draft, reply-all draft, or a forward draft. This method saves the message in the Sent Items folder. Alternatively, send a new message in a single operation.
+- `userMailFolderMessageUpdateExtension`
+- `userMailFolderMove` — Move a mailfolder and its contents to another mailfolder.
+- `userMailFolderPermanentDelete`
+- `userMailFolderSetMessagesContent` — The unique identifier for an entity. Read-only.
+- `userMailFolderUpdateChildFolder`
+- `userMailFolderUpdateMessageRule`
+- `userMailFolderUpdateMessage`
+- `userMessageAttachmentCreateUploadSession` — Create an upload session that allows an app to iteratively upload ranges of a file, so as to attach the file to the specified Outlook item. The item can be a message or event. Use this approach to attach a file if the file size is between 3 MB and 150 MB. To attach a file that's smaller than 3 MB, do a POST operation on the attachments navigation property of the Outlook item; see how to do this for a message or for an event. As part of the response, this action returns an upload URL that you can use in subsequent sequential PUT queries. Request headers for each PUT operation let you specify the exact range of bytes to be uploaded. This allows transfer to be resumed, in case the network connection is dropped during upload. The following are the steps to attach a file to an Outlook item using an upload session: See attach large files to Outlook messages or events for an example.
+- `userMessageAttachmentGetCount`
+- `userMessageCopy` — Copy a message to a folder within the user's mailbox.
+- `userMessageCreateAttachment`
+- `userMessageCreateExtension`
+- `userMessageCreateForward`
+- `userMessageCreateReplyAll` — Create a draft to reply to the sender and all recipients of a message in either JSON or MIME format. When using JSON format: - Specify either a comment or the body property of the message parameter. Specifying both will return an HTTP 400 Bad Request error. - If the original message specifies a recipient in the replyTo property, per Internet Message Format (RFC 2822), you should send the reply to the recipients in the replyTo and toRecipients properties, and not the recipients in the from and toRecipients properties. - You can update the draft later to add reply content to the body or change other message properties. When using MIME format: - Provide the applicable Internet message headers and the MIME content, all encoded in base64 format in the request body. - Add any attachments and S/MIME properties to the MIME content. Send the draft message in a subsequent operation. Alternatively, reply-all to a message in a single action.
+- `userMessageCreateReply` — Create a draft to reply to the sender of a message in either JSON or MIME format. When using JSON format: - Specify either a comment or the body property of the message parameter. Specifying both will return an HTTP 400 Bad Request error. - If replyTo is specified in the original message, per Internet Message Format (RFC 2822), you should send the reply to the recipients in replyTo, and not the recipients in from. - You can update the draft later to add reply content to the body or change other message properties. When using MIME format: - Provide the applicable Internet message headers and the MIME content, all encoded in base64 format in the request body. - Add any attachments and S/MIME properties to the MIME content. Send the draft message in a subsequent operation. Alternatively, reply to a message in a single operation.
+- `userMessageDeleteAttachment`
+- `userMessageDeleteExtension`
+- `userMessageDelta` — Get a set of messages added, deleted, or updated in a specified folder. A delta function call for messages in a folder is similar to a GET request, except that by appropriately applying state tokens in one or more of these calls, you can [query for incremental changes in the messages in that folder](/graph/delta-query-messages). It allows you to maintain and synchronize a local store of a user's messages without having to fetch the entire set of messages from the server every time.
+- `userMessageExtensionGetCount`
+- `userMessageForward` — Forward a message using either JSON or MIME format. When using JSON format, you can: - Specify either a comment or the body property of the message parameter. Specifying both will return an HTTP 400 Bad Request error. - Specify either the toRecipients parameter or the toRecipients property of the message parameter. Specifying both or specifying neither will return an HTTP 400 Bad Request error. When using MIME format: - Provide the applicable Internet message headers and the MIME content, all encoded in base64 format in the request body. - Add any attachments and S/MIME properties to the MIME content. This method saves the message in the Sent Items folder. Alternatively, create a draft to forward a message, and send it later.
+- `userMessageGetAttachment` — The fileAttachment and itemAttachment attachments for the message.
+- `userMessageGetCount`
+- `userMessageGetExtension` — The collection of open extensions defined for the message. Nullable.
+- `userMessageListAttachment` — The fileAttachment and itemAttachment attachments for the message.
+- `userMessageListExtension` — The collection of open extensions defined for the message. Nullable.
+- `userMessageMove` — Move a message to another folder within the specified user's mailbox. This creates a new copy of the message in the destination folder and removes the original message.
+- `userMessagePermanentDelete`
+- `userMessageReplyAll` — Reply to all recipients of a message using either JSON or MIME format. When using JSON format: - Specify either a comment or the body property of the message parameter. Specifying both will return an HTTP 400 Bad Request error. - If the original message specifies a recipient in the replyTo property, per Internet Message Format (RFC 2822), send the reply to the recipients in replyTo and not the recipient in the from property. When using MIME format: - Provide the applicable Internet message headers and the MIME content, all encoded in base64 format in the request body. - Add any attachments and S/MIME properties to the MIME content. This method saves the message in the Sent Items folder. Alternatively, create a draft to reply-all to a message and send it later.
+- `userMessageReply` — Reply to the sender of a message using either JSON or MIME format. When using JSON format: * Specify either a comment or the body property of the message parameter. Specifying both will return an HTTP 400 Bad Request error. * If the original message specifies a recipient in the replyTo property, per Internet Message Format (RFC 2822), send the reply to the recipients in replyTo and not the recipient in the from property. When using MIME format: - Provide the applicable Internet message headers and the MIME content, all encoded in base64 format in the request body. - Add any attachments and S/MIME properties to the MIME content. This method saves the message in the Sent Items folder. Alternatively, create a draft to reply to an existing message and send it later.
+- `userMessageSend` — Send an existing draft message. The draft message can be a new message draft, reply draft, reply-all draft, or a forward draft. This method saves the message in the Sent Items folder. Alternatively, send a new message in a single operation.
+- `userMessageUpdateExtension`
+- `userSendMail` — Send the message specified in the request body using either JSON or MIME format. When using JSON format, you can include a file attachment in the same sendMail action call. When using MIME format: This method saves the message in the Sent Items folder. Alternatively, create a draft message to send later. To learn more about the steps involved in the backend before a mail is delivered to recipients, see here.
+- `userSetMessagesContent` — The unique identifier for an entity. Read-only.
+- `userUpdateCalendar2`
+- `userUpdateCalendarGroup`
+- `userUpdateCalendar`
+- `userUpdateContactFolder`
+- `userUpdateContact`
+- `userUpdateEvent`
+- `userUpdateInferenceClassification`
+- `userUpdateMailFolder`
+- `userUpdateMessage`
+
+</details>

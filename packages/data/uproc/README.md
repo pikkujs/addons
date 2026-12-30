@@ -1,12 +1,29 @@
 # @pikku/addon-uproc
 
-uProc data tools API (email/phone/address/company data enrichment and validation)
+uProc data tools API (email/phone/address/company data enrichment and validation).
 
-## Setup
+## Use it
 
-1. Add icon SVG at `uproc.svg`
-2. Update secret schema with required fields
-3. Implement API service methods
-4. Create function files for each operation
-5. Export functions in `src/index.ts`
-6. Build: `bun install && bun run pikku && bun run build`
+```bash
+bun add @pikku/addon-uproc
+```
+
+```ts
+import { wireAddon } from '#pikku/addon'
+
+wireAddon({ name: 'uproc', package: '@pikku/addon-uproc' })
+```
+
+## Variables
+
+- `UPROC_BASE_URL` — The base URL for the uProc API.
+
+## Credentials
+
+Each user connects their own.
+
+- `uproc` — uProc data tools API (email/phone/address/company data enrichment and validation).
+
+## Functions
+
+- `perform` — Executes a uProc processor (tool). Set processor to the tool key and supply its parameters in params.

@@ -1,12 +1,35 @@
 # @pikku/addon-vero
 
-Vero addon
+Vero addon.
 
-## Setup
+## Use it
 
-1. Add icon SVG at `vero.svg`
-2. Update secret schema with required fields
-3. Implement API service methods
-4. Create function files for each operation
-5. Export functions in `src/index.ts`
-6. Build: `bun install && bun run pikku && bun run build`
+```bash
+bun add @pikku/addon-vero
+```
+
+```ts
+import { wireAddon } from '#pikku/addon'
+
+wireAddon({ name: 'vero', package: '@pikku/addon-vero' })
+```
+
+## Variables
+
+- `VERO_BASE_URL` — The base URL for the Vero API.
+
+## Credentials
+
+Each user connects their own.
+
+- `vero` — Vero addon.
+
+## Functions
+
+- `eventTrack` — Event track.
+- `userAddTags` — User add tags.
+- `userAlias` — User alias.
+- `userCreate` — User create.
+- `userDelete` — User delete.
+- `userResubscribe` — User resubscribe.
+- `userUnsubscribe` — User unsubscribe.

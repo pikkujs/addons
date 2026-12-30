@@ -1,12 +1,30 @@
 # @pikku/addon-uplead
 
-uplead addon
+uplead addon.
 
-## Setup
+## Use it
 
-1. Add icon SVG at `uplead.svg`
-2. Update secret schema with required fields
-3. Implement API service methods
-4. Create function files for each operation
-5. Export functions in `src/index.ts`
-6. Build: `bun install && bun run pikku && bun run build`
+```bash
+bun add @pikku/addon-uplead
+```
+
+```ts
+import { wireAddon } from '#pikku/addon'
+
+wireAddon({ name: 'uplead', package: '@pikku/addon-uplead' })
+```
+
+## Variables
+
+- `UPLEAD_BASE_URL` — The base URL for the uplead API.
+
+## Credentials
+
+Each user connects their own.
+
+- `uplead` — uplead addon.
+
+## Functions
+
+- `companyEnrich` — Company enrich.
+- `personEnrich` — Person enrich.

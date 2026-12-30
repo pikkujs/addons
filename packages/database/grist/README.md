@@ -1,12 +1,32 @@
 # @pikku/addon-grist
 
-Grist integration for Pikku
+Grist integration for Pikku.
 
-## Setup
+## Use it
 
-1. Add icon SVG at `grist.svg`
-2. Update secret schema with required fields
-3. Implement API service methods
-4. Create function files for each operation
-5. Export functions in `src/index.ts`
-6. Build: `bun install && bun run pikku && bun run build`
+```bash
+bun add @pikku/addon-grist
+```
+
+```ts
+import { wireAddon } from '#pikku/addon'
+
+wireAddon({ name: 'grist', package: '@pikku/addon-grist' })
+```
+
+## Variables
+
+- `GRIST_BASE_URL` — The base URL for the Grist API.
+
+## Credentials
+
+Each user connects their own.
+
+- `grist` — Grist integration for Pikku.
+
+## Functions
+
+- `_delete` — Delete rows from a table.
+- `create` — Create rows in a table.
+- `getAll` — Get many rows from a table.
+- `update` — Update rows in a table.
