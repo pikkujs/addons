@@ -3,6 +3,7 @@
 import { z } from 'zod'
 import { pikkuSessionlessFunc } from '#pikku/addon/function'
 import { ForbiddenError, NotFoundError, UnprocessableContentError } from '@pikku/core/errors'
+import { issuedependenciessummarySchema, issuefieldvalueSchema, issuetypeSchema, nullableintegrationSchema, nullableissuecommentSchema, nullablemilestoneSchema, nullablesimpleuserSchema, reactionrollupSchema, repositorySchema, simpleuserSchema, subissuessummarySchema } from '../github.types.js'
 
 export const IssuesUpdateInput = z.object({
   owner: z.string().describe("The account owner of the repository. The name is not case sensitive."),
@@ -23,7 +24,113 @@ export const IssuesUpdateInput = z.object({
   title: z.union([z.string(), z.number().int()]).nullable().optional().describe("The title of the issue."),
 })
 
-export const IssuesUpdateOutput = z.any()
+export const IssuesUpdateOutput = z.object({
+  id: z.number().int(),
+  node_id: z.string(),
+  url: z.string().url().describe("URL for the issue"),
+  repository_url: z.string().url(),
+  labels_url: z.string(),
+  comments_url: z.string().url(),
+  events_url: z.string().url(),
+  html_url: z.string().url(),
+  number: z.number().int().describe("Number uniquely identifying the issue within its repository"),
+  state: z.string().describe("State of the issue; either 'open' or 'closed'"),
+  status: z.object({
+    id: z.number().int().describe("The stable identifier of the planning status."),
+    name: z.string().describe("The display name of the planning status, which may change in the future."),
+    category: z.string().describe("A stable identifier for the category, such as `backlog`, `planned`, `started`, `completed`, `not_planned` or `duplicate`. Clients should expect new keys to be added."),
+  }).nullable().optional().describe("The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change."),
+  state_reason: z.enum(["completed", "reopened", "not_planned", "duplicate"]).nullable().optional().describe("The reason for the current state"),
+  title: z.string().describe("Title of the issue"),
+  body: z.string().nullable().optional().describe("Contents of the issue"),
+  user: nullablesimpleuserSchema.nullable().describe("A GitHub user."),
+  labels: z.array(z.union([z.string(), z.object({
+    id: z.number().int().optional(),
+    node_id: z.string().optional(),
+    url: z.string().url().optional(),
+    name: z.string().optional(),
+    description: z.string().nullable().optional(),
+    color: z.string().nullable().optional(),
+    default: z.boolean().optional(),
+    archived_by: simpleuserSchema.nullable().optional().describe("The user who archived the label, or `null` if it has not been archived."),
+  })])).describe("Labels to associate with this issue; pass one or more label names to replace the set of labels on this issue; send an empty array to clear all labels from the issue; note that the labels are silently dropped for users without push access to the repository"),
+  assignee: nullablesimpleuserSchema.nullable().describe("A GitHub user."),
+  assignees: z.array(simpleuserSchema).optional(),
+  milestone: nullablemilestoneSchema.nullable().describe("A collection of related issues and pull requests."),
+  locked: z.boolean(),
+  active_lock_reason: z.string().nullable().optional(),
+  comments: z.number().int(),
+  pull_request: z.object({
+    merged_at: z.string().datetime().nullable().optional(),
+    diff_url: z.string().url().nullable(),
+    html_url: z.string().url().nullable(),
+    patch_url: z.string().url().nullable(),
+    url: z.string().url().nullable(),
+  }).optional(),
+  closed_at: z.string().datetime().nullable(),
+  created_at: z.string().datetime(),
+  updated_at: z.string().datetime(),
+  draft: z.boolean().optional(),
+  closed_by: nullablesimpleuserSchema.nullable().optional().describe("A GitHub user."),
+  body_html: z.string().optional(),
+  body_text: z.string().optional(),
+  timeline_url: z.string().url().optional(),
+  type: issuetypeSchema.nullable().optional().describe("The type assigned to the issue. This is only present for issues in repositories where issue types are supported."),
+  repository: repositorySchema.optional().describe("A repository on GitHub."),
+  performed_via_github_app: nullableintegrationSchema.nullable().optional().describe("GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are first class actors within GitHub."),
+  author_association: z.enum(["COLLABORATOR", "CONTRIBUTOR", "FIRST_TIMER", "FIRST_TIME_CONTRIBUTOR", "MANNEQUIN", "MEMBER", "NONE", "OWNER"]).describe("How the author is associated with the repository.").optional().describe("How the author is associated with the repository."),
+  reactions: reactionrollupSchema.optional(),
+  sub_issues_summary: subissuessummarySchema.optional(),
+  parent_issue_url: z.string().url().nullable().optional().describe("URL to get the parent issue of this issue, if it is a sub-issue"),
+  pinned_comment: nullableissuecommentSchema.nullable().optional().describe("Comments provide a way for people to collaborate on an issue."),
+  issue_dependencies_summary: issuedependenciessummarySchema.optional(),
+  issue_field_values: z.array(issuefieldvalueSchema).optional(),
+  suggestions: z.object({
+    type: z.array(z.object({
+      value: z.string().optional(),
+      rationale: z.string().optional(),
+      suggest: z.boolean().optional(),
+      confidence: z.enum(["low", "medium", "high"]).optional(),
+      ignored: z.boolean().optional(),
+      ignored_reason: z.enum(["already_applied", "issue_already_closed"]).optional(),
+    })).optional(),
+    issue_field_values: z.array(z.object({
+      field_id: z.number().int().optional(),
+      value: z.union([z.string(), z.number(), z.array(z.string())]).optional(),
+      rationale: z.string().optional(),
+      suggest: z.boolean().optional(),
+      confidence: z.enum(["low", "medium", "high"]).optional(),
+      ignored: z.boolean().optional(),
+      ignored_reason: z.enum(["already_applied", "issue_already_closed"]).optional(),
+    })).optional(),
+    labels: z.array(z.object({
+      name: z.string().optional(),
+      rationale: z.string().optional(),
+      suggest: z.boolean().optional(),
+      confidence: z.enum(["low", "medium", "high"]).optional(),
+      ignored: z.boolean().optional(),
+      ignored_reason: z.enum(["already_applied", "issue_already_closed"]).optional(),
+    })).optional(),
+    assignees: z.array(z.object({
+      login: z.string().optional(),
+      rationale: z.string().optional(),
+      suggest: z.boolean().optional(),
+      confidence: z.enum(["low", "medium", "high"]).optional(),
+      ignored: z.boolean().optional(),
+      ignored_reason: z.enum(["already_applied", "issue_already_closed"]).optional(),
+    })).optional(),
+    state: z.array(z.object({
+      value: z.string().optional(),
+      state_reason: z.string().optional(),
+      duplicate_issue_id: z.number().int().optional(),
+      rationale: z.string().optional(),
+      suggest: z.boolean().optional(),
+      confidence: z.enum(["low", "medium", "high"]).optional(),
+      ignored: z.boolean().optional(),
+      ignored_reason: z.enum(["already_applied", "issue_already_closed"]).optional(),
+    })).optional(),
+  }).optional().describe("Pending suggestions for each suggestible field (`type`,\n`issue_field_values`, `labels`, `assignees`, `state`) the\nrequest touched. Omitted for fields not in the request or\nwith no pending or ignored suggestions. Items tagged\n`ignored` are echoes of the current request's inputs that\nwere not persisted as pending suggestions.\n"),
+})
 
 export const issuesUpdate = pikkuSessionlessFunc({
   description: "Issue owners and users with push access can edit an issue.",

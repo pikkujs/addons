@@ -8,7 +8,7 @@ export const DeleteStatusesByIdInput = z.object({
   id: z.array(z.string()).optional().describe("The list of status IDs. To include multiple IDs, provide an ampersand-separated list. For example, id=10000&id=10001.\n\nMin items `1`, Max items `50`"),
 })
 
-export const DeleteStatusesByIdOutput = z.unknown()
+export const DeleteStatusesByIdOutput = z.json()
 
 export const deleteStatusesById = pikkuSessionlessFunc({
   description: "Deletes statuses by ID.\n\n**[Permissions](#permissions) required:**\n\n *  *Administer projects* [project permission.](https://confluence.atlassian.com/x/yodKLg)\n *  *Administer Jira* [project permission.](https://confluence.atlassian.com/x/yodKLg)",

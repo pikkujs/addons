@@ -3,6 +3,7 @@
 import { z } from 'zod'
 import { pikkuSessionlessFunc } from '#pikku/addon/function'
 import { ForbiddenError, NotFoundError, UnprocessableContentError } from '@pikku/core/errors'
+import { fullrepositorySchema } from '../github.types.js'
 
 export const ReposUpdateInput = z.object({
   owner: z.string().describe("The account owner of the repository. The name is not case sensitive."),
@@ -44,7 +45,7 @@ export const ReposUpdateInput = z.object({
   web_commit_signoff_required: z.boolean().optional().default(false).describe("Either `true` to require contributors to sign off on web-based commits, or `false` to not require contributors to sign off on web-based commits."),
 })
 
-export const ReposUpdateOutput = z.any()
+export const ReposUpdateOutput = fullrepositorySchema
 
 export const reposUpdate = pikkuSessionlessFunc({
   description: "**Note**: To edit a repository's topics, use the [Replace all repository topics](https://docs.github.com/rest/reference/repos#replace-all-repository-topics) endpoint.",

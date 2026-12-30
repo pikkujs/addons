@@ -3,6 +3,7 @@
 import { z } from 'zod'
 import { pikkuSessionlessFunc } from '#pikku/addon/function'
 import { BadRequestError, UnauthorizedError, ForbiddenError, NotFoundError, ConflictError, TooManyRequestsError, InternalServerError } from '@pikku/core/errors'
+import { dataSourceObjectResponseSchema, pageObjectResponseSchema, partialDataSourceObjectResponseSchema, partialPageObjectResponseSchema, viewFilterRequestSchema, viewSortRequestSchema } from '../notion.types.js'
 
 const propertyOrTimestampFilterSchema = z.union([z.union([z.object({
   title: z.union([z.union([z.object({
@@ -120,19 +121,19 @@ const propertyOrTimestampFilterSchema = z.union([z.union([z.object({
   }), z.object({
     on_or_after: z.union([z.string().date(), z.enum(["today", "tomorrow", "yesterday", "one_week_ago", "one_week_from_now", "one_month_ago", "one_month_from_now"])]),
   }), z.object({
-    this_week: z.record(z.string(), z.unknown()),
+    this_week: z.object({}),
   }), z.object({
-    past_week: z.record(z.string(), z.unknown()),
+    past_week: z.object({}),
   }), z.object({
-    past_month: z.record(z.string(), z.unknown()),
+    past_month: z.object({}),
   }), z.object({
-    past_year: z.record(z.string(), z.unknown()),
+    past_year: z.object({}),
   }), z.object({
-    next_week: z.record(z.string(), z.unknown()),
+    next_week: z.object({}),
   }), z.object({
-    next_month: z.record(z.string(), z.unknown()),
+    next_month: z.object({}),
   }), z.object({
-    next_year: z.record(z.string(), z.unknown()),
+    next_year: z.object({}),
   })]), z.union([z.object({
     is_empty: z.boolean(),
   }), z.object({
@@ -256,19 +257,19 @@ const propertyOrTimestampFilterSchema = z.union([z.union([z.object({
   }), z.object({
     on_or_after: z.union([z.string().date(), z.enum(["today", "tomorrow", "yesterday", "one_week_ago", "one_week_from_now", "one_month_ago", "one_month_from_now"])]),
   }), z.object({
-    this_week: z.record(z.string(), z.unknown()),
+    this_week: z.object({}),
   }), z.object({
-    past_week: z.record(z.string(), z.unknown()),
+    past_week: z.object({}),
   }), z.object({
-    past_month: z.record(z.string(), z.unknown()),
+    past_month: z.object({}),
   }), z.object({
-    past_year: z.record(z.string(), z.unknown()),
+    past_year: z.object({}),
   }), z.object({
-    next_week: z.record(z.string(), z.unknown()),
+    next_week: z.object({}),
   }), z.object({
-    next_month: z.record(z.string(), z.unknown()),
+    next_month: z.object({}),
   }), z.object({
-    next_year: z.record(z.string(), z.unknown()),
+    next_year: z.object({}),
   })]), z.union([z.object({
     is_empty: z.boolean(),
   }), z.object({
@@ -300,19 +301,19 @@ const propertyOrTimestampFilterSchema = z.union([z.union([z.object({
   }), z.object({
     on_or_after: z.union([z.string().date(), z.enum(["today", "tomorrow", "yesterday", "one_week_ago", "one_week_from_now", "one_month_ago", "one_month_from_now"])]),
   }), z.object({
-    this_week: z.record(z.string(), z.unknown()),
+    this_week: z.object({}),
   }), z.object({
-    past_week: z.record(z.string(), z.unknown()),
+    past_week: z.object({}),
   }), z.object({
-    past_month: z.record(z.string(), z.unknown()),
+    past_month: z.object({}),
   }), z.object({
-    past_year: z.record(z.string(), z.unknown()),
+    past_year: z.object({}),
   }), z.object({
-    next_week: z.record(z.string(), z.unknown()),
+    next_week: z.object({}),
   }), z.object({
-    next_month: z.record(z.string(), z.unknown()),
+    next_month: z.object({}),
   }), z.object({
-    next_year: z.record(z.string(), z.unknown()),
+    next_year: z.object({}),
   })]), z.union([z.object({
     is_empty: z.boolean(),
   }), z.object({
@@ -375,19 +376,19 @@ const propertyOrTimestampFilterSchema = z.union([z.union([z.object({
     }), z.object({
       on_or_after: z.union([z.string().date(), z.enum(["today", "tomorrow", "yesterday", "one_week_ago", "one_week_from_now", "one_month_ago", "one_month_from_now"])]),
     }), z.object({
-      this_week: z.record(z.string(), z.unknown()),
+      this_week: z.object({}),
     }), z.object({
-      past_week: z.record(z.string(), z.unknown()),
+      past_week: z.object({}),
     }), z.object({
-      past_month: z.record(z.string(), z.unknown()),
+      past_month: z.object({}),
     }), z.object({
-      past_year: z.record(z.string(), z.unknown()),
+      past_year: z.object({}),
     }), z.object({
-      next_week: z.record(z.string(), z.unknown()),
+      next_week: z.object({}),
     }), z.object({
-      next_month: z.record(z.string(), z.unknown()),
+      next_month: z.object({}),
     }), z.object({
-      next_year: z.record(z.string(), z.unknown()),
+      next_year: z.object({}),
     })]), z.union([z.object({
       is_empty: z.boolean(),
     }), z.object({
@@ -502,19 +503,19 @@ const propertyOrTimestampFilterSchema = z.union([z.union([z.object({
       }), z.object({
         on_or_after: z.union([z.string().date(), z.enum(["today", "tomorrow", "yesterday", "one_week_ago", "one_week_from_now", "one_month_ago", "one_month_from_now"])]),
       }), z.object({
-        this_week: z.record(z.string(), z.unknown()),
+        this_week: z.object({}),
       }), z.object({
-        past_week: z.record(z.string(), z.unknown()),
+        past_week: z.object({}),
       }), z.object({
-        past_month: z.record(z.string(), z.unknown()),
+        past_month: z.object({}),
       }), z.object({
-        past_year: z.record(z.string(), z.unknown()),
+        past_year: z.object({}),
       }), z.object({
-        next_week: z.record(z.string(), z.unknown()),
+        next_week: z.object({}),
       }), z.object({
-        next_month: z.record(z.string(), z.unknown()),
+        next_month: z.object({}),
       }), z.object({
-        next_year: z.record(z.string(), z.unknown()),
+        next_year: z.object({}),
       })]), z.union([z.object({
         is_empty: z.boolean(),
       }), z.object({
@@ -632,19 +633,19 @@ const propertyOrTimestampFilterSchema = z.union([z.union([z.object({
       }), z.object({
         on_or_after: z.union([z.string().date(), z.enum(["today", "tomorrow", "yesterday", "one_week_ago", "one_week_from_now", "one_month_ago", "one_month_from_now"])]),
       }), z.object({
-        this_week: z.record(z.string(), z.unknown()),
+        this_week: z.object({}),
       }), z.object({
-        past_week: z.record(z.string(), z.unknown()),
+        past_week: z.object({}),
       }), z.object({
-        past_month: z.record(z.string(), z.unknown()),
+        past_month: z.object({}),
       }), z.object({
-        past_year: z.record(z.string(), z.unknown()),
+        past_year: z.object({}),
       }), z.object({
-        next_week: z.record(z.string(), z.unknown()),
+        next_week: z.object({}),
       }), z.object({
-        next_month: z.record(z.string(), z.unknown()),
+        next_month: z.object({}),
       }), z.object({
-        next_year: z.record(z.string(), z.unknown()),
+        next_year: z.object({}),
       })]), z.union([z.object({
         is_empty: z.boolean(),
       }), z.object({
@@ -762,19 +763,19 @@ const propertyOrTimestampFilterSchema = z.union([z.union([z.object({
       }), z.object({
         on_or_after: z.union([z.string().date(), z.enum(["today", "tomorrow", "yesterday", "one_week_ago", "one_week_from_now", "one_month_ago", "one_month_from_now"])]),
       }), z.object({
-        this_week: z.record(z.string(), z.unknown()),
+        this_week: z.object({}),
       }), z.object({
-        past_week: z.record(z.string(), z.unknown()),
+        past_week: z.object({}),
       }), z.object({
-        past_month: z.record(z.string(), z.unknown()),
+        past_month: z.object({}),
       }), z.object({
-        past_year: z.record(z.string(), z.unknown()),
+        past_year: z.object({}),
       }), z.object({
-        next_week: z.record(z.string(), z.unknown()),
+        next_week: z.object({}),
       }), z.object({
-        next_month: z.record(z.string(), z.unknown()),
+        next_month: z.object({}),
       }), z.object({
-        next_year: z.record(z.string(), z.unknown()),
+        next_year: z.object({}),
       })]), z.union([z.object({
         is_empty: z.boolean(),
       }), z.object({
@@ -819,19 +820,19 @@ const propertyOrTimestampFilterSchema = z.union([z.union([z.object({
     }), z.object({
       on_or_after: z.union([z.string().date(), z.enum(["today", "tomorrow", "yesterday", "one_week_ago", "one_week_from_now", "one_month_ago", "one_month_from_now"])]),
     }), z.object({
-      this_week: z.record(z.string(), z.unknown()),
+      this_week: z.object({}),
     }), z.object({
-      past_week: z.record(z.string(), z.unknown()),
+      past_week: z.object({}),
     }), z.object({
-      past_month: z.record(z.string(), z.unknown()),
+      past_month: z.object({}),
     }), z.object({
-      past_year: z.record(z.string(), z.unknown()),
+      past_year: z.object({}),
     }), z.object({
-      next_week: z.record(z.string(), z.unknown()),
+      next_week: z.object({}),
     }), z.object({
-      next_month: z.record(z.string(), z.unknown()),
+      next_month: z.object({}),
     }), z.object({
-      next_year: z.record(z.string(), z.unknown()),
+      next_year: z.object({}),
     })]), z.union([z.object({
       is_empty: z.boolean(),
     }), z.object({
@@ -876,19 +877,19 @@ const propertyOrTimestampFilterSchema = z.union([z.union([z.object({
   }), z.object({
     on_or_after: z.union([z.string().date(), z.enum(["today", "tomorrow", "yesterday", "one_week_ago", "one_week_from_now", "one_month_ago", "one_month_from_now"])]),
   }), z.object({
-    this_week: z.record(z.string(), z.unknown()),
+    this_week: z.object({}),
   }), z.object({
-    past_week: z.record(z.string(), z.unknown()),
+    past_week: z.object({}),
   }), z.object({
-    past_month: z.record(z.string(), z.unknown()),
+    past_month: z.object({}),
   }), z.object({
-    past_year: z.record(z.string(), z.unknown()),
+    past_year: z.object({}),
   }), z.object({
-    next_week: z.record(z.string(), z.unknown()),
+    next_week: z.object({}),
   }), z.object({
-    next_month: z.record(z.string(), z.unknown()),
+    next_month: z.object({}),
   }), z.object({
-    next_year: z.record(z.string(), z.unknown()),
+    next_year: z.object({}),
   })]), z.union([z.object({
     is_empty: z.boolean(),
   }), z.object({
@@ -908,19 +909,19 @@ const propertyOrTimestampFilterSchema = z.union([z.union([z.object({
   }), z.object({
     on_or_after: z.union([z.string().date(), z.enum(["today", "tomorrow", "yesterday", "one_week_ago", "one_week_from_now", "one_month_ago", "one_month_from_now"])]),
   }), z.object({
-    this_week: z.record(z.string(), z.unknown()),
+    this_week: z.object({}),
   }), z.object({
-    past_week: z.record(z.string(), z.unknown()),
+    past_week: z.object({}),
   }), z.object({
-    past_month: z.record(z.string(), z.unknown()),
+    past_month: z.object({}),
   }), z.object({
-    past_year: z.record(z.string(), z.unknown()),
+    past_year: z.object({}),
   }), z.object({
-    next_week: z.record(z.string(), z.unknown()),
+    next_week: z.object({}),
   }), z.object({
-    next_month: z.record(z.string(), z.unknown()),
+    next_month: z.object({}),
   }), z.object({
-    next_year: z.record(z.string(), z.unknown()),
+    next_year: z.object({}),
   })]), z.union([z.object({
     is_empty: z.boolean(),
   }), z.object({
@@ -930,214 +931,26 @@ const propertyOrTimestampFilterSchema = z.union([z.union([z.object({
   type: z.string().optional(),
 })])])
 
-export const PostDatabaseQueryInput = z.any()
+export const PostDatabaseQueryInput = z.object({
+  data_source_id: z.string(),
+  filter_properties: z.array(z.string()).optional().describe("Property names or IDs to include in each page's `properties` object. Other properties are left out. Repeat the parameter to pass more than one value, for example `filter_properties=title&filter_properties=Status`. Pages that aren't in a data source always return only `title`. From `2026-12-01`, a request without `filter_properties` returns only each page's title property."),
+  "Notion-Version": z.enum(["2026-03-11", "2026-12-01"]).optional().describe("The [API version](/reference/versioning) to use for this request. The latest version is `2026-12-01`."),
+  sorts: z.array(viewSortRequestSchema).optional(),
+  filter: viewFilterRequestSchema.optional().describe("A property filter, timestamp filter, or compound and/or filter."),
+  start_cursor: z.string().optional(),
+  page_size: z.number().int().min(1).optional(),
+  archive_status: z.enum(["active", "archived", "all"]).optional().describe("Select active pages, archived pages, or both. Defaults to active. Takes precedence over is_archived. Trashed pages remain excluded, and permissions still apply."),
+  is_archived: z.boolean().optional().describe("Legacy archive selector. False selects active pages. True selects archived pages. Ignored when archive_status is provided."),
+  result_type: z.enum(["page", "data_source"]).optional().describe("Optionally filter the results to only include pages or data sources. Regular, non-wiki databases only support page children. The default behavior is no result type filtering, in other words, returning both pages and data sources for wikis."),
+})
 
 export const PostDatabaseQueryOutput = z.object({
   type: z.string(),
-  page_or_data_source: z.record(z.string(), z.unknown()),
+  page_or_data_source: z.object({}),
   object: z.string(),
-  next_cursor: z.unknown(),
+  next_cursor: z.string().nullable(),
   has_more: z.boolean(),
-  results: z.array(z.union([z.union([z.object({
-    object: z.string().describe("The page object type name."),
-    id: z.string().uuid().describe("The ID of the page."),
-    created_time: z.string().datetime().describe("Date and time when this page was created."),
-    last_edited_time: z.string().datetime().describe("Date and time when this page was last edited."),
-    in_trash: z.boolean().describe("Whether the page is in trash."),
-    is_archived: z.boolean().describe("Whether the page has been archived."),
-    is_locked: z.boolean().describe("Whether the page is locked from editing in the Notion app UI."),
-    url: z.string().describe("The URL of the Notion page."),
-    public_url: z.union([z.string(), z.unknown()]).describe("The public URL of the Notion page, if it has been published to the web."),
-    parent: z.union([z.object({
-      type: z.string().describe("The parent type."),
-      database_id: z.string().uuid().describe("The ID of the parent database."),
-    }), z.object({
-      type: z.string().describe("The parent type."),
-      data_source_id: z.string().uuid().describe("The ID of the parent data source."),
-      database_id: z.string().uuid().describe("The ID of the data source's parent database."),
-    }), z.object({
-      type: z.string().describe("The parent type."),
-      page_id: z.string().uuid().describe("The ID of the parent page."),
-    }), z.object({
-      type: z.string().describe("The parent type."),
-      block_id: z.string().uuid().describe("The ID of the parent block."),
-    }), z.object({
-      type: z.string().describe("The parent type."),
-      agent_id: z.string().uuid().describe("The ID of the parent agent."),
-    }), z.object({
-      type: z.string().describe("The parent type."),
-      workspace: z.boolean().describe("Always true for workspace parent."),
-    })]).describe("Information about the page's parent."),
-    properties: z.record(z.string(), z.object({
-      id: z.string(),
-    })).describe("Property values of this page."),
-    icon: z.union([z.union([z.object({
-      type: z.string().describe("Type of icon. In this case, an emoji."),
-      emoji: z.string().describe("The emoji character used as the icon."),
-    }), z.object({
-      type: z.string().describe("Type of icon. In this case, a file."),
-      file: z.object({
-        url: z.string().describe("The URL of the file."),
-        expiry_time: z.string().datetime().describe("The time when the URL will expire."),
-      }).describe("The file URL for the icon."),
-    }), z.object({
-      type: z.string().describe("Type of icon. In this case, an external URL."),
-      external: z.object({
-        url: z.string().describe("The URL of the external file or resource."),
-      }).describe("The external URL for the icon."),
-    }), z.object({
-      type: z.string().describe("Type of icon. In this case, a custom emoji."),
-      custom_emoji: z.object({
-        id: z.string().uuid().describe("The ID of the custom emoji."),
-        name: z.string().describe("The name of the custom emoji."),
-        url: z.string().describe("The URL of the custom emoji."),
-      }).describe("The custom emoji details for the icon."),
-    }), z.object({
-      type: z.string().describe("Type of icon. In this case, a Notion native icon."),
-      icon: z.object({
-        name: z.string().describe("The name of the Notion icon (e.g. pizza, meeting, home). See the Notion icon picker for valid names."),
-        color: z.enum(["gray", "lightgray", "brown", "yellow", "orange", "green", "blue", "purple", "pink", "red"]).describe("The color variant of the icon. Valid values: gray, lightgray, brown, yellow, orange, green, blue, purple, pink, red."),
-      }).describe("The Notion native icon, specified by name and color."),
-    })]), z.unknown()]).describe("Page icon."),
-    cover: z.union([z.union([z.object({
-      type: z.string().describe("Type of cover. In this case, a file."),
-      file: z.object({
-        url: z.string().describe("The URL of the file."),
-        expiry_time: z.string().datetime().describe("The time when the URL will expire."),
-      }).describe("The file URL for the cover."),
-    }), z.object({
-      type: z.string().describe("Type of cover. In this case, an external URL."),
-      external: z.object({
-        url: z.string().describe("The URL of the external file or resource."),
-      }).describe("The external URL for the cover."),
-    })]), z.unknown()]).describe("Page cover image."),
-    created_by: z.object({
-      id: z.string().uuid(),
-      object: z.string().describe("Always `user`"),
-    }).describe("User who created the page."),
-    last_edited_by: z.object({
-      id: z.string().uuid(),
-      object: z.string().describe("Always `user`"),
-    }).describe("User who last edited the page."),
-  }), z.object({
-    object: z.string().describe("The page object type name."),
-    id: z.string().uuid().describe("The ID of the page."),
-  })]), z.union([z.object({
-    object: z.string().describe("The data source object type name."),
-    id: z.string().uuid().describe("The ID of the data source."),
-    properties: z.record(z.string(), z.object({
-      id: z.string().describe("The ID of the property."),
-      name: z.string().describe("The name of the property."),
-      description: z.union([z.string(), z.unknown()]).describe("The description of the property."),
-    })).describe("The properties schema of the data source."),
-  }), z.object({
-    object: z.string().describe("The data source object type name."),
-    id: z.string().uuid().describe("The ID of the data source."),
-    title: z.array(z.object({
-      plain_text: z.string().describe("The plain text content of the rich text object, without any styling."),
-      href: z.union([z.string(), z.unknown()]).describe("A URL that the rich text object links to or mentions."),
-      annotations: z.object({
-        bold: z.boolean(),
-        italic: z.boolean(),
-        strikethrough: z.boolean(),
-        underline: z.boolean(),
-        code: z.boolean(),
-        color: z.enum(["default", "gray", "brown", "orange", "yellow", "green", "blue", "purple", "pink", "red", "default_background", "gray_background", "brown_background", "orange_background", "yellow_background", "green_background", "blue_background", "purple_background", "pink_background", "red_background"]).describe("One of: `default`, `gray`, `brown`, `orange`, `yellow`, `green`, `blue`, `purple`, `pink`, `red`, `default_background`, `gray_background`, `brown_background`, `orange_background`, `yellow_background`, `green_background`, `blue_background`, `purple_background`, `pink_background`, `red_background`"),
-      }).describe("All rich text objects contain an annotations object that sets the styling for the rich text."),
-    })).max(100).describe("The title of the data source."),
-    description: z.array(z.object({
-      plain_text: z.string().describe("The plain text content of the rich text object, without any styling."),
-      href: z.union([z.string(), z.unknown()]).describe("A URL that the rich text object links to or mentions."),
-      annotations: z.object({
-        bold: z.boolean(),
-        italic: z.boolean(),
-        strikethrough: z.boolean(),
-        underline: z.boolean(),
-        code: z.boolean(),
-        color: z.enum(["default", "gray", "brown", "orange", "yellow", "green", "blue", "purple", "pink", "red", "default_background", "gray_background", "brown_background", "orange_background", "yellow_background", "green_background", "blue_background", "purple_background", "pink_background", "red_background"]).describe("One of: `default`, `gray`, `brown`, `orange`, `yellow`, `green`, `blue`, `purple`, `pink`, `red`, `default_background`, `gray_background`, `brown_background`, `orange_background`, `yellow_background`, `green_background`, `blue_background`, `purple_background`, `pink_background`, `red_background`"),
-      }).describe("All rich text objects contain an annotations object that sets the styling for the rich text."),
-    })).max(100).describe("The description of the data source."),
-    parent: z.union([z.object({
-      type: z.string().describe("The parent type."),
-      database_id: z.string().uuid().describe("The ID of the parent database."),
-    }), z.object({
-      type: z.string().describe("The parent type."),
-      data_source_id: z.string().uuid().describe("The ID of the parent data source."),
-      database_id: z.string().uuid().describe("The ID of the data source's parent database."),
-    })]).describe("The parent of the data source."),
-    database_parent: z.union([z.object({
-      type: z.string().describe("The parent type."),
-      page_id: z.string().uuid().describe("The ID of the parent page."),
-    }), z.object({
-      type: z.string().describe("The parent type."),
-      workspace: z.boolean().describe("Always true for workspace parent."),
-    }), z.object({
-      type: z.string().describe("The parent type."),
-      database_id: z.string().uuid().describe("The ID of the parent database."),
-    }), z.object({
-      type: z.string().describe("The parent type."),
-      block_id: z.string().uuid().describe("The ID of the parent block."),
-    })]).describe("The parent of the data source's containing database. This is typically a page, block, or workspace, but can be another database in the case of wikis."),
-    is_inline: z.boolean().describe("Whether the data source is inline."),
-    in_trash: z.boolean().describe("Whether the data source is in the trash."),
-    created_time: z.string().datetime().describe("The time when the data source was created."),
-    last_edited_time: z.string().datetime().describe("The time when the data source was last edited."),
-    created_by: z.object({
-      id: z.string().uuid(),
-      object: z.string().describe("Always `user`"),
-    }).describe("The user who created the data source."),
-    last_edited_by: z.object({
-      id: z.string().uuid(),
-      object: z.string().describe("Always `user`"),
-    }).describe("The user who last edited the data source."),
-    properties: z.record(z.string(), z.object({
-      id: z.string().describe("The ID of the property."),
-      name: z.string().describe("The name of the property."),
-      description: z.union([z.string(), z.unknown()]).describe("The description of the property."),
-    })).describe("The properties schema of the data source."),
-    icon: z.union([z.union([z.object({
-      type: z.string().describe("Type of icon. In this case, an emoji."),
-      emoji: z.string().describe("The emoji character used as the icon."),
-    }), z.object({
-      type: z.string().describe("Type of icon. In this case, a file."),
-      file: z.object({
-        url: z.string().describe("The URL of the file."),
-        expiry_time: z.string().datetime().describe("The time when the URL will expire."),
-      }).describe("The file URL for the icon."),
-    }), z.object({
-      type: z.string().describe("Type of icon. In this case, an external URL."),
-      external: z.object({
-        url: z.string().describe("The URL of the external file or resource."),
-      }).describe("The external URL for the icon."),
-    }), z.object({
-      type: z.string().describe("Type of icon. In this case, a custom emoji."),
-      custom_emoji: z.object({
-        id: z.string().uuid().describe("The ID of the custom emoji."),
-        name: z.string().describe("The name of the custom emoji."),
-        url: z.string().describe("The URL of the custom emoji."),
-      }).describe("The custom emoji details for the icon."),
-    }), z.object({
-      type: z.string().describe("Type of icon. In this case, a Notion native icon."),
-      icon: z.object({
-        name: z.string().describe("The name of the Notion icon (e.g. pizza, meeting, home). See the Notion icon picker for valid names."),
-        color: z.enum(["gray", "lightgray", "brown", "yellow", "orange", "green", "blue", "purple", "pink", "red"]).describe("The color variant of the icon. Valid values: gray, lightgray, brown, yellow, orange, green, blue, purple, pink, red."),
-      }).describe("The Notion native icon, specified by name and color."),
-    })]), z.unknown()]).describe("The icon of the data source."),
-    cover: z.union([z.union([z.object({
-      type: z.string().describe("Type of cover. In this case, a file."),
-      file: z.object({
-        url: z.string().describe("The URL of the file."),
-        expiry_time: z.string().datetime().describe("The time when the URL will expire."),
-      }).describe("The file URL for the cover."),
-    }), z.object({
-      type: z.string().describe("Type of cover. In this case, an external URL."),
-      external: z.object({
-        url: z.string().describe("The URL of the external file or resource."),
-      }).describe("The external URL for the cover."),
-    })]), z.unknown()]).describe("The cover of the data source."),
-    url: z.string().describe("The URL of the data source."),
-    public_url: z.union([z.string(), z.unknown()]).describe("The public URL of the data source if it is publicly accessible."),
-  })])])),
+  results: z.array(z.union([z.union([pageObjectResponseSchema, partialPageObjectResponseSchema]), z.union([partialDataSourceObjectResponseSchema, dataSourceObjectResponseSchema])])),
   request_status: z.object({
     type: z.enum(["complete", "incomplete"]),
     incomplete_reason: z.literal("query_result_limit_reached").optional(),

@@ -9,7 +9,7 @@ export const AssignSchemeToProjectInput = z.object({
   workflowSchemeId: z.string().optional().describe("The ID of the workflow scheme. If the workflow scheme ID is `null`, the operation assigns the default workflow scheme."),
 })
 
-export const AssignSchemeToProjectOutput = z.unknown()
+export const AssignSchemeToProjectOutput = z.json()
 
 export const assignSchemeToProject = pikkuSessionlessFunc({
   description: "Assigns a workflow scheme to a project. This operation is performed only when there are no issues in the project.\n\nWorkflow schemes can only be assigned to classic projects.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",

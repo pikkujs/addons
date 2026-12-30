@@ -10,7 +10,7 @@ export const MoveScreenTabInput = z.object({
   pos: z.number().int().describe("The position of tab. The base index is 0."),
 })
 
-export const MoveScreenTabOutput = z.unknown()
+export const MoveScreenTabOutput = z.json()
 
 export const moveScreenTab = pikkuSessionlessFunc({
   description: "Moves a screen tab.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",

@@ -18,7 +18,7 @@ export const AppIssueFieldValueUpdateResourceUpdateIssueFieldsPutInput = z.objec
 })).optional().describe("The list of custom field update details."),
 })
 
-export const AppIssueFieldValueUpdateResourceUpdateIssueFieldsPutOutput = z.unknown()
+export const AppIssueFieldValueUpdateResourceUpdateIssueFieldsPutOutput = z.json()
 
 export const appIssueFieldValueUpdateResourceUpdateIssueFieldsPut = pikkuSessionlessFunc({
   description: "Updates the value of a custom field added by Connect apps on one or more issues.\nThe values of up to 200 custom fields can be updated.\n\n**[Permissions](#permissions) required:** Only Connect apps can make this request.",

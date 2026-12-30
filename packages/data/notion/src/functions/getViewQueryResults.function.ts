@@ -14,14 +14,14 @@ export const GetViewQueryResultsInput = z.object({
 
 export const GetViewQueryResultsOutput = z.object({
   object: z.string().describe("Always `list`"),
-  next_cursor: z.union([z.string().uuid(), z.unknown()]),
+  next_cursor: z.string().uuid().nullable(),
   has_more: z.boolean(),
   results: z.array(z.object({
     object: z.string().describe("The page object type name."),
     id: z.string().uuid().describe("The ID of the page."),
   })),
   type: z.string().describe("Always `page`"),
-  page: z.record(z.string(), z.unknown()),
+  page: z.object({}),
   request_status: z.object({
     type: z.enum(["complete", "incomplete"]).describe("Whether the result set is complete or incomplete. `incomplete` means the response does not include all rows that match the query parameters (e.g. due to a server-side pagination depth limit)."),
     incomplete_reason: z.string().optional().describe("Why the result set is incomplete. Only present when `type` is `incomplete`."),

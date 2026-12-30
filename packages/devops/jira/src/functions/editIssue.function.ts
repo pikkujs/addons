@@ -9,7 +9,7 @@ export const EditIssueInput = z.object({
   notifyUsers: z.boolean().optional().default(true).describe("Whether a notification email about the issue update is sent to all watchers. To disable the notification, administer Jira or administer project permissions are required. If the user doesn't have the necessary permission the request is ignored."),
   overrideScreenSecurity: z.boolean().optional().default(false).describe("Whether screen security is overridden to enable hidden fields to be edited. Available to Connect app users with *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg) and Forge apps acting on behalf of users with *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg)."),
   overrideEditableFlag: z.boolean().optional().default(false).describe("Whether screen security is overridden to enable uneditable fields to be edited. Available to Connect app users with *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg) and Forge apps acting on behalf of users with *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg)."),
-  fields: z.record(z.string(), z.unknown()).optional().describe("List of issue screen fields to update, specifying the sub-field to update and its value for each field. This field provides a straightforward option when setting a sub-field. When multiple sub-fields or other operations are required, use `update`. Fields included in here cannot be included in `update`."),
+  fields: z.record(z.string(), z.json()).optional().describe("List of issue screen fields to update, specifying the sub-field to update and its value for each field. This field provides a straightforward option when setting a sub-field. When multiple sub-fields or other operations are required, use `update`. Fields included in here cannot be included in `update`."),
   historyMetadata: z.object({
   activityDescription: z.string().optional().describe("The activity described in the history record."),
   activityDescriptionKey: z.string().optional().describe("The key of the activity described in the history record."),
@@ -46,22 +46,22 @@ export const EditIssueInput = z.object({
 }).optional().describe("Additional issue history details."),
   properties: z.array(z.object({
   key: z.string().optional().describe("The key of the property. Required on create and update."),
-  value: z.unknown().optional().describe("The value of the property. Required on create and update."),
+  value: z.json().optional().describe("The value of the property. Required on create and update."),
 })).optional().describe("Details of issue properties to be add or update."),
   transition: z.object({
   expand: z.string().optional().describe("Expand options that include additional transition details in the response."),
   fields: z.record(z.string(), z.object({
-    allowedValues: z.array(z.unknown()).optional().describe("The list of values allowed in the field."),
+    allowedValues: z.array(z.json()).optional().describe("The list of values allowed in the field."),
     autoCompleteUrl: z.string().optional().describe("The URL that can be used to automatically complete the field."),
-    configuration: z.record(z.string(), z.unknown()).optional().describe("The configuration properties."),
-    defaultValue: z.unknown().optional().describe("The default value of the field."),
+    configuration: z.record(z.string(), z.json()).optional().describe("The configuration properties."),
+    defaultValue: z.json().optional().describe("The default value of the field."),
     hasDefaultValue: z.boolean().optional().describe("Whether the field has a default value."),
     key: z.string().describe("The key of the field."),
     name: z.string().describe("The name of the field."),
     operations: z.array(z.string()).describe("The list of operations that can be performed on the field."),
     required: z.boolean().describe("Whether the field is required."),
     schema: z.object({
-      configuration: z.record(z.string(), z.unknown()).optional().describe("If the field is a custom field, the configuration of the field."),
+      configuration: z.record(z.string(), z.json()).optional().describe("If the field is a custom field, the configuration of the field."),
       custom: z.string().optional().describe("If the field is a custom field, the URI of the field."),
       customId: z.number().int().optional().describe("If the field is a custom field, the custom ID of the field."),
       items: z.string().optional().describe("When the data type is an array, the name of the field items within the array."),
@@ -93,15 +93,15 @@ export const EditIssueInput = z.object({
   }).optional().describe("Details of the issue status after the transition."),
 }).optional().describe("Details of a transition. Required when performing a transition, optional when creating or editing an issue."),
   update: z.record(z.string(), z.array(z.object({
-  add: z.unknown().optional().describe("The value to add to the field."),
-  copy: z.unknown().optional().describe("The field value to copy from another issue."),
-  edit: z.unknown().optional().describe("The value to edit in the field."),
-  remove: z.unknown().optional().describe("The value to removed from the field."),
-  set: z.unknown().optional().describe("The value to set in the field."),
+  add: z.json().optional().describe("The value to add to the field."),
+  copy: z.json().optional().describe("The field value to copy from another issue."),
+  edit: z.json().optional().describe("The value to edit in the field."),
+  remove: z.json().optional().describe("The value to removed from the field."),
+  set: z.json().optional().describe("The value to set in the field."),
 }))).optional().describe("A Map containing the field field name and a list of operations to perform on the issue screen field. Note that fields included in here cannot be included in `fields`."),
 })
 
-export const EditIssueOutput = z.unknown()
+export const EditIssueOutput = z.json()
 
 export const editIssue = pikkuSessionlessFunc({
   description: "Edits an issue. A transition may be applied and issue properties updated as part of the edit.\n\nThe edits to the issue's fields are defined using `update` and `fields`. The fields that can be edited are determined using [ Get edit issue metadata](#api-rest-api-3-issue-issueIdOrKey-editmeta-get).\n\nThe parent field may be set by key or ID. For standard issue types, the parent may be removed by setting `update.parent.set.none` to *true*. Note that the `description`, `environment`, and any `textarea` type custom fields (multi-line text fields) take Atlassian Document Format content. Single line custom fields (`textfield`) accept a string and don't handle Atlassian Document Format content.\n\nConnect apps having an app user with *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg), and Forge apps acting on behalf of users with *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg), can override the screen security configuration using `overrideScreenSecurity` and `overrideEditableFlag`.\n\nThis operation can be accessed anonymously.\n\n**[Permissions](#permissions) required:**\n\n *  *Browse projects* and *Edit issues* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project that the issue is in.\n *  If [issue-level security](https://confluence.atlassian.com/x/J4lKLg) is configured, issue-level security permission to view the issue.",

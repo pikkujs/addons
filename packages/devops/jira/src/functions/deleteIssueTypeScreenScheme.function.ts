@@ -8,7 +8,7 @@ export const DeleteIssueTypeScreenSchemeInput = z.object({
   issueTypeScreenSchemeId: z.string().describe("The ID of the issue type screen scheme."),
 })
 
-export const DeleteIssueTypeScreenSchemeOutput = z.unknown()
+export const DeleteIssueTypeScreenSchemeOutput = z.json()
 
 export const deleteIssueTypeScreenScheme = pikkuSessionlessFunc({
   description: "Deletes an issue type screen scheme.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",

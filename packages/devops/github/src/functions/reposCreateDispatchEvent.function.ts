@@ -7,7 +7,7 @@ import { UnprocessableContentError } from '@pikku/core/errors'
 export const ReposCreateDispatchEventInput = z.object({
   owner: z.string().describe("The account owner of the repository. The name is not case sensitive."),
   repo: z.string().describe("The name of the repository. The name is not case sensitive."),
-  client_payload: z.record(z.string(), z.unknown()).optional().describe("JSON payload with extra information about the webhook event that your action or workflow may use. The maximum number of top-level properties is 10."),
+  client_payload: z.record(z.string(), z.json()).optional().describe("JSON payload with extra information about the webhook event that your action or workflow may use. The maximum number of top-level properties is 10."),
   event_type: z.string().min(1).max(100).describe("A custom webhook event name. Must be 100 characters or fewer."),
 })
 

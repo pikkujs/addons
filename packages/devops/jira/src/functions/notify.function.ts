@@ -52,7 +52,7 @@ export const NotifyInput = z.object({
 }).optional().describe("The recipients of the email notification for the issue."),
 })
 
-export const NotifyOutput = z.unknown()
+export const NotifyOutput = z.json()
 
 export const notify = pikkuSessionlessFunc({
   description: "Creates an email notification for an issue and adds it to the mail queue.\n\n**[Permissions](#permissions) required:**\n\n *  *Browse Projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project that the issue is in.\n *  If [issue-level security](https://confluence.atlassian.com/x/J4lKLg) is configured, issue-level security permission to view the issue.",

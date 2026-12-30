@@ -20,7 +20,7 @@ export const UsersProfileSetOutput = z.object({
     display_name: z.string(),
     display_name_normalized: z.string(),
     email: z.string().email().nullable().optional(),
-    fields: z.union([z.record(z.string(), z.unknown()), z.array(z.unknown())]).nullable(),
+    fields: z.union([z.record(z.string(), z.json()), z.array(z.record(z.string(), z.json()))]).nullable(),
     first_name: z.string().nullable().optional(),
     guest_expiration_ts: z.number().int().nullable().optional(),
     guest_invited_by: z.string().nullable().optional(),

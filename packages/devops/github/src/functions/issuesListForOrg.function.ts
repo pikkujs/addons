@@ -3,6 +3,7 @@
 import { z } from 'zod'
 import { pikkuSessionlessFunc } from '#pikku/addon/function'
 import { NotFoundError } from '@pikku/core/errors'
+import { issueSchema } from '../github.types.js'
 
 export const IssuesListForOrgInput = z.object({
   org: z.string().describe("The organization name. The name is not case sensitive."),
@@ -16,7 +17,7 @@ export const IssuesListForOrgInput = z.object({
   page: z.number().int().optional().default(1).describe("Page number of the results to fetch."),
 })
 
-export const IssuesListForOrgOutput = z.any()
+export const IssuesListForOrgOutput = z.array(issueSchema)
 
 export const issuesListForOrg = pikkuSessionlessFunc({
   description: "List issues in an organization assigned to the authenticated user.\n\n**Note**: GitHub's REST API considers every pull request an issue, but not every issue is a pull request. For this\nreason, \"Issues\" endpoints may return both issues and pull requests in the response. You can identify pull requests by\nthe `pull_request` key. Be aware that the `id` of a pull request returned from \"Issues\" endpoints will be an _issue id_. To find out the pull\nrequest id, use the \"[List pull requests](https://docs.github.com/rest/reference/pulls#list-pull-requests)\" endpoint.",

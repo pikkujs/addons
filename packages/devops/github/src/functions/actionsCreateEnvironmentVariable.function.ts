@@ -10,7 +10,7 @@ export const ActionsCreateEnvironmentVariableInput = z.object({
   value: z.string().describe("The value of the variable."),
 })
 
-export const ActionsCreateEnvironmentVariableOutput = z.record(z.string(), z.unknown()).describe("An object without any properties.")
+export const ActionsCreateEnvironmentVariableOutput = z.record(z.string(), z.json()).describe("An object without any properties.")
 
 export const actionsCreateEnvironmentVariable = pikkuSessionlessFunc({
   description: "Create an environment variable that you can reference in a GitHub Actions workflow.\nYou must authenticate using an access token with the `repo` scope to use this endpoint.\nGitHub Apps must have the `environment:write` repository permission to use this endpoint.",

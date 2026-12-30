@@ -15,7 +15,12 @@ export const TeamProfileGetOutput = z.object({
       id: z.string().regex(new RegExp("^X[a-zA-Z0-9]{9,}$")),
       is_hidden: z.boolean().optional(),
       label: z.string(),
-      options: z.unknown().optional(),
+      options: z.object({
+        is_custom: z.boolean().nullable().optional(),
+        is_multiple_entry: z.boolean().nullable().optional(),
+        is_protected: z.boolean().nullable().optional(),
+        is_scim: z.boolean().nullable().optional(),
+      }).nullable().optional(),
       ordering: z.number(),
       possible_values: z.array(z.string()).nullable().optional(),
       type: z.enum(["text", "date", "link", "mailto", "options_list", "user"]),

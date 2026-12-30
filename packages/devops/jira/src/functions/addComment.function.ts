@@ -7,10 +7,10 @@ import { BadRequestError, UnauthorizedError, NotFoundError } from '@pikku/core/e
 export const AddCommentInput = z.object({
   issueIdOrKey: z.string().describe("The ID or key of the issue."),
   expand: z.string().optional().describe("Use [expand](#expansion) to include additional information about comments in the response. This parameter accepts `renderedBody`, which returns the comment body rendered in HTML."),
-  body: z.unknown().optional().describe("The comment text in [Atlassian Document Format](https://developer.atlassian.com/cloud/jira/platform/apis/document/structure/)."),
+  body: z.json().optional().describe("The comment text in [Atlassian Document Format](https://developer.atlassian.com/cloud/jira/platform/apis/document/structure/)."),
   properties: z.array(z.object({
   key: z.string().optional().describe("The key of the property. Required on create and update."),
-  value: z.unknown().optional().describe("The value of the property. Required on create and update."),
+  value: z.json().optional().describe("The value of the property. Required on create and update."),
 })).optional().describe("A list of comment properties. Optional on create and update."),
   visibility: z.object({
   identifier: z.string().nullable().optional().describe("The ID of the group or the name of the role that visibility of this item is restricted to."),
@@ -37,14 +37,14 @@ export const AddCommentOutput = z.object({
     self: z.string().optional().describe("The URL of the user."),
     timeZone: z.string().optional().describe("The time zone specified in the user's profile. Depending on the user’s privacy settings, this may be returned as null."),
   }).optional().describe("The ID of the user who created the comment."),
-  body: z.unknown().optional().describe("The comment text in [Atlassian Document Format](https://developer.atlassian.com/cloud/jira/platform/apis/document/structure/)."),
+  body: z.json().optional().describe("The comment text in [Atlassian Document Format](https://developer.atlassian.com/cloud/jira/platform/apis/document/structure/)."),
   created: z.string().datetime().optional().describe("The date and time at which the comment was created."),
   id: z.string().optional().describe("The ID of the comment."),
   jsdAuthorCanSeeRequest: z.boolean().optional().describe("Whether the comment was added from an email sent by a person who is not part of the issue. See [Allow external emails to be added as comments on issues](https://support.atlassian.com/jira-service-management-cloud/docs/allow-external-emails-to-be-added-as-comments-on-issues/)for information on setting up this feature."),
   jsdPublic: z.boolean().optional().describe("Whether the comment is visible in Jira Service Desk. Defaults to true when comments are created in the Jira Cloud Platform. This includes when the site doesn't use Jira Service Desk or the project isn't a Jira Service Desk project and, therefore, there is no Jira Service Desk for the issue to be visible on. To create a comment with its visibility in Jira Service Desk set to false, use the Jira Service Desk REST API [Create request comment](https://developer.atlassian.com/cloud/jira/service-desk/rest/#api-rest-servicedeskapi-request-issueIdOrKey-comment-post) operation."),
   properties: z.array(z.object({
     key: z.string().optional().describe("The key of the property. Required on create and update."),
-    value: z.unknown().optional().describe("The value of the property. Required on create and update."),
+    value: z.json().optional().describe("The value of the property. Required on create and update."),
   })).optional().describe("A list of comment properties. Optional on create and update."),
   renderedBody: z.string().optional().describe("The rendered version of the comment."),
   self: z.string().optional().describe("The URL of the comment."),

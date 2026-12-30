@@ -2,6 +2,7 @@
 
 import { z } from 'zod'
 import { pikkuSessionlessFunc } from '#pikku/addon/function'
+import { eventSchema } from '../github.types.js'
 
 export const ActivityListReceivedEventsForUserInput = z.object({
   username: z.string().describe("The handle for the GitHub user account."),
@@ -9,7 +10,7 @@ export const ActivityListReceivedEventsForUserInput = z.object({
   page: z.number().int().optional().default(1).describe("Page number of the results to fetch."),
 })
 
-export const ActivityListReceivedEventsForUserOutput = z.any()
+export const ActivityListReceivedEventsForUserOutput = z.array(eventSchema)
 
 export const activityListReceivedEventsForUser = pikkuSessionlessFunc({
   description: "These are events that you've received by watching repos and following users. If you are authenticated as the given user, you will see private events. Otherwise, you'll only see public events.",

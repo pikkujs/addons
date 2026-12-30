@@ -18,7 +18,7 @@ export const UpdateUiModificationInput = z.object({
   name: z.string().optional().describe("The name of the UI modification. The maximum length is 255 characters."),
 })
 
-export const UpdateUiModificationOutput = z.unknown()
+export const UpdateUiModificationOutput = z.json()
 
 export const updateUiModification = pikkuSessionlessFunc({
   description: "Updates a UI modification. UI modification can only be updated by Forge apps.\n\nEach UI modification can define up to 1000 contexts.\n\n**[Permissions](#permissions) required:**\n\n *  *None* if the UI modification is created without contexts.\n *  *Browse projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for one or more projects, if the UI modification is created with contexts.",

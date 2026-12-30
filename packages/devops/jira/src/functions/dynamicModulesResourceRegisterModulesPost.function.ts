@@ -5,7 +5,7 @@ import { pikkuSessionlessFunc } from '#pikku/addon/function'
 import { BadRequestError, UnauthorizedError } from '@pikku/core/errors'
 
 export const DynamicModulesResourceRegisterModulesPostInput = z.object({
-  modules: z.array(z.record(z.string(), z.unknown())).describe("A list of app modules in the same format as the `modules` property in the\n[app descriptor](https://developer.atlassian.com/cloud/jira/platform/app-descriptor/)."),
+  modules: z.array(z.record(z.string(), z.json())).describe("A list of app modules in the same format as the `modules` property in the\n[app descriptor](https://developer.atlassian.com/cloud/jira/platform/app-descriptor/)."),
 })
 
 export const dynamicModulesResourceRegisterModulesPost = pikkuSessionlessFunc({

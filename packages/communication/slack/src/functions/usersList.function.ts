@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { pikkuSessionlessFunc } from '#pikku/addon/function'
+import { objs_userSchema } from '../slack.types.js'
 
 export const UsersListInput = z.object({
   token: z.string().optional().describe("Authentication token. Requires scope: `users:read`"),
@@ -10,9 +11,18 @@ export const UsersListInput = z.object({
 
 export const UsersListOutput = z.object({
   cache_ts: z.number().int(),
-  members: z.array(z.unknown()).min(1),
+  members: z.array(objs_userSchema).min(1),
   ok: z.literal(true),
-  response_metadata: z.unknown().optional(),
+  response_metadata: z.union([z.object({
+    next_cursor: z.string(),
+  }), z.object({
+    messages: z.array(z.string()),
+    warnings: z.array(z.literal("method_deprecated")),
+  }), z.object({
+    messages: z.array(z.string()),
+    next_cursor: z.string(),
+    warnings: z.array(z.literal("method_deprecated")),
+  })]).optional(),
 }).describe("Schema for successful response from users.list method")
 
 export const usersList = pikkuSessionlessFunc({

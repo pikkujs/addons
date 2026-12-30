@@ -9,7 +9,7 @@ export const SelectTimeTrackingImplementationInput = z.object({
   name: z.string().optional().describe("The name of the time tracking provider. For example, *JIRA provided time tracking*."),
 })
 
-export const SelectTimeTrackingImplementationOutput = z.unknown()
+export const SelectTimeTrackingImplementationOutput = z.json()
 
 export const selectTimeTrackingImplementation = pikkuSessionlessFunc({
   description: "Selects a time tracking provider.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",

@@ -11,7 +11,7 @@ export const GetAvatarImageByIDInput = z.object({
   format: z.enum(["png", "svg"]).optional().describe("The format to return the avatar image in. If not provided the original content format is returned."),
 })
 
-export const GetAvatarImageByIDOutput = z.record(z.string(), z.unknown())
+export const GetAvatarImageByIDOutput = z.object({})
 
 export const getAvatarImageByID = pikkuSessionlessFunc({
   description: "Returns a project or issue type avatar image by ID.\n\nThis operation can be accessed anonymously.\n\n**[Permissions](#permissions) required:**\n\n *  For system avatars, none.\n *  For custom project avatars, *Browse projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project the avatar belongs to.\n *  For custom issue type avatars, *Browse projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for at least one project the issue type is used in.",

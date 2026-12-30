@@ -8,10 +8,10 @@ export const InteractionsGetRestrictionsForOrgInput = z.object({
 })
 
 export const InteractionsGetRestrictionsForOrgOutput = z.union([z.object({
-  expires_at: z.string().datetime(),
-  limit: z.enum(["existing_users", "contributors_only", "collaborators_only"]).describe("The type of GitHub user that can comment, open issues, or create pull requests while the interaction limit is in effect."),
+  limit: z.enum(["existing_users", "contributors_only", "collaborators_only"]).describe("The type of GitHub user that can comment, open issues, or create pull requests while the interaction limit is in effect.").describe("The type of GitHub user that can comment, open issues, or create pull requests while the interaction limit is in effect."),
   origin: z.string(),
-}), z.record(z.string(), z.unknown())])
+  expires_at: z.string().datetime(),
+}).describe("Interaction limit settings."), z.object({})])
 
 export const interactionsGetRestrictionsForOrg = pikkuSessionlessFunc({
   description: "Shows which type of GitHub user can interact with this organization and when the restriction expires. If there is no restrictions, you will see an empty response.",

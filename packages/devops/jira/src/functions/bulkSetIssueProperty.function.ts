@@ -8,11 +8,11 @@ export const BulkSetIssuePropertyInput = z.object({
   propertyKey: z.string().describe("The key of the property. The maximum length is 255 characters."),
   expression: z.string().optional().describe("EXPERIMENTAL. The Jira expression to calculate the value of the property. The value of the expression must be an object that can be converted to JSON, such as a number, boolean, string, list, or map. The context variables available to the expression are `issue` and `user`. Issues for which the expression returns a value whose JSON representation is longer than 32768 characters are ignored."),
   filter: z.object({
-  currentValue: z.unknown().optional().describe("The value of properties to perform the bulk operation on."),
+  currentValue: z.json().optional().describe("The value of properties to perform the bulk operation on."),
   entityIds: z.array(z.number().int()).optional().describe("List of issues to perform the bulk operation on."),
   hasProperty: z.boolean().optional().describe("Whether the bulk operation occurs only when the property is present on or absent from an issue."),
 }).optional().describe("The bulk operation filter."),
-  value: z.unknown().optional().describe("The value of the property. The value must be a [valid](https://tools.ietf.org/html/rfc4627), non-empty JSON blob. The maximum length is 32768 characters."),
+  value: z.json().optional().describe("The value of the property. The value must be a [valid](https://tools.ietf.org/html/rfc4627), non-empty JSON blob. The maximum length is 32768 characters."),
 })
 
 export const bulkSetIssueProperty = pikkuSessionlessFunc({

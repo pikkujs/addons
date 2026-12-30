@@ -8,7 +8,7 @@ export const DeleteIssueTypeSchemeInput = z.object({
   issueTypeSchemeId: z.number().int().describe("The ID of the issue type scheme."),
 })
 
-export const DeleteIssueTypeSchemeOutput = z.unknown()
+export const DeleteIssueTypeSchemeOutput = z.json()
 
 export const deleteIssueTypeScheme = pikkuSessionlessFunc({
   description: "Deletes an issue type scheme.\n\nOnly issue type schemes used in classic projects can be deleted.\n\nAny projects assigned to the scheme are reassigned to the default issue type scheme.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",

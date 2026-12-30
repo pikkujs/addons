@@ -11,7 +11,7 @@ export const SetBannerInput = z.object({
   visibility: z.string().optional().describe("Visibility of the announcement banner. Can be public or private."),
 })
 
-export const SetBannerOutput = z.unknown()
+export const SetBannerOutput = z.json()
 
 export const setBanner = pikkuSessionlessFunc({
   description: "Updates the announcement banner configuration.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",

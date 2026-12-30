@@ -10,7 +10,7 @@ export const ActionsReRunWorkflowInput = z.object({
   enable_debug_logging: z.boolean().optional().default(false).describe("Whether to enable debug logging for the re-run."),
 })
 
-export const ActionsReRunWorkflowOutput = z.record(z.string(), z.unknown()).describe("An object without any properties.")
+export const ActionsReRunWorkflowOutput = z.object({}).describe("An object without any properties.")
 
 export const actionsReRunWorkflow = pikkuSessionlessFunc({
   description: "Re-runs your workflow run using its `id`. You must authenticate using an access token with the `repo` scope to use this endpoint. GitHub Apps must have the `actions:write` permission to use this endpoint.",

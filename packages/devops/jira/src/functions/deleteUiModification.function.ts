@@ -8,7 +8,7 @@ export const DeleteUiModificationInput = z.object({
   uiModificationId: z.string().describe("The ID of the UI modification."),
 })
 
-export const DeleteUiModificationOutput = z.unknown()
+export const DeleteUiModificationOutput = z.json()
 
 export const deleteUiModification = pikkuSessionlessFunc({
   description: "Deletes a UI modification. All the contexts that belong to the UI modification are deleted too. UI modification can only be deleted by Forge apps.\n\n**[Permissions](#permissions) required:** None.",

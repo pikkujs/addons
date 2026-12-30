@@ -9,7 +9,7 @@ export const RemoveGadgetInput = z.object({
   gadgetId: z.number().int().describe("The ID of the gadget."),
 })
 
-export const RemoveGadgetOutput = z.unknown()
+export const RemoveGadgetOutput = z.json()
 
 export const removeGadget = pikkuSessionlessFunc({
   description: "Removes a dashboard gadget from a dashboard.\n\nWhen a gadget is removed from a dashboard, other gadgets in the same column are moved up to fill the emptied position.\n\n**[Permissions](#permissions) required:** None.",

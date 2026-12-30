@@ -10,7 +10,7 @@ export const AddIssueTypesToContextInput = z.object({
   issueTypeIds: z.array(z.string()).describe("The list of issue type IDs."),
 })
 
-export const AddIssueTypesToContextOutput = z.unknown()
+export const AddIssueTypesToContextOutput = z.json()
 
 export const addIssueTypesToContext = pikkuSessionlessFunc({
   description: "Adds issue types to a custom field context, appending the issue types to the issue types list.\n\nA custom field context without any issue types applies to all issue types. Adding issue types to such a custom field context would result in it applying to only the listed issue types.\n\nIf any of the issue types exists in the custom field context, the operation fails and no issue types are added.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",

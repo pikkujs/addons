@@ -11,7 +11,7 @@ export const ReorderIssueTypesInIssueTypeSchemeInput = z.object({
   position: z.enum(["First", "Last"]).optional().describe("The position the issue types should be moved to. Required if `after` isn't provided."),
 })
 
-export const ReorderIssueTypesInIssueTypeSchemeOutput = z.unknown()
+export const ReorderIssueTypesInIssueTypeSchemeOutput = z.json()
 
 export const reorderIssueTypesInIssueTypeScheme = pikkuSessionlessFunc({
   description: "Changes the order of issue types in an issue type scheme.\n\nThe request body parameters must meet the following requirements:\n\n *  all of the issue types must belong to the issue type scheme.\n *  either `after` or `position` must be provided.\n *  the issue type in `after` must not be in the issue type list.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",

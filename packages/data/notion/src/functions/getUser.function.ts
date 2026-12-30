@@ -12,8 +12,8 @@ export const GetUserInput = z.object({
 export const GetUserOutput = z.object({
   id: z.string().uuid().describe("The ID of the user."),
   object: z.string().describe("The user object type name."),
-  name: z.union([z.string(), z.unknown()]).describe("The name of the user."),
-  avatar_url: z.union([z.string(), z.unknown()]).describe("The avatar URL of the user."),
+  name: z.string().nullable().describe("The name of the user."),
+  avatar_url: z.string().nullable().describe("The avatar URL of the user."),
 })
 
 export const getUser = pikkuSessionlessFunc({

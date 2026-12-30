@@ -10,7 +10,7 @@ export const ActionsCreateRepoVariableInput = z.object({
   value: z.string().describe("The value of the variable."),
 })
 
-export const ActionsCreateRepoVariableOutput = z.record(z.string(), z.unknown()).describe("An object without any properties.")
+export const ActionsCreateRepoVariableOutput = z.object({}).describe("An object without any properties.")
 
 export const actionsCreateRepoVariable = pikkuSessionlessFunc({
   description: "Creates a repository variable that you can reference in a GitHub Actions workflow.\nYou must authenticate using an access token with the `repo` scope to use this endpoint.\nGitHub Apps must have the `actions_variables:write` repository permission to use this endpoint.",

@@ -12,7 +12,7 @@ export const ReorderCustomFieldOptionsInput = z.object({
   position: z.enum(["First", "Last"]).optional().describe("The position the custom field options should be moved to. Required if `after` isn't provided."),
 })
 
-export const ReorderCustomFieldOptionsOutput = z.unknown()
+export const ReorderCustomFieldOptionsOutput = z.json()
 
 export const reorderCustomFieldOptions = pikkuSessionlessFunc({
   description: "Changes the order of custom field options or cascading options in a context.\n\nThis operation works for custom field options created in Jira or the operations from this resource. **To work with issue field select list options created for Connect apps use the [Issue custom field options (apps)](#api-group-issue-custom-field-options--apps-) operations.**\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",

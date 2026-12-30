@@ -9,7 +9,7 @@ export const UpdateDefaultScreenSchemeInput = z.object({
   screenSchemeId: z.string().describe("The ID of the screen scheme."),
 })
 
-export const UpdateDefaultScreenSchemeOutput = z.unknown()
+export const UpdateDefaultScreenSchemeOutput = z.json()
 
 export const updateDefaultScreenScheme = pikkuSessionlessFunc({
   description: "Updates the default screen scheme of an issue type screen scheme. The default screen scheme is used for all unmapped issue types.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",

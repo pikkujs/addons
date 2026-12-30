@@ -15,7 +15,7 @@ export const UpdateGadgetInput = z.object({
   title: z.string().optional().describe("The title of the gadget."),
 })
 
-export const UpdateGadgetOutput = z.unknown()
+export const UpdateGadgetOutput = z.json()
 
 export const updateGadget = pikkuSessionlessFunc({
   description: "Changes the title, position, and color of the gadget on a dashboard.\n\n**[Permissions](#permissions) required:** None.",

@@ -3,6 +3,7 @@
 import { z } from 'zod'
 import { pikkuSessionlessFunc } from '#pikku/addon/function'
 import { UnprocessableContentError } from '@pikku/core/errors'
+import { issueeventSchema } from '../github.types.js'
 
 export const IssuesListEventsForRepoInput = z.object({
   owner: z.string().describe("The account owner of the repository. The name is not case sensitive."),
@@ -11,7 +12,7 @@ export const IssuesListEventsForRepoInput = z.object({
   page: z.number().int().optional().default(1).describe("Page number of the results to fetch."),
 })
 
-export const IssuesListEventsForRepoOutput = z.any()
+export const IssuesListEventsForRepoOutput = z.array(issueeventSchema)
 
 export const issuesListEventsForRepo = pikkuSessionlessFunc({
   input: IssuesListEventsForRepoInput,

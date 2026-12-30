@@ -10,7 +10,7 @@ export const GetAvatarImageByTypeInput = z.object({
   format: z.enum(["png", "svg"]).optional().describe("The format to return the avatar image in. If not provided the original content format is returned."),
 })
 
-export const GetAvatarImageByTypeOutput = z.record(z.string(), z.unknown())
+export const GetAvatarImageByTypeOutput = z.object({})
 
 export const getAvatarImageByType = pikkuSessionlessFunc({
   description: "Returns the default project or issue type avatar image.\n\nThis operation can be accessed anonymously.\n\n**[Permissions](#permissions) required:** None.",

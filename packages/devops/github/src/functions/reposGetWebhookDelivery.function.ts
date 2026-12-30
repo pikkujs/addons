@@ -22,11 +22,11 @@ export const ReposGetWebhookDeliveryOutput = z.object({
   redelivery: z.boolean().describe("Whether the delivery is a redelivery."),
   repository_id: z.number().int().nullable().describe("The id of the repository associated with this event."),
   request: z.object({
-    headers: z.record(z.string(), z.unknown()).nullable().describe("The request headers sent with the webhook delivery."),
-    payload: z.record(z.string(), z.unknown()).nullable().describe("The webhook payload."),
+    headers: z.record(z.string(), z.json()).nullable().describe("The request headers sent with the webhook delivery."),
+    payload: z.record(z.string(), z.json()).nullable().describe("The webhook payload."),
   }),
   response: z.object({
-    headers: z.record(z.string(), z.unknown()).nullable().describe("The response headers received when the delivery was made."),
+    headers: z.record(z.string(), z.json()).nullable().describe("The response headers received when the delivery was made."),
     payload: z.string().nullable().describe("The response payload received."),
   }),
   status: z.string().describe("Description of the status of the attempted delivery"),

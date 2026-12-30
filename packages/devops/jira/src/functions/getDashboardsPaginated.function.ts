@@ -3,6 +3,7 @@
 import { z } from 'zod'
 import { pikkuSessionlessFunc } from '#pikku/addon/function'
 import { BadRequestError, UnauthorizedError } from '@pikku/core/errors'
+import { DashboardSchema } from '../jira.types.js'
 
 export const GetDashboardsPaginatedInput = z.object({
   dashboardName: z.string().optional().describe("String used to perform a case-insensitive partial match with `name`."),
@@ -18,7 +19,15 @@ export const GetDashboardsPaginatedInput = z.object({
   expand: z.string().optional().describe("Use [expand](#expansion) to include additional information about dashboard in the response. This parameter accepts a comma-separated list. Expand options include:\n\n *  `description` Returns the description of the dashboard.\n *  `owner` Returns the owner of the dashboard.\n *  `viewUrl` Returns the URL that is used to view the dashboard.\n *  `favourite` Returns `isFavourite`, an indicator of whether the user has set the dashboard as a favorite.\n *  `favouritedCount` Returns `popularity`, a count of how many users have set this dashboard as a favorite.\n *  `sharePermissions` Returns details of the share permissions defined for the dashboard.\n *  `editPermissions` Returns details of the edit permissions defined for the dashboard.\n *  `isWritable` Returns whether the current user has permission to edit the dashboard."),
 })
 
-export const GetDashboardsPaginatedOutput = z.any()
+export const GetDashboardsPaginatedOutput = z.object({
+  isLast: z.boolean().optional().describe("Whether this is the last page."),
+  maxResults: z.number().int().optional().describe("The maximum number of items that could be returned."),
+  nextPage: z.string().url().optional().describe("If there is another page of results, the URL of the next page."),
+  self: z.string().url().optional().describe("The URL of the page."),
+  startAt: z.number().int().optional().describe("The index of the first item returned."),
+  total: z.number().int().optional().describe("The number of items returned."),
+  values: z.array(DashboardSchema).optional().describe("The list of items."),
+})
 
 export const getDashboardsPaginated = pikkuSessionlessFunc({
   description: "Returns a [paginated](#pagination) list of dashboards. This operation is similar to [Get dashboards](#api-rest-api-3-dashboard-get) except that the results can be refined to include dashboards that have specific attributes. For example, dashboards with a particular name. When multiple attributes are specified only filters matching all attributes are returned.\n\nThis operation can be accessed anonymously.\n\n**[Permissions](#permissions) required:** The following dashboards that match the query parameters are returned:\n\n *  Dashboards owned by the user. Not returned for anonymous users.\n *  Dashboards shared with a group that the user is a member of. Not returned for anonymous users.\n *  Dashboards shared with a private project that the user can browse. Not returned for anonymous users.\n *  Dashboards shared with a public project.\n *  Dashboards shared with the public.",

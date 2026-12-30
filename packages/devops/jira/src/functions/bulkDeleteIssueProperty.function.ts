@@ -6,7 +6,7 @@ import { BadRequestError, UnauthorizedError } from '@pikku/core/errors'
 
 export const BulkDeleteIssuePropertyInput = z.object({
   propertyKey: z.string().describe("The key of the property."),
-  currentValue: z.unknown().optional().describe("The value of properties to perform the bulk operation on."),
+  currentValue: z.json().optional().describe("The value of properties to perform the bulk operation on."),
   entityIds: z.array(z.number().int()).optional().describe("List of issues to perform the bulk delete operation on."),
 })
 

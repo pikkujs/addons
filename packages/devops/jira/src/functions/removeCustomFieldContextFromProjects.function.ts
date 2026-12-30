@@ -10,7 +10,7 @@ export const RemoveCustomFieldContextFromProjectsInput = z.object({
   projectIds: z.array(z.string()).describe("The IDs of projects."),
 })
 
-export const RemoveCustomFieldContextFromProjectsOutput = z.unknown()
+export const RemoveCustomFieldContextFromProjectsOutput = z.json()
 
 export const removeCustomFieldContextFromProjects = pikkuSessionlessFunc({
   description: "Removes a custom field context from projects.\n\nA custom field context without any projects applies to all projects. Removing all projects from a custom field context would result in it applying to all projects.\n\nIf any project in the request is not assigned to the context, or the operation would result in two global contexts for the field, the operation fails.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",

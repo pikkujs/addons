@@ -8,7 +8,7 @@ export const DeleteNotificationSchemeInput = z.object({
   notificationSchemeId: z.string().describe("The ID of the notification scheme."),
 })
 
-export const DeleteNotificationSchemeOutput = z.unknown()
+export const DeleteNotificationSchemeOutput = z.json()
 
 export const deleteNotificationScheme = pikkuSessionlessFunc({
   description: "Deletes a notification scheme.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",

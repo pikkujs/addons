@@ -16,8 +16,8 @@ export const ChatUpdateInput = z.object({
 export const ChatUpdateOutput = z.object({
   channel: z.string(),
   message: z.object({
-    attachments: z.array(z.record(z.string(), z.unknown())).optional(),
-    blocks: z.record(z.string(), z.unknown()).optional(),
+    attachments: z.array(z.record(z.string(), z.json())).optional(),
+    blocks: z.record(z.string(), z.json()).optional(),
     text: z.string(),
   }),
   ok: z.literal(true),

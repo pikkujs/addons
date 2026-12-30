@@ -10,7 +10,7 @@ export const UpdateResolutionInput = z.object({
   name: z.string().max(60).describe("The name of the resolution. Must be unique."),
 })
 
-export const UpdateResolutionOutput = z.unknown()
+export const UpdateResolutionOutput = z.json()
 
 export const updateResolution = pikkuSessionlessFunc({
   description: "Updates an issue resolution.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",

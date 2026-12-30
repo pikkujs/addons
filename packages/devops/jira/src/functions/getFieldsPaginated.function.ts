@@ -35,7 +35,7 @@ export const GetFieldsPaginatedOutput = z.object({
     name: z.string().describe("The name of the field."),
     projectsCount: z.number().int().optional().describe("Number of projects where the field is used."),
     schema: z.object({
-      configuration: z.record(z.string(), z.unknown()).optional().describe("If the field is a custom field, the configuration of the field."),
+      configuration: z.record(z.string(), z.json()).optional().describe("If the field is a custom field, the configuration of the field."),
       custom: z.string().optional().describe("If the field is a custom field, the URI of the field."),
       customId: z.number().int().optional().describe("If the field is a custom field, the custom ID of the field."),
       items: z.string().optional().describe("When the data type is an array, the name of the field items within the array."),

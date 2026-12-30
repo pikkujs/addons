@@ -8,7 +8,7 @@ export const CodespacesDeleteForAuthenticatedUserInput = z.object({
   codespace_name: z.string().describe("The name of the codespace."),
 })
 
-export const CodespacesDeleteForAuthenticatedUserOutput = z.record(z.string(), z.unknown())
+export const CodespacesDeleteForAuthenticatedUserOutput = z.record(z.string(), z.json())
 
 export const codespacesDeleteForAuthenticatedUser = pikkuSessionlessFunc({
   description: "Deletes a user's codespace.\n\nYou must authenticate using an access token with the `codespace` scope to use this endpoint.\n\nGitHub Apps must have write access to the `codespaces` repository permission to use this endpoint.",

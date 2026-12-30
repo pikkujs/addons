@@ -9,7 +9,7 @@ export const AssignIssueTypeSchemeToProjectInput = z.object({
   projectId: z.string().describe("The ID of the project."),
 })
 
-export const AssignIssueTypeSchemeToProjectOutput = z.unknown()
+export const AssignIssueTypeSchemeToProjectOutput = z.json()
 
 export const assignIssueTypeSchemeToProject = pikkuSessionlessFunc({
   description: "Assigns an issue type scheme to a project.\n\nIf any issues in the project are assigned issue types not present in the new scheme, the operation will fail. To complete the assignment those issues must be updated to use issue types in the new scheme.\n\nIssue type schemes can only be assigned to classic projects.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",

@@ -33,7 +33,7 @@ export const UpdateRemoteIssueLinkInput = z.object({
   relationship: z.string().optional().describe("Description of the relationship between the issue and the linked item. If not set, the relationship description \"links to\" is used in Jira."),
 })
 
-export const UpdateRemoteIssueLinkOutput = z.unknown()
+export const UpdateRemoteIssueLinkOutput = z.json()
 
 export const updateRemoteIssueLink = pikkuSessionlessFunc({
   description: "Updates a remote issue link for an issue.\n\nNote: Fields without values in the request are set to null.\n\nThis operation requires [issue linking to be active](https://confluence.atlassian.com/x/yoXKM).\n\nThis operation can be accessed anonymously.\n\n**[Permissions](#permissions) required:**\n\n *  *Browse projects* and *Link issues* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project that the issue is in.\n *  If [issue-level security](https://confluence.atlassian.com/x/J4lKLg) is configured, issue-level security permission to view the issue.",

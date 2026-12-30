@@ -9,7 +9,7 @@ export const DeleteCustomFieldContextInput = z.object({
   contextId: z.number().int().describe("The ID of the context."),
 })
 
-export const DeleteCustomFieldContextOutput = z.unknown()
+export const DeleteCustomFieldContextOutput = z.json()
 
 export const deleteCustomFieldContext = pikkuSessionlessFunc({
   description: "Deletes a [ custom field context](https://confluence.atlassian.com/adminjiracloud/what-are-custom-field-contexts-991923859.html).\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",

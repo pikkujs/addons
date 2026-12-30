@@ -14,7 +14,7 @@ export const DeleteAndReplaceVersionInput = z.object({
   moveFixIssuesTo: z.number().int().optional().describe("The ID of the version to update `fixVersion` to when the field contains the deleted version."),
 })
 
-export const DeleteAndReplaceVersionOutput = z.unknown()
+export const DeleteAndReplaceVersionOutput = z.json()
 
 export const deleteAndReplaceVersion = pikkuSessionlessFunc({
   description: "Deletes a project version.\n\nAlternative versions can be provided to update issues that use the deleted version in `fixVersion`, `affectedVersion`, or any version picker custom fields. If alternatives are not provided, occurrences of `fixVersion`, `affectedVersion`, and any version picker custom field, that contain the deleted version, are cleared. Any replacement version must be in the same project as the version being deleted and cannot be the version being deleted.\n\nThis operation can be accessed anonymously.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg) or *Administer Projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project that contains the version.",

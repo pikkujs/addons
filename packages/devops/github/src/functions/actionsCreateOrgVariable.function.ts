@@ -11,7 +11,7 @@ export const ActionsCreateOrgVariableInput = z.object({
   visibility: z.enum(["all", "private", "selected"]).describe("The type of repositories in the organization that can access the variable. `selected` means only the repositories specified by `selected_repository_ids` can access the variable."),
 })
 
-export const ActionsCreateOrgVariableOutput = z.record(z.string(), z.unknown()).describe("An object without any properties.")
+export const ActionsCreateOrgVariableOutput = z.object({}).describe("An object without any properties.")
 
 export const actionsCreateOrgVariable = pikkuSessionlessFunc({
   description: "Creates an organization variable that you can reference in a GitHub Actions workflow.\nYou must authenticate using an access token with the `admin:org` scope to use this endpoint.\nGitHub Apps must have the `organization_actions_variables:write` organization permission to use this endpoint.",

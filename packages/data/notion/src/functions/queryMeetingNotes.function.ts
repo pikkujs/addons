@@ -9,110 +9,138 @@ export const QueryMeetingNotesInput = z.object({
   filter: z.object({
   operator: z.enum(["and", "or"]).describe("Operator for combinator filters."),
   filters: z.array(z.union([z.object({
-    operator: z.enum(["and", "or"]).describe("Operator for nested combinator filters."),
-    filters: z.array(z.union([z.object({
-      property: z.string().describe("Property name."),
-      filter: z.object({
-        operator: z.string().describe("Operator."),
-        value: z.union([z.object({
-          type: z.enum(["relative", "exact"]),
-          value: z.union([z.string(), z.object({
-            type: z.enum(["date", "datetime"]),
-            start_date: z.string(),
-            start_time: z.string().optional(),
-            time_zone: z.string().optional(),
-          })]),
-        }), z.object({
-          type: z.enum(["relative", "exact"]),
-          value: z.union([z.string(), z.object({
-            type: z.literal("daterange"),
-            start_date: z.string(),
-            end_date: z.string().optional(),
-          })]),
-          direction: z.enum(["past", "future"]).optional(),
-          unit: z.enum(["day", "week", "month", "year"]).optional(),
-          count: z.number().optional(),
-        }), z.object({
-          type: z.literal("exact"),
-          value: z.string().describe("The text value to filter on."),
-        }), z.array(z.object({
-          type: z.literal("exact"),
-          value: z.object({
-            table: z.literal("notion_user"),
-            id: z.string(),
-          }),
-        }))]).optional().describe("Value for the operator."),
-      }),
+    property: z.enum(["title", "attendees", "created_time", "created_by", "last_edited_time", "last_edited_by", "notion://meeting_notes/attendees"]).describe("Which meeting-note property to filter on. Prefer the short names; the schema URI form is accepted for compatibility."),
+    filter: z.union([z.object({
+      operator: z.enum(["string_is", "string_is_not", "string_contains", "string_does_not_contain", "string_starts_with", "string_ends_with"]).describe("How to compare the text."),
+      value: z.object({
+        type: z.literal("exact").describe("Always `exact`"),
+        value: z.string().describe("The literal text the operator compares against."),
+      }).describe("The text to compare against."),
     }), z.object({
-      operator: z.enum(["and", "or"]).describe("Operator for nested combinator filters."),
-      filters: z.array(z.object({
-        property: z.string().describe("Property name."),
-        filter: z.object({
-          operator: z.string().describe("Operator."),
-          value: z.union([z.object({
-            type: z.enum(["relative", "exact"]),
-            value: z.union([z.string(), z.object({
-              type: z.enum(["date", "datetime"]),
-              start_date: z.string(),
-              start_time: z.string().optional(),
-              time_zone: z.string().optional(),
-            })]),
-          }), z.object({
-            type: z.enum(["relative", "exact"]),
-            value: z.union([z.string(), z.object({
-              type: z.literal("daterange"),
-              start_date: z.string(),
-              end_date: z.string().optional(),
-            })]),
-            direction: z.enum(["past", "future"]).optional(),
-            unit: z.enum(["day", "week", "month", "year"]).optional(),
-            count: z.number().optional(),
-          }), z.object({
-            type: z.literal("exact"),
-            value: z.string().describe("The text value to filter on."),
-          }), z.array(z.object({
-            type: z.literal("exact"),
-            value: z.object({
-              table: z.any(),
-              id: z.any(),
-            }),
-          }))]).optional().describe("Value for the operator."),
-        }),
-      })),
-    })])).describe("Nested filters for combinator filters."),
-  }), z.object({
-    property: z.string().describe("Property name."),
-    filter: z.object({
-      operator: z.string().describe("Operator."),
-      value: z.union([z.object({
-        type: z.enum(["relative", "exact"]),
-        value: z.union([z.string(), z.object({
-          type: z.enum(["date", "datetime"]),
-          start_date: z.string(),
-          start_time: z.string().optional(),
-          time_zone: z.string().optional(),
-        })]),
-      }), z.object({
-        type: z.enum(["relative", "exact"]),
-        value: z.union([z.string(), z.object({
-          type: z.literal("daterange"),
-          start_date: z.string(),
-          end_date: z.string().optional(),
-        })]),
-        direction: z.enum(["past", "future"]).optional(),
-        unit: z.enum(["day", "week", "month", "year"]).optional(),
-        count: z.number().optional(),
-      }), z.object({
-        type: z.literal("exact"),
-        value: z.string().describe("The text value to filter on."),
-      }), z.array(z.object({
-        type: z.literal("exact"),
+      operator: z.enum(["person_contains", "person_does_not_contain"]).describe("Whether the property must contain the people listed."),
+      value: z.array(z.union([z.object({
+        type: z.literal("exact").describe("Always `exact`"),
         value: z.object({
-          table: z.literal("notion_user"),
-          id: z.string(),
-        }),
-      }))]).optional().describe("Value for the operator."),
-    }),
+          table: z.literal("notion_user").describe("Always `notion_user`"),
+          id: z.string().describe("The user's ID, as a UUID or the `user://<uuid>` form returned by user search."),
+        }).describe("Pointer to the Notion user to match."),
+      }), z.object({
+        type: z.literal("relative").describe("Always `relative`"),
+        value: z.literal("me").describe("Always `me`"),
+      })])).max(100).describe("The people to compare against."),
+    }), z.object({
+      operator: z.enum(["date_is", "date_is_before", "date_is_after", "date_is_on_or_before", "date_is_on_or_after"]).describe("How to compare the date."),
+      value: z.union([z.object({
+        type: z.literal("relative").describe("Always `relative`"),
+        value: z.enum(["today", "tomorrow", "yesterday", "one_week_ago", "one_week_from_now", "one_month_ago", "one_month_from_now"]).describe("One of: `today`, `tomorrow`, `yesterday`, `one_week_ago`, `one_week_from_now`, `one_month_ago`, `one_month_from_now`"),
+      }), z.object({
+        type: z.literal("exact").describe("Always `exact`"),
+        value: z.union([z.object({
+          type: z.literal("date").describe("Always `date`"),
+          start_date: z.string().date().describe("The calendar date as an ISO 8601 date string."),
+        }), z.object({
+          type: z.literal("datetime").describe("Always `datetime`"),
+          start_date: z.string().date().describe("The calendar date as an ISO 8601 date string."),
+          start_time: z.string().describe("The time of day in 24-hour HH:MM format."),
+          time_zone: z.string().describe("The IANA time zone name the time is interpreted in."),
+        })]).describe("Use the is_empty operator to match an unset date."),
+      })]).describe("The date to compare against."),
+      use_end: z.boolean().optional().describe("Compare against the end of a date range rather than its start."),
+    }), z.object({
+      operator: z.enum(["date_is_within", "date_is_relative_to"]).describe("How to compare the date against the range."),
+      value: z.union([z.object({
+        type: z.literal("relative").describe("Always `relative`"),
+        value: z.literal("custom").describe("Always `custom`"),
+        direction: z.enum(["past", "future"]).describe("Whether the window runs backwards or forwards from now."),
+        unit: z.enum(["year", "month", "week", "day"]).describe("One of: `year`, `month`, `week`, `day`"),
+        count: z.number().int().min(1).describe("How many units wide the window is."),
+      }), z.object({
+        type: z.literal("relative").describe("Always `relative`"),
+        value: z.literal("surrounding").describe("Always `surrounding`"),
+        unit: z.enum(["year", "month", "week", "day"]).describe("One of: `year`, `month`, `week`, `day`"),
+      }), z.object({
+        type: z.literal("relative").describe("Always `relative`"),
+        value: z.enum(["this_week", "the_past_week", "the_past_month", "the_past_year", "the_next_week", "the_next_month", "the_next_year"]).describe("One of: `this_week`, `the_past_week`, `the_past_month`, `the_past_year`, `the_next_week`, `the_next_month`, `the_next_year`"),
+      }), z.object({
+        type: z.literal("exact").describe("Always `exact`"),
+        value: z.object({
+          type: z.literal("daterange").describe("Always `daterange`"),
+          start_date: z.string().date().optional().describe("Inclusive start of the range as an ISO 8601 date string, if any."),
+          end_date: z.string().date().optional().describe("Inclusive end of the range as an ISO 8601 date string, if any."),
+        }).describe("Use the is_empty operator to match an unset date."),
+      })]).describe("The range to compare against."),
+      use_end: z.boolean().optional().describe("Compare against the end of a date range rather than its start."),
+    }), z.object({
+      operator: z.enum(["is_empty", "is_not_empty"]).describe("Whether the property must be empty or set."),
+    })]).describe("The comparison to apply. Use the arm matching the property's type."),
+  }), z.object({
+    operator: z.enum(["and", "or"]).describe("Whether every child must match, or any of them."),
+    filters: z.array(z.object({
+      property: z.enum(["title", "attendees", "created_time", "created_by", "last_edited_time", "last_edited_by", "notion://meeting_notes/attendees"]).describe("Which meeting-note property to filter on. Prefer the short names; the schema URI form is accepted for compatibility."),
+      filter: z.union([z.object({
+        operator: z.enum(["string_is", "string_is_not", "string_contains", "string_does_not_contain", "string_starts_with", "string_ends_with"]).describe("How to compare the text."),
+        value: z.object({
+          type: z.literal("exact").describe("Always `exact`"),
+          value: z.string().describe("The literal text the operator compares against."),
+        }).describe("The text to compare against."),
+      }), z.object({
+        operator: z.enum(["person_contains", "person_does_not_contain"]).describe("Whether the property must contain the people listed."),
+        value: z.array(z.union([z.object({
+          type: z.literal("exact").describe("Always `exact`"),
+          value: z.object({
+            table: z.literal("notion_user").describe("Always `notion_user`"),
+            id: z.string().describe("The user's ID, as a UUID or the `user://<uuid>` form returned by user search."),
+          }).describe("Pointer to the Notion user to match."),
+        }), z.object({
+          type: z.literal("relative").describe("Always `relative`"),
+          value: z.literal("me").describe("Always `me`"),
+        })])).max(100).describe("The people to compare against."),
+      }), z.object({
+        operator: z.enum(["date_is", "date_is_before", "date_is_after", "date_is_on_or_before", "date_is_on_or_after"]).describe("How to compare the date."),
+        value: z.union([z.object({
+          type: z.literal("relative").describe("Always `relative`"),
+          value: z.enum(["today", "tomorrow", "yesterday", "one_week_ago", "one_week_from_now", "one_month_ago", "one_month_from_now"]).describe("One of: `today`, `tomorrow`, `yesterday`, `one_week_ago`, `one_week_from_now`, `one_month_ago`, `one_month_from_now`"),
+        }), z.object({
+          type: z.literal("exact").describe("Always `exact`"),
+          value: z.union([z.object({
+            type: z.literal("date").describe("Always `date`"),
+            start_date: z.string().date().describe("The calendar date as an ISO 8601 date string."),
+          }), z.object({
+            type: z.literal("datetime").describe("Always `datetime`"),
+            start_date: z.string().date().describe("The calendar date as an ISO 8601 date string."),
+            start_time: z.string().describe("The time of day in 24-hour HH:MM format."),
+            time_zone: z.string().describe("The IANA time zone name the time is interpreted in."),
+          })]).describe("Use the is_empty operator to match an unset date."),
+        })]).describe("The date to compare against."),
+        use_end: z.boolean().optional().describe("Compare against the end of a date range rather than its start."),
+      }), z.object({
+        operator: z.enum(["date_is_within", "date_is_relative_to"]).describe("How to compare the date against the range."),
+        value: z.union([z.object({
+          type: z.literal("relative").describe("Always `relative`"),
+          value: z.literal("custom").describe("Always `custom`"),
+          direction: z.enum(["past", "future"]).describe("Whether the window runs backwards or forwards from now."),
+          unit: z.enum(["year", "month", "week", "day"]).describe("One of: `year`, `month`, `week`, `day`"),
+          count: z.number().int().min(1).describe("How many units wide the window is."),
+        }), z.object({
+          type: z.literal("relative").describe("Always `relative`"),
+          value: z.literal("surrounding").describe("Always `surrounding`"),
+          unit: z.enum(["year", "month", "week", "day"]).describe("One of: `year`, `month`, `week`, `day`"),
+        }), z.object({
+          type: z.literal("relative").describe("Always `relative`"),
+          value: z.enum(["this_week", "the_past_week", "the_past_month", "the_past_year", "the_next_week", "the_next_month", "the_next_year"]).describe("One of: `this_week`, `the_past_week`, `the_past_month`, `the_past_year`, `the_next_week`, `the_next_month`, `the_next_year`"),
+        }), z.object({
+          type: z.literal("exact").describe("Always `exact`"),
+          value: z.object({
+            type: z.literal("daterange").describe("Always `daterange`"),
+            start_date: z.string().date().optional().describe("Inclusive start of the range as an ISO 8601 date string, if any."),
+            end_date: z.string().date().optional().describe("Inclusive end of the range as an ISO 8601 date string, if any."),
+          }).describe("Use the is_empty operator to match an unset date."),
+        })]).describe("The range to compare against."),
+        use_end: z.boolean().optional().describe("Compare against the end of a date range rather than its start."),
+      }), z.object({
+        operator: z.enum(["is_empty", "is_not_empty"]).describe("Whether the property must be empty or set."),
+      })]).describe("The comparison to apply. Use the arm matching the property's type."),
+    })).max(100).describe("The conditions in this group. A group with no conditions matches nothing, so send at least one."),
   })])).max(100).optional().describe("Nested filters; each may be a combinator (and/or) or property filter."),
 }).optional().describe("Optional filter for querying meeting notes. Supports combinator (and/or) and property filters on title, attendees, created_time, created_by, last_edited_time, last_edited_by."),
   sort: z.array(z.object({
@@ -130,7 +158,7 @@ export const QueryMeetingNotesOutput = z.object({
     meeting_notes: z.object({
       title: z.array(z.object({
         plain_text: z.string().describe("The plain text content of the rich text object, without any styling."),
-        href: z.union([z.string(), z.unknown()]).describe("A URL that the rich text object links to or mentions."),
+        href: z.string().nullable().describe("A URL that the rich text object links to or mentions."),
         annotations: z.object({
           bold: z.boolean(),
           italic: z.boolean(),

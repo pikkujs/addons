@@ -16,7 +16,7 @@ export const UpdateScreenSchemeInput = z.object({
 }).optional().describe("The IDs of the screens for the screen types of the screen scheme. Only screens used in classic projects are accepted."),
 })
 
-export const UpdateScreenSchemeOutput = z.unknown()
+export const UpdateScreenSchemeOutput = z.json()
 
 export const updateScreenScheme = pikkuSessionlessFunc({
   description: "Updates a screen scheme. Only screen schemes used in classic projects can be updated.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",

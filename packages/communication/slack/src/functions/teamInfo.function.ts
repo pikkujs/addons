@@ -15,7 +15,7 @@ export const TeamInfoOutput = z.object({
     date_create: z.number().int().optional(),
     deleted: z.boolean().optional(),
     description: z.string().nullable().optional(),
-    discoverable: z.unknown().optional(),
+    discoverable: z.string().nullable().optional(),
     domain: z.string(),
     email_domain: z.string(),
     enterprise_id: z.string().regex(new RegExp("^[E][A-Z0-9]{8,}$")).optional(),

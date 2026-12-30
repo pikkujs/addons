@@ -10,7 +10,7 @@ export const ChecksRerequestRunInput = z.object({
   check_run_id: z.number().int().describe("The unique identifier of the check run."),
 })
 
-export const ChecksRerequestRunOutput = z.record(z.string(), z.unknown()).describe("An object without any properties.")
+export const ChecksRerequestRunOutput = z.object({}).describe("An object without any properties.")
 
 export const checksRerequestRun = pikkuSessionlessFunc({
   description: "Triggers GitHub to rerequest an existing check run, without pushing new code to a repository. This endpoint will trigger the [`check_run` webhook](https://docs.github.com/webhooks/event-payloads/#check_run) event with the action `rerequested`. When a check run is `rerequested`, its `status` is reset to `queued` and the `conclusion` is cleared.\n\nTo rerequest a check run, your GitHub App must have the `checks:read` permission on a private repository or pull access to a public repository.",

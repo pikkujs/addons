@@ -10,7 +10,7 @@ export const ReposCreateDeploymentInput = z.object({
   auto_merge: z.boolean().optional().default(true).describe("Attempts to automatically merge the default branch into the requested ref, if it's behind the default branch."),
   description: z.string().nullable().optional().default("").describe("Short description of the deployment."),
   environment: z.string().optional().default("production").describe("Name for the target deployment environment (e.g., `production`, `staging`, `qa`)."),
-  payload: z.union([z.record(z.string(), z.unknown()), z.string()]).optional(),
+  payload: z.union([z.record(z.string(), z.json()), z.string()]).optional(),
   production_environment: z.boolean().optional().describe("Specifies if the given environment is one that end-users directly interact with. Default: `true` when `environment` is `production` and `false` otherwise."),
   ref: z.string().describe("The ref to deploy. This can be a branch, tag, or SHA."),
   required_contexts: z.array(z.string()).optional().describe("The [status](https://docs.github.com/rest/commits/statuses) contexts to verify against commit status checks. If you omit this parameter, GitHub verifies all unique contexts before creating a deployment. To bypass checking entirely, pass an empty array. Defaults to all unique contexts."),
@@ -48,7 +48,7 @@ export const ReposCreateDeploymentOutput = z.object({
   id: z.number().int().describe("Unique identifier of the deployment"),
   node_id: z.string(),
   original_environment: z.string().optional(),
-  payload: z.union([z.record(z.string(), z.unknown()), z.string()]),
+  payload: z.union([z.record(z.string(), z.json()), z.string()]),
   performed_via_github_app: z.object({
     client_id: z.string().optional(),
     client_secret: z.string().optional(),

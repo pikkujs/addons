@@ -7,7 +7,7 @@ import { BadRequestError, UnauthorizedError } from '@pikku/core/errors'
 export const AddonPropertiesResourcePutAddonPropertyPutInput = z.object({
   addonKey: z.string().describe("The key of the app, as defined in its descriptor."),
   propertyKey: z.string().describe("The key of the property."),
-  body: z.unknown(),
+  body: z.json(),
 })
 
 export const AddonPropertiesResourcePutAddonPropertyPutOutput = z.object({

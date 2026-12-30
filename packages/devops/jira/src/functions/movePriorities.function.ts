@@ -10,7 +10,7 @@ export const MovePrioritiesInput = z.object({
   position: z.string().optional().describe("The position for issue priorities to be moved to. Required if `after` isn't provided."),
 })
 
-export const MovePrioritiesOutput = z.unknown()
+export const MovePrioritiesOutput = z.json()
 
 export const movePriorities = pikkuSessionlessFunc({
   description: "Changes the order of issue priorities.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",

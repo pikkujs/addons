@@ -44,7 +44,7 @@ export const ReposListDeploymentsOutput = z.array(z.object({
   id: z.number().int().describe("Unique identifier of the deployment"),
   node_id: z.string(),
   original_environment: z.string().optional(),
-  payload: z.union([z.record(z.string(), z.unknown()), z.string()]),
+  payload: z.union([z.record(z.string(), z.json()), z.string()]),
   performed_via_github_app: z.object({
     client_id: z.string().optional(),
     client_secret: z.string().optional(),

@@ -19,21 +19,21 @@ export const CreateWorkflowInput = z.object({
   rules: z.object({
     conditions: z.object({
       conditions: z.array(z.object({
-        conditions: z.any().optional().describe("The list of workflow conditions."),
-        configuration: z.record(z.string(), z.unknown().describe("EXPERIMENTAL. The configuration of the transition rule.")).optional().describe("EXPERIMENTAL. The configuration of the transition rule."),
+        conditions: z.json().optional().describe("The list of workflow conditions."),
+        configuration: z.record(z.string(), z.json().describe("EXPERIMENTAL. The configuration of the transition rule.")).optional().describe("EXPERIMENTAL. The configuration of the transition rule."),
         operator: z.enum(["AND", "OR"]).optional().describe("The compound condition operator."),
         type: z.string().optional().describe("The type of the transition rule."),
       })).optional().describe("The list of workflow conditions."),
-      configuration: z.record(z.string(), z.unknown().describe("EXPERIMENTAL. The configuration of the transition rule.")).optional().describe("EXPERIMENTAL. The configuration of the transition rule."),
+      configuration: z.record(z.string(), z.json().describe("EXPERIMENTAL. The configuration of the transition rule.")).optional().describe("EXPERIMENTAL. The configuration of the transition rule."),
       operator: z.enum(["AND", "OR"]).optional().describe("The compound condition operator."),
       type: z.string().optional().describe("The type of the transition rule."),
     }).optional().describe("The workflow conditions."),
     postFunctions: z.array(z.object({
-      configuration: z.record(z.string(), z.unknown().describe("EXPERIMENTAL. The configuration of the transition rule.")).optional().describe("EXPERIMENTAL. The configuration of the transition rule."),
+      configuration: z.record(z.string(), z.json().describe("EXPERIMENTAL. The configuration of the transition rule.")).optional().describe("EXPERIMENTAL. The configuration of the transition rule."),
       type: z.string().describe("The type of the transition rule."),
     })).optional().describe("The workflow post functions.\n\n**Note:** The default post functions are always added to the *initial* transition, as in:\n\n    \"postFunctions\": [\n        {\n            \"type\": \"IssueCreateFunction\"\n        },\n        {\n            \"type\": \"IssueReindexFunction\"\n        },\n        {\n            \"type\": \"FireIssueEventFunction\",\n            \"configuration\": {\n                \"event\": {\n                    \"id\": \"1\",\n                    \"name\": \"issue_created\"\n                }\n            }\n        }\n    ]\n\n**Note:** The default post functions are always added to the *global* and *directed* transitions, as in:\n\n    \"postFunctions\": [\n        {\n            \"type\": \"UpdateIssueStatusFunction\"\n        },\n        {\n            \"type\": \"CreateCommentFunction\"\n        },\n        {\n            \"type\": \"GenerateChangeHistoryFunction\"\n        },\n        {\n            \"type\": \"IssueReindexFunction\"\n        },\n        {\n            \"type\": \"FireIssueEventFunction\",\n            \"configuration\": {\n                \"event\": {\n                    \"id\": \"13\",\n                    \"name\": \"issue_generic\"\n                }\n            }\n        }\n    ]"),
     validators: z.array(z.object({
-      configuration: z.record(z.string(), z.unknown().describe("EXPERIMENTAL. The configuration of the transition rule.")).optional().describe("EXPERIMENTAL. The configuration of the transition rule."),
+      configuration: z.record(z.string(), z.json().describe("EXPERIMENTAL. The configuration of the transition rule.")).optional().describe("EXPERIMENTAL. The configuration of the transition rule."),
       type: z.string().describe("The type of the transition rule."),
     })).optional().describe("The workflow validators.\n\n**Note:** The default permission validator is always added to the *initial* transition, as in:\n\n    \"validators\": [\n        {\n            \"type\": \"PermissionValidator\",\n            \"configuration\": {\n                \"permissionKey\": \"CREATE_ISSUES\"\n            }\n        }\n    ]"),
   }).optional().describe("The rules of the transition."),

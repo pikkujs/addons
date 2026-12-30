@@ -34,7 +34,7 @@ export const ChatPostMessageOutput = z.object({
     blocks: z.array(z.object({
       type: z.string(),
     })).optional().describe("This is a very loose definition, in the future, we'll populate this with deeper schema in this definition namespace."),
-    bot_id: z.unknown().optional(),
+    bot_id: z.string().regex(new RegExp("^B[A-Z0-9]{8,}$")).nullable().optional(),
     bot_profile: z.object({
       app_id: z.string().regex(new RegExp("^A[A-Z0-9]{1,}$")),
       deleted: z.boolean(),
@@ -56,7 +56,7 @@ export const ChatPostMessageOutput = z.object({
       is_intro: z.boolean(),
       is_starred: z.boolean().optional(),
       num_stars: z.number().int().optional(),
-      pinned_info: z.record(z.string(), z.unknown()).optional(),
+      pinned_info: z.object({}).optional(),
       pinned_to: z.array(z.string()).optional(),
       reactions: z.array(z.object({
         count: z.number().int(),
@@ -98,7 +98,7 @@ export const ChatPostMessageOutput = z.object({
       original_w: z.number().int().optional(),
       permalink: z.string().url().optional(),
       permalink_public: z.string().url().optional(),
-      pinned_info: z.record(z.string(), z.unknown()).optional(),
+      pinned_info: z.object({}).optional(),
       pinned_to: z.array(z.string()).optional(),
       pretty_type: z.string().optional(),
       preview: z.string().optional(),
@@ -109,8 +109,8 @@ export const ChatPostMessageOutput = z.object({
         users: z.array(z.string()),
       })).optional(),
       shares: z.object({
-        private: z.unknown().optional(),
-        public: z.unknown().optional(),
+        private: z.json().optional(),
+        public: z.json().optional(),
       }).optional(),
       size: z.number().int().optional(),
       source_team: z.string().regex(new RegExp("^[T][A-Z0-9]{2,}$")).optional(),
@@ -177,7 +177,7 @@ export const ChatPostMessageOutput = z.object({
       original_w: z.number().int().optional(),
       permalink: z.string().url().optional(),
       permalink_public: z.string().url().optional(),
-      pinned_info: z.record(z.string(), z.unknown()).optional(),
+      pinned_info: z.object({}).optional(),
       pinned_to: z.array(z.string()).optional(),
       pretty_type: z.string().optional(),
       preview: z.string().optional(),
@@ -188,8 +188,8 @@ export const ChatPostMessageOutput = z.object({
         users: z.array(z.string()),
       })).optional(),
       shares: z.object({
-        private: z.unknown().optional(),
-        public: z.unknown().optional(),
+        private: z.json().optional(),
+        public: z.json().optional(),
       }).optional(),
       size: z.number().int().optional(),
       source_team: z.string().regex(new RegExp("^[T][A-Z0-9]{2,}$")).optional(),

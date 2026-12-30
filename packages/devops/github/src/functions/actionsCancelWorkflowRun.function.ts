@@ -10,7 +10,7 @@ export const ActionsCancelWorkflowRunInput = z.object({
   run_id: z.number().int().describe("The unique identifier of the workflow run."),
 })
 
-export const ActionsCancelWorkflowRunOutput = z.record(z.string(), z.unknown()).describe("An object without any properties.")
+export const ActionsCancelWorkflowRunOutput = z.object({}).describe("An object without any properties.")
 
 export const actionsCancelWorkflowRun = pikkuSessionlessFunc({
   description: "Cancels a workflow run using its `id`. You must authenticate using an access token with the `repo` scope to use this endpoint. GitHub Apps must have the `actions:write` permission to use this endpoint.",

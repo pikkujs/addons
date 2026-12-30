@@ -3,6 +3,7 @@
 import { z } from 'zod'
 import { pikkuSessionlessFunc } from '#pikku/addon/function'
 import { BadRequestError, UnauthorizedError, ForbiddenError, NotFoundError } from '@pikku/core/errors'
+import { ProjectSchema } from '../jira.types.js'
 
 export const UpdateProjectInput = z.object({
   projectIdOrKey: z.string().describe("The project ID or project key (case sensitive)."),
@@ -21,7 +22,7 @@ export const UpdateProjectInput = z.object({
   url: z.string().optional().describe("A link to information about this project, such as project documentation"),
 })
 
-export const UpdateProjectOutput = z.any()
+export const UpdateProjectOutput = ProjectSchema
 
 export const updateProject = pikkuSessionlessFunc({
   description: "Updates the [project details](https://confluence.atlassian.com/x/ahLpNw) of a project.\n\nAll parameters are optional in the body of the request.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",

@@ -12,7 +12,7 @@ export const UpdatePriorityInput = z.object({
   statusColor: z.string().optional().describe("The status color of the priority in 3-digit or 6-digit hexadecimal format."),
 })
 
-export const UpdatePriorityOutput = z.unknown()
+export const UpdatePriorityOutput = z.json()
 
 export const updatePriority = pikkuSessionlessFunc({
   description: "Updates an issue priority.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",

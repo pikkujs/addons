@@ -13,7 +13,7 @@ export const ListCommentsInput = z.object({
 
 export const ListCommentsOutput = z.object({
   object: z.string().describe("Always `list`"),
-  next_cursor: z.union([z.string().uuid(), z.unknown()]),
+  next_cursor: z.string().uuid().nullable(),
   has_more: z.boolean(),
   results: z.array(z.object({
     object: z.string().describe("The comment object type name."),
@@ -34,7 +34,7 @@ export const ListCommentsOutput = z.object({
     }).describe("The user who created the comment."),
     rich_text: z.array(z.object({
       plain_text: z.string().describe("The plain text content of the rich text object, without any styling."),
-      href: z.union([z.string(), z.unknown()]).describe("A URL that the rich text object links to or mentions."),
+      href: z.string().nullable().describe("A URL that the rich text object links to or mentions."),
       annotations: z.object({
         bold: z.boolean(),
         italic: z.boolean(),
@@ -46,7 +46,7 @@ export const ListCommentsOutput = z.object({
     })).max(100).describe("The rich text content of the comment."),
     display_name: z.object({
       type: z.enum(["custom", "user", "integration"]).describe("One of: `custom`, `user`, `integration`"),
-      resolved_name: z.union([z.string(), z.unknown()]),
+      resolved_name: z.string().nullable(),
     }).describe("The display name of the comment."),
     attachments: z.array(z.object({
       category: z.enum(["audio", "image", "pdf", "productivity", "video"]).describe("One of: `audio`, `image`, `pdf`, `productivity`, `video`"),
@@ -57,7 +57,7 @@ export const ListCommentsOutput = z.object({
     })).max(100).optional().describe("Any file attachments associated with the comment."),
   })),
   type: z.string().describe("Always `comment`"),
-  comment: z.record(z.string(), z.unknown()),
+  comment: z.object({}),
   request_status: z.object({
     type: z.enum(["complete", "incomplete"]).describe("Whether the result set is complete or incomplete. `incomplete` means the response does not include all rows that match the query parameters (e.g. due to a server-side pagination depth limit)."),
     incomplete_reason: z.string().optional().describe("Why the result set is incomplete. Only present when `type` is `incomplete`."),

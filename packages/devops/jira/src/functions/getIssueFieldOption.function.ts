@@ -24,7 +24,7 @@ export const GetIssueFieldOptionOutput = z.object({
     }).optional().describe("Defines the projects that the option is available in. If the scope is not defined, then the option is available in all projects."),
   }).optional().describe("Details of the projects the option is available in."),
   id: z.number().int().describe("The unique identifier for the option. This is only unique within the select field's set of options."),
-  properties: z.record(z.string(), z.unknown()).optional().describe("The properties of the object, as arbitrary key-value pairs. These properties can be searched using JQL, if the extractions (see [Issue Field Option Property Index](https://developer.atlassian.com/cloud/jira/platform/modules/issue-field-option-property-index/)) are defined in the descriptor for the issue field module."),
+  properties: z.record(z.string(), z.json()).optional().describe("The properties of the object, as arbitrary key-value pairs. These properties can be searched using JQL, if the extractions (see [Issue Field Option Property Index](https://developer.atlassian.com/cloud/jira/platform/modules/issue-field-option-property-index/)) are defined in the descriptor for the issue field module."),
   value: z.string().describe("The option's name, which is displayed in Jira."),
 }).describe("Details of the options for a select list issue field.")
 

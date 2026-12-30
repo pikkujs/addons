@@ -3,6 +3,7 @@
 import { z } from 'zod'
 import { pikkuSessionlessFunc } from '#pikku/addon/function'
 import { ForbiddenError, NotFoundError } from '@pikku/core/errors'
+import { eventSchema } from '../github.types.js'
 
 export const ActivityListPublicEventsForRepoNetworkInput = z.object({
   owner: z.string().describe("The account owner of the repository. The name is not case sensitive."),
@@ -11,7 +12,7 @@ export const ActivityListPublicEventsForRepoNetworkInput = z.object({
   page: z.number().int().optional().default(1).describe("Page number of the results to fetch."),
 })
 
-export const ActivityListPublicEventsForRepoNetworkOutput = z.any()
+export const ActivityListPublicEventsForRepoNetworkOutput = z.array(eventSchema)
 
 export const activityListPublicEventsForRepoNetwork = pikkuSessionlessFunc({
   input: ActivityListPublicEventsForRepoNetworkInput,

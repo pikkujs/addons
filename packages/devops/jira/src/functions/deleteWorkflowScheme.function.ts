@@ -8,7 +8,7 @@ export const DeleteWorkflowSchemeInput = z.object({
   id: z.number().int().describe("The ID of the workflow scheme. Find this ID by editing the desired workflow scheme in Jira. The ID is shown in the URL as `schemeId`. For example, *schemeId=10301*."),
 })
 
-export const DeleteWorkflowSchemeOutput = z.unknown()
+export const DeleteWorkflowSchemeOutput = z.json()
 
 export const deleteWorkflowScheme = pikkuSessionlessFunc({
   description: "Deletes a workflow scheme. Note that a workflow scheme cannot be deleted if it is active (that is, being used by at least one project).\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",

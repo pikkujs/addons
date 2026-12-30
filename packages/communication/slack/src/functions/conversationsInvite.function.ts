@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { pikkuSessionlessFunc } from '#pikku/addon/function'
+import { objs_conversationSchema } from '../slack.types.js'
 
 export const ConversationsInviteInput = z.object({
   token: z.string().optional().describe("Authentication token. Requires scope: `conversations:write`"),
@@ -8,7 +9,7 @@ export const ConversationsInviteInput = z.object({
 })
 
 export const ConversationsInviteOutput = z.object({
-  channel: z.unknown(),
+  channel: objs_conversationSchema,
   ok: z.literal(true),
 }).describe("Schema for successful response from conversations.invite method")
 

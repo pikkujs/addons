@@ -8,7 +8,9 @@ export const UpdatePrecomputationsInput = z.object({
 })).optional(),
 })
 
-export const UpdatePrecomputationsOutput = z.unknown()
+export const UpdatePrecomputationsOutput = z.object({
+  notFoundPrecomputationIDs: z.array(z.string()).optional().describe("List of precomputations that were not found and skipped. Only returned if the request passed skipNotFoundPrecomputations=true."),
+})
 
 export const updatePrecomputations = pikkuSessionlessFunc({
   input: UpdatePrecomputationsInput,

@@ -10,7 +10,7 @@ export const OrgsRedeliverWebhookDeliveryInput = z.object({
   delivery_id: z.number().int(),
 })
 
-export const OrgsRedeliverWebhookDeliveryOutput = z.record(z.string(), z.unknown())
+export const OrgsRedeliverWebhookDeliveryOutput = z.record(z.string(), z.json())
 
 export const orgsRedeliverWebhookDelivery = pikkuSessionlessFunc({
   description: "Redeliver a delivery for a webhook configured in an organization.",

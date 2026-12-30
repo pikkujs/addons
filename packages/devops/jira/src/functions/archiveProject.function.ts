@@ -8,7 +8,7 @@ export const ArchiveProjectInput = z.object({
   projectIdOrKey: z.string().describe("The project ID or project key (case sensitive)."),
 })
 
-export const ArchiveProjectOutput = z.unknown()
+export const ArchiveProjectOutput = z.json()
 
 export const archiveProject = pikkuSessionlessFunc({
   description: "Archives a project. You can't delete a project if it's archived. To delete an archived project, restore the project and then delete it. To restore a project, use the Jira UI.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",

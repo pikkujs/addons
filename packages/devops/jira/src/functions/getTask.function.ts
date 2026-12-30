@@ -16,7 +16,7 @@ export const GetTaskOutput = z.object({
   lastUpdate: z.number().int().describe("A timestamp recording when the task progress was last updated."),
   message: z.string().optional().describe("Information about the progress of the task."),
   progress: z.number().int().describe("The progress of the task, as a percentage complete."),
-  result: z.unknown().optional().describe("The result of the task execution."),
+  result: z.json().optional().describe("The result of the task execution."),
   self: z.string().url().describe("The URL of the task."),
   started: z.number().int().optional().describe("A timestamp recording when the task was started."),
   status: z.enum(["ENQUEUED", "RUNNING", "COMPLETE", "FAILED", "CANCEL_REQUESTED", "CANCELLED", "DEAD"]).describe("The status of the task."),
