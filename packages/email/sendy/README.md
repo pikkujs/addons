@@ -1,12 +1,34 @@
 # @pikku/addon-sendy
 
-Consume the Sendy email newsletter API
+Consume the Sendy email newsletter API.
 
-## Setup
+## Use it
 
-1. Add icon SVG at `sendy.svg`
-2. Update secret schema with required fields
-3. Implement API service methods
-4. Create function files for each operation
-5. Export functions in `src/index.ts`
-6. Build: `bun install && bun run pikku && bun run build`
+```bash
+bun add @pikku/addon-sendy
+```
+
+```ts
+import { wireAddon } from '#pikku/addon'
+
+wireAddon({ name: 'sendy', package: '@pikku/addon-sendy' })
+```
+
+## Variables
+
+- `SENDY_BASE_URL` — The base URL for the Sendy API.
+
+## Credentials
+
+Each user connects their own.
+
+- `sendy` — Consume the Sendy email newsletter API.
+
+## Functions
+
+- `campaignCreate` — Create a campaign.
+- `subscriberAdd` — Add a subscriber to a list.
+- `subscriberCount` — Count subscribers in a list.
+- `subscriberDelete` — Delete a subscriber from a list.
+- `subscriberRemove` — Unsubscribe a user from a list.
+- `subscriberStatus` — Get the status of a subscriber.

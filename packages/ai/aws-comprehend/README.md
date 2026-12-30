@@ -1,12 +1,31 @@
 # @pikku/addon-aws-comprehend
 
-Amazon Comprehend text analysis for Pikku
+Amazon Comprehend text analysis for Pikku.
 
-## Setup
+## Use it
 
-1. Add icon SVG at `aws-comprehend.svg`
-2. Update secret schema with required fields
-3. Implement API service methods
-4. Create function files for each operation
-5. Export functions in `src/index.ts`
-6. Build: `bun install && bun run pikku && bun run build`
+```bash
+bun add @pikku/addon-aws-comprehend
+```
+
+```ts
+import { wireAddon } from '#pikku/addon'
+
+wireAddon({ name: 'aws-comprehend', package: '@pikku/addon-aws-comprehend' })
+```
+
+## Variables
+
+- `AWS_COMPREHEND_BASE_URL` — The base URL for the AWS Comprehend API.
+
+## Credentials
+
+Each user connects their own.
+
+- `awsComprehend` — Amazon Comprehend text analysis for Pikku.
+
+## Functions
+
+- `detectDominantLanguage` — Detect the dominant language of a text.
+- `detectEntities` — Detect named entities in a text.
+- `detectSentiment` — Analyze the sentiment of a text.

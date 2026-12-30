@@ -1,12 +1,29 @@
 # @pikku/addon-quickchart
 
-Create chart images via the QuickChart API
+Create chart images via the QuickChart API.
 
-## Setup
+## Use it
 
-1. Add icon SVG at `quickchart.svg`
-2. Update secret schema with required fields
-3. Implement API service methods
-4. Create function files for each operation
-5. Export functions in `src/index.ts`
-6. Build: `bun install && bun run pikku && bun run build`
+```bash
+bun add @pikku/addon-quickchart
+```
+
+```ts
+import { wireAddon } from '#pikku/addon'
+
+wireAddon({ name: 'quickchart', package: '@pikku/addon-quickchart' })
+```
+
+## Variables
+
+- `QUICKCHART_BASE_URL` — The base URL for the QuickChart API.
+
+## Credentials
+
+Each user connects their own.
+
+- `quickchart` — Create chart images via the QuickChart API.
+
+## Functions
+
+- `chartCreate` — Render a chart image from a Chart.js configuration.

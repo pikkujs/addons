@@ -1,12 +1,30 @@
 # @pikku/addon-dropcontact
 
-Find B2B emails and enrich contacts
+Find B2B emails and enrich contacts.
 
-## Setup
+## Use it
 
-1. Add icon SVG at `dropcontact.svg`
-2. Update secret schema with required fields
-3. Implement API service methods
-4. Create function files for each operation
-5. Export functions in `src/index.ts`
-6. Build: `bun install && bun run pikku && bun run build`
+```bash
+bun add @pikku/addon-dropcontact
+```
+
+```ts
+import { wireAddon } from '#pikku/addon'
+
+wireAddon({ name: 'dropcontact', package: '@pikku/addon-dropcontact' })
+```
+
+## Variables
+
+- `DROPCONTACT_BASE_URL` — The base URL for the Dropcontact API.
+
+## Credentials
+
+Each user connects their own.
+
+- `dropcontact` — Find B2B emails and enrich contacts.
+
+## Functions
+
+- `contactEnrich` — Find B2B emails and enrich contacts.
+- `contactFetchRequest` — Fetch the result of an enrichment request.

@@ -1,12 +1,31 @@
 # @pikku/addon-cratedb
 
-Add and update data in CrateDB
+Add and update data in CrateDB.
 
-## Setup
+## Use it
 
-1. Add icon SVG at `cratedb.svg`
-2. Update secret schema with required fields
-3. Implement API service methods
-4. Create function files for each operation
-5. Export functions in `src/index.ts`
-6. Build: `bun install && bun run pikku && bun run build`
+```bash
+bun add @pikku/addon-cratedb
+```
+
+```ts
+import { wireAddon } from '#pikku/addon'
+
+wireAddon({ name: 'cratedb', package: '@pikku/addon-cratedb' })
+```
+
+## Variables
+
+- `CRATEDB_BASE_URL` — The base URL for the CrateDB API.
+
+## Credentials
+
+Each user connects their own.
+
+- `cratedb` — Add and update data in CrateDB.
+
+## Functions
+
+- `executeQuery` — Execute a SQL query.
+- `insert` — Insert rows into a table.
+- `update` — Update rows in a table.

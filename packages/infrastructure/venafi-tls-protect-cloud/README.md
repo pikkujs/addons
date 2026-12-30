@@ -1,12 +1,36 @@
 # @pikku/addon-venafi-tls-protect-cloud
 
-Consume the Venafi TLS Protect Cloud API
+Consume the Venafi TLS Protect Cloud API.
 
-## Setup
+## Use it
 
-1. Add icon SVG at `venafi-tls-protect-cloud.svg`
-2. Update secret schema with required fields
-3. Implement API service methods
-4. Create function files for each operation
-5. Export functions in `src/index.ts`
-6. Build: `bun install && bun run pikku && bun run build`
+```bash
+bun add @pikku/addon-venafi-tls-protect-cloud
+```
+
+```ts
+import { wireAddon } from '#pikku/addon'
+
+wireAddon({ name: 'venafi-tls-protect-cloud', package: '@pikku/addon-venafi-tls-protect-cloud' })
+```
+
+## Variables
+
+- `VENAFI_TLS_PROTECT_CLOUD_BASE_URL` — The base URL for the Venafi TLS Protect Cloud API.
+
+## Credentials
+
+Each user connects their own.
+
+- `venafiTlsProtectCloud` — Consume the Venafi TLS Protect Cloud API.
+
+## Functions
+
+- `certificateDelete` — Delete certificates.
+- `certificateDownload` — Download a certificate.
+- `certificateGetMany` — Get many certificates.
+- `certificateGet` — Get a certificate by id.
+- `certificateRenew` — Renew a certificate.
+- `certificateRequestCreate` — Create a certificate request.
+- `certificateRequestGetMany` — Get many certificate requests.
+- `certificateRequestGet` — Get a certificate request by id.

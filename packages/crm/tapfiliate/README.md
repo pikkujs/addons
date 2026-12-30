@@ -1,12 +1,40 @@
 # @pikku/addon-tapfiliate
 
-Consume the Tapfiliate affiliate marketing API
+Consume the Tapfiliate affiliate marketing API.
 
-## Setup
+## Use it
 
-1. Add icon SVG at `tapfiliate.svg`
-2. Update secret schema with required fields
-3. Implement API service methods
-4. Create function files for each operation
-5. Export functions in `src/index.ts`
-6. Build: `bun install && bun run pikku && bun run build`
+```bash
+bun add @pikku/addon-tapfiliate
+```
+
+```ts
+import { wireAddon } from '#pikku/addon'
+
+wireAddon({ name: 'tapfiliate', package: '@pikku/addon-tapfiliate' })
+```
+
+## Variables
+
+- `TAPFILIATE_BASE_URL` — The base URL for the Tapfiliate API.
+
+## Credentials
+
+Each user connects their own.
+
+- `tapfiliate` — Consume the Tapfiliate affiliate marketing API.
+
+## Functions
+
+- `affiliateCreate` — Create an affiliate.
+- `affiliateDelete` — Delete an affiliate.
+- `affiliateGetAll` — List affiliates.
+- `affiliateGet` — Get an affiliate.
+- `affiliateMetadataAdd` — Add affiliate metadata.
+- `affiliateMetadataRemove` — Remove affiliate metadata.
+- `affiliateMetadataUpdate` — Update affiliate metadata.
+- `programAffiliateAdd` — Add an affiliate to a program.
+- `programAffiliateApprove` — Approve an affiliate for a program.
+- `programAffiliateDisapprove` — Disapprove an affiliate for a program.
+- `programAffiliateGetAll` — List affiliates in a program.
+- `programAffiliateGet` — Get an affiliate in a program.

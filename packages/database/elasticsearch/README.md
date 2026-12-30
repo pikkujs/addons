@@ -1,12 +1,37 @@
 # @pikku/addon-elasticsearch
 
-Consume the Elasticsearch API
+Consume the Elasticsearch API.
 
-## Setup
+## Use it
 
-1. Add icon SVG at `elasticsearch.svg`
-2. Update secret schema with required fields
-3. Implement API service methods
-4. Create function files for each operation
-5. Export functions in `src/index.ts`
-6. Build: `bun install && bun run pikku && bun run build`
+```bash
+bun add @pikku/addon-elasticsearch
+```
+
+```ts
+import { wireAddon } from '#pikku/addon'
+
+wireAddon({ name: 'elasticsearch', package: '@pikku/addon-elasticsearch' })
+```
+
+## Variables
+
+- `ELASTICSEARCH_BASE_URL` — The base URL for the Elasticsearch API.
+
+## Credentials
+
+Each user connects their own.
+
+- `elasticsearch` — Consume the Elasticsearch API.
+
+## Functions
+
+- `documentCreate` — Create a document.
+- `documentDelete` — Delete a document by id.
+- `documentGetAll` — Search documents in an index.
+- `documentGet` — Get a document by id.
+- `documentUpdate` — Update a document by id.
+- `indexCreate` — Create an index.
+- `indexDelete` — Delete an index.
+- `indexGetAll` — List all indices.
+- `indexGet` — Get an index.

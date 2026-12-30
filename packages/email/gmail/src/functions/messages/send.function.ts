@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { pikkuSessionlessFunc } from '#pikku/addon/function'
+import { toGmailRaw } from '../../gmail-mime.js'
 
 export const EmailAddressSchema = z.object({
   email: z.string().email(),
@@ -37,58 +38,8 @@ function formatAddress(addr: { email: string; name?: string }): string {
   return addr.email
 }
 
-function createRawMessage(input: z.infer<typeof MessageSendInput>): string {
-  const boundary = `boundary_${Date.now()}_${Math.random().toString(36).substr(2)}`
-  const hasAttachments = input.attachments && input.attachments.length > 0
-
-  const headers: string[] = []
-
-  headers.push(`To: ${input.to.map(formatAddress).join(', ')}`)
-
-  if (input.cc?.length) {
-    headers.push(`Cc: ${input.cc.map(formatAddress).join(', ')}`)
-  }
-
-  if (input.bcc?.length) {
-    headers.push(`Bcc: ${input.bcc.map(formatAddress).join(', ')}`)
-  }
-
-  if (input.replyTo) {
-    headers.push(`Reply-To: ${formatAddress(input.replyTo)}`)
-  }
-
-  headers.push(`Subject: ${input.subject}`)
-  headers.push('MIME-Version: 1.0')
-
-  if (hasAttachments) {
-    headers.push(`Content-Type: multipart/mixed; boundary="${boundary}"`)
-    headers.push('')
-    headers.push(`--${boundary}`)
-
-    const contentType = input.isHtml ? 'text/html' : 'text/plain'
-    headers.push(`Content-Type: ${contentType}; charset=utf-8`)
-    headers.push('')
-    headers.push(input.body)
-
-    for (const attachment of input.attachments!) {
-      headers.push(`--${boundary}`)
-      headers.push(`Content-Type: ${attachment.mimeType}; name="${attachment.filename}"`)
-      headers.push('Content-Transfer-Encoding: base64')
-      headers.push(`Content-Disposition: attachment; filename="${attachment.filename}"`)
-      headers.push('')
-      headers.push(attachment.content)
-    }
-
-    headers.push(`--${boundary}--`)
-  } else {
-    const contentType = input.isHtml ? 'text/html' : 'text/plain'
-    headers.push(`Content-Type: ${contentType}; charset=utf-8`)
-    headers.push('')
-    headers.push(input.body)
-  }
-
-  return Buffer.from(headers.join('\r\n')).toString('base64url')
-}
+const addressList = (list?: { email: string; name?: string }[]) =>
+  list?.length ? list.map(formatAddress).join(', ') : undefined
 
 export const messageSend = pikkuSessionlessFunc({
   description: 'Sends an email through Gmail',
@@ -96,7 +47,20 @@ export const messageSend = pikkuSessionlessFunc({
   input: MessageSendInput,
   output: MessageSendOutput,
   func: async ({ gmail }, input) => {
-    const raw = createRawMessage(input)
+    const raw = toGmailRaw({
+      headers: {
+        To: addressList(input.to),
+        Cc: addressList(input.cc),
+        Bcc: addressList(input.bcc),
+        'Reply-To': input.replyTo && formatAddress(input.replyTo),
+        Subject: input.subject,
+      },
+      ...(input.isHtml ? { html: input.body } : { text: input.body }),
+      attachments: input.attachments?.map(({ mimeType, ...file }) => ({
+        ...file,
+        contentType: mimeType,
+      })),
+    })
 
     const body: { raw: string; threadId?: string } = { raw }
     if (input.threadId) {

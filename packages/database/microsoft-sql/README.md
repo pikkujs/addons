@@ -1,12 +1,32 @@
 # @pikku/addon-microsoft-sql
 
-microsoftsql addon
+microsoftsql addon.
 
-## Setup
+## Use it
 
-1. Add icon SVG at `microsoft-sql.svg`
-2. Update secret schema with required fields
-3. Implement API service methods
-4. Create function files for each operation
-5. Export functions in `src/index.ts`
-6. Build: `bun install && bun run pikku && bun run build`
+```bash
+bun add @pikku/addon-microsoft-sql
+```
+
+```ts
+import { wireAddon } from '#pikku/addon'
+
+wireAddon({ name: 'microsoft-sql', package: '@pikku/addon-microsoft-sql' })
+```
+
+## Variables
+
+- `MICROSOFT_SQL_BASE_URL` — The base URL for the microsoftsql API.
+
+## Credentials
+
+Each user connects their own.
+
+- `microsoftSql` — microsoftsql addon.
+
+## Functions
+
+- `deleteRows` — Delete rows.
+- `executeQuery` — Execute query.
+- `insert` — Insert.
+- `update` — Update.

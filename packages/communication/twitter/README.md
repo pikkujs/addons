@@ -1,12 +1,40 @@
 # @pikku/addon-twitter
 
-Post, like, search tweets, send DMs, manage lists and users via the X API
+Post, like, search tweets, send DMs, manage lists and users via the X API.
 
-## Setup
+## Use it
 
-1. Add icon SVG at `twitter.svg`
-2. Update secret schema with required fields
-3. Implement API service methods
-4. Create function files for each operation
-5. Export functions in `src/index.ts`
-6. Build: `bun install && bun run pikku && bun run build`
+```bash
+bun add @pikku/addon-twitter
+```
+
+```ts
+import { wireAddon } from '#pikku/addon'
+
+wireAddon({ name: 'twitter', package: '@pikku/addon-twitter' })
+```
+
+## Secrets
+
+- `TWITTER_OAUTH_APP` — OAuth2 app client id and secret for X (Twitter).
+
+## Variables
+
+- `TWITTER_BASE_URL` — The base URL for the X (Twitter) API.
+
+## Credentials
+
+Each user connects their own.
+
+- `twitter` — Post, like, search tweets, send DMs, manage lists and users via the X API.
+
+## Functions
+
+- `directMessageCreate` — Send a direct message.
+- `listAdd` — Add a member to a list.
+- `tweetCreate` — Create a tweet.
+- `tweetDelete` — Delete a tweet.
+- `tweetLike` — Like a tweet.
+- `tweetRetweet` — Retweet a tweet.
+- `tweetSearch` — Search recent tweets.
+- `userSearch` — Search a user by username.

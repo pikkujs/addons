@@ -1,12 +1,39 @@
 # @pikku/addon-matrix
 
-Consume the Matrix chat API
+Consume the Matrix chat API.
 
-## Setup
+## Use it
 
-1. Add icon SVG at `matrix.svg`
-2. Update secret schema with required fields
-3. Implement API service methods
-4. Create function files for each operation
-5. Export functions in `src/index.ts`
-6. Build: `bun install && bun run pikku && bun run build`
+```bash
+bun add @pikku/addon-matrix
+```
+
+```ts
+import { wireAddon } from '#pikku/addon'
+
+wireAddon({ name: 'matrix', package: '@pikku/addon-matrix' })
+```
+
+## Variables
+
+- `MATRIX_BASE_URL` — The base URL for the Matrix API.
+
+## Credentials
+
+Each user connects their own.
+
+- `matrix` — Consume the Matrix chat API.
+
+## Functions
+
+- `accountWhoami` — Get the current user account.
+- `eventGet` — Get a single event.
+- `mediaUpload` — Upload media.
+- `messageGetAll` — Get messages from a room.
+- `messageSend` — Send a message to a room.
+- `roomCreate` — Create a room.
+- `roomInvite` — Invite a user to a room.
+- `roomJoin` — Join a room.
+- `roomKick` — Kick a user from a room.
+- `roomLeave` — Leave a room.
+- `roomMemberGetAll` — Get members of a room.

@@ -1,5 +1,6 @@
 import type { EmailService, SendEmailInput, SendEmailResult } from '@pikku/core/services'
 import { UnauthorizedError } from '@pikku/core/errors'
+import { toGmailRaw } from './gmail-mime.js'
 
 const GMAIL_BASE_URL = 'https://gmail.googleapis.com/gmail/v1'
 
@@ -28,13 +29,6 @@ const toHeader = (value?: string | string[]): string | undefined => {
   if (value === undefined) return undefined
   return Array.isArray(value) ? value.join(', ') : value
 }
-
-const base64Url = (value: string): string =>
-  Buffer.from(value, 'utf-8')
-    .toString('base64')
-    .replace(/\+/g, '-')
-    .replace(/\//g, '_')
-    .replace(/=+$/, '')
 
 export interface GmailCredentialResolver {
   getCredential<T = unknown>(name: string): Promise<T | null>
@@ -112,47 +106,25 @@ export class GmailService implements EmailService {
     const text = 'text' in input ? (input.text as string | undefined) : undefined
     const html = 'html' in input ? (input.html as string | undefined) : undefined
 
-    const headers: string[] = []
-    if (from) headers.push(`From: ${from}`)
-    const to = toHeader(input.to)
-    if (to) headers.push(`To: ${to}`)
-    const cc = toHeader(input.cc)
-    if (cc) headers.push(`Cc: ${cc}`)
-    const bcc = toHeader(input.bcc)
-    if (bcc) headers.push(`Bcc: ${bcc}`)
-    const replyTo = toHeader(input.replyTo)
-    if (replyTo) headers.push(`Reply-To: ${replyTo}`)
-    headers.push(`Subject: ${input.subject ?? ''}`)
-    headers.push('MIME-Version: 1.0')
-    if (input.headers) {
-      for (const [key, value] of Object.entries(input.headers)) {
-        headers.push(`${key}: ${value}`)
-      }
-    }
-
-    let mime: string
-    if (html && text) {
-      const boundary = 'pikku-boundary-0000'
-      headers.push(`Content-Type: multipart/alternative; boundary="${boundary}"`)
-      mime =
-        `${headers.join('\r\n')}\r\n\r\n` +
-        `--${boundary}\r\n` +
-        `Content-Type: text/plain; charset="UTF-8"\r\n\r\n${text}\r\n` +
-        `--${boundary}\r\n` +
-        `Content-Type: text/html; charset="UTF-8"\r\n\r\n${html}\r\n` +
-        `--${boundary}--`
-    } else if (html) {
-      headers.push('Content-Type: text/html; charset="UTF-8"')
-      mime = `${headers.join('\r\n')}\r\n\r\n${html}`
-    } else {
-      headers.push('Content-Type: text/plain; charset="UTF-8"')
-      mime = `${headers.join('\r\n')}\r\n\r\n${text ?? ''}`
-    }
+    const raw = toGmailRaw({
+      headers: {
+        ...input.headers,
+        From: from,
+        To: toHeader(input.to),
+        Cc: toHeader(input.cc),
+        Bcc: toHeader(input.bcc),
+        'Reply-To': toHeader(input.replyTo),
+        Subject: input.subject ?? '',
+      },
+      text,
+      html,
+      attachments: input.attachments,
+    })
 
     const result = await this.request<{ id: string }>(
       'POST',
       '/users/me/messages/send',
-      { body: { raw: base64Url(mime) } }
+      { body: { raw } }
     )
 
     return { messageId: result.id }

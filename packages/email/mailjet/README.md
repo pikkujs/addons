@@ -1,12 +1,38 @@
 # @pikku/addon-mailjet
 
-Send transactional email and SMS via the Mailjet API
+Send transactional email and SMS via the Mailjet API.
 
-## Setup
+## Use it
 
-1. Add icon SVG at `mailjet.svg`
-2. Update secret schema with required fields
-3. Implement API service methods
-4. Create function files for each operation
-5. Export functions in `src/index.ts`
-6. Build: `bun install && bun run pikku && bun run build`
+```bash
+bun add @pikku/addon-mailjet
+```
+
+```ts
+import { wireAddon } from '#pikku/addon'
+
+wireAddon({ name: 'mailjet', package: '@pikku/addon-mailjet' })
+```
+
+## Variables
+
+- `MAILJET_BASE_URL` — The base URL for the Mailjet API.
+
+## Credentials
+
+Each user connects their own.
+
+- `mailjet` — Send transactional email and SMS via the Mailjet API.
+
+## Shared credentials
+
+Connected once for the whole app.
+
+- `mailjetWebhookSecret` — A token of your choosing, added to the event URL as ?token=.
+
+## Functions
+
+- `emailSendTemplate` — Send an email template.
+- `emailSend` — Send an email.
+- `mailjetWebhookReceive` — Read a Mailjet webhook into trigger events.
+- `smsSend` — Send an SMS.

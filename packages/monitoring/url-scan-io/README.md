@@ -1,12 +1,31 @@
 # @pikku/addon-url-scan-io
 
-urlscanio addon
+urlscanio addon.
 
-## Setup
+## Use it
 
-1. Add icon SVG at `url-scan-io.svg`
-2. Update secret schema with required fields
-3. Implement API service methods
-4. Create function files for each operation
-5. Export functions in `src/index.ts`
-6. Build: `bun install && bun run pikku && bun run build`
+```bash
+bun add @pikku/addon-url-scan-io
+```
+
+```ts
+import { wireAddon } from '#pikku/addon'
+
+wireAddon({ name: 'url-scan-io', package: '@pikku/addon-url-scan-io' })
+```
+
+## Variables
+
+- `URL_SCAN_IO_BASE_URL` — The base URL for the urlscanio API.
+
+## Credentials
+
+Each user connects their own.
+
+- `urlScanIo` — urlscanio addon.
+
+## Functions
+
+- `scanGetAll` — Scan get all.
+- `scanGet` — Scan get.
+- `scanPerform` — Scan perform.

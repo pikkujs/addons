@@ -17,3 +17,7 @@ Redis cache, data structures, and pub/sub.
 ## Dependencies
 
 - ioredis
+
+## The app's own cache
+
+To keep the app's `cache` in Redis, use [`@pikku/addon-valkey`](../valkey). It works with any Redis-protocol server and needs no code.

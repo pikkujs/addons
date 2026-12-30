@@ -1,12 +1,30 @@
 # @pikku/addon-peekalink
 
-Peekalink addon
+Peekalink addon.
 
-## Setup
+## Use it
 
-1. Add icon SVG at `peekalink.svg`
-2. Update secret schema with required fields
-3. Implement API service methods
-4. Create function files for each operation
-5. Export functions in `src/index.ts`
-6. Build: `bun install && bun run pikku && bun run build`
+```bash
+bun add @pikku/addon-peekalink
+```
+
+```ts
+import { wireAddon } from '#pikku/addon'
+
+wireAddon({ name: 'peekalink', package: '@pikku/addon-peekalink' })
+```
+
+## Variables
+
+- `PEEKALINK_BASE_URL` — The base URL for the Peekalink API.
+
+## Credentials
+
+Each user connects their own.
+
+- `peekalink` — Peekalink addon.
+
+## Functions
+
+- `isAvailable` — Is available.
+- `preview` — Preview.

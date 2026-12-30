@@ -1,12 +1,40 @@
 # @pikku/addon-strapi
 
-Consume the Strapi headless CMS API
+Consume the Strapi headless CMS API.
 
-## Setup
+## Use it
 
-1. Add icon SVG at `strapi.svg`
-2. Update secret schema with required fields
-3. Implement API service methods
-4. Create function files for each operation
-5. Export functions in `src/index.ts`
-6. Build: `bun install && bun run pikku && bun run build`
+```bash
+bun add @pikku/addon-strapi
+```
+
+```ts
+import { wireAddon } from '#pikku/addon'
+
+wireAddon({ name: 'strapi', package: '@pikku/addon-strapi' })
+```
+
+## Variables
+
+- `STRAPI_BASE_URL` — The base URL for the Strapi API.
+
+## Credentials
+
+Each user connects their own.
+
+- `strapi` — Consume the Strapi headless CMS API.
+
+## Shared credentials
+
+Connected once for the whole app.
+
+- `strapiWebhookSecret` — The value of the Authorization header set on the Strapi webhook.
+
+## Functions
+
+- `entryCreate` — Create an entry.
+- `entryDelete` — Delete an entry.
+- `entryGetAll` — Get many entries.
+- `entryGet` — Get an entry.
+- `entryUpdate` — Update an entry.
+- `strapiWebhookReceive` — Read a Strapi webhook into trigger events.

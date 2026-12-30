@@ -19,6 +19,10 @@
       "types": "./dist/src/index.d.ts",
       "import": "./dist/src/index.js"
     },
+    "./platform-services": {
+      "types": "./dist/src/platform-services.d.ts",
+      "import": "./dist/src/platform-services.js"
+    },
     "./.pikku/*": "./dist/.pikku/addon/*",
     "./.pikku/pikku-metadata.gen.json": "./dist/.pikku/addon/pikku-metadata.gen.json",
     "./.pikku/rpc/pikku-rpc-wirings-map.internal.gen.js": {
@@ -32,9 +36,9 @@
   "scripts": {
     "prebuild": "pikku all",
     "build": "tsc && cp -r .pikku types dist/",
+    "test": "tsx --test 'test/**/*.test.ts' && tsc --noEmit",
     "pikku": "pikku all",
-    "ncu": "npx npm-check-updates",
-    "test": "tsc --noEmit"
+    "ncu": "npx npm-check-updates"
   },
   "peerDependencies": {
     "@pikku/core": "^0.12.171",
@@ -43,7 +47,9 @@
   "devDependencies": {
     "@pikku/cli": "^0.12.225",
     "@pikku/core": "^0.12.171",
+    "@types/node": "^26",
     "@typescript/native": "npm:typescript@^7.1.2",
+    "tsx": "^4",
     "zod": "^4"
   }
 }

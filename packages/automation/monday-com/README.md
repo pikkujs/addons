@@ -1,12 +1,53 @@
 # @pikku/addon-monday-com
 
-Consume the Monday.com GraphQL API
+Consume the Monday.com GraphQL API.
 
-## Setup
+## Use it
 
-1. Add icon SVG at `monday-com.svg`
-2. Update secret schema with required fields
-3. Implement API service methods
-4. Create function files for each operation
-5. Export functions in `src/index.ts`
-6. Build: `bun install && bun run pikku && bun run build`
+```bash
+bun add @pikku/addon-monday-com
+```
+
+```ts
+import { wireAddon } from '#pikku/addon'
+
+wireAddon({ name: 'monday-com', package: '@pikku/addon-monday-com' })
+```
+
+## Variables
+
+- `MONDAY_COM_BASE_URL` — The base URL for the Monday.com API.
+
+## Credentials
+
+Each user connects their own.
+
+- `mondayCom` — Consume the Monday.com GraphQL API.
+
+## Shared credentials
+
+Connected once for the whole app.
+
+- `mondayComWebhookSecret` — A token of your choosing, added to the webhook URL as ?token=.
+
+## Functions
+
+- `boardArchive` — Archive a board.
+- `boardColumnCreate` — Create a board column.
+- `boardColumnGetAll` — Get many board columns.
+- `boardCreate` — Create a board.
+- `boardGetAll` — Get many boards.
+- `boardGet` — Get a board.
+- `boardGroupCreate` — Create a board group.
+- `boardGroupDelete` — Delete a board group.
+- `boardGroupGetAll` — Get many board groups.
+- `boardItemAddUpdate` — Add an update to an item.
+- `boardItemChangeColumnValue` — Change a column value of an item.
+- `boardItemChangeMultipleColumnValues` — Change multiple column values of an item.
+- `boardItemCreate` — Create an item.
+- `boardItemDelete` — Delete an item.
+- `boardItemGetAll` — Get many items.
+- `boardItemGetByColumnValue` — Get items by column value.
+- `boardItemGet` — Get an item.
+- `boardItemMove` — Move an item to a group.
+- `mondayComWebhookReceive` — Read a monday.com webhook into trigger events.

@@ -1,12 +1,42 @@
 # @pikku/addon-orbit
 
-Consume the Orbit API
+Consume the Orbit API.
 
-## Setup
+## Use it
 
-1. Add icon SVG at `orbit.svg`
-2. Update secret schema with required fields
-3. Implement API service methods
-4. Create function files for each operation
-5. Export functions in `src/index.ts`
-6. Build: `bun install && bun run pikku && bun run build`
+```bash
+bun add @pikku/addon-orbit
+```
+
+```ts
+import { wireAddon } from '#pikku/addon'
+
+wireAddon({ name: 'orbit', package: '@pikku/addon-orbit' })
+```
+
+## Variables
+
+- `ORBIT_BASE_URL` — The base URL for the Orbit API.
+
+## Credentials
+
+Each user connects their own.
+
+- `orbit` — Consume the Orbit API.
+
+## Functions
+
+- `activityCreate` — Create an activity for a member.
+- `activityGetAll` — Get many activities.
+- `memberDelete` — Delete a member.
+- `memberGetAll` — Get many members in a workspace.
+- `memberGet` — Get a member.
+- `memberLookup` — Lookup a member by identity.
+- `memberUpdate` — Update a member.
+- `memberUpsert` — Create or update a member.
+- `noteCreate` — Create a note.
+- `noteGetAll` — Get many notes for a member.
+- `noteUpdate` — Update a note.
+- `postCreate` — Create a post.
+- `postDelete` — Delete a post.
+- `postGetAll` — Get many posts.

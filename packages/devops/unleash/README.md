@@ -3,6 +3,23 @@
 Unleash for Pikku: a client for the Unleash API, and a read-only
 `FeatureFlagSource` that backs `featureFlag:` gates with Unleash's toggles.
 
+## Use its flags without changing the app
+
+`featureFlags` reads from Unleash:
+
+```bash
+pikku dev --platform-services @pikku/addon-unleash/platform-services
+pikku deploy plan --platformServices @pikku/addon-unleash/platform-services
+```
+
+| Variable | What it is |
+| --- | --- |
+| `UNLEASH_URL` | The address of your Unleash server |
+| `UNLEASH_TOKEN` | A client API token. Required |
+| `UNLEASH_APP_NAME` | The name Unleash shows for this app |
+
+Without `UNLEASH_URL` the app keeps the flags it has.
+
 ## Feature flags
 
 ```ts

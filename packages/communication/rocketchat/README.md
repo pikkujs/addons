@@ -1,12 +1,32 @@
 # @pikku/addon-rocketchat
 
-RocketChat integration for Pikku
+RocketChat integration for Pikku.
 
-## Setup
+## Use it
 
-1. Add icon SVG at `rocketchat.svg`
-2. Update secret schema with required fields
-3. Implement API service methods
-4. Create function files for each operation
-5. Export functions in `src/index.ts`
-6. Build: `bun install && bun run pikku && bun run build`
+```bash
+bun add @pikku/addon-rocketchat
+```
+
+```ts
+import { wireAddon } from '#pikku/addon'
+
+wireAddon({ name: 'rocketchat', package: '@pikku/addon-rocketchat' })
+```
+
+## Variables
+
+- `ROCKETCHAT_BASE_URL` — The base URL for the RocketChat API.
+
+## Credentials
+
+Each user connects their own.
+
+- `rocketchat` — RocketChat integration for Pikku.
+
+## Functions
+
+- `chatPostMessage` — Post a message to a channel or direct message.
+- `dmMessages` — Retrieve a list of direct messages.
+- `subscriptionsGet` — Retrieve a list of subscriptions.
+- `subscriptionsRead` — Mark a subscription as read.

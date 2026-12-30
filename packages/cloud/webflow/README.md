@@ -1,12 +1,40 @@
 # @pikku/addon-webflow
 
-Consume the Webflow CMS API
+Consume the Webflow CMS API.
 
-## Setup
+## Use it
 
-1. Add icon SVG at `webflow.svg`
-2. Update secret schema with required fields
-3. Implement API service methods
-4. Create function files for each operation
-5. Export functions in `src/index.ts`
-6. Build: `bun install && bun run pikku && bun run build`
+```bash
+bun add @pikku/addon-webflow
+```
+
+```ts
+import { wireAddon } from '#pikku/addon'
+
+wireAddon({ name: 'webflow', package: '@pikku/addon-webflow' })
+```
+
+## Variables
+
+- `WEBFLOW_BASE_URL` — The base URL for the Webflow API.
+
+## Credentials
+
+Each user connects their own.
+
+- `webflow` — Consume the Webflow CMS API.
+
+## Shared credentials
+
+Connected once for the whole app.
+
+- `webflowWebhookSecret` — The site's webhook secret, or the app's client secret for OAuth apps.
+
+## Functions
+
+- `itemCreate` — Create a collection item.
+- `itemDelete` — Delete a collection item.
+- `itemGetAll` — List collection items.
+- `itemGet` — Get a collection item.
+- `itemUpdate` — Update a collection item.
+- `webflowWebhookReceive` — Read a Webflow webhook into trigger events.

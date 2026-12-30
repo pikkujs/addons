@@ -1,12 +1,32 @@
 # @pikku/addon-philips-hue
 
-philipshue addon
+philipshue addon.
 
-## Setup
+## Use it
 
-1. Add icon SVG at `philips-hue.svg`
-2. Update secret schema with required fields
-3. Implement API service methods
-4. Create function files for each operation
-5. Export functions in `src/index.ts`
-6. Build: `bun install && bun run pikku && bun run build`
+```bash
+bun add @pikku/addon-philips-hue
+```
+
+```ts
+import { wireAddon } from '#pikku/addon'
+
+wireAddon({ name: 'philips-hue', package: '@pikku/addon-philips-hue' })
+```
+
+## Variables
+
+- `PHILIPS_HUE_BASE_URL` — The base URL for the philipshue API.
+
+## Credentials
+
+Each user connects their own.
+
+- `philipsHue` — philipshue addon.
+
+## Functions
+
+- `lightDelete` — Light delete.
+- `lightGetAll` — Light get all.
+- `lightGet` — Light get.
+- `lightUpdate` — Light update.

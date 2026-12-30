@@ -1,12 +1,44 @@
 # @pikku/addon-zulip
 
-Consume the Zulip chat API
+Consume the Zulip chat API.
 
-## Setup
+## Use it
 
-1. Add icon SVG at `zulip.svg`
-2. Update secret schema with required fields
-3. Implement API service methods
-4. Create function files for each operation
-5. Export functions in `src/index.ts`
-6. Build: `bun install && bun run pikku && bun run build`
+```bash
+bun add @pikku/addon-zulip
+```
+
+```ts
+import { wireAddon } from '#pikku/addon'
+
+wireAddon({ name: 'zulip', package: '@pikku/addon-zulip' })
+```
+
+## Variables
+
+- `ZULIP_BASE_URL` — The base URL for the Zulip API.
+
+## Credentials
+
+Each user connects their own.
+
+- `zulip` — Consume the Zulip chat API.
+
+## Functions
+
+- `messageDelete` — Delete a message.
+- `messageGet` — Get a message.
+- `messageSendPrivate` — Send a private message.
+- `messageSendStream` — Send a stream message.
+- `messageUpdate` — Update a message.
+- `messageUploadFile` — Upload a file.
+- `streamCreate` — Create a stream.
+- `streamDelete` — Delete a stream.
+- `streamGetAll` — Get all streams.
+- `streamGetSubscribed` — Get subscribed streams.
+- `streamUpdate` — Update a stream.
+- `userCreate` — Create a user.
+- `userDeactivate` — Deactivate a user.
+- `userGetAll` — Get all users.
+- `userGet` — Get a user.
+- `userUpdate` — Update a user.

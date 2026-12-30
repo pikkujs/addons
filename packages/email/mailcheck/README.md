@@ -1,12 +1,29 @@
 # @pikku/addon-mailcheck
 
-Mailcheck addon
+Mailcheck addon.
 
-## Setup
+## Use it
 
-1. Add icon SVG at `mailcheck.svg`
-2. Update secret schema with required fields
-3. Implement API service methods
-4. Create function files for each operation
-5. Export functions in `src/index.ts`
-6. Build: `bun install && bun run pikku && bun run build`
+```bash
+bun add @pikku/addon-mailcheck
+```
+
+```ts
+import { wireAddon } from '#pikku/addon'
+
+wireAddon({ name: 'mailcheck', package: '@pikku/addon-mailcheck' })
+```
+
+## Variables
+
+- `MAILCHECK_BASE_URL` — The base URL for the Mailcheck API.
+
+## Credentials
+
+Each user connects their own.
+
+- `mailcheck` — Mailcheck addon.
+
+## Functions
+
+- `emailCheck` — Email check.

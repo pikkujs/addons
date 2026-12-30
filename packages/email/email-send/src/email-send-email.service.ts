@@ -40,6 +40,16 @@ export class SmtpEmailService implements EmailService {
       text,
       html,
       headers: input.headers,
+      attachments: input.attachments?.map((a) => ({
+        filename: a.filename,
+        content:
+          typeof a.content === 'string' ? a.content : Buffer.from(a.content),
+        // Pikku's string content is base64 already.
+        ...(typeof a.content === 'string' ? { encoding: 'base64' } : {}),
+        contentType: a.contentType,
+        cid: a.contentId,
+        contentDisposition: a.disposition,
+      })),
     })
 
     return { messageId: result.messageId }

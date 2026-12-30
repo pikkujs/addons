@@ -1,12 +1,50 @@
 # @pikku/addon-woocommerce
 
-Consume the WooCommerce REST API (products, orders, customers)
+Consume the WooCommerce REST API (products, orders, customers).
 
-## Setup
+## Use it
 
-1. Add icon SVG at `woocommerce.svg`
-2. Update secret schema with required fields
-3. Implement API service methods
-4. Create function files for each operation
-5. Export functions in `src/index.ts`
-6. Build: `bun install && bun run pikku && bun run build`
+```bash
+bun add @pikku/addon-woocommerce
+```
+
+```ts
+import { wireAddon } from '#pikku/addon'
+
+wireAddon({ name: 'woocommerce', package: '@pikku/addon-woocommerce' })
+```
+
+## Variables
+
+- `WOOCOMMERCE_BASE_URL` — The base URL for the WooCommerce API.
+
+## Credentials
+
+Each user connects their own.
+
+- `woocommerce` — Consume the WooCommerce REST API (products, orders, customers).
+
+## Shared credentials
+
+Connected once for the whole app.
+
+- `woocommerceWebhookSecret` — The secret set on the WooCommerce webhook.
+
+## Functions
+
+- `customerCreate` — Create a customer.
+- `customerDelete` — Delete a customer.
+- `customerGetAll` — Get many customers.
+- `customerGet` — Get a customer.
+- `customerUpdate` — Update a customer.
+- `orderCreate` — Create an order.
+- `orderDelete` — Delete an order.
+- `orderGetAll` — Get many orders.
+- `orderGet` — Get an order.
+- `orderUpdate` — Update an order.
+- `productCreate` — Create a product.
+- `productDelete` — Delete a product.
+- `productGetAll` — Get many products.
+- `productGet` — Get a product.
+- `productUpdate` — Update a product.
+- `woocommerceWebhookReceive` — Read a WooCommerce webhook into trigger events.

@@ -1,12 +1,47 @@
 # @pikku/addon-bitwarden
 
-Consume the Bitwarden organization management API
+Consume the Bitwarden organization management API.
 
-## Setup
+## Use it
 
-1. Add icon SVG at `bitwarden.svg`
-2. Update secret schema with required fields
-3. Implement API service methods
-4. Create function files for each operation
-5. Export functions in `src/index.ts`
-6. Build: `bun install && bun run pikku && bun run build`
+```bash
+bun add @pikku/addon-bitwarden
+```
+
+```ts
+import { wireAddon } from '#pikku/addon'
+
+wireAddon({ name: 'bitwarden', package: '@pikku/addon-bitwarden' })
+```
+
+## Variables
+
+- `BITWARDEN_BASE_URL` — The base URL for the Bitwarden API.
+
+## Credentials
+
+Each user connects their own.
+
+- `bitwarden` — Consume the Bitwarden organization management API.
+
+## Functions
+
+- `collectionDelete` — Delete a collection.
+- `collectionGetAll` — List collections.
+- `collectionGet` — Get a collection.
+- `collectionUpdate` — Update a collection.
+- `eventGetAll` — List events.
+- `groupCreate` — Create a group.
+- `groupDelete` — Delete a group.
+- `groupGetAll` — List groups.
+- `groupGetMembers` — Get group member ids.
+- `groupGet` — Get a group.
+- `groupUpdateMembers` — Update group member ids.
+- `groupUpdate` — Update a group.
+- `memberCreate` — Create a member.
+- `memberDelete` — Delete a member.
+- `memberGetAll` — List members.
+- `memberGetGroups` — Get member group ids.
+- `memberGet` — Get a member.
+- `memberUpdateGroups` — Update member group ids.
+- `memberUpdate` — Update a member.

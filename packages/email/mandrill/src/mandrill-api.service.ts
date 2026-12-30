@@ -30,6 +30,10 @@ const toRecipients = (
   })
 }
 
+/** Pikku gives an attachment as bytes, or as a string that is base64 already. */
+const toBase64 = (content: Uint8Array | string): string =>
+  typeof content === 'string' ? content : Buffer.from(content).toString('base64')
+
 export class MandrillService implements EmailService {
   constructor(
     private secretsOrApiKey: TypedSecretService | string,
@@ -105,7 +109,23 @@ export class MandrillService implements EmailService {
       from_email: fromAddress.email,
       ...(fromAddress.name ? { from_name: fromAddress.name } : {}),
       to,
-      ...(input.headers ? { headers: input.headers } : {}),
+    }
+    const replyTo = input.replyTo ? [input.replyTo].flat().join(', ') : undefined
+    if (input.headers || replyTo) {
+      message.headers = {
+        ...input.headers,
+        ...(replyTo ? { 'Reply-To': replyTo } : {}),
+      }
+    }
+    for (const a of input.attachments ?? []) {
+      const type = a.contentType ?? 'application/octet-stream'
+      const content = toBase64(a.content)
+      // Mandrill only takes images inline, and finds them by their content id.
+      if (a.contentId && type.startsWith('image/')) {
+        ;(message.images ??= []).push({ type, name: a.contentId, content })
+      } else {
+        ;(message.attachments ??= []).push({ type, name: a.filename, content })
+      }
     }
 
     if ('template' in input && input.template) {

@@ -1,12 +1,29 @@
 # @pikku/addon-amqp
 
-AMQP sender integration for Pikku
+AMQP sender integration for Pikku.
 
-## Setup
+## Use it
 
-1. Add icon SVG at `amqp.svg`
-2. Update secret schema with required fields
-3. Implement API service methods
-4. Create function files for each operation
-5. Export functions in `src/index.ts`
-6. Build: `bun install && bun run pikku && bun run build`
+```bash
+bun add @pikku/addon-amqp
+```
+
+```ts
+import { wireAddon } from '#pikku/addon'
+
+wireAddon({ name: 'amqp', package: '@pikku/addon-amqp' })
+```
+
+## Variables
+
+- `AMQP_BASE_URL` — The base URL for the AMQP API.
+
+## Credentials
+
+Each user connects their own.
+
+- `amqp` — AMQP sender integration for Pikku.
+
+## Functions
+
+- `sendMessage` — Send a raw message via AMQP.

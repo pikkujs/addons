@@ -1,12 +1,30 @@
 # @pikku/addon-rabbitmq
 
-rabbitmq addon
+rabbitmq addon.
 
-## Setup
+## Use it
 
-1. Add icon SVG at `rabbitmq.svg`
-2. Update secret schema with required fields
-3. Implement API service methods
-4. Create function files for each operation
-5. Export functions in `src/index.ts`
-6. Build: `bun install && bun run pikku && bun run build`
+```bash
+bun add @pikku/addon-rabbitmq
+```
+
+```ts
+import { wireAddon } from '#pikku/addon'
+
+wireAddon({ name: 'rabbitmq', package: '@pikku/addon-rabbitmq' })
+```
+
+## Variables
+
+- `RABBITMQ_BASE_URL` — The base URL for the rabbitmq API.
+
+## Credentials
+
+Each user connects their own.
+
+- `rabbitmq` — rabbitmq addon.
+
+## Functions
+
+- `deleteMessage` — Delete message.
+- `sendMessage` — Send message.
