@@ -8,7 +8,7 @@ const adminPassword = process.env.VALKEY_ADMIN_PASSWORD ?? ''
 const url = (user: string, password: string, db: number) => `redis://${user}:${password}@127.0.0.1:${port}/${db}`
 
 type Cache = { get(key: string): Promise<unknown>; set(key: string, value: unknown, options: { ttl: number }): Promise<void>; del(key: string): Promise<void> }
-type Limiter = { hit(key: string, limit: number, windowMs: number): Promise<{ allowed: boolean }> }
+type Limiter = { hit(key: string, limit: number, windowMs: number, scope?: string): Promise<{ allowed: boolean }>; refusals(options: { since: number }): Promise<{ scope: string; count: number }[]> }
 type Hosted = { cache?: Cache; rateLimitService?: Limiter; valkey?: Redis }
 const opened: Hosted[] = []
 const host = async (env: Record<string, string>) => {
@@ -71,6 +71,16 @@ describe.skipIf(!port)('on a Valkey that gives each stage its own database', () 
     expect((await second.hit('caller', 2, 60_000)).allowed).toBe(true)
     expect((await first.hit('caller', 2, 60_000)).allowed).toBe(false)
     expect((await other.hit('caller', 2, 60_000)).allowed).toBe(true)
+  })
+
+  test('what a limit turned away is counted, for this stage alone', async () => {
+    const since = Date.now() - 60_000
+    const one = (await host({ VALKEY_URL: url('stage-one', 'one-pw', 1) })).rateLimitService!
+    const two = (await host({ VALKEY_URL: url('stage-two', 'two-pw', 2) })).rateLimitService!
+    for (let n = 0; n < 3; n++) await one.hit('someone', 1, 60_000, 'signIn')
+    await two.hit('someone', 1, 60_000, 'signIn')
+    expect(await one.refusals({ since })).toEqual([expect.objectContaining({ scope: 'signIn', count: 2 })])
+    expect(await two.refusals({ since })).toEqual([])
   })
 
   test("a stage's login cannot reach another stage's database", async () => {

@@ -35,6 +35,8 @@ const { valkey, cache, rateLimitService } = await createValkeyServices(process.e
 The app's [rate limits](https://pikku.dev/docs) are then counted in one place, however many processes it has, and
 survive a restart. This part needs Valkey, or Redis 7 and later, and a login that may use `FUNCTION` and `FCALL`.
 
+- What a limit turned away is counted by the hour, in the same step as the refusal, so a call that is let through costs
+  nothing extra. `rateLimitService.refusals({ since })` lists it.
 - While the server is away, a call with a rate limit is refused with a 503. Set `onStoreError: 'allow'` on the limit to
   let calls through instead.
 - A server that evicts keys when its memory is full may forget a count early, which lets that caller start again.
