@@ -39,3 +39,8 @@ wireTriggerSource({
 ```
 
 A CCU forgets who is listening when it restarts. The add-on checks every 30 seconds and signs on again.
+
+## Trying it without a CCU
+
+`sh test/emulate-ccu.sh` starts OpenCCU, the software a CCU3 runs, in a container, with 50 virtual buttons and no radio.
+For many kinds of devices, [pydevccu](https://github.com/sukramj/pydevccu) imitates about 400 types.

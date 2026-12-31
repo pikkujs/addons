@@ -5,7 +5,7 @@ import Deserializer from 'homematic-xmlrpc/lib/deserializer.js'
 import serializer from 'homematic-xmlrpc/lib/serializer.js'
 
 const DEVICES = [
-  { ADDRESS: 'PLUG1', TYPE: 'HmIP-PS', PARENT: '', FIRMWARE: '2.6.2' },
+  { ADDRESS: 'PLUG1', TYPE: 'HmIP-PS', PARENT: '', FIRMWARE: '2.6.2', PARAMSETS: ['MASTER'] },
   { ADDRESS: 'PLUG1:3', TYPE: 'SWITCH_VIRTUAL_RECEIVER', PARENT: 'PLUG1' },
   { ADDRESS: 'HEAT1', TYPE: 'HmIP-eTRV-2', PARENT: '' },
   { ADDRESS: 'HEAT1:1', TYPE: 'HEATING_CLIMATECONTROL_TRANSCEIVER', PARENT: 'HEAT1' },
@@ -17,6 +17,8 @@ const VALUES: Record<string, Record<string, object>> = {
   },
   'HEAT1:1': {
     SET_POINT_TEMPERATURE: { TYPE: 'FLOAT', OPERATIONS: 7, MIN: { explicitDouble: 4.5 }, MAX: { explicitDouble: 30.5 }, UNIT: '°C' },
+    LEVEL: { TYPE: 'FLOAT', OPERATIONS: 7, MIN: 0, MAX: 1, SPECIAL: { LOCKED: { explicitDouble: -0.005 } } },
+    RAMP: { TYPE: 'FLOAT', OPERATIONS: 7, MIN: 0, MAX: 1, SPECIAL: [{ ID: 'NOT_USED', VALUE: 111600 }] },
     WINDOW_STATE: { TYPE: 'ENUM', OPERATIONS: 7, VALUE_LIST: ['CLOSED', 'OPEN'], MIN: 0, MAX: 1 },
     PRESS_SHORT: { TYPE: 'ACTION', OPERATIONS: 6, MIN: false, MAX: true },
   },
@@ -29,6 +31,8 @@ export class PretendCcu {
   subscriber?: { url: string; id: string }
   mute = false
   sessions = 0
+  /** The radio module is missing: the CCU answers with a web page. */
+  off = false
   private server?: Server
   port = 0
 
@@ -37,7 +41,12 @@ export class PretendCcu {
       const parts: Buffer[] = []
       for await (const part of req) parts.push(part)
       const body = Buffer.concat(parts).toString()
-      if (req.url === '/api/homematic.cgi') return res.end(Buffer.from(JSON.stringify({ result: this.web(JSON.parse(body)), error: null }), 'latin1'))
+      if (req.url === '/api/homematic.cgi') {
+        const result = this.web(JSON.parse(body))
+        const error = result === null ? { name: 'JSONRPCError', code: 501, message: 'invalid credentials or too many sessions' } : null
+        return res.end(Buffer.from(JSON.stringify({ version: '1.1', result, error }), 'latin1'))
+      }
+      if (this.off) return res.writeHead(503, { 'Content-Type': 'text/html' }).end('<!DOCTYPE html><html><title>HomeMatic</title></html>')
       if (!body) return res.end()
       const [method, params] = await new Promise<[string, any[]]>((resolve, reject) =>
         new Deserializer().deserializeMethodCall(Readable.from([Buffer.from(body)]), (e, m, p) => (e ? reject(e) : resolve([m!, p as any[]]))))
@@ -57,7 +66,7 @@ export class PretendCcu {
   private web({ method, params }: { method: string; params: any }) {
     if (method === 'Session.login') return params.password === 'secret' ? (this.sessions++, 'abc') : null
     if (method === 'Session.logout') return (this.sessions--, true)
-    if (method === 'Room.getAll') return [{ id: '10', name: 'Küche', channelIds: ['2'] }]
+    if (method === 'Room.getAll') return [{ id: '10', name: 'Küche', channelIds: ['2'] }, { id: '11', name: 'roomLivingRoom', channelIds: ['2'] }]
     return [{ id: '1', name: 'Coffee machine', address: 'PLUG1', channels: [{ id: '2', name: 'Coffee machine:3', address: 'PLUG1:3' }] }]
   }
 
