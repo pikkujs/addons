@@ -1,0 +1,6 @@
+export { contactsSearch } from './functions/contactsSearch.function.js'
+export { companiesSearch } from './functions/companiesSearch.function.js'
+export { fundingRoundsSearch } from './functions/fundingRoundsSearch.function.js'
+export { contactEnrich } from './functions/contactEnrich.function.js'
+export { companyEnrich } from './functions/companyEnrich.function.js'
+export { usageGet } from './functions/usageGet.function.js'

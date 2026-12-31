@@ -1,0 +1,59 @@
+{
+  "manifestVersion": 1,
+  "contracts": {
+    "companiesSearch": {
+      "latest": 1,
+      "versions": {
+        "1": {
+          "inputHash": "edd39c49",
+          "outputHash": "85a82b99"
+        }
+      }
+    },
+    "companyEnrich": {
+      "latest": 1,
+      "versions": {
+        "1": {
+          "inputHash": "f109e121",
+          "outputHash": "95ea91f1"
+        }
+      }
+    },
+    "contactEnrich": {
+      "latest": 1,
+      "versions": {
+        "1": {
+          "inputHash": "cba95261",
+          "outputHash": "25c2d1e8"
+        }
+      }
+    },
+    "contactsSearch": {
+      "latest": 1,
+      "versions": {
+        "1": {
+          "inputHash": "2007368b",
+          "outputHash": "41dbebdf"
+        }
+      }
+    },
+    "fundingRoundsSearch": {
+      "latest": 1,
+      "versions": {
+        "1": {
+          "inputHash": "e55f7d58",
+          "outputHash": "ee833c86"
+        }
+      }
+    },
+    "usageGet": {
+      "latest": 1,
+      "versions": {
+        "1": {
+          "inputHash": "e8e0148e",
+          "outputHash": "47222ce1"
+        }
+      }
+    }
+  }
+}
