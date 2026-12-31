@@ -4,7 +4,7 @@
   "srcDirectories": ["src", "types"],
   "addon": {
     "displayName": "Valkey",
-    "description": "The app's cache on Valkey or any Redis-protocol server, one database per stage",
+    "description": "The app's cache and rate limits on Valkey or any Redis-protocol server, one database per stage",
     "categories": ["cache", "database"],
     "icon": "./valkey.svg"
   }

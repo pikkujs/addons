@@ -6,7 +6,7 @@
     "url": "git+https://github.com/pikkujs/addons.git",
     "directory": "packages/cache/valkey"
   },
-  "description": "Valkey (or any Redis-protocol server) behind Pikku's cache, from one URL that names the server, the login and the database",
+  "description": "Valkey (or any Redis-protocol server) behind Pikku's cache and rate limits, from one URL that names the server, the login and the database",
   "type": "module",
   "imports": {
     "#pikku/*.js": "./dist/.pikku/*.js",

@@ -1,6 +1,6 @@
 # @pikku/addon-valkey
 
-The app's `cache` on [Valkey](https://valkey.io) or any Redis-protocol server, from one URL:
+The app's `cache` and rate limits on [Valkey](https://valkey.io) or any Redis-protocol server, from one URL:
 
 ```
 VALKEY_URL=redis://<user>:<password>@<host>:<port>/<db>
@@ -17,8 +17,9 @@ pikku dev --platform-services @pikku/addon-valkey/platform-services
 pikku deploy plan --platformServices @pikku/addon-valkey/platform-services
 ```
 
-With `VALKEY_URL` set the app's `cache` is Pikku's `RedisCacheService` (`pikku:cache:<key>` in the URL's database);
-without it the module returns nothing and the app keeps its own cache. The addon must be in the project's
+With `VALKEY_URL` set the app's `cache` is Pikku's `RedisCacheService` (`pikku:cache:<key>` in the URL's database) and
+its `rateLimitService` is Pikku's `RedisRateLimitService`; without it the module returns nothing and the app keeps its
+own. The addon must be in the project's
 dependencies, so the module resolves the project's `@pikku/core`.
 
 ## Use it from the app's own services
@@ -26,8 +27,17 @@ dependencies, so the module resolves the project's `@pikku/core`.
 ```ts
 import { createValkeyServices, stopValkeyServices } from '@pikku/addon-valkey/services'
 
-const { valkey, cache } = await createValkeyServices(process.env.VALKEY_URL!)
+const { valkey, cache, rateLimitService } = await createValkeyServices(process.env.VALKEY_URL!)
 ```
+
+## Rate limits
+
+The app's [rate limits](https://pikku.dev/docs) are then counted in one place, however many processes it has, and
+survive a restart. This part needs Valkey, or Redis 7 and later, and a login that may use `FUNCTION` and `FCALL`.
+
+- While the server is away, a call with a rate limit is refused with a 503. Set `onStoreError: 'allow'` on the limit to
+  let calls through instead.
+- A server that evicts keys when its memory is full may forget a count early, which lets that caller start again.
 
 ## Connection rules
 
