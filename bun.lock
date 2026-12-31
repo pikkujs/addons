@@ -5478,6 +5478,39 @@
         "zod": "^4",
       },
     },
+    "packages/infrastructure/homematic": {
+      "name": "@pikku/addon-homematic",
+      "version": "0.0.0",
+      "dependencies": {
+        "homematic-xmlrpc": "^2.0.0",
+      },
+      "devDependencies": {
+        "@pikku/cli": "^0.12.225",
+        "@pikku/core": "^0.12.171",
+        "@types/node": "^26",
+        "@typescript/native": "npm:typescript@^7.1.2",
+        "zod": "^4",
+      },
+      "peerDependencies": {
+        "@pikku/core": "^0.12.171",
+        "zod": "^4",
+      },
+    },
+    "packages/infrastructure/homematic/test": {
+      "name": "@pikku/test-homematic",
+      "dependencies": {
+        "@pikku/addon-homematic": "workspace:*",
+        "@pikku/core": "^0.12.171",
+        "homematic-xmlrpc": "^2.0.0",
+      },
+      "devDependencies": {
+        "@pikku/cli": "^0.12.225",
+        "@types/node": "^26",
+        "@typescript/native": "npm:typescript@^7.1.2",
+        "tsx": "^4",
+        "zod": "^4",
+      },
+    },
     "packages/infrastructure/kafka": {
       "name": "@pikku/addon-kafka",
       "version": "0.1.8",
@@ -6785,6 +6818,8 @@
 
     "@pikku/addon-harvest": ["@pikku/addon-harvest@workspace:packages/automation/harvest"],
 
+    "@pikku/addon-homematic": ["@pikku/addon-homematic@workspace:packages/infrastructure/homematic"],
+
     "@pikku/addon-html": ["@pikku/addon-html@workspace:packages/data/html"],
 
     "@pikku/addon-html-extract": ["@pikku/addon-html-extract@workspace:packages/data/html-extract"],
@@ -7276,6 +7311,8 @@
     "@pikku/test-hackernews": ["@pikku/test-hackernews@workspace:packages/data/hackernews/test"],
 
     "@pikku/test-harvest": ["@pikku/test-harvest@workspace:packages/automation/harvest/test"],
+
+    "@pikku/test-homematic": ["@pikku/test-homematic@workspace:packages/infrastructure/homematic/test"],
 
     "@pikku/test-html": ["@pikku/test-html@workspace:packages/data/html/test"],
 
@@ -8112,6 +8149,8 @@
     "hast-util-whitespace": ["hast-util-whitespace@3.0.0", "", { "dependencies": { "@types/hast": "^3.0.0" } }, "sha512-88JUN06ipLwsnv+dVn+OIYOvAuvBMy/Qoi6O7mQHxdPXpjy+Cd6xRkWwux7DKO+4sYILtLBRIKgsdpS2gQc7qw=="],
 
     "he": ["he@1.2.0", "", { "bin": { "he": "bin/he" } }, "sha512-F/1DnUGPopORZi0ni+CvrCgHQ5FyEAHRLSApuYWMmrbSwoN2Mn/7k+Gl38gJnR7yyDZk6WLXwiGod1JOWNDKGw=="],
+
+    "homematic-xmlrpc": ["homematic-xmlrpc@2.0.0", "", { "dependencies": { "sax": "^1.4.1" } }, "sha512-TjgSTmaoFf8uXxVlHdZEZXT5biofOnus1m8Eeag34E8DY0vLgo/ZURv+oGPsqnm55FYYVFyBED/JfzmsedOlwQ=="],
 
     "hono": ["hono@4.13.27", "", {}, "sha512-5C6wX4P3eIpQpE7bLNu5ED904q9OrKPP4DkXBlu/PAW20332ttTi/bbZF9j5PC60g7jkSxe6BOzkB6XLciq2mQ=="],
 
@@ -9011,6 +9050,8 @@
 
     "@pikku/addon-commerce-stripe/@pikku/kysely": ["@pikku/kysely@0.13.51", "", { "dependencies": { "kysely": "^0.29.9" }, "peerDependencies": { "@pikku/core": "^0.12.170" }, "bin": { "pikku-kysely-pure": "dist/bin/pikku-kysely-pure.js" } }, "sha512-MdXFUviuaBzS4K7vAObHO3uKUvESUaz7ioy0vy21vKmfFMMT9pker+odAoPoALP5z6YqJInkpbhxr/5p2WVd3Q=="],
 
+    "@pikku/addon-homematic/zod": ["zod@4.6.7", "", {}, "sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg=="],
+
     "@pikku/addon-mistral/zod": ["zod@4.6.7", "", {}, "sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg=="],
 
     "@pikku/addon-scheduler/@pikku/kysely": ["@pikku/kysely@0.13.51", "", { "dependencies": { "kysely": "^0.29.9" }, "peerDependencies": { "@pikku/core": "^0.12.170" }, "bin": { "pikku-kysely-pure": "dist/bin/pikku-kysely-pure.js" } }, "sha512-MdXFUviuaBzS4K7vAObHO3uKUvESUaz7ioy0vy21vKmfFMMT9pker+odAoPoALP5z6YqJInkpbhxr/5p2WVd3Q=="],
@@ -9038,6 +9079,8 @@
     "@pikku/test-blog/@pikku/kysely": ["@pikku/kysely@0.13.51", "", { "dependencies": { "kysely": "^0.29.9" }, "peerDependencies": { "@pikku/core": "^0.12.170" }, "bin": { "pikku-kysely-pure": "dist/bin/pikku-kysely-pure.js" } }, "sha512-MdXFUviuaBzS4K7vAObHO3uKUvESUaz7ioy0vy21vKmfFMMT9pker+odAoPoALP5z6YqJInkpbhxr/5p2WVd3Q=="],
 
     "@pikku/test-blog/zod": ["zod@4.6.7", "", {}, "sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg=="],
+
+    "@pikku/test-homematic/zod": ["zod@4.6.7", "", {}, "sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg=="],
 
     "@pikku/test-mongodb/@pikku/test": ["@pikku/test@0.12.7", "", { "peerDependencies": { "@pikku/core": "^0.12.176" } }, "sha512-jRq2oZL14Lkia6b37IpayMHHwvRaotr4oRigNcNX5JYGMK96s08lU/tIX5rKJ51YWYh2TgW3awpzreioOT8IVA=="],
 

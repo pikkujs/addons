@@ -1,0 +1,15 @@
+{
+  "$schema": "https://raw.githubusercontent.com/pikkujs/pikku/refs/heads/main/packages/cli/cli.schema.json",
+  "tsconfig": "./tsconfig.json",
+  "addon": {
+    "displayName": "Homematic",
+    "description": "Homematic and Homematic IP devices through a CCU3, RaspberryMatic or OpenCCU on your network",
+    "categories": [
+      "infrastructure"
+    ],
+    "icon": "./homematic.svg"
+  },
+  "forceRequiredServices": [
+    "homematic"
+  ]
+}

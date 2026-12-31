@@ -1,0 +1,25 @@
+{
+  "name": "@pikku/test-homematic",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#pikku/*.js": "./.pikku/*.ts",
+    "#pikku/*": "./.pikku/*/index.ts"
+  },
+  "scripts": {
+    "pretest": "pikku all",
+    "test": "node --import tsx --test src/**/*.test.ts"
+  },
+  "dependencies": {
+    "@pikku/core": "^0.12.171",
+    "@pikku/addon-homematic": "workspace:*",
+    "homematic-xmlrpc": "^2.0.0"
+  },
+  "devDependencies": {
+    "@pikku/cli": "^0.12.225",
+    "@types/node": "^26",
+    "@typescript/native": "npm:typescript@^7.1.2",
+    "tsx": "^4",
+    "zod": "^4"
+  }
+}
