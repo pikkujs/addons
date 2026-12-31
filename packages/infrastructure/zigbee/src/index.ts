@@ -1,0 +1,8 @@
+export { listDevices } from './functions/list-devices.function.js'
+export { getDevice } from './functions/get-device.function.js'
+export { setValue } from './functions/set-value.function.js'
+export { allowPairing } from './functions/allow-pairing.function.js'
+export { renameDevice } from './functions/rename-device.function.js'
+export { removeDevice } from './functions/remove-device.function.js'
+export { deviceEvent } from './functions/device-event.trigger.js'
+export { devicePairing } from './functions/device-pairing.trigger.js'
