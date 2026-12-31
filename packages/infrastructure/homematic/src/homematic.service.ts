@@ -27,7 +27,7 @@ export type HomematicValueDescription = {
   options?: string[]
 }
 
-type DeviceDescription = { ADDRESS: string; TYPE: string; PARENT?: string; FIRMWARE?: string }
+type DeviceDescription = { ADDRESS: string; TYPE: string; PARENT?: string; FIRMWARE?: string; PARAMSETS?: string[] }
 type ParameterDescription = {
   TYPE: string
   OPERATIONS: number
@@ -35,10 +35,11 @@ type ParameterDescription = {
   MAX?: HomematicValue
   UNIT?: string
   VALUE_LIST?: string[]
-  SPECIAL?: { ID: string; VALUE: number }[]
+  /** Values with a meaning outside the range. The specification says a list; many devices send them by name instead. */
+  SPECIAL?: { ID: string; VALUE: number }[] | Record<string, number>
 }
 type Names = Map<string, { name: string; rooms: string[] }>
-type Subscription = { id: string; up: boolean; heard: number }
+type Subscription = { id: string; up: boolean; heard: number; reported: boolean; pongs: boolean }
 
 /** Where each interface of a CCU listens (HomeMatic XML-RPC specification, 2.1). The encrypted port is 40000 higher. */
 const INTERFACES: Record<HomematicInterface, { port: number; path: string }> = {
@@ -69,6 +70,15 @@ const collect = async (from: AsyncIterable<Buffer>) => {
 /** The CCU said no to a call: it is there, but the address, key or value is not right. */
 class Refused extends BadRequestError {}
 
+/** The CCU is there, but this interface is off: it has no radio module for it, or nothing wired. */
+class NotRunning extends BadRequestError {}
+
+/** The rooms a CCU comes with are stored as keys, such as roomLivingRoom, which its own pages translate. */
+const roomName = (name: string) => {
+  const words = /^room([A-Z]\w*)$/.exec(name)?.[1]?.replace(/([a-z])([A-Z0-9])/g, '$1 $2')
+  return words ? words[0] + (words === words.toUpperCase() ? words.slice(1) : words.slice(1).toLowerCase()) : name
+}
+
 /**
  * Talks to a Homematic CCU over its XML-RPC interfaces, and lets it deliver events to a small server of its own.
  * The CCU forgets who listens when it restarts, so a subscription is checked every `checkEvery` milliseconds.
@@ -80,7 +90,7 @@ export class HomematicService {
   private server?: Server
   private timer?: ReturnType<typeof setInterval>
   private checking = false
-  private places = new Map<string, HomematicInterface>()
+  private places = new Map<string, { name: HomematicInterface; values: boolean }>()
   private descriptions = new Map<string, Promise<Record<string, ParameterDescription>>>()
 
   constructor(
@@ -131,14 +141,15 @@ export class HomematicService {
 
   /** Every current value of a channel, by its key. */
   async getValues(address: string) {
-    return (await this.call(await this.interfaceOf(address), 'getParamset', [address, 'VALUES'])) as Record<string, HomematicValue>
+    const { name, values } = await this.placeOf(address)
+    return (values ? await this.call(name, 'getParamset', [address, 'VALUES']) : {}) as Record<string, HomematicValue>
   }
 
   async setValue(address: string, key: string, value: HomematicValue) {
     const description = (await this.parameters(address))[key]
     if (!description) throw new NotFoundError(`${address} has no value ${key}`)
     if (!(description.OPERATIONS & WRITE)) throw new BadRequestError(`${key} of ${address} can only be read`)
-    await this.call(await this.interfaceOf(address), 'setValue', [address, key, wireValue(key, value, description)])
+    await this.call((await this.placeOf(address)).name, 'setValue', [address, key, wireValue(key, value, description)])
   }
 
   /** Calls `listener` for everything the CCU reports, until the returned function is called. */
@@ -206,7 +217,7 @@ export class HomematicService {
     this.callbackUrl = undefined
     for (const name of this.config.interfaces) {
       // The id is what proves that a delivery comes from the CCU: only the CCU was told it.
-      this.subscriptions.set(name, { id: `pikku-${name}-${randomUUID()}`, up: false, heard: 0 })
+      this.subscriptions.set(name, { id: `pikku-${name}-${randomUUID()}`, up: false, heard: 0, reported: false, pongs: false })
     }
     await this.check()
     this.timer = setInterval(() => void this.check(), this.checkEvery)
@@ -222,12 +233,13 @@ export class HomematicService {
         [...this.subscriptions].map(async ([name, subscription]) => {
           try {
             if (subscription.up) {
-              // The CCU answers a ping with an event of its own, which shows that deliveries arrive. Groups have no ping.
+              // The CCU answers a ping with an event of its own, which shows that deliveries arrive. Heating groups accept a
+              // ping but never send that event, so silence only means something where it was seen before.
               const answered = await this.call(name, 'ping', [subscription.id]).then(() => true, (error) => {
                 if (error instanceof Refused) return false
                 throw error
               })
-              if (!answered || Date.now() - subscription.heard < this.checkEvery * 3) return
+              if (!answered || !subscription.pongs || Date.now() - subscription.heard < this.checkEvery * 3) return
               this.logger.warn(`Homematic: ${name} stopped delivering events, signing on again`)
             }
             const url = await this.ownUrl(name)
@@ -235,13 +247,14 @@ export class HomematicService {
             subscription.heard = Date.now()
             await this.call(name, 'init', [url, subscription.id])
             subscription.up = true
+            subscription.reported = false
             this.logger.info(`Homematic: listening to ${name}`)
           } catch (error) {
-            if (subscription.up || !subscription.heard) {
-              this.logger.error(`Homematic: ${name} of ${this.config.host} is not reachable, trying again: ${(error as Error).message}`)
+            if (!subscription.reported) {
+              this.logger.error(`Homematic: ${name} of ${this.config.host} cannot be used, trying again: ${(error as Error).message}`)
             }
             subscription.up = false
-            subscription.heard ||= 1
+            subscription.reported = true
           }
         })
       )
@@ -267,6 +280,7 @@ export class HomematicService {
     }
     if (method === 'event') {
       const [, address, key, value] = params as [string, string, string, HomematicValue]
+      if (key === 'PONG') subscription.pongs = true
       if (address !== 'CENTRAL' && !address.startsWith('CENTRAL:')) {
         for (const listener of this.listeners) listener({ interface: name, address, key, value })
       }
@@ -286,24 +300,28 @@ export class HomematicService {
   }
 
   private async descriptionsOf(name: HomematicInterface) {
-    const all = (await this.call(name, 'listDevices', [])) as DeviceDescription[]
-    for (const d of all) this.places.set(d.ADDRESS, name)
+    const all = (await this.call(name, 'listDevices', []).catch((error) => {
+      if (error instanceof NotRunning) return []
+      throw error
+    })) as DeviceDescription[]
+    for (const d of all) this.places.set(d.ADDRESS, { name, values: d.PARAMSETS?.includes('VALUES') ?? true })
     return all
   }
 
-  private async interfaceOf(address: string) {
+  private async placeOf(address: string) {
     if (!this.places.has(address)) {
       const tried = await Promise.allSettled(this.config.interfaces.map((name) => this.descriptionsOf(name)))
       const failed = tried.find((t) => t.status === 'rejected')
       if (!this.places.has(address) && failed) throw failed.reason
     }
-    const name = this.places.get(address)
-    if (!name) throw new NotFoundError(`The CCU has no device ${address}`)
-    return name
+    const place = this.places.get(address)
+    if (!place) throw new NotFoundError(`The CCU has no device ${address}`)
+    return place
   }
 
   private async parameters(address: string) {
-    const name = await this.interfaceOf(address)
+    const { name, values } = await this.placeOf(address)
+    if (!values) return {}
     let description = this.descriptions.get(address)
     if (!description) {
       description = this.call(name, 'getParamsetDescription', [address, 'VALUES']) as Promise<Record<string, ParameterDescription>>
@@ -317,8 +335,11 @@ export class HomematicService {
   private async names(): Promise<Names> {
     const names: Names = new Map()
     if (!this.login) return names
-    const session = await this.web<string>('Session.login', this.login)
-    if (!session) throw new UnauthorizedError('The CCU did not accept this username and password')
+    const session = await this.web<string>('Session.login', this.login).catch((error) => {
+      if (error instanceof Refused) return undefined
+      throw error
+    })
+    if (!session) throw new UnauthorizedError('The CCU did not accept this username and password, or has too many people signed in')
     try {
       type Named = { id: string; name: string; address: string }
       const [devices, rooms] = await Promise.all([
@@ -327,7 +348,7 @@ export class HomematicService {
       ])
       for (const device of devices) {
         for (const { id, name, address } of [device, ...device.channels]) {
-          names.set(address, { name, rooms: rooms.filter((r) => r.channelIds.includes(id)).map((r) => r.name) })
+          names.set(address, { name, rooms: rooms.filter((r) => r.channelIds.includes(id)).map((r) => roomName(r.name)) })
         }
       }
     } finally {
@@ -339,9 +360,9 @@ export class HomematicService {
 
   private async web<T>(method: string, params: object): Promise<T> {
     const port = this.config.ports?.web ?? (this.config.tls ? 443 : 80)
-    const { body } = await this.send(port, '/api/homematic.cgi', JSON.stringify({ version: '1.1', method, params }), 'application/json')
+    const { body } = await this.send(port, '/api/homematic.cgi', JSON.stringify({ version: '1.1', jsonrpc: '1.1', id: 1, method, params }), 'application/json')
     const { result, error } = JSON.parse(text(body)) as { result: T; error?: { message: string } | null }
-    if (error) throw new BadRequestError(`The CCU refused ${method}: ${error.message}`)
+    if (error) throw new Refused(`The CCU refused ${method}: ${error.message}`)
     return result
   }
 
@@ -351,9 +372,15 @@ export class HomematicService {
 
   private async call(name: HomematicInterface, method: string, params: unknown[]): Promise<unknown> {
     const { body, status } = await this.send(this.port(name), INTERFACES[name].path, serializer.serializeMethodCall(method, params), 'text/xml')
-    if (status === 401 || status === 403) {
+    if (status === 401) {
+      throw new UnauthorizedError(
+        this.login ? 'The CCU did not accept this username and password' : 'The CCU asks for a sign-in: set HOMEMATIC_LOGIN'
+      )
+    }
+    if (status === 403) {
       throw new UnauthorizedError(`The CCU does not let this computer use ${name}. Allow it under Settings, Control panel, Configure firewall`)
     }
+    if (status !== 200) throw new NotRunning(`${name} is not running on the CCU (it answered ${status})`)
     return new Promise((resolve, reject) =>
       new Deserializer().deserializeMethodResponse(stream(body), (error, value) => {
         if (!error) return resolve(value)
@@ -404,7 +431,7 @@ const wireValue = (key: string, value: HomematicValue, d: ParameterDescription):
     }
     case 'FLOAT':
     case 'INTEGER': {
-      const special = d.SPECIAL?.some((s) => s.VALUE === value)
+      const special = (Array.isArray(d.SPECIAL) ? d.SPECIAL.map((s) => s.VALUE) : Object.values(d.SPECIAL ?? {})).includes(value as number)
       const inside = typeof value === 'number' && (d.TYPE === 'FLOAT' || Number.isInteger(value))
         && value >= Number(d.MIN ?? -Infinity) && value <= Number(d.MAX ?? Infinity)
       if (!special && !inside) throw wrong(`a ${d.TYPE === 'FLOAT' ? 'number' : 'whole number'} from ${d.MIN} to ${d.MAX}`)
