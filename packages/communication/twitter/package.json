@@ -1,6 +1,6 @@
 {
   "name": "@pikku/addon-twitter",
-  "version": "0.0.11",
+  "version": "0.0.12",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/pikkujs/addons.git",
