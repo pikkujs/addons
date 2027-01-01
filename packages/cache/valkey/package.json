@@ -6,7 +6,7 @@
     "url": "git+https://github.com/pikkujs/addons.git",
     "directory": "packages/cache/valkey"
   },
-  "description": "Valkey (or any Redis-protocol server) behind Pikku's cache, from one URL that names the server, the login and the database",
+  "description": "Valkey (or any Redis-protocol server) behind Pikku's cache and rate limits, from one URL that names the server, the login and the database",
   "type": "module",
   "imports": {
     "#pikku/*.js": "./dist/.pikku/*.js",
@@ -40,15 +40,15 @@
     "clean": "rm -rf dist tsconfig.tsbuildinfo"
   },
   "peerDependencies": {
-    "@pikku/core": "^0.12.171"
+    "@pikku/core": "^0.12.181"
   },
   "dependencies": {
-    "@pikku/redis": "^0.12.32",
+    "@pikku/redis": "^0.12.36",
     "ioredis": "^6.2.0"
   },
   "devDependencies": {
     "@pikku/cli": "^0.12.225",
-    "@pikku/core": "^0.12.171",
+    "@pikku/core": "^0.12.181",
     "@types/node": "^26"
   },
   "license": "MIT"

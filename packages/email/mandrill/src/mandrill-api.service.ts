@@ -108,17 +108,6 @@ export class MandrillService implements EmailService {
       ...(input.headers ? { headers: input.headers } : {}),
     }
 
-    if ('template' in input && input.template) {
-      const templateContent = input.template.data
-        ? Object.entries(input.template.data).map(([name, content]) => ({
-            name,
-            content: String(content),
-          }))
-        : []
-      const results = await this.sendTemplate(input.template.name, templateContent, message)
-      return { messageId: results[0]?._id }
-    }
-
     const text = 'text' in input ? (input.text as string | undefined) : undefined
     const html = 'html' in input ? (input.html as string | undefined) : undefined
     if (text) message.text = text
