@@ -2385,6 +2385,34 @@
         "zod": "^4",
       },
     },
+    "packages/crm/fsome": {
+      "name": "@pikku/addon-fsome",
+      "version": "0.0.0",
+      "devDependencies": {
+        "@pikku/cli": "^0.12.225",
+        "@pikku/core": "^0.12.171",
+        "@typescript/native": "npm:typescript@^7.1.2",
+        "zod": "^4",
+      },
+      "peerDependencies": {
+        "@pikku/core": "^0.12.171",
+        "zod": "^4",
+      },
+    },
+    "packages/crm/fsome/test": {
+      "name": "@pikku/test-fsome",
+      "dependencies": {
+        "@pikku/addon-fsome": "workspace:*",
+        "@pikku/core": "^0.12.171",
+      },
+      "devDependencies": {
+        "@pikku/cli": "^0.12.225",
+        "@types/node": "^26",
+        "@typescript/native": "npm:typescript@^7.1.2",
+        "tsx": "^4",
+        "zod": "^4",
+      },
+    },
     "packages/crm/google-contacts": {
       "name": "@pikku/addon-google-contacts",
       "version": "0.0.11",
@@ -6764,6 +6792,8 @@
 
     "@pikku/addon-freshdesk": ["@pikku/addon-freshdesk@workspace:packages/crm/freshdesk"],
 
+    "@pikku/addon-fsome": ["@pikku/addon-fsome@workspace:packages/crm/fsome"],
+
     "@pikku/addon-ftp": ["@pikku/addon-ftp@workspace:packages/infrastructure/ftp"],
 
     "@pikku/addon-g-suite-admin": ["@pikku/addon-g-suite-admin@workspace:packages/cloud/g-suite-admin"],
@@ -7261,6 +7291,8 @@
     "@pikku/test-flyio": ["@pikku/test-flyio@workspace:packages/cloud/flyio/test"],
 
     "@pikku/test-freshdesk": ["@pikku/test-freshdesk@workspace:packages/crm/freshdesk/test"],
+
+    "@pikku/test-fsome": ["@pikku/test-fsome@workspace:packages/crm/fsome/test"],
 
     "@pikku/test-ftp": ["@pikku/test-ftp@workspace:packages/infrastructure/ftp/test"],
 
