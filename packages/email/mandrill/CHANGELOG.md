@@ -1,5 +1,11 @@
 # @pikku/addon-mandrill
 
+## 0.3.0
+
+### Minor Changes
+
+- 4052c74: `send` takes a rendered email only: Pikku no longer has email templates, so the `template` field is gone. Needs `@pikku/core` 0.12.181 or later.
+
 ## 0.2.2
 
 ### Patch Changes

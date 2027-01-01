@@ -27,7 +27,7 @@
     },
     "packages/ai/aws-comprehend": {
       "name": "@pikku/addon-aws-comprehend",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -55,7 +55,7 @@
     },
     "packages/ai/aws-transcribe": {
       "name": "@pikku/addon-aws-transcribe",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -83,7 +83,7 @@
     },
     "packages/ai/deepinfra": {
       "name": "@pikku/addon-deepinfra",
-      "version": "0.0.0",
+      "version": "0.1.0",
       "devDependencies": {
         "@ai-sdk/provider": "^4.0.42",
         "@pikku/cli": "^0.12.225",
@@ -148,7 +148,7 @@
     },
     "packages/ai/google-cloud-natural-language": {
       "name": "@pikku/addon-google-cloud-natural-language",
-      "version": "0.0.11",
+      "version": "0.0.12",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -176,7 +176,7 @@
     },
     "packages/ai/humantic-ai": {
       "name": "@pikku/addon-humantic-ai",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -204,7 +204,7 @@
     },
     "packages/ai/lingvanex": {
       "name": "@pikku/addon-lingvanex",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -232,7 +232,7 @@
     },
     "packages/ai/mindee": {
       "name": "@pikku/addon-mindee",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -386,7 +386,7 @@
     },
     "packages/analytics/google-analytics": {
       "name": "@pikku/addon-google-analytics",
-      "version": "0.1.9",
+      "version": "0.1.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -479,7 +479,7 @@
     },
     "packages/automation/airtop": {
       "name": "@pikku/addon-airtop",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -507,7 +507,7 @@
     },
     "packages/automation/asana": {
       "name": "@pikku/addon-asana",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -535,7 +535,7 @@
     },
     "packages/automation/bitly": {
       "name": "@pikku/addon-bitly",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -563,7 +563,7 @@
     },
     "packages/automation/clickup": {
       "name": "@pikku/addon-clickup",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -591,7 +591,7 @@
     },
     "packages/automation/clockify": {
       "name": "@pikku/addon-clockify",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -619,7 +619,7 @@
     },
     "packages/automation/google-tasks": {
       "name": "@pikku/addon-google-tasks",
-      "version": "0.0.11",
+      "version": "0.0.12",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -647,7 +647,7 @@
     },
     "packages/automation/harvest": {
       "name": "@pikku/addon-harvest",
-      "version": "0.0.11",
+      "version": "0.0.12",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -675,7 +675,7 @@
     },
     "packages/automation/microsoft-to-do": {
       "name": "@pikku/addon-microsoft-to-do",
-      "version": "0.0.11",
+      "version": "0.0.12",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -703,7 +703,7 @@
     },
     "packages/automation/monday-com": {
       "name": "@pikku/addon-monday-com",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -731,7 +731,7 @@
     },
     "packages/automation/onfleet": {
       "name": "@pikku/addon-onfleet",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -759,7 +759,7 @@
     },
     "packages/automation/phantombuster": {
       "name": "@pikku/addon-phantombuster",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -787,7 +787,7 @@
     },
     "packages/automation/raindrop": {
       "name": "@pikku/addon-raindrop",
-      "version": "0.0.11",
+      "version": "0.0.12",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -815,7 +815,7 @@
     },
     "packages/automation/taiga": {
       "name": "@pikku/addon-taiga",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -843,7 +843,7 @@
     },
     "packages/automation/todoist": {
       "name": "@pikku/addon-todoist",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -871,7 +871,7 @@
     },
     "packages/automation/totp": {
       "name": "@pikku/addon-totp",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -899,7 +899,7 @@
     },
     "packages/automation/trello": {
       "name": "@pikku/addon-trello",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -927,7 +927,7 @@
     },
     "packages/automation/wekan": {
       "name": "@pikku/addon-wekan",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -955,7 +955,7 @@
     },
     "packages/automation/yourls": {
       "name": "@pikku/addon-yourls",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -1031,7 +1031,7 @@
     },
     "packages/cache/valkey": {
       "name": "@pikku/addon-valkey",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "dependencies": {
         "@pikku/redis": "^0.12.36",
         "ioredis": "^6.2.0",
@@ -1059,7 +1059,7 @@
     },
     "packages/cloud/aws-lambda": {
       "name": "@pikku/addon-aws-lambda",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -1087,7 +1087,7 @@
     },
     "packages/cloud/aws-s3": {
       "name": "@pikku/addon-aws-s3",
-      "version": "0.0.9",
+      "version": "0.1.0",
       "dependencies": {
         "@aws-sdk/client-s3": "^3.1198.0",
         "@aws-sdk/cloudfront-signer": "^3.1198.0",
@@ -1124,7 +1124,7 @@
     },
     "packages/cloud/dropbox": {
       "name": "@pikku/addon-dropbox",
-      "version": "0.0.11",
+      "version": "0.0.12",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -1181,7 +1181,7 @@
     },
     "packages/cloud/g-suite-admin": {
       "name": "@pikku/addon-g-suite-admin",
-      "version": "0.0.11",
+      "version": "0.0.12",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -1209,7 +1209,7 @@
     },
     "packages/cloud/google-cloud-storage": {
       "name": "@pikku/addon-google-cloud-storage",
-      "version": "0.1.9",
+      "version": "0.1.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -1224,7 +1224,7 @@
     },
     "packages/cloud/google-firebase-cloud-firestore": {
       "name": "@pikku/addon-google-firebase-cloud-firestore",
-      "version": "0.0.11",
+      "version": "0.0.12",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -1252,7 +1252,7 @@
     },
     "packages/cloud/microsoft-one-drive": {
       "name": "@pikku/addon-microsoft-one-drive",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -1280,7 +1280,7 @@
     },
     "packages/cloud/nextcloud": {
       "name": "@pikku/addon-nextcloud",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -1308,7 +1308,7 @@
     },
     "packages/cloud/webflow": {
       "name": "@pikku/addon-webflow",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -1336,7 +1336,7 @@
     },
     "packages/communication/amqp": {
       "name": "@pikku/addon-amqp",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -1364,7 +1364,7 @@
     },
     "packages/communication/aws-sns": {
       "name": "@pikku/addon-aws-sns",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -1392,7 +1392,7 @@
     },
     "packages/communication/aws-sqs": {
       "name": "@pikku/addon-aws-sqs",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -1434,7 +1434,7 @@
     },
     "packages/communication/discourse": {
       "name": "@pikku/addon-discourse",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -1462,7 +1462,7 @@
     },
     "packages/communication/facebook-graph-api": {
       "name": "@pikku/addon-facebook-graph-api",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -1490,7 +1490,7 @@
     },
     "packages/communication/gotify": {
       "name": "@pikku/addon-gotify",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -1518,7 +1518,7 @@
     },
     "packages/communication/linkedin": {
       "name": "@pikku/addon-linkedin",
-      "version": "0.0.11",
+      "version": "0.0.12",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -1546,7 +1546,7 @@
     },
     "packages/communication/matrix": {
       "name": "@pikku/addon-matrix",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -1574,7 +1574,7 @@
     },
     "packages/communication/mattermost": {
       "name": "@pikku/addon-mattermost",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -1602,7 +1602,7 @@
     },
     "packages/communication/microsoft-teams": {
       "name": "@pikku/addon-microsoft-teams",
-      "version": "0.1.3",
+      "version": "0.1.4",
       "devDependencies": {
         "@pikku/cli": "^0.12.233",
         "@pikku/core": "^0.12.175",
@@ -1630,7 +1630,7 @@
     },
     "packages/communication/mocean": {
       "name": "@pikku/addon-mocean",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -1658,7 +1658,7 @@
     },
     "packages/communication/mqtt": {
       "name": "@pikku/addon-mqtt",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -1686,7 +1686,7 @@
     },
     "packages/communication/msg91": {
       "name": "@pikku/addon-msg91",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -1714,7 +1714,7 @@
     },
     "packages/communication/pushbullet": {
       "name": "@pikku/addon-pushbullet",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -1742,7 +1742,7 @@
     },
     "packages/communication/pushover": {
       "name": "@pikku/addon-pushover",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -1770,7 +1770,7 @@
     },
     "packages/communication/rabbitmq": {
       "name": "@pikku/addon-rabbitmq",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -1798,7 +1798,7 @@
     },
     "packages/communication/reddit": {
       "name": "@pikku/addon-reddit",
-      "version": "0.0.11",
+      "version": "0.0.12",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -1826,7 +1826,7 @@
     },
     "packages/communication/rocketchat": {
       "name": "@pikku/addon-rocketchat",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -1854,7 +1854,7 @@
     },
     "packages/communication/slack": {
       "name": "@pikku/addon-slack",
-      "version": "0.1.12",
+      "version": "0.1.13",
       "dependencies": {
         "@slack/web-api": "^8.9.0",
       },
@@ -1930,7 +1930,7 @@
     },
     "packages/communication/twist": {
       "name": "@pikku/addon-twist",
-      "version": "0.0.11",
+      "version": "0.0.12",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -1958,7 +1958,7 @@
     },
     "packages/communication/twitter": {
       "name": "@pikku/addon-twitter",
-      "version": "0.0.11",
+      "version": "0.0.12",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -1986,7 +1986,7 @@
     },
     "packages/communication/vonage": {
       "name": "@pikku/addon-vonage",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -2051,7 +2051,7 @@
     },
     "packages/communication/zammad": {
       "name": "@pikku/addon-zammad",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -2079,7 +2079,7 @@
     },
     "packages/communication/zendesk": {
       "name": "@pikku/addon-zendesk",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -2107,7 +2107,7 @@
     },
     "packages/communication/zoom": {
       "name": "@pikku/addon-zoom",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -2135,7 +2135,7 @@
     },
     "packages/communication/zulip": {
       "name": "@pikku/addon-zulip",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -2163,7 +2163,7 @@
     },
     "packages/crm/agile-crm": {
       "name": "@pikku/addon-agile-crm",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -2191,7 +2191,7 @@
     },
     "packages/crm/autopilot": {
       "name": "@pikku/addon-autopilot",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -2219,7 +2219,7 @@
     },
     "packages/crm/bamboo-hr": {
       "name": "@pikku/addon-bamboo-hr",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -2247,7 +2247,7 @@
     },
     "packages/crm/clearbit": {
       "name": "@pikku/addon-clearbit",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -2275,7 +2275,7 @@
     },
     "packages/crm/copper": {
       "name": "@pikku/addon-copper",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -2303,7 +2303,7 @@
     },
     "packages/crm/dropcontact": {
       "name": "@pikku/addon-dropcontact",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -2331,7 +2331,7 @@
     },
     "packages/crm/erpnext": {
       "name": "@pikku/addon-erpnext",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -2359,7 +2359,7 @@
     },
     "packages/crm/freshdesk": {
       "name": "@pikku/addon-freshdesk",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -2387,7 +2387,7 @@
     },
     "packages/crm/google-contacts": {
       "name": "@pikku/addon-google-contacts",
-      "version": "0.0.11",
+      "version": "0.0.12",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -2429,7 +2429,7 @@
     },
     "packages/crm/hunter": {
       "name": "@pikku/addon-hunter",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -2457,7 +2457,7 @@
     },
     "packages/crm/keap": {
       "name": "@pikku/addon-keap",
-      "version": "0.0.11",
+      "version": "0.0.12",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -2485,7 +2485,7 @@
     },
     "packages/crm/mautic": {
       "name": "@pikku/addon-mautic",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -2513,7 +2513,7 @@
     },
     "packages/crm/odoo": {
       "name": "@pikku/addon-odoo",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -2541,7 +2541,7 @@
     },
     "packages/crm/orbit": {
       "name": "@pikku/addon-orbit",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -2569,7 +2569,7 @@
     },
     "packages/crm/salesforce": {
       "name": "@pikku/addon-salesforce",
-      "version": "0.0.11",
+      "version": "0.0.12",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -2597,7 +2597,7 @@
     },
     "packages/crm/servicenow": {
       "name": "@pikku/addon-servicenow",
-      "version": "0.0.10",
+      "version": "0.0.11",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -2625,7 +2625,7 @@
     },
     "packages/crm/tapfiliate": {
       "name": "@pikku/addon-tapfiliate",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -2653,7 +2653,7 @@
     },
     "packages/crm/uplead": {
       "name": "@pikku/addon-uplead",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -2681,7 +2681,7 @@
     },
     "packages/crm/vero": {
       "name": "@pikku/addon-vero",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -2830,7 +2830,7 @@
     },
     "packages/data/dhl": {
       "name": "@pikku/addon-dhl",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -2890,7 +2890,7 @@
     },
     "packages/data/google-calendar": {
       "name": "@pikku/addon-google-calendar",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -2918,7 +2918,7 @@
     },
     "packages/data/google-docs": {
       "name": "@pikku/addon-google-docs",
-      "version": "0.0.11",
+      "version": "0.0.12",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -2946,7 +2946,7 @@
     },
     "packages/data/google-drive": {
       "name": "@pikku/addon-google-drive",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -2974,7 +2974,7 @@
     },
     "packages/data/google-sheets": {
       "name": "@pikku/addon-google-sheets",
-      "version": "0.0.11",
+      "version": "0.0.12",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -3188,7 +3188,7 @@
     },
     "packages/data/nasa": {
       "name": "@pikku/addon-nasa",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -3244,7 +3244,7 @@
     },
     "packages/data/open-weather-map": {
       "name": "@pikku/addon-open-weather-map",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -3272,7 +3272,7 @@
     },
     "packages/data/peekalink": {
       "name": "@pikku/addon-peekalink",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -3300,7 +3300,7 @@
     },
     "packages/data/postbin": {
       "name": "@pikku/addon-postbin",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -3427,7 +3427,7 @@
     },
     "packages/data/scheduler": {
       "name": "@pikku/addon-scheduler",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -3499,7 +3499,7 @@
     },
     "packages/data/strava": {
       "name": "@pikku/addon-strava",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -3527,7 +3527,7 @@
     },
     "packages/data/uproc": {
       "name": "@pikku/addon-uproc",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -3630,7 +3630,7 @@
     },
     "packages/database/baserow": {
       "name": "@pikku/addon-baserow",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -3658,7 +3658,7 @@
     },
     "packages/database/cratedb": {
       "name": "@pikku/addon-cratedb",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -3686,7 +3686,7 @@
     },
     "packages/database/elasticsearch": {
       "name": "@pikku/addon-elasticsearch",
-      "version": "0.0.10",
+      "version": "0.0.11",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -3714,7 +3714,7 @@
     },
     "packages/database/filemaker": {
       "name": "@pikku/addon-filemaker",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -3742,7 +3742,7 @@
     },
     "packages/database/google-big-query": {
       "name": "@pikku/addon-google-big-query",
-      "version": "0.0.11",
+      "version": "0.0.12",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -3770,7 +3770,7 @@
     },
     "packages/database/google-firebase-realtime-database": {
       "name": "@pikku/addon-google-firebase-realtime-database",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -3798,7 +3798,7 @@
     },
     "packages/database/grist": {
       "name": "@pikku/addon-grist",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -3826,7 +3826,7 @@
     },
     "packages/database/microsoft-sql": {
       "name": "@pikku/addon-microsoft-sql",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -3854,7 +3854,7 @@
     },
     "packages/database/mongodb": {
       "name": "@pikku/addon-mongodb",
-      "version": "0.1.8",
+      "version": "0.2.0",
       "dependencies": {
         "mongodb": "^7.10.1",
       },
@@ -3925,7 +3925,7 @@
     },
     "packages/database/nocodb": {
       "name": "@pikku/addon-nocodb",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -4046,7 +4046,7 @@
     },
     "packages/database/quest-db": {
       "name": "@pikku/addon-quest-db",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -4074,7 +4074,7 @@
     },
     "packages/database/quickbase": {
       "name": "@pikku/addon-quickbase",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -4102,7 +4102,7 @@
     },
     "packages/database/snowflake": {
       "name": "@pikku/addon-snowflake",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -4164,7 +4164,7 @@
     },
     "packages/database/timescale-db": {
       "name": "@pikku/addon-timescale-db",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -4252,7 +4252,7 @@
     },
     "packages/devops/github": {
       "name": "@pikku/addon-github",
-      "version": "0.2.2",
+      "version": "0.2.3",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -4281,7 +4281,7 @@
     },
     "packages/devops/gitlab": {
       "name": "@pikku/addon-gitlab",
-      "version": "0.2.2",
+      "version": "0.2.3",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -4339,7 +4339,7 @@
     },
     "packages/devops/jira": {
       "name": "@pikku/addon-jira",
-      "version": "0.1.3",
+      "version": "0.1.4",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -4368,7 +4368,7 @@
     },
     "packages/devops/linear": {
       "name": "@pikku/addon-linear",
-      "version": "0.1.3",
+      "version": "0.1.4",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -4411,7 +4411,7 @@
     },
     "packages/documents/blog": {
       "name": "@pikku/addon-blog",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -4489,7 +4489,7 @@
     },
     "packages/documents/ghost": {
       "name": "@pikku/addon-ghost",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -4517,7 +4517,7 @@
     },
     "packages/documents/google-slides": {
       "name": "@pikku/addon-google-slides",
-      "version": "0.0.11",
+      "version": "0.0.12",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -4545,7 +4545,7 @@
     },
     "packages/documents/microsoft-excel": {
       "name": "@pikku/addon-microsoft-excel",
-      "version": "0.0.11",
+      "version": "0.0.12",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -4573,7 +4573,7 @@
     },
     "packages/documents/storyblok": {
       "name": "@pikku/addon-storyblok",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -4601,7 +4601,7 @@
     },
     "packages/documents/strapi": {
       "name": "@pikku/addon-strapi",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -4629,7 +4629,7 @@
     },
     "packages/documents/wordpress": {
       "name": "@pikku/addon-wordpress",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -4713,7 +4713,7 @@
     },
     "packages/ecommerce/woocommerce": {
       "name": "@pikku/addon-woocommerce",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -4741,7 +4741,7 @@
     },
     "packages/email/automizy": {
       "name": "@pikku/addon-automizy",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -4769,7 +4769,7 @@
     },
     "packages/email/aws-ses": {
       "name": "@pikku/addon-aws-ses",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -4797,7 +4797,7 @@
     },
     "packages/email/convertkit": {
       "name": "@pikku/addon-convertkit",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -4825,7 +4825,7 @@
     },
     "packages/email/egoi": {
       "name": "@pikku/addon-egoi",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -4886,7 +4886,7 @@
     },
     "packages/email/emelia": {
       "name": "@pikku/addon-emelia",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -4977,7 +4977,7 @@
     },
     "packages/email/iterable": {
       "name": "@pikku/addon-iterable",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -5005,7 +5005,7 @@
     },
     "packages/email/lemlist": {
       "name": "@pikku/addon-lemlist",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -5033,7 +5033,7 @@
     },
     "packages/email/mailcheck": {
       "name": "@pikku/addon-mailcheck",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -5061,7 +5061,7 @@
     },
     "packages/email/mailchimp": {
       "name": "@pikku/addon-mailchimp",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -5089,7 +5089,7 @@
     },
     "packages/email/mailer-lite": {
       "name": "@pikku/addon-mailer-lite",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -5117,7 +5117,7 @@
     },
     "packages/email/mailgun": {
       "name": "@pikku/addon-mailgun",
-      "version": "0.2.4",
+      "version": "0.3.0",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.181",
@@ -5132,7 +5132,7 @@
     },
     "packages/email/mailjet": {
       "name": "@pikku/addon-mailjet",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -5160,7 +5160,7 @@
     },
     "packages/email/mandrill": {
       "name": "@pikku/addon-mandrill",
-      "version": "0.2.2",
+      "version": "0.3.0",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.181",
@@ -5174,7 +5174,7 @@
     },
     "packages/email/microsoft-outlook": {
       "name": "@pikku/addon-microsoft-outlook",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -5230,7 +5230,7 @@
     },
     "packages/email/sendgrid": {
       "name": "@pikku/addon-sendgrid",
-      "version": "0.2.2",
+      "version": "0.3.0",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.181",
@@ -5244,7 +5244,7 @@
     },
     "packages/email/sendy": {
       "name": "@pikku/addon-sendy",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -5303,7 +5303,7 @@
     },
     "packages/esoteric/open-thesaurus": {
       "name": "@pikku/addon-open-thesaurus",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -5331,7 +5331,7 @@
     },
     "packages/forms/altcha": {
       "name": "@pikku/addon-altcha",
-      "version": "0.0.4",
+      "version": "0.0.5",
       "dependencies": {
         "@pikku/kysely": "^0.13.55",
         "altcha-lib": "^2.10.0",
@@ -5409,7 +5409,7 @@
     },
     "packages/infrastructure/bitwarden": {
       "name": "@pikku/addon-bitwarden",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -5452,7 +5452,7 @@
     },
     "packages/infrastructure/ftp": {
       "name": "@pikku/addon-ftp",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -5480,7 +5480,7 @@
     },
     "packages/infrastructure/homematic": {
       "name": "@pikku/addon-homematic",
-      "version": "0.0.0",
+      "version": "0.1.0",
       "dependencies": {
         "homematic-xmlrpc": "^2.0.0",
       },
@@ -5578,7 +5578,7 @@
     },
     "packages/infrastructure/philips-hue": {
       "name": "@pikku/addon-philips-hue",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -5640,7 +5640,7 @@
     },
     "packages/infrastructure/venafi-tls-protect-cloud": {
       "name": "@pikku/addon-venafi-tls-protect-cloud",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -5668,7 +5668,7 @@
     },
     "packages/media/bannerbear": {
       "name": "@pikku/addon-bannerbear",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -5696,7 +5696,7 @@
     },
     "packages/media/google-books": {
       "name": "@pikku/addon-google-books",
-      "version": "0.0.11",
+      "version": "0.0.12",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -5724,7 +5724,7 @@
     },
     "packages/media/quickchart": {
       "name": "@pikku/addon-quickchart",
-      "version": "0.1.9",
+      "version": "0.1.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -5752,7 +5752,7 @@
     },
     "packages/media/spotify": {
       "name": "@pikku/addon-spotify",
-      "version": "0.0.11",
+      "version": "0.0.12",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -5780,7 +5780,7 @@
     },
     "packages/media/youtube": {
       "name": "@pikku/addon-youtube",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -5809,7 +5809,7 @@
     },
     "packages/monitoring/cortex": {
       "name": "@pikku/addon-cortex",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -5909,7 +5909,7 @@
     },
     "packages/monitoring/security-scorecard": {
       "name": "@pikku/addon-security-scorecard",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -5951,7 +5951,7 @@
     },
     "packages/monitoring/signl4": {
       "name": "@pikku/addon-signl4",
-      "version": "0.0.10",
+      "version": "0.0.11",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -5979,7 +5979,7 @@
     },
     "packages/monitoring/the-hive": {
       "name": "@pikku/addon-the-hive",
-      "version": "0.0.10",
+      "version": "0.0.11",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -6021,7 +6021,7 @@
     },
     "packages/monitoring/url-scan-io": {
       "name": "@pikku/addon-url-scan-io",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -6049,7 +6049,7 @@
     },
     "packages/payments/commerce-stripe": {
       "name": "@pikku/addon-commerce-stripe",
-      "version": "0.2.2",
+      "version": "0.2.3",
       "dependencies": {
         "@pikku/kysely": "^0.13.51",
       },
@@ -6097,7 +6097,7 @@
     },
     "packages/payments/quickbooks": {
       "name": "@pikku/addon-quickbooks",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",
@@ -6159,7 +6159,7 @@
     },
     "packages/payments/wise": {
       "name": "@pikku/addon-wise",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "devDependencies": {
         "@pikku/cli": "^0.12.225",
         "@pikku/core": "^0.12.171",

@@ -1,5 +1,11 @@
 # @pikku/addon-scheduler
 
+## 0.2.1
+
+### Patch Changes
+
+- ed33788: Marked as an extension, which Pikku now asks of an add-on that ships its own tables.
+
 ## 0.2.0
 
 ### Minor Changes

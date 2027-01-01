@@ -1,5 +1,11 @@
 # @pikku/addon-microsoft-one-drive
 
+## 0.1.3
+
+### Patch Changes
+
+- ecf3bf0: The service that is built for each call is typed as one. It was typed as a singleton, so Pikku took every function to need no such service and never built it: calls failed because it was `undefined`.
+
 ## 0.1.2
 
 ### Patch Changes

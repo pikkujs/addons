@@ -1,5 +1,11 @@
 # @pikku/addon-altcha
 
+## 0.0.5
+
+### Patch Changes
+
+- ed33788: This add-on now lives in the add-ons repository. Nothing changes for an app that uses it.
+
 ## 0.0.4
 
 ### Patch Changes
