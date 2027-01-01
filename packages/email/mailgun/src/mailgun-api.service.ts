@@ -167,17 +167,10 @@ export class MailgunService implements EmailService {
       }
     }
 
-    if ('template' in input && input.template) {
-      body.template = input.template.name
-      if (input.template.data) {
-        body['h:X-Mailgun-Variables'] = JSON.stringify(input.template.data)
-      }
-    } else {
-      const text = 'text' in input ? (input.text as string | undefined) : undefined
-      const html = 'html' in input ? (input.html as string | undefined) : undefined
-      if (text) body.text = text
-      if (html) body.html = html
-    }
+    const text = 'text' in input ? (input.text as string | undefined) : undefined
+    const html = 'html' in input ? (input.html as string | undefined) : undefined
+    if (text) body.text = text
+    if (html) body.html = html
 
     const files = (input.attachments ?? []).map((a) => ({
       field: (a.disposition === 'inline' ? 'inline' : 'attachment') as 'attachment' | 'inline',

@@ -86,19 +86,12 @@ export class SendgridService implements EmailService {
     }
     if (input.headers) body.headers = input.headers
 
-    if ('template' in input && input.template) {
-      body.template_id = input.template.name
-      if (input.template.data) {
-        personalization.dynamic_template_data = input.template.data
-      }
-    } else {
-      const content: Array<{ type: string; value: string }> = []
-      const text = 'text' in input ? (input.text as string | undefined) : undefined
-      const html = 'html' in input ? (input.html as string | undefined) : undefined
-      if (text) content.push({ type: 'text/plain', value: text })
-      if (html) content.push({ type: 'text/html', value: html })
-      body.content = content
-    }
+    const content: Array<{ type: string; value: string }> = []
+    const text = 'text' in input ? (input.text as string | undefined) : undefined
+    const html = 'html' in input ? (input.html as string | undefined) : undefined
+    if (text) content.push({ type: 'text/plain', value: text })
+    if (html) content.push({ type: 'text/html', value: html })
+    body.content = content
 
     await this.request('POST', '/mail/send', { body })
     return {}
